@@ -1,8 +1,8 @@
-import { GradientBackground } from '@/components/ui/cotton-bubblegum-lilac';
+import { GradientBackground } from '@/components/ui/light-mint-cream-gradient-hero-background';
 
 /**
- * Site-wide page background: 21st.dev "Cotton Bubblegum Lilac" gradient, fixed behind every page.
- * A light white wash keeps body text at full contrast on the pastel bands.
+ * Site-wide page background: 21st.dev "Light Mint Cream" gradient, fixed behind every page.
+ * A light white wash keeps body text at full contrast on the teal corners.
  */
 export default function AmbientBackdrop() {
   return (
