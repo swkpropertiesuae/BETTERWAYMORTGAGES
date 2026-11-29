@@ -9,4 +9,5 @@ export const DEVELOPERS: readonly { name: string; logo: string }[] = [
   { name: 'Meraas', logo: '/developers/meraas.svg' },
   { name: 'DAMAC', logo: '/developers/damac.png' },
   { name: 'Sobha Realty', logo: '/developers/sobha.png' },
+  { name: 'Binghatti', logo: '/developers/binghatti.webp' },
 ];
