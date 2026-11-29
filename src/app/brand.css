@@ -1466,7 +1466,7 @@
     height: 100%;
   }
   .bw-ambient-paths path {
-    stroke-dasharray: 520 980; /* one period = 1500 user units, ~ path length */
+    stroke-dasharray: 760 740; /* one period = 1500 user units, ~ path length */
     animation: bw-path-flow 28s linear infinite;
   }
   @keyframes bw-path-flow {
