@@ -110,8 +110,14 @@ export function Disclosure({ dark = false }: { dark?: boolean }) {
   );
 }
 
-export function Crumbs({ items }: { items: { name: string; href: string }[] }) {
-  const all = [{ name: 'Home', href: '/' }, ...items];
+export function Crumbs({
+  items,
+  home = { name: 'Home', href: '/' },
+}: {
+  items: { name: string; href: string }[];
+  home?: { name: string; href: string };
+}) {
+  const all = [home, ...items];
   return (
     <>
       <nav aria-label="Breadcrumb" className="text-xs font-medium text-[#4a5568]">
@@ -200,7 +206,9 @@ export function PageHero({
   children,
   aside,
   updated = true,
+  home,
 }: {
+  home?: { name: string; href: string };
   crumbs: { name: string; href: string }[];
   eyebrow?: string;
   title: string;
@@ -221,7 +229,7 @@ export function PageHero({
   return (
     <section className="bw-pagehero">
       <div className="wrap relative py-10 lg:py-14">
-        <Crumbs items={crumbs} />
+        <Crumbs items={crumbs} home={home} />
         <div className={`mt-7 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
           <div>
             {eyebrow && (

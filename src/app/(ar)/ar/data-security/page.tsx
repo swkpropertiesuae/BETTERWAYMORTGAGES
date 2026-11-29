@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { ArHero, ArSection } from '@/components/ar';
 import { FaqList } from '@/components/ui';
+import { trustAlternates } from '@/data/trust-pages';
 import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'أمن البيانات وقانون حماية البيانات الشخصية — كيف نتعامل مع مستنداتك',
   description:
     'جواز السفر وشهادة الراتب وكشوف الحساب مستندات حساسة. كيف تجمعها بيترواي، ومن يطّلع عليها، ومتى تُحذف، وما هي حقوقك بموجب قانون حماية البيانات الشخصية في الإمارات.',
-  alternates: { canonical: '/ar/data-security', languages: { 'en-AE': '/data-security', 'ar-AE': '/ar/data-security' } },
+  alternates: { canonical: '/ar/data-security', languages: trustAlternates('data-security') },
 };
 
 const BLOCKS: [string, string[]][] = [

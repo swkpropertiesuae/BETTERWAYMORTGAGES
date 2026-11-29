@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { FOOTER_LINKS_I18N } from '@/data/i18n-extended';
+import { TRUST_LABELS, TRUST_LOCALES, trustPath, type TrustLocale } from '@/data/trust-pages';
 import { ADDRESS, DISCLOSURE_FULL, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 
 const COL_KEYS: ('colBuyers' | 'colTools' | 'colSuite')[] = ['colBuyers', 'colTools', 'colSuite'];
@@ -17,6 +18,7 @@ export default function FooterClient() {
   const f = t.footer;
   const fx = ext.footerExtra;
   const localizedLinks = FOOTER_LINKS_I18N[locale] ?? FOOTER_LINKS_I18N.en;
+  const tl: TrustLocale = (TRUST_LOCALES as readonly string[]).includes(locale) ? (locale as TrustLocale) : 'en';
 
   return (
     <footer className="bw-footer">
@@ -116,11 +118,11 @@ export default function FooterClient() {
               © 2026 {SITE.legalName}. {fx.rights}
             </p>
             <nav aria-label="Legal and SEO links" className="flex flex-wrap items-center gap-4">
-              <Link href="/how-we-get-paid" className="ulink hover:text-white">
-                How we get paid
+              <Link href={trustPath(tl, 'how-we-get-paid')} className="ulink hover:text-white">
+                {TRUST_LABELS[tl].paid}
               </Link>
-              <Link href="/data-security" className="ulink hover:text-white">
-                Data security
+              <Link href={trustPath(tl, 'data-security')} className="ulink hover:text-white">
+                {TRUST_LABELS[tl].security}
               </Link>
               <Link href="/insights" className="ulink hover:text-white">
                 {fx.insights}
