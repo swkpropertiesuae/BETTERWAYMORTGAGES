@@ -1539,3 +1539,33 @@
     .bw-review-marquee { overflow-x: auto; }
   }
 }
+
+/* ---------- Fade floating lines behind headings ---------- */
+@layer components {
+  /* Soft white backdrop behind headings hides background lines on light surfaces */
+  :root {
+    --bw-heading-halo: rgba(255, 255, 255, 0.96);
+  }
+  /* Dark surfaces: no halo (lines are hidden there anyway, and a white glow would bloom) */
+  [class*='bg-[#0'],
+  .holo-section--dark,
+  .bw-fintech-stage,
+  .bw-footer,
+  .text-white,
+  [class*='!text-white'] {
+    --bw-heading-halo: transparent;
+  }
+  /* Isolated stacking context: ::before sits under the text but above the fixed background lines */
+  :is(h1, h2) {
+    position: relative;
+    isolation: isolate;
+  }
+  :is(h1, h2)::before {
+    content: '';
+    position: absolute;
+    inset: -28px -48px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(farthest-side, var(--bw-heading-halo) 55%, transparent 100%);
+  }
+}
