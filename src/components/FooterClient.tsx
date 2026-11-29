@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { FOOTER_LINKS_I18N } from '@/data/i18n-extended';
-import { DISCLOSURE_FULL, SITE, waLink } from '@/data/site';
+import { ADDRESS, DISCLOSURE_FULL, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 
 const COL_KEYS: ('colBuyers' | 'colTools' | 'colSuite')[] = ['colBuyers', 'colTools', 'colSuite'];
 
@@ -40,9 +40,18 @@ export default function FooterClient() {
               />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-white/68">{f.tagline}</p>
-            {SITE.licence && (
-              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/45">{SITE.licence}</p>
-            )}
+            <p className="text-[11px] leading-relaxed text-white/50">
+              Licensed {LICENCE.activity} · DET Dubai licence no. {LICENCE.number} · DUL {LICENCE.dul}
+            </p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/70" aria-label="Betterway on social media">
+              {SOCIALS.map((s) => (
+                <li key={s.name}>
+                  <a href={s.href} target="_blank" rel="noopener me" className="ulink hover:text-white">
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
             <div className="pt-1">
               <a
                 href={waLink('Hi Betterway Mortgages, I would like a UAE mortgage consultation.')}
@@ -79,6 +88,10 @@ export default function FooterClient() {
                 <Mail size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
                 <span className="truncate">{SITE.email}</span>
               </a>
+              <a href={`mailto:${SITE.supportEmail}`} className="flex items-start gap-2.5 transition hover:text-white">
+                <Mail size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
+                <span className="truncate">{SITE.supportEmail}</span>
+              </a>
               {SITE.phone && (
                 <a href={SITE.phoneHref} className="flex items-start gap-2.5 transition hover:text-white">
                   <Phone size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
@@ -87,8 +100,9 @@ export default function FooterClient() {
               )}
               <div className="flex items-start gap-2.5">
                 <Clock size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
-                <span className="text-xs text-white/70">{SITE.hours}</span>
+                <span className="text-xs text-white/70">{SITE.responsePromise}</span>
               </div>
+              <address className="text-xs not-italic leading-relaxed text-white/60">{ADDRESS.oneLine}</address>
             </div>
           </div>
         </div>
@@ -102,8 +116,11 @@ export default function FooterClient() {
               © 2026 {SITE.legalName}. {fx.rights}
             </p>
             <nav aria-label="Legal and SEO links" className="flex flex-wrap items-center gap-4">
-              <Link href="/hot-offers" className="ulink hover:text-white">
-                {fx.betterDesk}
+              <Link href="/how-we-get-paid" className="ulink hover:text-white">
+                How we get paid
+              </Link>
+              <Link href="/data-security" className="ulink hover:text-white">
+                Data security
               </Link>
               <Link href="/insights" className="ulink hover:text-white">
                 {fx.insights}

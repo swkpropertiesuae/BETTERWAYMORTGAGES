@@ -111,7 +111,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
               />
               <p className="max-w-3xl text-xs leading-relaxed text-white/55">{AR_UI.disclosure}</p>
               <p className="border-t border-white/10 pt-5 text-xs text-white/60">
-                © 2026 Betterway Mortgages LLC ·{' '}
+                © 2026 Betterway Mortgage Broker L.L.C ·{' '}
                 <Link href="/privacy-and-cbuae-disclosure" className="ulink text-white/85">
                   الإفصاح والخصوصية
                 </Link>

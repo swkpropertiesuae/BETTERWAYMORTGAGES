@@ -1,21 +1,28 @@
-import { SITE, BENCH } from '@/data/site';
+import { SITE, BENCH, LICENCE, ADDRESS, SAME_AS } from '@/data/site';
+import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { PDF_RESOURCES } from '@/data/seo-topics';
 
 export const TRENDING_UAE_KEYWORDS: string[] = [
-  'Dubai mortgage broker',
+  'mortgage broker Dubai',
+  'mortgage broker UAE',
+  'home loan UAE',
+  'Dubai mortgage rates',
+  'best mortgage rates UAE',
   'UAE mortgage calculator',
-  'Dubai home loan rates 2026',
-  'CBUAE EIBOR live tracker',
-  'DLD 4% fee calculator Dubai',
-  'Dubai mortgage pre-approval',
-  'Islamic home finance UAE',
+  'how much mortgage can I get UAE',
+  'mortgage for expats in Dubai',
   'non-resident mortgage Dubai',
-  'Golden Visa AED 2M mortgage',
-  'Dubai off-plan handover mortgage',
-  'UAE mortgage refinance buyout',
-  '50% CBUAE DBR calculator',
-  'Betterway Mortgages Dubai',
-  'BetterHub RERA mortgage platform',
+  'self-employed mortgage Dubai',
+  'Islamic home finance UAE',
+  'mortgage pre-approval Dubai',
+  'first-time buyer Dubai',
+  'off-plan mortgage Dubai',
+  'mortgage buyout UAE',
+  'EIBOR rate today',
+  'DLD fees Dubai',
+  'Golden Visa property mortgage',
+  'Abu Dhabi mortgage',
+  'Betterway Mortgages',
 ];
 
 /** Complete Organization + FinancialService + LocalBusiness + GeoCoordinates + OfferCatalog JSON-LD */
@@ -66,7 +73,27 @@ export function enhancedOrgSchema() {
       'UAE 10-Year Golden Visa Mortgaged Property Eligibility',
       'Off-Plan Handover Mortgage Financing',
     ],
-    sameAs: [SITE.osUrl],
+    sameAs: [...SAME_AS],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: ADDRESS.street,
+      addressLocality: ADDRESS.locality,
+      addressRegion: ADDRESS.region,
+      addressCountry: ADDRESS.country,
+    },
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'Dubai DET trade licence',
+      value: LICENCE.number,
+    },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'Trade licence',
+      name: `${LICENCE.activity} — ${LICENCE.authority}`,
+      recognizedBy: { '@type': 'GovernmentOrganization', name: LICENCE.authority },
+      validUntil: LICENCE.expires,
+    },
+    foundingDate: LICENCE.issued,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'UAE Mortgage Advisory & Digital Tools',
@@ -97,25 +124,17 @@ export function enhancedOrgSchema() {
         },
       ],
     },
-    founder: {
+    founder: { '@id': `${SITE.url}/about-us#${EXECUTIVE_LEADERSHIP[0].slug}` },
+    employee: EXECUTIVE_LEADERSHIP.map((p) => ({
       '@type': 'Person',
-      name: 'Warda Kapadia',
-      jobTitle: 'Founder & Managing Director',
-    },
-    employee: [
-      {
-        '@type': 'Person',
-        name: 'Warda Kapadia',
-        jobTitle: 'Founder & Managing Director',
-      },
-      {
-        '@type': 'Person',
-        name: 'Shabib Siraj',
-        jobTitle: 'Executive Director',
-        description:
-          '15+ years of banking in-house experience across world-class banks and 8+ years as a Personal Investment Advisor handling HNWI for UAE Real Estate.',
-      },
-    ],
+      '@id': `${SITE.url}/about-us#${p.slug}`,
+      name: p.name,
+      jobTitle: p.role,
+      email: p.email,
+      image: `${SITE.url}${p.portrait1080}`,
+      sameAs: [p.linkedin],
+      worksFor: { '@id': `${SITE.url}/#org` },
+    })),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',

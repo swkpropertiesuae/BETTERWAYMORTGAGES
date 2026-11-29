@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Phone, Mail, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
 import { SectionTag } from '@/components/ui';
 import { SlotPicker, LeadForm } from '@/components/client';
-import { SITE, waLink } from '@/data/site';
+import { ADDRESS, LICENCE, SITE, waLink } from '@/data/site';
+import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP } from '@/data/team';
 
 export const metadata: Metadata = {
   title: 'Contact Betterway Mortgages — Book a UAE Mortgage Consultation',
@@ -74,15 +75,29 @@ export default function Page() {
                       </a>
                     </p>
                     <p className="flex gap-2.5">
-                      <Clock className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
-                      <span>{SITE.hours}</span>
+                      <Mail className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
+                      <a href={`mailto:${SITE.supportEmail}`} className="ulink">
+                        {SITE.supportEmail}
+                      </a>
                     </p>
+                    <p className="flex gap-2.5">
+                      <Clock className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
+                      <span>{SITE.responsePromise}</span>
+                    </p>
+                    <address className="not-italic text-white/70">{ADDRESS.oneLine}</address>
                   </div>
 
                   <div className="flex flex-wrap gap-3 pt-2">
-                    <a className="homy-btn homy-btn--white bw-btn--sm" href={waLink()} rel="noopener">
-                      <MessageCircle size={14} /> Message on WhatsApp
-                    </a>
+                    {EXECUTIVE_LEADERSHIP.map((p) => (
+                      <a
+                        key={p.slug}
+                        className="homy-btn homy-btn--white bw-btn--sm"
+                        href={waLink(`Hi ${p.name.split(' ')[0]}, I would like to discuss my mortgage.`)}
+                        rel="noopener"
+                      >
+                        <MessageCircle size={14} /> WhatsApp {p.name.split(' ')[0]}
+                      </a>
+                    ))}
                     <a
                       className="inline-flex h-10 items-center rounded-[10px] border border-white/22 px-4 text-xs font-semibold text-white transition hover:border-[#d7b158] hover:text-[#fcf1b7]"
                       href={`mailto:${SITE.email}`}
@@ -94,11 +109,26 @@ export default function Page() {
                   <p className="flex items-start gap-2 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-white/55">
                     <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#34dfac]" />
                     <span>
-                      Betterway Mortgages LLC is an independent mortgage adviser, not a bank. Lending approvals and
-                      Final Offer Letters are issued directly by licensed UAE lenders.
+                      {SITE.legalName} is a licensed mortgage broker (Dubai DET licence no. {LICENCE.number}), not a
+                      bank. Lending approvals and Final Offer Letters are issued directly by licensed UAE lenders.
                     </span>
                   </p>
                 </div>
+              </div>
+
+              <div className="rounded-[18px] border border-[#e3e7ee] bg-white p-6">
+                <h2 className="font-display text-lg font-semibold text-[#070e1a]">Write to someone directly</h2>
+                <ul className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+                  {ALL_TEAM_MEMBERS.map((m) => (
+                    <li key={m.slug}>
+                      <span className="block font-semibold text-[#070e1a]">{m.name}</span>
+                      <span className="block text-xs text-[#4a5568]">{m.designation}</span>
+                      <a href={`mailto:${m.email}`} className="ulink text-[#0e6954]">
+                        {m.email}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <SlotPicker />

@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Award, Briefcase, CheckCircle2, Expand, Mail, ShieldCheck, X } from 'lucide-react';
+import { ArrowUpRight, Award, Briefcase, CheckCircle2, Expand, Mail, MessageCircle, ShieldCheck, X } from 'lucide-react';
+import { SITE, waLink } from '@/data/site';
 import { EASE_SWISS, SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP, type TeamSpecialist } from '@/data/team';
 
@@ -66,7 +67,7 @@ export function TeamPortfolio({
               </h2>
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#e3e7ee] bg-[#edf7f4] px-3.5 py-1.5 text-xs font-semibold text-[#0e6954]">
-              <ShieldCheck size={14} /> Betterway Mortgages LLC · Dubai
+              <ShieldCheck size={14} /> Betterway Mortgage Broker L.L.C · Dubai
             </span>
           </div>
 
@@ -76,6 +77,7 @@ export function TeamPortfolio({
               return (
                 <motion.article
                   key={exec.slug}
+                  id={exec.slug}
                   initial={reduce ? false : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
@@ -137,13 +139,23 @@ export function TeamPortfolio({
                         >
                           <Mail size={13} /> {exec.email}
                         </a>
-                        <Link
-                          href={`/contact?advisor=${encodeURIComponent(exec.name)}`}
-                          className="inline-flex items-center gap-1 font-semibold text-white hover:text-[#34dfac]"
+                        <a
+                          href={exec.linkedin}
+                          target="_blank"
+                          rel="noopener"
+                          className="inline-flex items-center gap-1.5 font-semibold text-white/80 transition hover:text-white"
                         >
-                          Consult 1-on-1 <ArrowUpRight size={13} />
-                        </Link>
+                          LinkedIn <ArrowUpRight size={13} />
+                        </a>
+                        <a
+                          href={waLink(`Hi ${exec.name.split(' ')[0]}, I found you on the Betterway website and would like to discuss my mortgage.`)}
+                          rel="noopener"
+                          className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#0e6954] px-3 py-1.5 font-semibold text-white transition hover:bg-[#179373]"
+                        >
+                          <MessageCircle size={13} /> WhatsApp {exec.name.split(' ')[0]}
+                        </a>
                       </div>
+                      <p className="mt-2 text-[11px] text-white/50">{SITE.responsePromise}.</p>
                     </div>
                   </div>
                 </motion.article>
@@ -158,10 +170,15 @@ export function TeamPortfolio({
         {!compact && (
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="eyebrow">Betterway Dubai Team · All 8 Specialists</p>
+              <p className="eyebrow">Core team · Dubai</p>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-                Every leader &amp; advisor <span className="serif font-normal">behind your mortgage.</span>
+                The people who own <span className="serif font-normal">your file.</span>
               </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate">
+                These eight people put their names to every case we take on. Around them is the wider circle we work
+                with every week: relationship managers at our panel banks, RICS valuers, conveyancers and Dubai Land
+                Department trustee offices. You deal with one of us from first call to keys.
+              </p>
             </div>
 
             <div

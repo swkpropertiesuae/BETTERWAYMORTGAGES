@@ -4,7 +4,7 @@ const OS_BASE_URL = process.env.NEXT_PUBLIC_OS_URL || 'https://betterwayos.verce
 
 export const SITE = {
   name: 'Betterway Mortgages',
-  legalName: 'Betterway Mortgages LLC',
+  legalName: 'Betterway Mortgage Broker L.L.C',
   url: 'https://betterwaymortgages.com',
   osUrl: OS_BASE_URL,
   osPortalUrl: `${OS_BASE_URL}/portal`,
@@ -16,15 +16,52 @@ export const SITE = {
   phone: process.env.NEXT_PUBLIC_PHONE || '',
   phoneHref: process.env.NEXT_PUBLIC_PHONE ? `tel:${process.env.NEXT_PUBLIC_PHONE.replace(/[^+\d]/g, '')}` : '',
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || '',
-  email: 'hello@betterwaymortgages.com',
-  licence: process.env.NEXT_PUBLIC_LICENCE || '',
+  email: 'contact@betterwaymortgages.com',
+  supportEmail: 'support@betterwaymortgages.com',
+  licence: '1193921',
+  /** Response promise shown beside every WhatsApp and email contact point. */
+  responsePromise: 'We reply within 30 minutes, Mon–Sat 09:00–19:00 GST',
   hours: 'Mon–Sat 09:00–19:00 GST',
   asOf: 'CBUAE & DLD statutory framework',
   asOfISO: '2026-11-23',
 } as const;
 
-export const waLink = (text = 'Hi Betterway, I would like to discuss my UAE mortgage options.') =>
-  SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}` : `mailto:${SITE.email}?subject=Mortgage%20enquiry&body=${encodeURIComponent(text)}`;
+/** Dubai Department of Economy and Tourism (DET) trade licence, as published on the DET register. */
+export const LICENCE = {
+  number: '1193921',
+  dul: 'CC5804',
+  authority: 'Department of Economy and Tourism (DET), Dubai',
+  activity: 'Mortgage Broker',
+  type: 'Commercial',
+  legalForm: 'Limited Liability Company – Single Owner (LLC-SO)',
+  issued: '2023-06-01',
+  expires: '2027-05-31',
+} as const;
+
+export const ADDRESS = {
+  street: 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building',
+  locality: 'Umm Hurair 2',
+  region: 'Dubai',
+  country: 'AE',
+  oneLine: 'Office 603, B1, Umm Hurair 2, Dubai, UAE',
+} as const;
+
+export const SOCIALS = [
+  { name: 'LinkedIn', href: 'https://ae.linkedin.com/company/betterway-mortgages' },
+  { name: 'Instagram', href: 'https://www.instagram.com/betterwaymortgage_/' },
+  { name: 'Facebook', href: 'https://www.facebook.com/betterwaymortgage/' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@betterway_mortgage' },
+] as const;
+
+/** Every public profile we own, for schema.org sameAs. */
+export const SAME_AS = [
+  ...SOCIALS.map((s) => s.href),
+  'https://www.instagram.com/betterwaymortgage/',
+  'https://www.signalhire.com/companies/betterway-mortgages',
+] as const;
+
+export const waLink = (text = 'Hi Betterway, I would like to discuss my UAE mortgage options.', number: string = SITE.whatsapp) =>
+  number ? `https://wa.me/${number}?text=${encodeURIComponent(text)}` : `mailto:${SITE.email}?subject=Mortgage%20enquiry&body=${encodeURIComponent(text)}`;
 
 /** Statutory CBUAE caps & directory counts (no unverified bank rates or market volume claims). */
 export const BENCH = {

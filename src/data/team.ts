@@ -13,6 +13,7 @@ export interface ExecutiveProfile {
   avatarWebp: string;
   bio: string;
   credentials?: string;
+  linkedin: string;
   focus: string[];
   initials: string;
 }
@@ -50,7 +51,8 @@ export const EXECUTIVE_LEADERSHIP: readonly ExecutiveProfile[] = [
     portrait1080: '/staff/warda-kapadia-portrait-1080.webp',
     avatar: '/staff/warda-kapadia.jpg',
     avatarWebp: '/staff/warda-kapadia.webp',
-    bio: 'Founder & Managing Director of Betterway Mortgages LLC in Dubai, championing transparent, CBUAE-aligned borrower disclosures, multi-lender neutrality across 24 UAE banks, and disciplined one-on-one client advocacy.',
+    bio: 'Founder & Managing Director of Betterway Mortgage Broker L.L.C in Dubai, championing transparent, CBUAE-aligned borrower disclosures, multi-lender neutrality across 24 UAE banks, and disciplined one-on-one client advocacy.',
+    linkedin: 'https://ae.linkedin.com/in/warda-kapadia-b6b328132',
     focus: ['Founder Vision & Strategy', 'CBUAE Governance & Standards', 'Institutional Bank Partnerships'],
     initials: 'WK',
   },
@@ -70,6 +72,7 @@ export const EXECUTIVE_LEADERSHIP: readonly ExecutiveProfile[] = [
     credentials:
       '15+ years of banking in-house experience across world-class banks & Personal Investment Advisor handling HNWI for UAE Real Estate for the past 8+ years.',
     bio: 'Brings 15+ years of in-house banking experience across world-class financial institutions alongside 8+ years as a Personal Investment Advisor handling High-Net-Worth Individuals (HNWI) in UAE Real Estate, structuring complex residential, commercial, and portfolio acquisitions.',
+    linkedin: 'https://ae.linkedin.com/in/shabib-siraj-bbaa2b301',
     focus: [
       '15+ Years In-House Banking Experience',
       '8+ Years HNWI UAE Real Estate Advisory',
@@ -133,7 +136,7 @@ export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
     avatarWebp: '/staff/rahaba-azeez.webp',
     aspect: 'portrait',
     summary:
-      'Leads human resources, advisor onboarding, UAE MOHRE compliance, and team excellence standards across Betterway Mortgages LLC in Dubai.',
+      'Leads human resources, advisor onboarding, UAE MOHRE compliance, and team excellence standards across Betterway Mortgage Broker L.L.C in Dubai.',
     specialties: ['People Operations & Onboarding', 'UAE MOHRE & WPS Governance', 'Team Standards & Training'],
     languages: ['English'],
   },

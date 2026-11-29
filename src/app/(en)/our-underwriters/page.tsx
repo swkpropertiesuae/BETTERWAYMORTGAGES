@@ -8,7 +8,7 @@ import { SITE } from '@/data/site';
 export const metadata: Metadata = {
   title: 'Our Leadership & Mortgage Specialists | Betterway Mortgages Dubai',
   description:
-    'Meet the Betterway Mortgages LLC leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.',
+    'Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.',
   alternates: { canonical: '/our-underwriters' },
 };
 
@@ -81,12 +81,12 @@ export default function Page() {
             className="bw-window aspect-[16/10] w-full"
           />
         }
-        capsule="Meet the leadership and specialist desks at Betterway Mortgages LLC in Dubai. Our advisors help you compare terms, structure documentation, and coordinate valuation and transfer; lending decisions rest solely with the licensed bank."
+        capsule="Meet the leadership and specialist desks at Betterway Mortgage Broker L.L.C in Dubai. Our advisors help you compare terms, structure documentation, and coordinate valuation and transfer; lending decisions rest solely with the licensed bank."
       />
 
       <Section
         tone="mist"
-        eyebrow="Betterway Mortgages LLC · Dubai"
+        eyebrow="Betterway Mortgage Broker L.L.C · Dubai"
         title="Leadership &amp; *specialist portfolio.*"
         intro="Inspect each team member’s advisory focus, conveyancing desk, and high-resolution studio profile before booking your consultation."
       >

@@ -1414,8 +1414,6 @@
     width: 72vmax;
     height: 72vmax;
     border-radius: 50%;
-    will-change: transform;
-    animation: bw-drift-a 38s ease-in-out infinite alternate;
   }
   .bw-ambient i:nth-child(1) {
     top: -32vmax;
