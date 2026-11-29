@@ -14,7 +14,7 @@ export type HomeCopy = {
   steps: { eyebrow: string; title: string; items: Item[] };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
   talk: string;
-  final: { title: string; sub: string };
+  final: { title: string; sub: string; lead: string; words: string[] };
   reviews: { eyebrow: string; title: string; cta: string };
 };
 
@@ -31,10 +31,10 @@ const svc = (items: Item[]): Service[] => items.map((x, i) => ({ ...x, href: HRE
 const en: HomeCopy = {
   hero: {
     title: 'Stop overpaying for your UAE mortgage.',
-    sub: 'We make 24 banks compete for your file, get you pre-approved fast and handle everything to the keys — and it costs you AED 0.',
+    sub: 'We make 24 banks compete for your file, get you pre-approved fast and handle everything to the keys. You pay AED 0.',
     ctaPrimary: 'Get my best rate',
     ctaSecondary: 'Help me find a property',
-    trust: 'licensed UAE banks on our panel — conventional & Islamic',
+    trust: 'licensed UAE banks on our panel, conventional and Islamic',
     metrics: [
       ['AED 0', 'Fees for our advice. Ever.'],
       ['1', 'Application. We do the legwork.'],
@@ -44,15 +44,15 @@ const en: HomeCopy = {
   banks: {
     eyebrow: 'Our panel',
     title: '24 banks. One conversation.',
-    sub: "Conventional and Islamic, Dubai to Abu Dhabi. We know who says yes to your profile — so you don't find out the hard way.",
+    sub: "Conventional and Islamic, Dubai to Abu Dhabi. We know which ones say yes to a profile like yours, before you apply.",
   },
   why: {
     eyebrow: 'Why Betterway',
     title: 'The bank works for the bank. We work for you.',
     items: [
-      { title: 'Banks compete. You win.', body: 'Your file goes to the whole panel — so you see real offers, not just the one your own bank wants to sell.' },
-      { title: 'AED 0. Seriously.', body: 'Our advice is free. Banks pay us when your mortgage completes — never you.' },
-      { title: 'Ex-bankers in your corner', body: 'Our team spent 15+ years inside leading banks. We know how credit teams think — and how to get to yes.' },
+      { title: 'Banks compete. You win.', body: 'Your file goes to the whole panel. You see real offers, not just the one your own bank wants to sell.' },
+      { title: 'AED 0. Seriously.', body: 'Our advice is free. The bank pays us when your mortgage completes. You never do.' },
+      { title: 'Ex-bankers in your corner', body: 'Our team spent 15+ years inside leading banks. We know how credit teams think and what gets a file to yes.' },
       { title: 'First call to keys', body: "Documents, valuation, final offer, transfer day. We chase all of it, so you don't have to." },
     ],
   },
@@ -64,7 +64,7 @@ const en: HomeCopy = {
       '24 banks compared for you',
       'One application, not five',
       'We negotiate on your behalf',
-      'Salaried, self-employed or non-resident — covered',
+      'Salaried, self-employed or non-resident: covered',
       'One dedicated expert, offer to keys',
       'AED 0 advisory fee',
     ],
@@ -83,11 +83,11 @@ const en: HomeCopy = {
     title: "Whatever you're buying, we'll finance it.",
     cta: 'Get started',
     items: svc([
-      { title: 'First home', body: "Get approved before you fall in love with a property — not after." },
+      { title: 'First home', body: "Get approved before you fall in love with a property, not after." },
       { title: 'UAE Nationals', body: 'Up to 85% financing on your first home, with lenders that move fast for nationals.' },
-      { title: 'Non-residents', body: 'Buying in the UAE from abroad? We work with the banks that lend to you — remotely.' },
+      { title: 'Non-residents', body: 'Buying in the UAE from abroad? We work with the banks that lend to you, fully remote.' },
       { title: 'Switch & save', body: "Paying too much? Move your mortgage to a better deal. We handle the buyout." },
-      { title: 'Equity release', body: 'Unlock cash from the home you already own — without selling it.' },
+      { title: 'Equity release', body: 'Unlock cash from the home you already own, without selling it.' },
       { title: 'Off-plan handover', body: 'Handover coming up? Line up your mortgage before the final payment lands.' },
     ]),
   },
@@ -105,8 +105,8 @@ const en: HomeCopy = {
     eyebrow: 'FAQ',
     title: 'Quick answers',
     items: [
-      { q: 'How much does Betterway cost?', a: "Nothing. Our advice is free — the bank pays us when your mortgage completes." },
-      { q: 'Which banks do you work with?', a: "24 licensed UAE banks, conventional and Islamic. Share your profile and we'll show you which ones fit — and what they'll offer you." },
+      { q: 'How much does Betterway cost?', a: "Nothing. Our advice is free. The bank pays us when your mortgage completes." },
+      { q: 'Which banks do you work with?', a: "24 licensed UAE banks, conventional and Islamic. Share your profile and we'll show you which ones fit and what they'll offer you." },
       { q: 'Can non-residents get a UAE mortgage?', a: "Yes. Several banks on our panel lend to non-residents. We'll confirm your eligibility and exactly which documents you need." },
       { q: 'How much deposit do I need?', a: "Usually from 20% for expat residents and 15% for UAE Nationals on a first home under AED 5M, plus purchase costs. We'll map your exact cash needed." },
       { q: 'Will talking to you affect my credit score?', a: "No. Our first conversation and estimate involve no credit check. We only go to a bank when you're ready." },
@@ -114,7 +114,7 @@ const en: HomeCopy = {
     ],
   },
   talk: 'Talk to an expert',
-  final: { title: 'Ready to make the banks compete?', sub: 'Two minutes to start. AED 0 for our advice. An expert on your side until you have the keys.' },
+  final: { title: 'Ready to make the banks compete?', sub: 'Two minutes to start. AED 0 for our advice. An expert on your side until you have the keys.', lead: 'Ready to', words: ['lower your rate?', 'beat your bank’s offer?', 'get pre-approved fast?', 'stop overpaying?'] },
   reviews: { eyebrow: 'Client stories', title: 'Don’t take our word for it.', cta: 'Read our reviews on Google' },
 };
 
@@ -190,7 +190,7 @@ const ar: HomeCopy = {
     ],
   },
   talk: 'تحدث إلى خبير',
-  final: { title: 'هل أنت مستعد لجعل البنوك تتنافس؟', sub: 'دقيقتان للبدء. 0 درهم لاستشارتنا. خبير إلى جانبك حتى تستلم المفاتيح.' },
+  final: { title: 'هل أنت مستعد لجعل البنوك تتنافس؟', sub: 'دقيقتان للبدء. 0 درهم لاستشارتنا. خبير إلى جانبك حتى تستلم المفاتيح.', lead: 'هل أنت مستعد', words: ['لخفض سعرك؟', 'للتفوق على عرض بنكك؟', 'لموافقة مبدئية سريعة؟', 'للتوقف عن الدفع الزائد؟'] },
   reviews: { eyebrow: 'قصص عملائنا', title: 'لا تكتفِ بكلامنا.', cta: 'اقرأ تقييماتنا على Google' },
 };
 
@@ -266,7 +266,7 @@ const ru: HomeCopy = {
     ],
   },
   talk: 'Поговорить с экспертом',
-  final: { title: 'Готовы заставить банки соревноваться?', sub: 'Две минуты на старт. 0 AED за консультацию. Эксперт рядом с вами до получения ключей.' },
+  final: { title: 'Готовы заставить банки соревноваться?', sub: 'Две минуты на старт. 0 AED за консультацию. Эксперт рядом с вами до получения ключей.', lead: 'Готовы', words: ['снизить ставку?', 'обойти предложение банка?', 'быстро получить предодобрение?', 'перестать переплачивать?'] },
   reviews: { eyebrow: 'Отзывы клиентов', title: 'Не верьте нам на слово.', cta: 'Читать отзывы в Google' },
 };
 
@@ -342,7 +342,7 @@ const zh: HomeCopy = {
     ],
   },
   talk: '咨询专家',
-  final: { title: '准备好让银行为您竞争了吗？', sub: '两分钟开始。咨询 0 迪拉姆。专家全程陪伴，直到您拿到钥匙。' },
+  final: { title: '准备好让银行为您竞争了吗？', sub: '两分钟开始。咨询 0 迪拉姆。专家全程陪伴，直到您拿到钥匙。', lead: '准备好', words: ['降低您的利率了吗？', '超越银行报价了吗？', '快速拿到预批了吗？', '不再多付钱了吗？'] },
   reviews: { eyebrow: '客户心声', title: '听听客户怎么说。', cta: '在 Google 上查看评价' },
 };
 
@@ -418,7 +418,7 @@ const fr: HomeCopy = {
     ],
   },
   talk: 'Parler à un expert',
-  final: { title: 'Prêt à mettre les banques en concurrence ?', sub: 'Deux minutes pour commencer. 0 AED de conseil. Un expert à vos côtés jusqu’aux clés.' },
+  final: { title: 'Prêt à mettre les banques en concurrence ?', sub: 'Deux minutes pour commencer. 0 AED de conseil. Un expert à vos côtés jusqu’aux clés.', lead: 'Prêt à', words: ['baisser votre taux ?', 'battre l’offre de votre banque ?', 'être pré-approuvé vite ?', 'arrêter de trop payer ?'] },
   reviews: { eyebrow: 'Avis clients', title: 'Ne nous croyez pas sur parole.', cta: 'Lire nos avis Google' },
 };
 
@@ -494,7 +494,7 @@ const es: HomeCopy = {
     ],
   },
   talk: 'Hablar con un experto',
-  final: { title: '¿Listo para que los bancos compitan?', sub: 'Dos minutos para empezar. 0 AED por nuestro asesoramiento. Un experto a tu lado hasta las llaves.' },
+  final: { title: '¿Listo para que los bancos compitan?', sub: 'Dos minutos para empezar. 0 AED por nuestro asesoramiento. Un experto a tu lado hasta las llaves.', lead: '¿Listo para', words: ['bajar tu tasa?', 'superar la oferta de tu banco?', 'preaprobarte rápido?', 'dejar de pagar de más?'] },
   reviews: { eyebrow: 'Opiniones de clientes', title: 'No nos creas solo a nosotros.', cta: 'Leer nuestras reseñas en Google' },
 };
 

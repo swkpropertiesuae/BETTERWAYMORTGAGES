@@ -269,12 +269,8 @@ export function Section({
   tone?: 'white' | 'mist' | 'navy';
   action?: { label: string; href: string };
 }) {
-  const bg =
-    tone === 'mist'
-      ? 'bg-[#f7f8fa] border-y border-[#e3e7ee]'
-      : tone === 'navy'
-        ? 'bg-[#070e1a] text-white'
-        : 'bg-white';
+  // Light tones blend into the page background; only navy keeps its own surface.
+  const bg = tone === 'navy' ? 'bg-[#070e1a] text-white' : '';
   const dark = tone === 'navy';
   return (
     <section id={id} className={`${bg} py-16 lg:py-20`}>

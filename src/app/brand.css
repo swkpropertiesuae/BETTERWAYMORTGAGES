@@ -1569,3 +1569,199 @@
     background: radial-gradient(farthest-side, var(--bw-heading-halo) 55%, transparent 100%);
   }
 }
+
+/* ---------- Blended layout + 21st.dev interaction layer ---------- */
+@layer components {
+  /* Arrow button: one clean arrow in a soft disc that glides on hover (replaces the clipped two-arrow track) */
+  .homy-btn__disc {
+    transition: transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)), background 0.2s ease;
+  }
+  .homy-btn__arrow-track {
+    width: auto;
+    gap: 0;
+    transform: none;
+    transition: transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .homy-btn__arrow-track > svg + svg {
+    display: none;
+  }
+  .homy-btn:hover .homy-btn__arrow-track {
+    transform: translateX(2px);
+  }
+  .homy-btn:hover .homy-btn__disc {
+    transform: scale(1.08);
+  }
+  html[dir='rtl'] .homy-btn__arrow-track {
+    transform: scaleX(-1);
+  }
+  html[dir='rtl'] .homy-btn:hover .homy-btn__arrow-track {
+    transform: scaleX(-1) translateX(2px);
+  }
+
+  /* 21st.dev Spotlight Card: transparent at rest, cursor-following gold light + lift on hover */
+  .bw-spot {
+    border-radius: 20px;
+    border: 1px solid transparent;
+    transition: transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)), background 0.3s ease, border-color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+  .bw-spot__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(340px circle at var(--sx, 50%) var(--sy, 50%), var(--spot), transparent 70%);
+  }
+  .bw-spot > :not(.bw-spot__glow) {
+    position: relative;
+    z-index: 1;
+  }
+  .bw-spot:hover,
+  .bw-spot:focus-within {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(176, 138, 46, 0.28);
+    box-shadow: 0 28px 56px -34px rgba(7, 14, 26, 0.4);
+  }
+  .bw-spot:hover .bw-spot__glow,
+  .bw-spot:focus-within .bw-spot__glow {
+    opacity: 1;
+  }
+  .bw-spot--dark:hover,
+  .bw-spot--dark:focus-within {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(215, 177, 88, 0.35);
+  }
+
+  /* Sections and cards blend into the page: no tinted bands, no boxes at rest */
+  .holo-section--mint {
+    background: transparent;
+    border: 0;
+  }
+  .card {
+    border-color: transparent;
+    background: transparent;
+    transition: transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)), background 0.3s ease, border-color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.75);
+    border-color: #e3e7ee;
+    box-shadow: 0 24px 48px -30px rgba(7, 14, 26, 0.3);
+  }
+  .homy-faq-item {
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--bw-line);
+    background: transparent;
+  }
+  .homy-faq-item[data-open='true'],
+  .homy-faq-item[open] {
+    border-color: rgba(176, 138, 46, 0.55);
+  }
+
+  /* Lines stay lively in the gutters but drop to a whisper behind the content column */
+  .bw-ambient-paths {
+    mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.12) 15%, rgba(0, 0, 0, 0.12) 85%, #000 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.12) 15%, rgba(0, 0, 0, 0.12) 85%, #000 100%);
+  }
+
+  /* Home hero photo: barely there, melted into the light background */
+  .bwh-photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 62%;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: luminosity;
+    mask-image: radial-gradient(ellipse 75% 70% at 70% 45%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 70% 45%, #000 20%, transparent 75%);
+  }
+  .bwh-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  html[dir='rtl'] .bwh-photo {
+    inset: 0 auto 0 0;
+    transform: scaleX(-1);
+  }
+  @media (max-width: 1023px) {
+    .bwh-photo {
+      width: 100%;
+      opacity: 0.1;
+    }
+  }
+
+  /* Gentle float for the hero devices and pulse for live dots */
+  @keyframes bw-pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(52, 223, 172, 0.45); }
+    100% { box-shadow: 0 0 0 9px rgba(52, 223, 172, 0); }
+  }
+  .bw-live-dot {
+    animation: bw-pulse-ring 1.8s ease-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bw-live-dot { animation: none; }
+    .bw-spot:hover, .card:hover { transform: none; }
+  }
+}
+
+@layer components {
+  /* Final CTA: fade the gradient's cyan base into the navy footer so the seam disappears */
+  .bw-final-cta {
+    position: relative;
+  }
+  .bw-final-cta::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 120px;
+    z-index: 11;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, #070e1a);
+  }
+  .bw-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(7, 14, 26, 0.45);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    animation: bw-pill-in 0.6s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .bw-cta-pill:hover {
+    transform: translateY(-2px);
+    border-color: rgba(243, 210, 122, 0.6);
+  }
+  @keyframes bw-pill-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Review cards blend: no box at rest, glass on hover */
+  .bw-review-card {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    border-inline-start: 2px solid rgba(176, 138, 46, 0.45);
+    border-radius: 0 18px 18px 0;
+  }
+  .bw-review-card:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(176, 138, 46, 0.35);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bw-cta-pill { animation: none; opacity: 1; }
+  }
+}
