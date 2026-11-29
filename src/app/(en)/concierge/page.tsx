@@ -52,7 +52,7 @@ export default function ConciergePage() {
             </h1>
             <p className="holo-lead max-w-xl">
               Buyers routinely agree a price before checking credit-card DBR reductions, bank valuation norms, or total
-              DLD transfer cash. Our Oud Metha closing desk aligns mortgage approval, Form F protection clauses, and
+              DLD transfer cash. Our closing desk aligns mortgage approval, Form F protection clauses, and
               trustee execution before funds move.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -145,7 +145,7 @@ export default function ConciergePage() {
       <div className="rounded-[28px] overflow-hidden">
         <CtaBand
           title="Ready to pair your property shortlist with a 24-bank pre-approval?"
-          body="Start our 60-second readiness check or speak directly with our Oud Metha, Dubai closing desk."
+          body="Start our 60-second readiness check or speak directly with our closing desk."
         />
       </div>
     </div>

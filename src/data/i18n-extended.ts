@@ -201,7 +201,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
     },
     flagshipCta: {
       heading: 'Institutional mortgage clarity—delivered 1-on-1 in Dubai.',
-      sub: 'Speak directly with our Oud Metha advisory desk before booking a property. We compare 24 licensed UAE banks side by side, map every dirham of 4% DLD transfer fees, and guide you calmly to keys.',
+      sub: 'Speak directly with our advisory desk before booking a property. We compare 24 licensed UAE banks side by side, map every dirham of 4% DLD transfer fees, and guide you calmly to keys.',
       primaryCta: 'Book Your 1-on-1 Advisory Call',
       whatsappCta: 'WhatsApp Dubai Desk',
       cards: [
@@ -232,7 +232,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       launcher: 'Live Chat · OS',
       title: 'Betterway OS Live Chat',
       status: 'Online · Synced to Betterway OS Desk',
-      greeting: 'Welcome to Betterway Mortgages Dubai. Ask anything about 24 UAE banks, 50% DBR, 4% DLD fees, or Golden Visa mortgages—your thread syncs directly with our Oud Metha desk.',
+      greeting: 'Welcome to Betterway Mortgages Dubai. Ask anything about 24 UAE banks, 50% DBR, 4% DLD fees, or Golden Visa mortgages—your thread syncs directly with our advisory desk.',
       quickPrompts: ['Check my 50% DBR limit', 'Compare 24 UAE banks', '4% DLD closing costs'],
       placeholder: 'Type your mortgage question...',
       namePlaceholder: 'Your name (optional for advisor handoff)',
@@ -339,7 +339,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
     },
     flagshipCta: {
       heading: 'Институциональная точность в ипотеке — лично с советником в Дубае.',
-      sub: 'Свяжитесь с нашим офисом в Oud Metha до подписания Form F. Мы сравним 24 лицензированных банка ОАЭ, распишем все 4% сборов DLD и спокойно доведём сделку до ключей.',
+      sub: 'Свяжитесь с нашими консультантами до подписания Form F. Мы сравним 24 лицензированных банка ОАЭ, распишем все 4% сборов DLD и спокойно доведём сделку до ключей.',
       primaryCta: 'Записаться на консультацию 1-на-1',
       whatsappCta: 'Написать в WhatsApp (Дубай)',
       cards: [
@@ -477,7 +477,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
     },
     flagshipCta: {
       heading: 'La clarté hypothécaire institutionnelle — en 1-à-1 à Dubaï.',
-      sub: 'Consultez directement notre bureau d’Oud Metha avant de réserver un bien. Nous comparons 24 banques agréées côte à côte, détaillons chaque dirham des 4% DLD et sécurisons votre remise des clés.',
+      sub: 'Consultez directement nos conseillers avant de réserver un bien. Nous comparons 24 banques agréées côte à côte, détaillons chaque dirham des 4% DLD et sécurisons votre remise des clés.',
       primaryCta: 'Réserver un appel conseil 1-à-1',
       whatsappCta: 'WhatsApp Bureau de Dubaï',
       cards: [
@@ -615,7 +615,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
     },
     flagshipCta: {
       heading: 'Claridad hipotecaria institucional — entregada 1-a-1 en Dubái.',
-      sub: 'Habla directamente con nuestra mesa en Oud Metha antes de reservar tu vivienda. Comparamos 24 bancos regulados cara a cara, detallamos el 4% DLD y te guiamos hasta las llaves.',
+      sub: 'Habla directamente con nuestros asesores antes de reservar tu vivienda. Comparamos 24 bancos regulados cara a cara, detallamos el 4% DLD y te guiamos hasta las llaves.',
       primaryCta: 'Reservar llamada de asesoría 1-a-1',
       whatsappCta: 'WhatsApp Oficina Dubái',
       cards: [
@@ -753,7 +753,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
     },
     flagshipCta: {
       heading: '机构级阿联酋按揭透明度 — 迪拜一对一专属交付。',
-      sub: '预订房产前直接联系我们的迪拜 Oud Metha 顾问团队。我们书面对比 24 家持牌银行，算清每一笔 4% DLD 费用，平稳护航直至拿钥匙。',
+      sub: '预订房产前直接联系我们的顾问团队。我们书面对比 24 家持牌银行，算清每一笔 4% DLD 费用，平稳护航直至拿钥匙。',
       primaryCta: '预约一对一顾问通话',
       whatsappCta: 'WhatsApp 迪拜顾问',
       cards: [
@@ -891,7 +891,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
     },
     flagshipCta: {
       heading: 'وضوح مؤسسي في التمويل العقاري — وجهاً لوجه في دبي.',
-      sub: 'تحدث مباشرة مع مكتبنا في عود ميثاء قبل حجز العقار. نقارن 24 بنكاً مرخصاً جنباً إلى جنب، ونوضح كل درهم من رسوم 4% أراضي دبي حتى استلام المفاتيح.',
+      sub: 'تحدث مباشرة مع مستشارينا قبل حجز العقار. نقارن 24 بنكاً مرخصاً جنباً إلى جنب، ونوضح كل درهم من رسوم 4% أراضي دبي حتى استلام المفاتيح.',
       primaryCta: 'احجز مكالمة استشارية فردية',
       whatsappCta: 'واتساب مكتب دبي',
       cards: [
@@ -1266,14 +1266,14 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     ],
     leadershipBanner: {
       eyebrow: 'Dubai Executive Advisory Desk',
-      heading: 'Led by senior UAE underwriting & banking specialists in Oud Metha.',
+      heading: 'Led by senior UAE underwriting & banking specialists.',
       sub: 'Meet Founder Warda Kapadia, Co-Founder Shabib Siraj, and our 8-specialist Dubai mortgage advisory team.',
       cta: 'Meet All 8 Specialists',
     },
     concierge: {
       launcher: 'Advisory Desk',
       mobileLauncher: 'Desk',
-      deskSubtitle: 'Al Nasr Plaza · Oud Metha, Dubai',
+      deskSubtitle: 'Independent UAE mortgage advisory',
       tabLive: 'Live Desk',
       tabGuide: 'CBUAE Guide',
       priorityOffersBtn: 'Priority Offers Desk',
@@ -1335,14 +1335,14 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     ],
     leadershipBanner: {
       eyebrow: 'مكتب الاستشارات التنفيذي في دبي',
-      heading: 'بإشراف قيادات متخصصة في التمويل العقاري والائتمان في عود ميثاء، دبي.',
+      heading: 'بإشراف قيادات متخصصة في التمويل العقاري والائتمان في الإمارات.',
       sub: 'تعرّف على المؤسسة وردة كباديا والشريك المؤسس شبيب سراج وفريق المستشارين الثمانية.',
       cta: 'تعرّف على الفريق',
     },
     concierge: {
       launcher: 'مكتب الاستشارات',
       mobileLauncher: 'المكتب',
-      deskSubtitle: 'النصر بلازا · عود ميثاء، دبي',
+      deskSubtitle: 'استشارات تمويل عقاري مستقلة في الإمارات',
       tabLive: 'محادثة مباشرة',
       tabGuide: 'دليل المركزي',
       priorityOffersBtn: 'عروض البنوك',
@@ -1404,14 +1404,14 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     ],
     leadershipBanner: {
       eyebrow: 'Исполнительный ипотечный деск в Дубае',
-      heading: 'Под руководством экспертов по андеррайтингу и банкам ОАЭ в Oud Metha.',
+      heading: 'Под руководством экспертов по андеррайтингу и банкам ОАЭ.',
       sub: 'Познакомьтесь с основателями Вардой Кападиа, Шабибом Сираджем и 8 специалистами Betterway.',
       cta: 'Все 8 специалистов',
     },
     concierge: {
       launcher: 'Консультация',
       mobileLauncher: 'Чат',
-      deskSubtitle: 'Al Nasr Plaza · Oud Metha, Дубай',
+      deskSubtitle: 'Независимый ипотечный консалтинг в ОАЭ',
       tabLive: 'Онлайн-деск',
       tabGuide: 'Гид CBUAE',
       priorityOffersBtn: 'Приоритетные предложения',
@@ -1473,14 +1473,14 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     ],
     leadershipBanner: {
       eyebrow: '迪拜资深按揭顾问管理团队',
-      heading: '由扎根迪拜 Oud Metha 的资深银行与风控专家领衔服务。',
+      heading: '由资深阿联酋银行与风控专家领衔服务。',
       sub: '认识创始人 Warda Kapadia、联合创始人 Shabib Siraj 及 8 位迪拜专属按揭专家。',
       cta: '认识全部 8 位专家',
     },
     concierge: {
       launcher: '顾问专席',
       mobileLauncher: '专席',
-      deskSubtitle: 'Al Nasr Plaza · 迪拜 Oud Metha',
+      deskSubtitle: '独立阿联酋按揭顾问',
       tabLive: '在线顾问',
       tabGuide: '央行规则速查',
       priorityOffersBtn: '优先银行方案',
@@ -1542,14 +1542,14 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     ],
     leadershipBanner: {
       eyebrow: 'Direction & Conseil Hypothécaire à Dubaï',
-      heading: 'Dirigé par des spécialistes bancaires et crédit basés à Oud Metha.',
+      heading: 'Dirigé par des spécialistes bancaires et crédit aux Émirats.',
       sub: 'Découvrez Warda Kapadia, Shabib Siraj et nos 8 spécialistes du financement immobilier à Dubaï.',
       cta: 'Rencontrer nos 8 experts',
     },
     concierge: {
       launcher: 'Bureau Conseil',
       mobileLauncher: 'Conseil',
-      deskSubtitle: 'Al Nasr Plaza · Oud Metha, Dubaï',
+      deskSubtitle: 'Conseil hypothécaire indépendant aux EAU',
       tabLive: 'Chat Direct',
       tabGuide: 'Guide CBUAE',
       priorityOffersBtn: 'Offres Prioritaires',
@@ -1611,14 +1611,14 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     ],
     leadershipBanner: {
       eyebrow: 'Mesa Ejecutiva de Asesoría en Dubái',
-      heading: 'Dirigida por especialistas senior en banca y riesgo en Oud Metha.',
+      heading: 'Dirigida por especialistas senior en banca y riesgo en EAU.',
       sub: 'Conozca a la fundadora Warda Kapadia, al cofundador Shabib Siraj y a nuestros 8 especialistas.',
       cta: 'Conocer a los 8 especialistas',
     },
     concierge: {
       launcher: 'Mesa de Asesoría',
       mobileLauncher: 'Mesa',
-      deskSubtitle: 'Al Nasr Plaza · Oud Metha, Dubái',
+      deskSubtitle: 'Asesoría hipotecaria independiente en EAU',
       tabLive: 'Chat en Vivo',
       tabGuide: 'Guía CBUAE',
       priorityOffersBtn: 'Ofertas Prioritarias',

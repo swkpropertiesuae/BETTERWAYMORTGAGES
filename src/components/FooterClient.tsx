@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { FOOTER_LINKS_I18N } from '@/data/i18n-extended';
-import { DISCLOSURE_FULL, SITE, fullAddress, waLink } from '@/data/site';
+import { DISCLOSURE_FULL, SITE, waLink } from '@/data/site';
 
 const COL_KEYS: ('colBuyers' | 'colTools' | 'colSuite')[] = ['colBuyers', 'colTools', 'colSuite'];
 
@@ -85,10 +85,6 @@ export default function FooterClient() {
                   <span className="num">{SITE.phone}</span>
                 </a>
               )}
-              <div className="flex items-start gap-2.5">
-                <MapPin size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
-                <span className="text-xs leading-relaxed text-white/70">{fullAddress}</span>
-              </div>
               <div className="flex items-start gap-2.5">
                 <Clock size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
                 <span className="text-xs text-white/70">{SITE.hours}</span>

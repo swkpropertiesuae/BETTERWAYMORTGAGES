@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero, Section } from '@/components/ui';
-import { SITE, DISCLOSURE_FULL, RULES, fullAddress } from '@/data/site';
+import { SITE, DISCLOSURE_FULL, RULES } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'CBUAE Consumer Protection Disclosure, Privacy Policy & Terms',
@@ -35,7 +35,7 @@ const BLOCKS: [string, string[]][] = [
     'Queries & complaints',
     [
       'Please raise any service query or complaint with our office first so we can investigate promptly. For matters involving licensed financial institutions, consumers may also consult official CBUAE consumer protection channels or Sanadak.',
-      `Office address: ${fullAddress}.${SITE.licence ? ` ${SITE.licence}.` : ''}`,
+      ...(SITE.licence ? [SITE.licence + '.'] : []),
     ],
   ],
 ];

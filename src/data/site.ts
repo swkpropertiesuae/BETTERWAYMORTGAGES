@@ -13,15 +13,6 @@ export const SITE = {
   osLeadIntakeUrl: `${OS_BASE_URL}/api/v1/intake/leads`,
   portalUrl: 'https://portal.betterwaymortgages.com',
   hubUrl: 'https://hub.betterwaymortgages.com',
-  address: {
-    building: 'Al Nasr Plaza',
-    plot: 'Plot 319-310',
-    street: 'Oud Metha Road',
-    district: 'Oud Metha',
-    city: 'Dubai',
-    country: 'United Arab Emirates',
-    countryCode: 'AE',
-  },
   phone: process.env.NEXT_PUBLIC_PHONE || '',
   phoneHref: process.env.NEXT_PUBLIC_PHONE ? `tel:${process.env.NEXT_PUBLIC_PHONE.replace(/[^+\d]/g, '')}` : '',
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || '',
@@ -31,8 +22,6 @@ export const SITE = {
   asOf: 'CBUAE & DLD statutory framework',
   asOfISO: '2026-11-23',
 } as const;
-
-export const fullAddress = `${SITE.address.building}, ${SITE.address.plot}, ${SITE.address.street}, ${SITE.address.district}, ${SITE.address.city}, UAE`;
 
 export const waLink = (text = 'Hi Betterway, I would like to discuss my UAE mortgage options.') =>
   SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}` : `mailto:${SITE.email}?subject=Mortgage%20enquiry&body=${encodeURIComponent(text)}`;

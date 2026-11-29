@@ -26,7 +26,7 @@ export default function Page() {
             <p className="homy-sub max-w-lg">
               Founded in Dubai by Managing Director Warda Kapadia with Executive Director Shabib Siraj — bringing 15+
               years of world-class in-house banking experience and 8+ years advising High-Net-Worth UAE real estate
-              investors — Betterway Mortgages LLC operates from Al Nasr Plaza, Oud Metha with one clear promise: show
+              investors — Betterway Mortgages LLC operates with one clear promise: show
               every borrower the whole written offer before they sign.
             </p>
             <p className="max-w-lg text-sm leading-relaxed text-[#464c5c]">
@@ -94,7 +94,7 @@ export default function Page() {
 
       <Section
         tone="mist"
-        eyebrow="Leadership & Team · Oud Metha, Dubai"
+        eyebrow="Leadership & Team"
         title="The people behind Betterway"
         intro="Led by Founder & Managing Director Warda Kapadia and Executive Director Shabib Siraj, our eight-person Dubai team guides every client 1-on-1 from initial discovery to DLD keys."
         action={{ label: 'Full team portfolio', href: '/our-underwriters' }}

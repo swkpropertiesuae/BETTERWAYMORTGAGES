@@ -1,4 +1,4 @@
-import { SITE, fullAddress, BENCH } from '@/data/site';
+import { SITE, BENCH } from '@/data/site';
 import { PDF_RESOURCES } from '@/data/seo-topics';
 
 export const TRENDING_UAE_KEYWORDS: string[] = [
@@ -39,18 +39,6 @@ export function enhancedOrgSchema() {
     ...(SITE.phone ? { telephone: SITE.phone } : {}),
     email: SITE.email,
     priceRange: 'AED',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: `${SITE.address.building}, ${SITE.address.plot}, ${SITE.address.street}`,
-      addressLocality: SITE.address.district,
-      addressRegion: 'Dubai',
-      addressCountry: 'AE',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 25.2361,
-      longitude: 55.3084,
-    },
     areaServed: [
       'Dubai',
       'Abu Dhabi',
@@ -134,11 +122,6 @@ export function enhancedOrgSchema() {
       email: SITE.email,
       areaServed: 'AE',
       availableLanguage: ['English', 'Arabic', 'Russian', 'Chinese', 'French', 'Spanish'],
-    },
-    additionalProperty: {
-      '@type': 'PropertyValue',
-      name: 'Office Address',
-      value: fullAddress,
     },
   };
 }

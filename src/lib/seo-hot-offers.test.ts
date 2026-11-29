@@ -84,7 +84,7 @@ test('SEO, AEO, AIO, GEO JSON-LD schemas emit valid Organization, WebSite, Speak
   assert.equal(pdfs.itemListElement[0].item['@type'], 'DigitalDocument');
 });
 
-test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with HeroPreCheckConsole, ExecutiveConciergeDock, and clean inner shells', () => {
+test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with a light device-showcase hero, ExecutiveConciergeDock, and clean inner shells', () => {
   const enLayout = readFileSync(repo('src/app/(en)/layout.tsx'), 'utf8');
   const arLayout = readFileSync(repo('src/app/(ar)/layout.tsx'), 'utf8');
   const brandCss = readFileSync(repo('src/app/brand.css'), 'utf8');
@@ -92,7 +92,7 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   const homeExp = readFileSync(repo('src/components/home/HomeExperience.tsx'), 'utf8');
   const aboutPage = readFileSync(repo('src/app/(en)/about-us/page.tsx'), 'utf8');
   const dock = readFileSync(repo('src/components/ExecutiveConciergeDock.tsx'), 'utf8');
-  const preCheck = readFileSync(repo('src/components/home/HeroPreCheckConsole.tsx'), 'utf8');
+  const devices = readFileSync(repo('src/components/home/FloatingDeviceMockups.tsx'), 'utf8');
 
   assert.doesNotMatch(enLayout, /<GlobalShaderBackdrop\b/);
   assert.doesNotMatch(arLayout, /<GlobalShaderBackdrop\b/);
@@ -104,9 +104,8 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.match(dock, /OsLiveChat/);
   assert.match(dock, /CoPilot/);
 
-  assert.match(homeHero, /HeroPreCheckConsole/);
-  assert.match(preCheck, /4\.19/);
-  assert.match(preCheck, /rate=4\.19/);
+  assert.match(homeHero, /FloatingDeviceMockups/);
+  assert.match(devices, /4\.19/);
   assert.doesNotMatch(homeHero, /PhoneMockupBasic/);
   assert.doesNotMatch(homeHero, /MorningHeroCarousel/);
 
@@ -118,8 +117,8 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.doesNotMatch(homeExp, /DisclosureToast/);
   assert.match(aboutPage, /<TeamPortfolio\b/);
   assert.ok(existsSync(repo('src/app/api/os/live-chat/route.ts')), 'Missing Betterway OS live-chat API route');
-  assert.match(readFileSync(repo('src/app/(en)/contact/page.tsx'), 'utf8'), /ContactLocationMap/);
-  assert.ok(existsSync(repo('public/images/dubai-oud-metha-map.webp')), 'Missing Oud Metha Dubai map asset');
+  assert.doesNotMatch(readFileSync(repo('src/app/(en)/contact/page.tsx'), 'utf8'), /ContactLocationMap/);
+  assert.ok(!existsSync(repo('src/components/ContactLocationMap.tsx')), 'Office location map must stay removed');
   assert.match(readFileSync(repo('next.config.mjs'), 'utf8'), /frame-src[^;]*openstreetmap\.org/);
   assert.match(readFileSync(repo('src/components/TeamPortfolio.tsx'), 'utf8'), /motion\.article/);
   assert.match(readFileSync(repo('src/components/CoPilot.tsx'), 'utf8'), /COPILOT_I18N/);

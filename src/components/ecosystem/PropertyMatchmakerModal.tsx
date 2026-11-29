@@ -341,7 +341,7 @@ export default function PropertyMatchmakerModal({
                 <CheckCircle2 size={38} className="mx-auto text-[#0e6954]" />
                 <h4 className="mt-3 font-display text-xl font-bold text-[#070e1a]">Brief received</h4>
                 <p className="mx-auto mt-2 max-w-md text-sm text-[#4a5568]">
-                  Our Oud Metha, Dubai advisory desk has logged your {aed(budget)} property &amp; mortgage parameters.
+                  Our advisory desk has logged your {aed(budget)} property &amp; mortgage parameters.
                   You can also inspect your full 50% DBR dossier right now.
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">

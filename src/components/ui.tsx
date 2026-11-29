@@ -465,13 +465,6 @@ export function orgSchema() {
     image: `${SITE.url}/og.png`,
     ...(SITE.phone ? { telephone: SITE.phone } : {}),
     email: SITE.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: `${SITE.address.building}, ${SITE.address.plot}, ${SITE.address.street}`,
-      addressLocality: SITE.address.district,
-      addressRegion: 'Dubai',
-      addressCountry: 'AE',
-    },
     areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah'],
     openingHours: 'Mo-Sa 09:00-19:00',
   };

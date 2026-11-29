@@ -34,7 +34,7 @@ const TIERS = [
       'Multi-seat Betterway OS workspace with role-based permissions',
       'Co-branded RERA Partner Portal for external real estate agencies',
       'Standardised CBUAE Key Facts Statement (KFS) & compliance audit trails',
-      'Dedicated onboarding from our Oud Metha, Dubai leadership team',
+      'Dedicated onboarding from our leadership team',
     ],
   },
 ] as const;

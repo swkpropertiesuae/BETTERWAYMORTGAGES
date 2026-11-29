@@ -5,6 +5,7 @@ import '../brand.css';
 import { JsonLd } from '@/components/ui';
 import Analytics from '@/components/Analytics';
 import LiveAnnouncementBar from '@/components/LiveAnnouncementBar';
+import AmbientBackdrop from '@/components/ui/AmbientBackdrop';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   robots: { index: true, follow: true },
   title: { default: 'بيترواي للتمويل العقاري — قارن 24 بنكاً في الإمارات', template: '%s | بيترواي للتمويل العقاري' },
-  description: 'استشارات تمويل عقاري في النصر بلازا، عود ميثاء، دبي. قارن خيارات التمويل وافهم التكاليف قبل التقديم.',
+  description: 'استشارات تمويل عقاري مستقلة في الإمارات. قارن خيارات التمويل وافهم التكاليف قبل التقديم.',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -50,6 +51,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
       <body className="relative min-h-screen bg-white text-ink">
+        <AmbientBackdrop />
         <LocaleCurrencyProvider initialLocale="ar">
           <LiveAnnouncementBar />
           <header className="bw-header" data-scrolled="true">
@@ -107,7 +109,6 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                 height={459}
                 className="h-11 w-auto max-w-full"
               />
-              <p className="text-white/80">{AR_UI.address}</p>
               <p className="max-w-3xl text-xs leading-relaxed text-white/55">{AR_UI.disclosure}</p>
               <p className="border-t border-white/10 pt-5 text-xs text-white/60">
                 © 2026 Betterway Mortgages LLC ·{' '}

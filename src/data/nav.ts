@@ -111,7 +111,7 @@ export const NAV: NavItem[] = [
         title: 'Company & Governance',
         links: [
           { label: 'About Betterway', href: '/about-us' },
-          { label: 'Our Dubai Specialists', href: '/our-underwriters', desc: 'Oud Metha team' },
+          { label: 'Our Dubai Specialists', href: '/our-underwriters', desc: 'Meet the team' },
           { label: 'Worked Mortgage Examples', href: '/reviews' },
           { label: 'Contact & Visit Us', href: '/contact' },
         ],

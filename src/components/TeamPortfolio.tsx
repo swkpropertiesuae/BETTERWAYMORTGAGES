@@ -360,10 +360,6 @@ export function TeamPortfolio({
 
                     <div className="mt-6 space-y-2 text-xs text-[#4a5568]">
                       <p>
-                        <strong className="text-[#070e1a]">Office:</strong> Betterway Mortgages LLC · Al Nasr Plaza,
-                        Oud Metha, Dubai, UAE
-                      </p>
-                      <p>
                         <strong className="text-[#070e1a]">Direct Email:</strong>{' '}
                         <a href={`mailto:${selected.email}`} className="font-semibold text-[#0e6954] underline">
                           {selected.email}

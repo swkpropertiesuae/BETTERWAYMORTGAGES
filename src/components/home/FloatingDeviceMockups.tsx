@@ -1,236 +1,221 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
-import { CheckCircle2, Lock, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
+import { BadgeCheck, Bell, CalendarCheck, FileCheck2, Lock, ShieldCheck, Wifi } from 'lucide-react';
 import { useBenchmark } from '@/components/StartupExperience';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
+import { emi } from '@/lib/math';
 
-const SAMPLE_BANKS = [
-  BANKS.find((b) => b.key === 'ENBD') ?? BANKS[0],
-  BANKS.find((b) => b.key === 'FAB') ?? BANKS[1],
-  BANKS.find((b) => b.key === 'DIB') ?? BANKS[2],
-];
+// Illustrative case shown on the device screens (matches the 4.19% / 25y planning rate used elsewhere).
+const PRICE = 2_500_000;
+const LOAN = 2_000_000;
+const RATE = 4.19;
+const YEARS = 25;
 
-/**
- * 21st.dev Animated Floating MacBook + iPhone Betterway Fintech Dashboard Mockup.
- * Syncs live with CBUAE 3M EIBOR and the user's selected display currency (AED/USD/GBP/EUR/SAR/RUB/CNY/INR).
- */
+const STATUS = ['Written offer', 'Under review', 'Shortlisted', 'Shortlisted'] as const;
+const SHORTLIST = ['emirates-nbd', 'fab', 'dib', 'hsbc']
+  .map((k) => BANKS.find((b) => b.key === k))
+  .filter((b): b is (typeof BANKS)[number] => Boolean(b));
+
+const NAV = ['Overview', 'Lenders', 'Documents', 'Valuation', 'Transfer'];
+
+/** Laptop + phone product mockups for the home hero. Screen content scales with container query units. */
 export default function FloatingDeviceMockups() {
   const { data } = useBenchmark();
-  const { currency, formatMoney, formatCompact } = useLocaleCurrency();
+  const { formatMoney, locale } = useLocaleCurrency();
+  const ar = locale === 'ar';
   const reduce = useReducedMotion();
 
-  const eibor = data.latest.threeMonth.toFixed(2);
+  const eibor = data.latest.threeMonth;
+  const monthly = emi(LOAN, RATE, YEARS);
+
+  // 30-day EIBOR sparkline from published fixings
+  const pts = data.history.slice(-30).map((r) => r.threeMonth);
+  // pad the y-range so daily noise reads as a calm trend line
+  const mid = (Math.min(...pts) + Math.max(...pts)) / 2;
+  const span = Math.max(Math.max(...pts) - Math.min(...pts), 1.5);
+  const lo = mid - span / 2;
+  const line = pts
+    .map((v, i) => `${i ? 'L' : 'M'}${((i / Math.max(pts.length - 1, 1)) * 100).toFixed(2)},${(34 - ((v - lo) / span) * 28).toFixed(2)}`)
+    .join(' ');
+
+  const float = (delay: number) =>
+    reduce ? {} : { animate: { y: [0, -8, 0] }, transition: { duration: 6, delay, repeat: Infinity, ease: 'easeInOut' as const } };
 
   return (
-    <div
-      className="relative mx-auto w-full max-w-[560px] select-none py-4 lg:py-2"
-      aria-label="Interactive preview of Betterway Mortgages desktop and mobile dashboard"
-    >
-      {/* Ambient Fintech Halo behind Floating Devices */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-full opacity-75 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle at 38% 35%, rgba(0, 214, 154, 0.28), transparent 58%), radial-gradient(circle at 75% 70%, rgba(247, 195, 62, 0.26), transparent 56%)',
-        }}
-      />
+    <div className="bwd-stage" role="img" aria-label="Betterway Mortgages client dashboard on laptop and mobile">
+      <div className="bwd-glow" aria-hidden="true" />
 
-      {/* Top Floating Micro-Pill: Live CBUAE Status */}
+      {/* LAPTOP */}
       <motion.div
-        animate={reduce ? undefined : { y: [0, -6, 0] }}
-        transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-2 end-2 z-20 hidden items-center gap-2 rounded-full border border-white/25 bg-[#070d19]/85 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-[0_14px_34px_-12px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:inline-flex"
+        className="bwd-laptop"
+        initial={reduce ? false : { opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
-        <span className="h-2 w-2 rounded-full bg-[#00d69a] shadow-[0_0_8px_#00d69a]" />
-        <span>BetterCore Live</span>
-        <span className="num text-[#ffe074]">3M EIBOR {eibor}%</span>
-      </motion.div>
-
-      {/* FLOATING LAPTOP FRAME (MacBook Pro Fintech Console) */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 20, scale: 0.97 }}
-        animate={reduce ? undefined : { opacity: 1, y: [0, -7, 0], scale: 1 }}
-        transition={
-          reduce
-            ? { duration: 0 }
-            : {
-                opacity: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-                y: { duration: 6.4, repeat: Infinity, ease: 'easeInOut' },
-              }
-        }
-        className="relative z-10 w-[92%] sm:w-[90%]"
-      >
-        {/* Metallic Outer Lid */}
-        <div className="rounded-[20px] border border-white/25 bg-gradient-to-b from-[#1e293b] to-[#0b1220] p-[7px] shadow-[0_36px_80px_-24px_rgba(4,9,20,0.85)]">
-          {/* Inner Fintech Dashboard Screen */}
-          <div className="bw-fintech-stage !min-h-0 !rounded-[14px] !p-4 sm:!p-5">
-            {/* Browser Top Chrome */}
-            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        <div className="bwd-lid">
+          <div className="bwd-bezel">
+            <span className="bwd-cam" aria-hidden="true" />
+            <div className="bwd-screen">
+              <div className="bwd-chrome">
+                <span className="bwd-dots"><i /><i /><i /></span>
+                <span className="bwd-url"><Lock /> betterwaymortgages.com/portal</span>
+                <span className="bwd-chrome-end" />
               </div>
-              <div className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-3 py-1 text-[10px] font-medium text-white/80">
-                <Lock size={9} className="text-[#00d69a]" />
-                <span>betterwaymortgages.com/bettercore</span>
-              </div>
-              <img
-                src="/brand/icon.png"
-                alt=""
-                width={18}
-                height={18}
-                className="h-[18px] w-[18px] object-contain"
-              />
-            </div>
-
-            {/* Live KPI Bento Row */}
-            <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-              <div className="rounded-[12px] border border-white/12 bg-white/[0.06] p-3">
-                <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-white/60">
-                  <span>Max 80% LTV Plan</span>
-                  <TrendingUp size={11} className="text-[#00d69a]" />
-                </div>
-                <p className="num mt-1 font-display text-lg font-extrabold text-white sm:text-xl">
-                  {formatCompact(2_000_000)}
-                </p>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full w-[80%] rounded-full bg-gradient-to-r from-[#00d69a] to-[#ffe074]" />
-                </div>
-              </div>
-
-              <div className="rounded-[12px] border border-white/12 bg-white/[0.06] p-3">
-                <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-white/60">
-                  <span>CBUAE DBR Cap</span>
-                  <ShieldCheck size={11} className="text-[#ffe074]" />
-                </div>
-                <p className="num mt-1 font-display text-lg font-extrabold text-[#00d69a] sm:text-xl">
-                  50% Safe
-                </p>
-                <p className="mt-1.5 text-[10px] text-white/65">
-                  24 Banks · {currency} Live View
-                </p>
-              </div>
-            </div>
-
-            {/* Live 24-Bank Neutral Panel Preview */}
-            <div className="mt-3 space-y-1.5">
-              {SAMPLE_BANKS.map((bank, i) => (
-                <div
-                  key={bank.key}
-                  className={`flex items-center justify-between gap-2 rounded-[11px] border px-2.5 py-2 ${
-                    i === 0
-                      ? 'border-[#ffe074]/45 bg-white text-[#070d19]'
-                      : 'border-white/10 bg-white/[0.05] text-white'
-                  }`}
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="grid h-6 w-12 shrink-0 place-items-center rounded-[6px] bg-white p-1">
-                      <img src={bank.logo} alt={bank.name} className="max-h-4 max-w-full object-contain" />
+              <div className="bwd-app">
+                <aside className="bwd-side">
+                  <img src="/brand/icon-white.svg" alt="" className="bwd-side-logo" />
+                  {NAV.map((n, i) => (
+                    <span key={n} className={`bwd-side-item ${i === 1 ? 'is-on' : ''}`}>
+                      <i />
+                      {n}
                     </span>
-                    <div className="min-w-0">
-                      <p className={`truncate text-[11px] font-bold ${i === 0 ? 'text-[#070d19]' : 'text-white'}`}>
-                        {bank.name}
-                      </p>
-                      <p className={`text-[9.5px] ${i === 0 ? 'text-[#475569]' : 'text-white/60'}`}>
-                        {bank.type} · Written FOL audit
-                      </p>
+                  ))}
+                  <span className="bwd-side-foot">
+                    <ShieldCheck /> CBUAE rules
+                  </span>
+                </aside>
+
+                <div className="bwd-main">
+                  <div className="bwd-top">
+                    <div>
+                      <p className="bwd-kicker">Case BW-24817 · 3BR Villa</p>
+                      <p className="bwd-h">Lender comparison</p>
+                    </div>
+                    <span className="bwd-live">
+                      <i /> 3M EIBOR <b>{eibor.toFixed(2)}%</b>
+                    </span>
+                  </div>
+
+                  <div className="bwd-kpis">
+                    <div className="bwd-kpi">
+                      <p>Property value</p>
+                      <b>{formatMoney(PRICE)}</b>
+                    </div>
+                    <div className="bwd-kpi">
+                      <p>Loan · 80% LTV</p>
+                      <b>{formatMoney(LOAN)}</b>
+                    </div>
+                    <div className="bwd-kpi bwd-kpi--accent">
+                      <p>Est. monthly</p>
+                      <b>{formatMoney(monthly)}</b>
                     </div>
                   </div>
-                  <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[9.5px] font-bold ${
-                      i === 0 ? 'bg-[#eef7f4] text-[#0a664d]' : 'bg-white/10 text-[#00d69a]'
-                    }`}
-                  >
-                    Matched
-                  </span>
+
+                  <div className="bwd-split">
+                    <div className="bwd-card">
+                      <p className="bwd-card-h">
+                        Shortlist <span>24 banks screened</span>
+                      </p>
+                      {SHORTLIST.map((b, i) => (
+                        <div key={b.key} className="bwd-row">
+                          <span className="bwd-logo">
+                            <img src={b.logo} alt="" />
+                          </span>
+                          <span className="bwd-row-name">
+                            {b.name}
+                            <em>{b.type}</em>
+                          </span>
+                          <span className={`bwd-chip ${i === 0 ? 'is-ok' : i === 1 ? 'is-wait' : ''}`}>{STATUS[i]}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="bwd-card">
+                      <p className="bwd-card-h">
+                        3M EIBOR <span>30 days</span>
+                      </p>
+                      <p className="bwd-big">{eibor.toFixed(3)}%</p>
+                      <svg viewBox="0 0 100 38" preserveAspectRatio="none" className="bwd-spark" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="bwd-area" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stopColor="#0e6954" stopOpacity=".22" />
+                            <stop offset="1" stopColor="#0e6954" stopOpacity="0" />
+                          </linearGradient>
+                        </defs>
+                        {pts.length > 1 && (
+                          <>
+                            <path d={`${line} L100,38 L0,38 Z`} fill="url(#bwd-area)" />
+                            <path d={line} fill="none" stroke="#0e6954" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+                          </>
+                        )}
+                      </svg>
+                      <p className="bwd-note">Published CBUAE fixing</p>
+                    </div>
+                  </div>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </div>
-
-        {/* Sleek MacBook Aluminum Hinge & Deck Base */}
-        <div className="mx-auto h-2.5 w-[104%] -translate-x-[2%] rounded-b-[14px] border-t border-white/30 bg-gradient-to-b from-[#cbd5e1] via-[#94a3b8] to-[#64748b] shadow-[0_14px_28px_-10px_rgba(0,0,0,0.65)]">
-          <div className="mx-auto h-1 w-16 rounded-b-full bg-[#475569]/75" />
+        <div className="bwd-base" aria-hidden="true">
+          <span />
         </div>
       </motion.div>
 
-      {/* FLOATING OVERLAPPING IPHONE 16 PRO MOCKUP (BetterVault Mobile App) */}
+      {/* PHONE */}
       <motion.div
-        initial={reduce ? false : { opacity: 0, y: 26, scale: 0.94 }}
-        animate={reduce ? undefined : { opacity: 1, y: [0, 8, 0], scale: 1 }}
-        transition={
-          reduce
-            ? { duration: 0 }
-            : {
-                opacity: { duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] },
-                y: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
-              }
-        }
-        className="absolute -bottom-3 end-0 z-20 w-[166px] sm:-bottom-4 sm:end-1 sm:w-[192px]"
+        className="bwd-phone-wrap"
+        initial={reduce ? false : { opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="rounded-[28px] border-[2px] border-white/35 bg-[#090f1d] p-[6px] shadow-[0_32px_68px_-16px_rgba(0,0,0,0.88)]">
-          <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0b162a] via-[#070e1c] to-[#050914] px-3 pb-3.5 pt-5 text-white">
-            {/* Dynamic Island */}
-            <div className="mx-auto mb-2.5 h-2.5 w-12 rounded-full bg-black" />
-
-            {/* Mobile App Header */}
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1 text-[9.5px] font-bold text-[#ffe074]">
-                <Sparkles size={10} /> BetterVault
-              </span>
-              <span className="rounded-full bg-[#00d69a]/20 px-1.5 py-0.5 text-[8.5px] font-bold text-[#00d69a]">
-                LIVE
+        <motion.div className="bwd-phone" {...float(0.4)}>
+          <div className="bwd-phone-screen">
+            <div className="bwd-status">
+              <b>9:41</b>
+              <span className="bwd-island" />
+              <Wifi />
+            </div>
+            <div className="bwd-p-head">
+              <p>Pre-approval</p>
+              <Bell />
+            </div>
+            <div className="bwd-ring">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" className="bwd-ring-bg" />
+                <circle cx="50" cy="50" r="42" className="bwd-ring-fg" pathLength="100" strokeDasharray="86 100" />
+              </svg>
+              <span>
+                <b>86%</b>
+                Ready to apply
               </span>
             </div>
-
-            {/* Live Monthly Snapshot */}
-            <div className="mt-2 rounded-[12px] border border-white/12 bg-white/[0.07] p-2.5">
-              <p className="text-[8.5px] font-semibold uppercase tracking-wider text-white/60">
-                Est. Monthly ({currency})
+            <div className="bwd-p-row">
+              <p>
+                Debt burden <b>31%</b>
               </p>
-              <p className="num mt-0.5 font-display text-sm font-extrabold text-white sm:text-base">
-                {formatMoney(8_614)}
-              </p>
-              <p className="num mt-0.5 text-[8.5px] text-[#00d69a]">
-                4% DLD {formatCompact(80_580)}
-              </p>
+              <span className="bwd-bar">
+                <i style={{ width: '62%' }} />
+              </span>
+              <em>CBUAE cap 50%</em>
             </div>
-
-            {/* 3-Stage Live Tracker */}
-            <ul className="mt-2.5 space-y-1.5 text-[9.5px]">
-              {[
-                ['50% DBR Verified', true],
-                ['24 Banks Ranked', true],
-                ['DLD Keys Ready', false],
-              ].map(([lbl, done]) => (
-                <li key={lbl as string} className="flex items-center gap-1.5 text-white/85">
-                  <CheckCircle2
-                    size={11}
-                    className={done ? 'shrink-0 text-[#00d69a]' : 'shrink-0 text-[#ffe074]'}
-                  />
-                  <span className="truncate font-medium">{lbl as string}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="bwd-p-list">
+              <span><FileCheck2 /> Salary certificate</span>
+              <span><FileCheck2 /> 6m bank statements</span>
+              <span className="is-pending"><FileCheck2 /> Passport &amp; visa</span>
+            </div>
+            <span className="bwd-p-cta">
+              <CalendarCheck /> Book specialist call
+            </span>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
 
-      {/* Bottom-Left Floating Trust Badge */}
-      <motion.div
-        animate={reduce ? undefined : { y: [0, 5, 0] }}
-        transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-2 start-2 z-20 hidden items-center gap-2 rounded-full border border-white/20 bg-white/92 px-3 py-1.5 text-[11px] font-bold text-[#070d19] shadow-xl backdrop-blur-md sm:inline-flex"
-      >
-        <ShieldCheck size={13} className="text-[#0e6954]" />
-        <span>Zero AECB Credit Impact</span>
+      {/* FLOATING CARDS */}
+      <motion.div className="bwd-float bwd-float--a" {...float(0)}>
+        <span className="bwd-float-ic"><BadgeCheck /></span>
+        <span>
+          <b>{ar ? '0 درهم' : 'AED 0'}</b>
+          {ar ? 'رسوم الاستشارة' : 'Advisory consultation'}
+        </span>
+      </motion.div>
+      <motion.div className="bwd-float bwd-float--b" {...float(1.2)}>
+        <span className="bwd-float-ic bwd-float-ic--gold"><ShieldCheck /></span>
+        <span>
+          <b>{ar ? '24 بنكاً مرخصاً' : '24 licensed banks'}</b>
+          {ar ? 'تقليدية وإسلامية' : 'Conventional & Islamic'}
+        </span>
       </motion.div>
     </div>
   );
