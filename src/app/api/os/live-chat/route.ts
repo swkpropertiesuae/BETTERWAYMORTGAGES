@@ -1,11 +1,12 @@
 import { createHmac } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { SITE } from '@/data/site';
+import { clientIp, createRateLimiter, isAllowedOrigin, tooLarge } from '@/lib/api-guard';
 
 const MAX_BODY_BYTES = 8_192;
 const RATE_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 25;
-const rateBucket = new Map<string, { count: number; resetAt: number }>();
+const checkRateLimit = createRateLimiter(MAX_REQUESTS_PER_WINDOW, RATE_WINDOW_MS);
 
 function cleanStr(val: unknown, maxLen: number): string {
   if (typeof val !== 'string' && typeof val !== 'number') return '';
@@ -15,25 +16,15 @@ function cleanStr(val: unknown, maxLen: number): string {
     .slice(0, maxLen);
 }
 
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = rateBucket.get(ip);
-  if (!entry || now > entry.resetAt) {
-    if (rateBucket.size > 4000) rateBucket.clear();
-    rateBucket.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= MAX_REQUESTS_PER_WINDOW) return false;
-  entry.count += 1;
-  return true;
-}
-
 export async function POST(req: Request) {
   try {
-    const ip =
-      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-      req.headers.get('x-real-ip')?.trim() ||
-      'unknown';
+    if (!isAllowedOrigin(req)) {
+      return NextResponse.json({ error: 'Forbidden.' }, { status: 403 });
+    }
+    if (tooLarge(req, MAX_BODY_BYTES)) {
+      return NextResponse.json({ error: 'Payload exceeds allowed size.' }, { status: 413 });
+    }
+    const ip = clientIp(req);
 
     if (!checkRateLimit(ip)) {
       return NextResponse.json(

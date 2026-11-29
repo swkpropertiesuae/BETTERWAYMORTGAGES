@@ -9,7 +9,8 @@ import AmbientBackdrop from '@/components/ui/AmbientBackdrop';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
-import { SITE, waLink } from '@/data/site';
+import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
+import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { AR_UI } from '@/data/ar';
 
 export const metadata: Metadata = {
@@ -109,9 +110,37 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                 height={459}
                 className="h-11 w-auto max-w-full"
               />
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-white/80">
+                {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p) => (
+                  <a key={p.href} href={p.href} className="ulink">
+                    <span dir="ltr" className="num">{p.display}</span>
+                    {p.name && <span className="ms-1.5 text-xs text-white/55">{EXECUTIVE_LEADERSHIP.find((e) => e.name === p.name)?.nameAr ?? p.name}</span>}
+                  </a>
+                ))}
+                <a href={`mailto:${SITE.email}`} className="ulink">{SITE.email}</a>
+              </div>
+              <p className="text-xs text-white/60">نرد خلال 30 دقيقة، من الاثنين إلى السبت 09:00–19:00 بتوقيت الخليج · {ADDRESS.oneLine}</p>
+              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/75" aria-label="تابعنا">
+                {SOCIALS.map((so) => (
+                  <li key={so.name}>
+                    <a href={so.href} target="_blank" rel="noopener me" className="ulink hover:text-white">
+                      {so.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
               <p className="max-w-3xl text-xs leading-relaxed text-white/55">{AR_UI.disclosure}</p>
               <p className="border-t border-white/10 pt-5 text-xs text-white/60">
-                © 2026 Betterway Mortgages LLC ·{' '}
+                © 2026 Betterway Mortgage Broker L.L.C · وسيط رهن عقاري مرخّص من دائرة الاقتصاد والسياحة في دبي، رخصة رقم{' '}
+                {LICENCE.number} ·{' '}
+                <Link href="/ar/how-we-get-paid" className="ulink text-white/85">
+                  كيف نتقاضى أجرنا
+                </Link>{' '}
+                ·{' '}
+                <Link href="/ar/data-security" className="ulink text-white/85">
+                  أمن البيانات
+                </Link>{' '}
+                ·{' '}
                 <Link href="/privacy-and-cbuae-disclosure" className="ulink text-white/85">
                   الإفصاح والخصوصية
                 </Link>

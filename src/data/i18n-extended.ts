@@ -243,7 +243,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       send: 'Send',
     },
     footerExtra: {
-      disclaimer: 'Betterway Mortgages LLC is a mortgage adviser, not a bank. Lending decisions, rates and final offers are made solely in writing by the licensed UAE lender.',
+      disclaimer: 'Betterway Mortgage Broker L.L.C is a mortgage adviser, not a bank. Lending decisions, rates and final offers are made solely in writing by the licensed UAE lender.',
       rights: 'All rights reserved.',
       betterDesk: 'BetterDesk',
       insights: '36 UAE Insights',
@@ -381,7 +381,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       send: 'Отправить',
     },
     footerExtra: {
-      disclaimer: 'Betterway Mortgages LLC является независимым ипотечным консультантом, а не банком. Окончательные условия и ставки утверждаются исключительно письменно лицензированным банком ОАЭ.',
+      disclaimer: 'Betterway Mortgage Broker L.L.C является независимым ипотечным консультантом, а не банком. Окончательные условия и ставки утверждаются исключительно письменно лицензированным банком ОАЭ.',
       rights: 'Все права защищены.',
       betterDesk: 'BetterDesk',
       insights: '36 обзоров ОАЭ',
@@ -519,7 +519,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       send: 'Envoyer',
     },
     footerExtra: {
-      disclaimer: 'Betterway Mortgages LLC est un courtier conseil indépendant, non une banque. Les décisions de crédit et taux finaux sont confirmés uniquement par écrit par la banque agréée aux EAU.',
+      disclaimer: 'Betterway Mortgage Broker L.L.C est un courtier conseil indépendant, non une banque. Les décisions de crédit et taux finaux sont confirmés uniquement par écrit par la banque agréée aux EAU.',
       rights: 'Tous droits réservés.',
       betterDesk: 'BetterDesk',
       insights: '36 analyses EAU',
@@ -657,7 +657,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       send: 'Enviar',
     },
     footerExtra: {
-      disclaimer: 'Betterway Mortgages LLC es un asesor hipotecario independiente, no un banco. Las aprobaciones y tipos definitivos son emitidos únicamente por escrito por el banco autorizado en EAU.',
+      disclaimer: 'Betterway Mortgage Broker L.L.C es un asesor hipotecario independiente, no un banco. Las aprobaciones y tipos definitivos son emitidos únicamente por escrito por el banco autorizado en EAU.',
       rights: 'Todos los derechos reservados.',
       betterDesk: 'BetterDesk',
       insights: '36 análisis EAU',
@@ -795,7 +795,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       send: '发送',
     },
     footerExtra: {
-      disclaimer: 'Betterway Mortgages LLC 为独立按揭咨询机构，并非银行。最终贷款审批与利率条款均以阿联酋持牌银行书面通知为准。',
+      disclaimer: 'Betterway Mortgage Broker L.L.C 为独立按揭咨询机构，并非银行。最终贷款审批与利率条款均以阿联酋持牌银行书面通知为准。',
       rights: '版权所有。',
       betterDesk: 'BetterDesk',
       insights: '36 篇深度解读',
@@ -1214,7 +1214,7 @@ export type SwissUiCopy = {
 export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
   en: {
     regulatoryMicro:
-      'Betterway Mortgages LLC is an independent UAE mortgage advisor, not a bank. Final pricing and approvals are issued in writing by licensed lenders under CBUAE rules.',
+      'Betterway Mortgage Broker L.L.C is an independent UAE mortgage advisor, not a bank. Final pricing and approvals are issued in writing by licensed lenders under CBUAE rules.',
     heroConsole: {
       heading: 'Instant Mortgage Preview',
       rateNote: 'Illustrative 4.19% p.a. · 25y',
@@ -1352,7 +1352,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
   },
   ru: {
     regulatoryMicro:
-      'Betterway Mortgages LLC — независимый ипотечный консультант в ОАЭ, не банк. Итоговые ставки и одобрения выдаются письменно лицензированными банками по правилам CBUAE.',
+      'Betterway Mortgage Broker L.L.C — независимый ипотечный консультант в ОАЭ, не банк. Итоговые ставки и одобрения выдаются письменно лицензированными банками по правилам CBUAE.',
     heroConsole: {
       heading: 'Мгновенный расчёт ипотеки',
       rateNote: 'Ориентир 4.19% годовых · 25 лет',
@@ -1421,7 +1421,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
   },
   zh: {
     regulatoryMicro:
-      'Betterway Mortgages LLC 是阿联酋独立按揭顾问机构，并非银行。最终利率与批复均由阿联酋持牌银行依据央行（CBUAE）规定书面签发。',
+      'Betterway Mortgage Broker L.L.C 是阿联酋独立按揭顾问机构，并非银行。最终利率与批复均由阿联酋持牌银行依据央行（CBUAE）规定书面签发。',
     heroConsole: {
       heading: '即时按揭方案预览',
       rateNote: '参考年利率 4.19% · 25年期',
@@ -1490,7 +1490,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
   },
   fr: {
     regulatoryMicro:
-      'Betterway Mortgages LLC est un cabinet indépendant de conseil hypothécaire aux ÉAU, pas une banque. Les offres définitives sont émises par écrit par des banques agréées sous règles CBUAE.',
+      'Betterway Mortgage Broker L.L.C est un cabinet indépendant de conseil hypothécaire aux ÉAU, pas une banque. Les offres définitives sont émises par écrit par des banques agréées sous règles CBUAE.',
     heroConsole: {
       heading: 'Simulation Hypothécaire Instantanée',
       rateNote: 'Taux indicatif 4,19 % / an · 25 ans',
@@ -1559,7 +1559,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
   },
   es: {
     regulatoryMicro:
-      'Betterway Mortgages LLC es un asesor hipotecario independiente en EAU, no un banco. Las ofertas finales y aprobaciones las emiten por escrito bancos con licencia bajo normas CBUAE.',
+      'Betterway Mortgage Broker L.L.C es un asesor hipotecario independiente en EAU, no un banco. Las ofertas finales y aprobaciones las emiten por escrito bancos con licencia bajo normas CBUAE.',
     heroConsole: {
       heading: 'Vista Previa Hipotecaria Instantánea',
       rateNote: 'Tipo ilustrativo 4,19 % anual · 25 años',

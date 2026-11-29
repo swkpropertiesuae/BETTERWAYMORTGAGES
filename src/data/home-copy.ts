@@ -42,7 +42,7 @@ const en: HomeCopy = {
     ],
   },
   banks: {
-    eyebrow: 'Our panel',
+    eyebrow: 'Panel partner with 24 UAE banks',
     title: '24 banks. One conversation.',
     sub: "Conventional and Islamic, Dubai to Abu Dhabi. We know who says yes to your profile — so you don't find out the hard way.",
   },

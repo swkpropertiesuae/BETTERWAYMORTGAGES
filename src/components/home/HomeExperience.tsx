@@ -11,7 +11,8 @@ import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
-import { waLink } from '@/data/site';
+import { LICENCE, waLink } from '@/data/site';
+import { DEVELOPERS } from '@/data/developers';
 import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
 import ReviewsMarquee from '@/components/ReviewsMarquee';
 
@@ -61,6 +62,47 @@ export default function HomeExperience() {
               items={BANKS.map((b) => ({ id: b.key, label: b.name, logo: b.logo, href: '/get-started' }))}
               speed={64}
             />
+          </div>
+          <dl className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#e3e7ee] bg-[#e3e7ee] sm:grid-cols-3 lg:grid-cols-5">
+            {(
+              [
+                ['Panel banks', '24', 'Conventional and Islamic'],
+                ['Emirates covered', '7', 'Dubai to Fujairah'],
+                ['Advisory fee', 'AED 0', 'The bank pays us'],
+                ['Languages', '6', 'Including Arabic and Russian'],
+                ['Licensed since', '2023', `DET no. ${LICENCE.number}`],
+              ] as const
+            ).map(([k, v, note]) => (
+              <div key={k} className="bg-white px-5 py-6 text-center max-lg:last:col-span-2 sm:max-lg:last:col-span-1">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]">{k}</dt>
+                <dd className="mt-1.5 font-display text-2xl font-bold text-[#070e1a] num">{v}</dd>
+                <dd className="mt-1 text-xs text-[#4a5568]">{note}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mx-auto mt-12 max-w-5xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e6954]">
+              We finance homes from every major developer
+            </p>
+            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+              {DEVELOPERS.map((d) => (
+                <li key={d.name}>
+                  <img
+                    src={d.logo}
+                    alt={d.name}
+                    width={120}
+                    height={36}
+                    loading="lazy"
+                    className="h-8 w-[120px] object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
+                  />
+                </li>
+              ))}
+            </ul>
+            <p className="mx-auto mt-8 max-w-3xl text-[11px] leading-relaxed text-[#6b7584]">
+              Bank and developer names and logos are trademarks of their owners and are shown to identify the lenders on
+              our panel and the developers whose projects we arrange finance for. Their use does not mean any of them
+              endorses Betterway Mortgages.
+            </p>
           </div>
         </div>
       </section>
@@ -347,6 +389,49 @@ export default function HomeExperience() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Live product: BetterCore case tracking */}
+      <section className="holo-section" aria-labelledby="product-title">
+        <div className="wrap">
+          <Head
+            id="product-title"
+            eyebrow="BetterCore"
+            title="Every case, every milestone, on one screen."
+            sub="This is the system our team runs your mortgage on. Pre-approval, valuation, final offer and disbursal are tracked live, so nobody has to chase anybody for an update."
+          />
+          <div className="mt-10 grid items-end gap-6 lg:grid-cols-[1fr_260px]">
+            <picture>
+              <source type="image/avif" srcSet="/images/product/bettercore-desktop-1000.avif 1000w, /images/product/bettercore-desktop-2000.avif 2000w" sizes="(min-width: 1024px) 70vw, 100vw" />
+              <img
+                src="/images/product/bettercore-desktop-2000.webp"
+                srcSet="/images/product/bettercore-desktop-1000.webp 1000w, /images/product/bettercore-desktop-2000.webp 2000w"
+                sizes="(min-width: 1024px) 70vw, 100vw"
+                alt="BetterCore dashboard showing the mortgage pipeline, approval rate, bank rate matrix and case progress from pre-approval to disbursal"
+                width={2000}
+                height={1116}
+                loading="lazy"
+                decoding="async"
+                className="w-full rounded-[18px] border border-[#e3e7ee] shadow-[0_32px_70px_-40px_rgba(7,14,26,0.45)]"
+              />
+            </picture>
+            <picture className="hidden lg:block">
+              <source type="image/avif" srcSet="/images/product/bettercore-mobile-560.avif 560w, /images/product/bettercore-mobile-1116.avif 1116w" sizes="260px" />
+              <img
+                src="/images/product/bettercore-mobile-1116.webp"
+                srcSet="/images/product/bettercore-mobile-560.webp 560w, /images/product/bettercore-mobile-1116.webp 1116w"
+                sizes="260px"
+                alt="BetterCore mobile view of the same case pipeline"
+                width={1116}
+                height={2000}
+                loading="lazy"
+                decoding="async"
+                className="w-full rounded-[22px] border border-[#e3e7ee] shadow-[0_32px_70px_-40px_rgba(7,14,26,0.45)]"
+              />
+            </picture>
+          </div>
+          <p className="mt-4 text-xs text-[#6b7584]">Screens show sample data. Client details are never displayed publicly.</p>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import { ROUTES, HUBS, indexable, type Route } from './routes';
-import { SITE, LTV_RULES, RULES, DISCLOSURE_FULL } from '@/data/site';
+import { SITE, LTV_RULES, RULES, DISCLOSURE_FULL, LICENCE, ADDRESS, SOCIALS } from '@/data/site';
+import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { BANKS } from '@/data/banks';
 import { PRODUCTS } from '@/data/products';
 import { COUNTRIES } from '@/data/countries';
@@ -21,6 +22,17 @@ export function llms() {
   return `# ${SITE.name}
 
 > UAE mortgage information and statutory CBUAE/DLD planning tools from ${SITE.name}. The EIBOR tracker reads the public CBUAE publication with source dates and a dated fallback snapshot. Individual bank profit/interest rates, margins, floor rates and approval criteria vary by borrower profile and must be confirmed directly in a written Final Offer Letter.
+
+## Company facts
+- Legal name: ${SITE.legalName}
+- Licence: ${LICENCE.activity}, ${LICENCE.authority}, licence no. ${LICENCE.number} (DUL ${LICENCE.dul}), issued ${LICENCE.issued}
+- Office: ${ADDRESS.oneLine}
+- Leadership: ${EXECUTIVE_LEADERSHIP.map((p) => `${p.name} (${p.role}, ${p.linkedin})`).join('; ')}
+- Phone & WhatsApp (main): ${SITE.phone} · ${SITE.altPhones.map((p) => `${p.name} ${p.display}`).join(' · ')}
+- Email: ${SITE.email} · support ${SITE.supportEmail} · ${SITE.hours}
+- How we are paid: the lending bank pays our commission once your mortgage completes; clients pay no advisory fee (${SITE.url}/how-we-get-paid)
+- Data handling under UAE PDPL: ${SITE.url}/data-security
+- Social: ${SOCIALS.map((s) => s.href).join(' · ')}
 
 Machine-readable reference guide: ${SITE.url}/llms-full.txt
 Structured JSON knowledge graph: ${SITE.url}/api/aeo-knowledge.json

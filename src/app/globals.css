@@ -1,7 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/plus-jakarta-sans';
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource/instrument-serif/400.css';
 @import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource/ibm-plex-sans-arabic/400.css';
@@ -38,10 +36,11 @@
   --color-line: #e3e7ee;
   --color-mint: #34dfac;
   --color-warn: #b45309;
-  --font-sans: 'Inter Variable', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter Variable', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* Numbers use Inter's tabular figures: one family across the site. */
+  --font-mono: 'Inter Variable', system-ui, sans-serif;
   --font-arabic: 'IBM Plex Sans Arabic', 'Inter Variable', sans-serif;
   --radius-btn: 10px;
   --radius-card: 16px;

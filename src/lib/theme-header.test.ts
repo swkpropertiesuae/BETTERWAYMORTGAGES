@@ -27,7 +27,8 @@ test('global theme defines Swiss / DIFC Institutional tokens (#070E1A Midnight N
   assert.match(css, /--color-mist:\s*#f7f8fa/i);
   assert.match(css, /--color-brass:\s*#d7b158/i);
   assert.match(css, /--color-teal:\s*#0e6954/i);
-  assert.match(css, /@fontsource-variable\/plus-jakarta-sans/);
+  assert.match(css, /@fontsource-variable\/inter/);
+  assert.doesNotMatch(css, /plus-jakarta-sans|jetbrains-mono/);
   assert.match(css, /\.serif\s*\{[^}]*var\(--font-serif\)/);
   assert.match(css, /\.btn-primary\b/);
 

@@ -472,7 +472,7 @@ export default function HotOffersPopup() {
                   <p className="flex items-start gap-1.5 text-[11px] leading-snug text-[#4a5568]">
                     <ShieldCheck size={13} className="mt-0.5 shrink-0 text-[#0e6954]" />
                     <span>
-                      Betterway Mortgages LLC is an independent mortgage adviser, not a bank. All rates, LTV limits, and
+                      Betterway Mortgage Broker L.L.C is an independent mortgage adviser, not a bank. All rates, LTV limits, and
                       Final Offer Letters are issued in writing by licensed UAE lenders under CBUAE rules.
                     </span>
                   </p>

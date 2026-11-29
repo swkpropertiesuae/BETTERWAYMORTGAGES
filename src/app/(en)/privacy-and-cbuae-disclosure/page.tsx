@@ -35,7 +35,7 @@ const BLOCKS: [string, string[]][] = [
     'Queries & complaints',
     [
       'Please raise any service query or complaint with our office first so we can investigate promptly. For matters involving licensed financial institutions, consumers may also consult official CBUAE consumer protection channels or Sanadak.',
-      ...(SITE.licence ? [SITE.licence + '.'] : []),
+      `Licensed mortgage broker: Dubai DET trade licence no. ${SITE.licence}.`,
     ],
   ],
 ];
