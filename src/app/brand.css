@@ -474,16 +474,34 @@
     background: transparent;
     min-height: 60vh;
   }
+  /* Section tones: white → stone → sand → photo-backed navy. Each section is solid and
+     separated by a hairline so the page reads as distinct chapters, never one long scroll. */
   .holo-section {
     padding: 72px var(--bw-rail-pad);
-    background: transparent;
+    background: #ffffff;
+    border-top: 1px solid var(--bw-line);
   }
   .holo-section--mint {
-    background: var(--bw-stone);
-    border-top: 1px solid var(--bw-line);
-    border-bottom: 1px solid var(--bw-line);
+    background:
+      radial-gradient(900px 420px at 100% 0%, rgba(14, 105, 84, 0.05), transparent 65%),
+      var(--bw-stone);
+  }
+  .holo-section--sand {
+    background:
+      radial-gradient(1000px 460px at 0% 0%, rgba(215, 177, 88, 0.1), transparent 62%),
+      linear-gradient(180deg, #fbf8f1 0%, #f8f5ee 100%);
+  }
+  /* Dark band over a real Dubai photograph; the navy overlay keeps text at AA contrast. */
+  .holo-section--photo {
+    color: #ffffff;
+    border-top: 0;
+    background:
+      linear-gradient(180deg, rgba(7, 14, 26, 0.9) 0%, rgba(7, 14, 26, 0.82) 50%, rgba(7, 14, 26, 0.94) 100%),
+      image-set(url('/images/morning-difc-2560.webp') type('image/webp')) center / cover no-repeat,
+      #070e1a;
   }
   .holo-section--dark {
+    border-top: 0;
     background:
       radial-gradient(820px 380px at 85% 0%, rgba(215, 177, 88, 0.08), transparent 60%),
       radial-gradient(640px 360px at 10% 100%, rgba(23, 147, 115, 0.1), transparent 60%),
@@ -1547,6 +1565,7 @@
   /* Dark surfaces: no halo (lines are hidden there anyway, and a white glow would bloom) */
   [class*='bg-[#0'],
   .holo-section--dark,
+  .holo-section--photo,
   .bw-fintech-stage,
   .bw-footer,
   .text-white,

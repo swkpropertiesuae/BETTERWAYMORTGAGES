@@ -108,7 +108,7 @@ export default function HomeExperience() {
       </section>
 
       {/* Why Betterway */}
-      <section className="holo-section" aria-labelledby="why-title">
+      <section className="holo-section holo-section--mint" aria-labelledby="why-title">
         <SwissReveal className="wrap">
           <Head id="why-title" eyebrow={c.why.eyebrow} title={c.why.title} />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -127,7 +127,7 @@ export default function HomeExperience() {
       </section>
 
       {/* Betterway vs going direct */}
-      <section className="holo-section holo-section--mint" aria-labelledby="vs-title">
+      <section className="holo-section" aria-labelledby="vs-title">
         <SwissReveal className="wrap">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="vs-title" className="holo-display-h3">{c.vs.title}</h2>
@@ -168,7 +168,7 @@ export default function HomeExperience() {
       </section>
 
       {/* Client reviews */}
-      <section className="holo-section" aria-labelledby="reviews-title">
+      <section className="holo-section holo-section--sand" aria-labelledby="reviews-title">
         <div className="wrap flex flex-wrap items-end justify-between gap-6">
           <Head id="reviews-title" eyebrow={c.reviews.eyebrow} title={c.reviews.title} />
           <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="homy-btn homy-btn--outline bw-btn--sm">
@@ -206,7 +206,7 @@ export default function HomeExperience() {
       </section>
 
       {/* How it works */}
-      <section className="holo-section holo-section--dark" aria-labelledby="steps-title">
+      <section className="holo-section holo-section--photo" aria-labelledby="steps-title">
         <SwissReveal className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Head id="steps-title" eyebrow={c.steps.eyebrow} title={c.steps.title} light />
@@ -232,14 +232,14 @@ export default function HomeExperience() {
       </section>
 
       {/* Quick estimate */}
-      <section id="calculator" className="holo-section" aria-label="Mortgage calculator">
+      <section id="calculator" className="holo-section holo-section--mint" aria-label="Mortgage calculator">
         <SwissReveal className="wrap">
           <HoloMortgageCalc />
         </SwissReveal>
       </section>
 
       {/* Ex-bankers + partners */}
-      <section className="holo-section holo-section--mint" aria-labelledby="suite-title">
+      <section className="holo-section" aria-labelledby="suite-title">
         <div className="wrap space-y-14">
           {/* Compact Localized Dubai Executive Desk Preview Strip */}
           <div className="flex flex-wrap items-center justify-between gap-6 rounded-[18px] border border-[#e3e7ee] bg-[#f7f8fa] p-6 sm:px-8">
@@ -392,47 +392,20 @@ export default function HomeExperience() {
         </div>
       </section>
 
-      {/* Live product: BetterCore case tracking */}
-      <section className="holo-section" aria-labelledby="product-title">
-        <div className="wrap">
-          <Head
-            id="product-title"
-            eyebrow="BetterCore"
-            title="Every case, every milestone, on one screen."
-            sub="This is the system our team runs your mortgage on. Pre-approval, valuation, final offer and disbursal are tracked live, so nobody has to chase anybody for an update."
-          />
-          <div className="mt-10 grid items-end gap-6 lg:grid-cols-[1fr_260px]">
-            <picture>
-              <source type="image/avif" srcSet="/images/product/bettercore-desktop-1000.avif 1000w, /images/product/bettercore-desktop-2000.avif 2000w" sizes="(min-width: 1024px) 70vw, 100vw" />
-              <img
-                src="/images/product/bettercore-desktop-2000.webp"
-                srcSet="/images/product/bettercore-desktop-1000.webp 1000w, /images/product/bettercore-desktop-2000.webp 2000w"
-                sizes="(min-width: 1024px) 70vw, 100vw"
-                alt="BetterCore dashboard showing the mortgage pipeline, approval rate, bank rate matrix and case progress from pre-approval to disbursal"
-                width={2000}
-                height={1116}
-                loading="lazy"
-                decoding="async"
-                className="w-full rounded-[18px] border border-[#e3e7ee] shadow-[0_32px_70px_-40px_rgba(7,14,26,0.45)]"
-              />
-            </picture>
-            <picture className="hidden lg:block">
-              <source type="image/avif" srcSet="/images/product/bettercore-mobile-560.avif 560w, /images/product/bettercore-mobile-1116.avif 1116w" sizes="260px" />
-              <img
-                src="/images/product/bettercore-mobile-1116.webp"
-                srcSet="/images/product/bettercore-mobile-560.webp 560w, /images/product/bettercore-mobile-1116.webp 1116w"
-                sizes="260px"
-                alt="BetterCore mobile view of the same case pipeline"
-                width={1116}
-                height={2000}
-                loading="lazy"
-                decoding="async"
-                className="w-full rounded-[22px] border border-[#e3e7ee] shadow-[0_32px_70px_-40px_rgba(7,14,26,0.45)]"
-              />
-            </picture>
-          </div>
-          <p className="mt-4 text-xs text-[#6b7584]">Screens show sample data. Client details are never displayed publicly.</p>
-        </div>
+      {/* Six checks before a bank sees the file */}
+      <section className="holo-section holo-section--sand" aria-labelledby="checks-title">
+        <SwissReveal className="wrap">
+          <Head id="checks-title" eyebrow={c.checks.eyebrow} title={c.checks.title} sub={c.checks.sub} />
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-[18px] border border-[#e8e1d1] bg-[#e8e1d1] sm:grid-cols-2 lg:grid-cols-3">
+            {c.checks.items.map((it, i) => (
+              <li key={it.title} className="bg-white/95 p-7">
+                <span className="num text-[11px] font-semibold tracking-[0.14em] text-[#b08a2e]">0{i + 1}</span>
+                <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#070e1a]">{it.title}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
+              </li>
+            ))}
+          </ol>
+        </SwissReveal>
       </section>
 
       {/* FAQ */}
