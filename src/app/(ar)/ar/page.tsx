@@ -24,7 +24,7 @@ export default function Page() {
             <div className="max-w-3xl">
               <span className="bw-hero-chip">
                 <span className="bw-live-dot" aria-hidden="true" />
-                24 بنكاً مرخصاً في الإمارات · مكتب عود ميثاء، دبي
+                24 بنكاً مرخصاً في الإمارات · استشارة مستقلة
               </span>
               <h1 className="mt-6 text-[clamp(2rem,4vw,3.35rem)] font-bold leading-[1.18] text-white">
                 تمويل عقاري مؤسسي مُهيكل في الإمارات عبر 24 بنكاً مرخصاً.

@@ -1,4 +1,4 @@
-import { SITE, LTV_RULES, RULES, BENCH, fullAddress } from '@/data/site';
+import { SITE, LTV_RULES, RULES, BENCH } from '@/data/site';
 import { BANKS } from '@/data/banks';
 import { COMMUNITIES } from '@/data/communities';
 import { PROJECTS } from '@/data/handover';
@@ -14,7 +14,6 @@ export const GET = () => {
       name: SITE.name,
       legalName: SITE.legalName,
       url: SITE.url,
-      address: fullAddress,
       email: SITE.email,
       hours: SITE.hours,
       leadership: [

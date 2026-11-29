@@ -63,14 +63,6 @@ export default function Page() {
         title="Worked statutory mortgage scenarios"
         capsule="Illustrative planning examples demonstrating how CBUAE Debt Burden Ratio, Loan-to-Value and Dubai Land Department fee rules operate in practice. These are educational illustrations, not customer testimonials or guaranteed lending outcomes."
       />
-      <Section title="Google Maps listing">
-        <div className="card flex flex-wrap items-center justify-between gap-4">
-          <p className="max-w-xl text-slate">View Betterway Mortgages at Al Nasr Plaza on Google Maps to verify office location details and public reviews.</p>
-          <a href="https://www.google.com/maps/search/Betterway+Mortgages+Al+Nasr+Plaza" rel="noopener" className="btn btn-ghost">
-            Find Betterway on Google Maps
-          </a>
-        </div>
-      </Section>
       <Section tone="mist" title="Worked rulebook scenarios by profile">
         <Filter
           tags={['Resident', 'Non-resident', 'Self-employed', 'Handover', 'Buyout', 'Golden Visa']}

@@ -697,7 +697,7 @@ export default function PreApprovalWizard() {
                     </div>
                   </div>
 
-                  {/* Right: Send Dossier to Oud Metha Underwriting Desk */}
+                  {/* Right: Send Dossier to Underwriting Desk */}
                   <div className="rounded-[24px] bg-[#eef7f4] p-6 sm:p-7">
                     {!submitted ? (
                       <form onSubmit={submitDossier} className="space-y-4">
@@ -708,7 +708,7 @@ export default function PreApprovalWizard() {
                           Request written bank offer comparisons
                         </h2>
                         <p className="text-sm leading-relaxed text-[#4b5b63]">
-                          Share your dossier with our Oud Metha, Dubai specialists to review written fixed rates, post-fixed EIBOR revert margins, and lender fee waivers.
+                          Share your dossier with our UAE mortgage specialists to review written fixed rates, post-fixed EIBOR revert margins, and lender fee waivers.
                         </p>
                         <label className="block text-xs font-semibold text-[#121217]">
                           Full name
@@ -767,7 +767,7 @@ export default function PreApprovalWizard() {
                         <CheckCircle2 size={46} className="mx-auto text-[#0e6954]" />
                         <h3 className="mt-4 font-display text-2xl font-bold text-[#121217]">Dossier sent</h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#4b5b63]">
-                          Your personalised UAE mortgage blueprint has been routed to Betterway Mortgages LLC in Oud Metha, Dubai.
+                          Your personalised UAE mortgage blueprint has been routed to the Betterway Mortgages advisory desk.
                         </p>
                         <div className="mt-6 flex flex-col gap-2.5">
                           <Link href="/tools/form-f-clause-generator" className="homy-btn w-full justify-between">

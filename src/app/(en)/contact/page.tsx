@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
-import { MapPin, Phone, Mail, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
 import { SectionTag } from '@/components/ui';
 import { SlotPicker, LeadForm } from '@/components/client';
-import ContactLocationMap from '@/components/ContactLocationMap';
-import { SITE, fullAddress, waLink } from '@/data/site';
+import { SITE, waLink } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Contact & Visit — Al Nasr Plaza, Oud Metha, Dubai',
+  title: 'Contact Betterway Mortgages — Book a UAE Mortgage Consultation',
   description:
-    'Visit Betterway Mortgages at Al Nasr Plaza, Oud Metha Road, Dubai, book a consultation slot or message an advisor.',
+    'Book a consultation slot, message an advisor on WhatsApp or email Betterway Mortgages about your UAE mortgage.',
   alternates: { canonical: '/contact' },
 };
 
 export default function Page() {
-  const q = encodeURIComponent(`${SITE.address.building}, ${SITE.address.street}, ${SITE.address.district}, Dubai`);
   return (
     <div className="bg-white">
       {/* Swiss Institutional Consultation Split */}
@@ -28,8 +26,8 @@ export default function Page() {
             </div>
             <div className="homy-head__right">
               <p className="homy-sub">
-                Meet our underwriting specialists at Al Nasr Plaza, Oud Metha or book a 1-on-1 call across 24 licensed
-                UAE banks before signing Form F.
+                Book a 1-on-1 call with our underwriting specialists and compare 24 licensed UAE banks before signing
+                Form F.
               </p>
             </div>
           </div>
@@ -48,7 +46,7 @@ export default function Page() {
                       className="h-9 w-auto"
                     />
                     <span className="rounded-[7px] border border-[#d7b158]/35 bg-[#070e1a] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7]">
-                      Dubai HQ
+                      Advisory Desk
                     </span>
                   </div>
 
@@ -61,10 +59,6 @@ export default function Page() {
                   </div>
 
                   <div className="space-y-3 border-t border-white/10 pt-5 text-sm text-white/85">
-                    <p className="flex gap-2.5">
-                      <MapPin className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
-                      <span>{fullAddress}</span>
-                    </p>
                     {SITE.phone && (
                       <p className="flex gap-2.5">
                         <Phone className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
@@ -91,10 +85,9 @@ export default function Page() {
                     </a>
                     <a
                       className="inline-flex h-10 items-center rounded-[10px] border border-white/22 px-4 text-xs font-semibold text-white transition hover:border-[#d7b158] hover:text-[#fcf1b7]"
-                      href={`https://www.google.com/maps/dir/?api=1&destination=${q}`}
-                      rel="noopener"
+                      href={`mailto:${SITE.email}`}
                     >
-                      Get directions
+                      Email an advisor
                     </a>
                   </div>
 
@@ -116,13 +109,6 @@ export default function Page() {
               <LeadForm topic="Pre-approval request" />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Interactive Dubai Office Location Map & Directions Suite */}
-      <section aria-label="Dubai office location and directions" className="bg-[#f7f8fa] py-14">
-        <div className="wrap">
-          <ContactLocationMap />
         </div>
       </section>
     </div>

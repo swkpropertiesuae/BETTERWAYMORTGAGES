@@ -35,9 +35,7 @@ export default function Header() {
   const reduce = useReducedMotion();
   const { locale, setLocale, currency, setCurrency, fxRates, t } = useLocaleCurrency();
 
-  const isHome = path === '/' || path === '/ru' || path === '/zh' || path === '/fr' || path === '/es';
   const isFlow = path === '/get-started';
-  const [scrolled, setScrolled] = useState(!isHome);
 
   const activeLocaleMeta = LOCALES.find((l) => l.code === locale) ?? LOCALES[0];
 
@@ -57,15 +55,7 @@ export default function Header() {
     setOpen(null);
     setLangMenuOpen(false);
     setMobile(false);
-    const sync = () => setScrolled(!isHome || window.scrollY > 24);
-    sync();
-    window.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', sync);
-      window.removeEventListener('resize', sync);
-    };
-  }, [path, isHome]);
+  }, [path]);
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -124,15 +114,13 @@ export default function Header() {
   }
 
   const active = NAV.find((n) => n.label === open);
-  const isSolidHeader = scrolled || mobile || Boolean(open);
-  const overDarkHero = isHome && !isSolidHeader;
 
   return (
     <header
       ref={ref}
       className={`bw-header ${mobile ? '!z-[52]' : ''}`}
-      data-over-hero={isHome ? 'true' : 'false'}
-      data-scrolled={isSolidHeader ? 'true' : 'false'}
+      data-over-hero="false"
+      data-scrolled="true"
     >
       <div className="wrap bw-header__bar">
         {/* Left: Official 4K Transparent Betterway Mortgages Wordmark */}
@@ -191,7 +179,7 @@ export default function Header() {
                     layoutId="bw-nav-active-bar"
                     transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
                     className={`pointer-events-none absolute inset-x-3 bottom-1 h-[2px] rounded-full ${
-                      overDarkHero ? 'bg-[#d7b158]' : 'bg-[#0e6954]'
+                      'bg-[#0e6954]'
                     }`}
                   />
                 )}
@@ -231,7 +219,7 @@ export default function Header() {
                     layoutId="bw-nav-active-bar"
                     transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
                     className={`pointer-events-none absolute inset-x-3 bottom-1 h-[2px] rounded-full ${
-                      overDarkHero ? 'bg-[#d7b158]' : 'bg-[#0e6954]'
+                      'bg-[#0e6954]'
                     }`}
                   />
                 )}
@@ -376,9 +364,7 @@ export default function Header() {
           <Link
             href="/contact"
             aria-label="Contact us"
-            className={`hidden min-[1200px]:inline-flex ${
-              overDarkHero ? 'homy-btn homy-btn--white bw-btn--sm' : 'homy-btn bw-btn--sm'
-            }`}
+            className={"hidden min-[1200px]:inline-flex homy-btn bw-btn--sm"}
           >
             <span>{t.nav.contact}</span>
             <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">

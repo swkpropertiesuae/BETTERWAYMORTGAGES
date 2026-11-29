@@ -1,5 +1,5 @@
 import { ROUTES, HUBS, indexable, type Route } from './routes';
-import { SITE, LTV_RULES, RULES, DISCLOSURE_FULL, fullAddress } from '@/data/site';
+import { SITE, LTV_RULES, RULES, DISCLOSURE_FULL } from '@/data/site';
 import { BANKS } from '@/data/banks';
 import { PRODUCTS } from '@/data/products';
 import { COUNTRIES } from '@/data/countries';
@@ -72,7 +72,7 @@ export function llmsFull() {
   const bankRows = BANKS.map((b) => `| ${b.name} | ${b.type} | ${b.hq} | ${b.note} |`).join('\n');
   return `# ${SITE.name} — UAE mortgage regulatory & directory reference
 
-Entity: ${SITE.name}, ${fullAddress}. Website ${SITE.url}.
+Entity: ${SITE.name}, independent UAE mortgage advisory. Website ${SITE.url}.
 Fees and remuneration: confirm all broker fees and lender remuneration in writing. Do not infer a fee policy or regulatory licence from this website.
 
 ## Official CBUAE EIBOR benchmark

@@ -31,7 +31,7 @@ export default function Home() {
         data={speakablePageSchema(
           '/',
           'Betterway Mortgages — Independent Dubai & UAE Mortgage Advisory across 24 Banks',
-          'Compare 24 UAE banks neutrally, calculate monthly repayments and 4% DLD upfront costs in live multi-currency, and speak 1-on-1 with our Oud Metha, Dubai advisors.',
+          'Compare 24 UAE banks neutrally, calculate monthly repayments and 4% DLD upfront costs in live multi-currency, and speak 1-on-1 with our UAE mortgage advisors.',
         )}
       />
       <JsonLd data={pdfCatalogSchema()} />

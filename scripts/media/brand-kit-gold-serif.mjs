@@ -133,7 +133,7 @@ const ogSvg = (w, h) => {
   <rect x="88" y="226" width="420" height="2" fill="url(#goldRule)"/>
   <text x="88" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="68" fill="#FFFFFF" letter-spacing="-1">Every UAE bank,</text>
   <text x="88" y="408" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="68" fill="#D7B04E" letter-spacing="-0.5">weighed properly.</text>
-  <text x="88" y="476" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#B9C5D3">Independent mortgage advisory across 24 UAE lenders · Al Nasr Plaza, Dubai</text>
+  <text x="88" y="476" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#B9C5D3">Independent mortgage advisory across 24 UAE lenders</text>
   <text x="88" y="556" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="2" fill="#D7B04E">BETTERWAYMORTGAGES.COM · CBUAE &amp; DLD RULES BUILT IN</text>
 </svg>`;
 };
@@ -159,7 +159,7 @@ const bannerSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="
   <rect x="90" y="608" width="290" height="66" rx="33" fill="#021125"/>
   <circle cx="347" cy="641" r="22" fill="#D7B04E"/>
   <text x="124" y="649" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF">Plan a better way</text>
-  <text x="90" y="804" font-family="Arial, sans-serif" font-size="16" fill="#4A5868">Betterway Mortgages · Al Nasr Plaza, Oud Metha, Dubai · hello@betterwaymortgages.com</text>
+  <text x="90" y="804" font-family="Arial, sans-serif" font-size="16" fill="#4A5868">Betterway Mortgages · hello@betterwaymortgages.com</text>
   <g transform="translate(1130 134) rotate(8)">
     <rect x="-8" y="-8" width="296" height="622" rx="36" fill="#021125" stroke="#D7B04E" stroke-opacity="0.45" stroke-width="3"/>
     <image width="280" height="606" href="data:image/png;base64,${uiB64}" clip-path="url(#phone)"/>

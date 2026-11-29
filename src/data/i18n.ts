@@ -230,7 +230,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
     twoCards: {
       eyebrow: 'One-on-One Clarity',
       heading: 'Two essentials to confirm before you sign Form F.',
-      sub: 'We keep mortgage advice simple and human. Review the two numbers that matter most, then speak directly with your dedicated Oud Metha advisor for bespoke lender structuring.',
+      sub: 'We keep mortgage advice simple and human. Review the two numbers that matter most, then speak directly with your dedicated advisor for bespoke lender structuring.',
       card1Badge: '24-Bank Advisory Desk',
       card1Title: 'Compare conventional & Islamic offers side by side',
       card1Desc:
@@ -307,7 +307,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       betterCoreCta: 'Explore BetterCore',
     },
     team: {
-      eyebrow: 'Our Oud Metha, Dubai Team',
+      eyebrow: 'Our UAE Mortgage Team',
       heading: 'Real people advising you 1-on-1 from start to keys.',
       sub: 'Led by Founder & Managing Director Warda Kapadia and Executive Director Shabib Siraj, our Dubai specialists handle every lender negotiation personally.',
       cta: 'Meet Full Leadership & Team',
@@ -342,7 +342,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       ],
     },
     footer: {
-      eyebrow: 'Personal 1-on-1 Advisory · Oud Metha, Dubai',
+      eyebrow: 'Personal 1-on-1 Advisory',
       heading: 'Ready for clear numbers before you sign?',
       sub: 'Speak directly with a Betterway advisor for a neutral 24-bank comparison tailored to your profile.',
       cta1: 'Contact Us Today',
@@ -462,7 +462,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       betterCoreCta: 'استكشف BetterCore',
     },
     team: {
-      eyebrow: 'فريقنا في عود ميثاء، دبي',
+      eyebrow: 'فريق التمويل العقاري لدينا',
       heading: 'خبراء حقيقيون يرافقونك شخصياً حتى استلام المفتاح.',
       sub: 'بقيادة المؤسِّسة والمديرة الإدارية وردة كاباديا والمدير التنفيذي شبيب سراج، يدير فريقنا في دبي ملفك التمويلي باحترافية.',
       cta: 'تعرّف على القيادة والفريق الكامل',
@@ -497,7 +497,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       ],
     },
     footer: {
-      eyebrow: 'استشارة شخصية 1-على-1 · عود ميثاء، دبي',
+      eyebrow: 'استشارة شخصية 1-على-1',
       heading: 'جاهز لأرقام واضحة قبل التوقيع؟',
       sub: 'تحدث مباشرة مع مستشار بيترواي للحصول على مقارنة محايدة عبر 24 بنكاً في الإمارات.',
       cta1: 'تواصل معنا اليوم',
@@ -617,7 +617,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       betterCoreCta: 'Узнать о BetterCore',
     },
     team: {
-      eyebrow: 'Наш офис в Oud Metha, Дубай',
+      eyebrow: 'Наша команда ипотечных экспертов',
       heading: 'Команда экспертов, ведущая вашу сделку лично.',
       sub: 'Под руководством основателя и управляющего директора Варды Кападиа и исполнительного директора Шабиба Сираджа.',
       cta: 'Познакомиться со всей командой',
@@ -770,7 +770,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       betterCoreCta: '了解 BetterCore',
     },
     team: {
-      eyebrow: '迪拜 Oud Metha 总部团队',
+      eyebrow: '我们的阿联酋按揭团队',
       heading: '迪拜真人专家团队，一对一全程护航。',
       sub: '由创始人兼董事总经理 Warda Kapadia 与执行董事 Shabib Siraj 领衔，团队亲自为您对接银行审批。',
       cta: '查看完整管理层与团队',
@@ -805,7 +805,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       ],
     },
     footer: {
-      eyebrow: '迪拜一对一专属顾问 · Oud Metha',
+      eyebrow: '一对一专属顾问',
       heading: '签约前，先把每一笔账算清楚。',
       sub: '直接联系 Betterway 迪拜顾问，获取针对您条件的24家银行中立对比方案。',
       cta1: '立即联系我们',
@@ -925,7 +925,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       betterCoreCta: 'Découvrir BetterCore',
     },
     team: {
-      eyebrow: 'Notre bureau d’Oud Metha, Dubaï',
+      eyebrow: 'Notre équipe hypothécaire',
       heading: 'Une équipe humaine dédiée du premier appel aux clés.',
       sub: 'Dirigée par la fondatrice Warda Kapadia et le directeur exécutif Shabib Siraj, notre équipe pilote chaque négociation bancaire.',
       cta: 'Rencontrer toute l’équipe',
@@ -960,7 +960,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       ],
     },
     footer: {
-      eyebrow: 'Conseil 1-à-1 · Oud Metha, Dubaï',
+      eyebrow: 'Conseil personnalisé 1-à-1',
       heading: 'Prêt à clarifier vos chiffres avant de signer ?',
       sub: 'Échangez directement avec un conseiller Betterway pour comparer 24 banques aux EAU.',
       cta1: 'Nous contacter',
@@ -1080,7 +1080,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       betterCoreCta: 'Explorar BetterCore',
     },
     team: {
-      eyebrow: 'Nuestro equipo en Oud Metha, Dubái',
+      eyebrow: 'Nuestro equipo hipotecario',
       heading: 'Personas reales guiándote 1-a-1 hasta la entrega de llaves.',
       sub: 'Liderados por la fundadora y directora general Warda Kapadia y el director ejecutivo Shabib Siraj.',
       cta: 'Conocer al equipo completo',
@@ -1115,7 +1115,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       ],
     },
     footer: {
-      eyebrow: 'Asesoría personal 1-a-1 · Oud Metha, Dubái',
+      eyebrow: 'Asesoría personal 1-a-1',
       heading: '¿Listo para cifras claras antes de firmar?',
       sub: 'Habla directamente con un asesor de Betterway para comparar 24 bancos en EAU.',
       cta1: 'Contáctanos hoy',
