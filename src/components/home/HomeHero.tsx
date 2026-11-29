@@ -34,7 +34,6 @@ export default function HomeHero() {
   return (
     <>
       <section className="bwh -mt-[80px] max-sm:-mt-[68px]" aria-labelledby="hero-title">
-        <div className="bwh-bg" aria-hidden="true" />
         <div className="bwh-photo" aria-hidden="true">
           <img src="/images/hero-dubai-residence.webp" alt="" width={1920} height={1080} fetchPriority="low" />
         </div>

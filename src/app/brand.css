@@ -899,21 +899,7 @@
     padding-top: 136px;
     padding-bottom: 88px;
     color: #070e1a;
-    border-bottom: 1px solid #e3e7ee;
-    background:
-      radial-gradient(900px 520px at 85% 0%, rgba(215, 177, 88, 0.16), transparent 60%),
-      radial-gradient(800px 500px at 0% 100%, rgba(14, 105, 84, 0.08), transparent 60%),
-      linear-gradient(180deg, #fbfaf6 0%, #ffffff 100%);
-  }
-  .bwh-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(7, 14, 26, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(7, 14, 26, 0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 80%);
+    background: transparent;
   }
   .bwh-title {
     font-size: clamp(2.4rem, 3.9vw, 3.6rem);
@@ -1409,49 +1395,6 @@
     pointer-events: none;
     contain: strict;
   }
-  .bw-ambient i {
-    position: absolute;
-    width: 72vmax;
-    height: 72vmax;
-    border-radius: 50%;
-    will-change: transform;
-    animation: bw-drift-a 38s ease-in-out infinite alternate;
-  }
-  .bw-ambient i:nth-child(1) {
-    top: -32vmax;
-    right: -22vmax;
-    background: radial-gradient(closest-side, rgba(215, 177, 88, 0.14), rgba(215, 177, 88, 0.05) 55%, transparent 72%);
-  }
-  .bw-ambient i:nth-child(2) {
-    bottom: -38vmax;
-    left: -26vmax;
-    background: radial-gradient(closest-side, rgba(14, 105, 84, 0.1), rgba(14, 105, 84, 0.03) 55%, transparent 72%);
-    animation-name: bw-drift-b;
-    animation-duration: 46s;
-  }
-  .bw-ambient i:nth-child(3) {
-    top: 28%;
-    left: 30%;
-    width: 52vmax;
-    height: 52vmax;
-    background: radial-gradient(closest-side, rgba(64, 92, 140, 0.06), transparent 70%);
-    animation-name: bw-drift-c;
-    animation-duration: 54s;
-  }
-  @keyframes bw-drift-a {
-    to { transform: translate3d(-9vmax, 7vmax, 0) scale(1.08); }
-  }
-  @keyframes bw-drift-b {
-    to { transform: translate3d(10vmax, -8vmax, 0) scale(1.1); }
-  }
-  @keyframes bw-drift-c {
-    0% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(-12vmax, 6vmax, 0) scale(1.12); }
-    100% { transform: translate3d(8vmax, -6vmax, 0) scale(0.94); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bw-ambient i { animation: none; }
-  }
   @media print {
     .bw-ambient { display: none; }
   }
@@ -1459,20 +1402,6 @@
 
 /* ---------- 21st.dev-derived motion layer: floating paths, review marquee, button shine ---------- */
 @layer components {
-  .bw-ambient-paths {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .bw-ambient-paths path {
-    stroke-dasharray: 760 740; /* one period = 1500 user units, ~ path length */
-    animation: bw-path-flow 28s linear infinite;
-  }
-  @keyframes bw-path-flow {
-    to { stroke-dashoffset: -1500; }
-  }
-
   .bw-review-marquee {
     overflow: hidden;
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
@@ -1534,39 +1463,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bw-ambient-paths path,
     .bw-review-track { animation: none; }
     .bw-review-marquee { overflow-x: auto; }
-  }
-}
-
-/* ---------- Fade floating lines behind headings ---------- */
-@layer components {
-  /* Soft white backdrop behind headings hides background lines on light surfaces */
-  :root {
-    --bw-heading-halo: rgba(255, 255, 255, 0.96);
-  }
-  /* Dark surfaces: no halo (lines are hidden there anyway, and a white glow would bloom) */
-  [class*='bg-[#0'],
-  .holo-section--dark,
-  .bw-fintech-stage,
-  .bw-footer,
-  .text-white,
-  [class*='!text-white'] {
-    --bw-heading-halo: transparent;
-  }
-  /* Isolated stacking context: ::before sits under the text but above the fixed background lines */
-  :is(h1, h2) {
-    position: relative;
-    isolation: isolate;
-  }
-  :is(h1, h2)::before {
-    content: '';
-    position: absolute;
-    inset: -28px -48px;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(farthest-side, var(--bw-heading-halo) 55%, transparent 100%);
   }
 }
 
@@ -1664,37 +1562,53 @@
     border-color: rgba(176, 138, 46, 0.55);
   }
 
-  /* Lines stay lively in the gutters but drop to a whisper behind the content column */
-  .bw-ambient-paths {
-    mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.12) 15%, rgba(0, 0, 0, 0.12) 85%, #000 100%);
-    -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.12) 15%, rgba(0, 0, 0, 0.12) 85%, #000 100%);
-  }
-
   /* Home hero photo: barely there, melted into the light background */
+  /* Home hero photo in full colour: fades in, then drifts and zooms slowly (Ken Burns), edges melted into the page */
   .bwh-photo {
     position: absolute;
     inset: 0 0 0 auto;
-    width: 62%;
+    width: 64%;
     pointer-events: none;
-    opacity: 0.16;
-    mix-blend-mode: luminosity;
-    mask-image: radial-gradient(ellipse 75% 70% at 70% 45%, #000 20%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 70% 45%, #000 20%, transparent 75%);
+    opacity: 0;
+    animation: bw-photo-in 1.6s 0.2s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+    mask-image: radial-gradient(ellipse 72% 72% at 68% 44%, #000 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 72% at 68% 44%, #000 30%, transparent 78%);
   }
   .bwh-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transform-origin: 60% 40%;
+    animation: bw-kenburns 26s ease-in-out 1.8s infinite alternate;
+    filter: saturate(1.08) contrast(1.03);
+  }
+  @keyframes bw-photo-in {
+    to { opacity: 0.62; }
+  }
+  @keyframes bw-kenburns {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to { transform: scale(1.16) translate3d(-2.5%, -1.5%, 0); }
   }
   html[dir='rtl'] .bwh-photo {
     inset: 0 auto 0 0;
     transform: scaleX(-1);
   }
   @media (max-width: 1023px) {
+    /* Mobile: photo sits behind the device mockups at the foot of the hero, clear of the text */
     .bwh-photo {
+      inset: auto 0 0 0;
       width: 100%;
-      opacity: 0.1;
+      height: 27%;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 80%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 80%, transparent 100%);
     }
+    @keyframes bw-photo-in {
+      to { opacity: 0.55; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bwh-photo { animation: none; opacity: 0.62; }
+    .bwh-photo img { animation: none; }
   }
 
   /* Gentle float for the hero devices and pulse for live dots */
@@ -1835,5 +1749,13 @@
     border-radius: 0 !important;
     border: 0 !important;
     padding-inline: max(var(--bw-rail-pad), calc((100vw - var(--bw-rail-max)) / 2 + var(--bw-rail-pad))) !important;
+  }
+}
+
+@layer components {
+  .bw-ambient-wash {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.4);
   }
 }

@@ -80,14 +80,14 @@ export function TeamPortfolio({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_SWISS }}
-                  className="bw-hot-beam-shell group relative overflow-hidden p-[1px] shadow-[0_24px_56px_-28px_rgba(7,14,26,0.55)]"
+                  className="group relative"
                 >
-                  <div className="grid overflow-hidden rounded-[21px] bg-[#070e1a] text-white sm:grid-cols-[210px_1fr]">
+                  <div className="bw-spot grid overflow-hidden text-[#070e1a] sm:grid-cols-[210px_1fr]">
                     <button
                       type="button"
                       onClick={() => openMember(asMember)}
                       aria-label={`Inspect ${exec.name} full executive profile`}
-                      className="relative aspect-[3/4] w-full overflow-hidden bg-[#0c1524] sm:h-full sm:aspect-auto cursor-pointer"
+                      className="relative aspect-[3/4] w-full overflow-hidden rounded-[18px] sm:h-full sm:aspect-auto cursor-pointer"
                     >
                       <img
                         src={exec.portrait}
@@ -105,24 +105,24 @@ export function TeamPortfolio({
                     <div className="relative z-10 flex flex-col justify-between p-6 sm:p-7">
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#d7b158]/35 bg-[#0c1524] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d7b158]">
+                          <span className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#d7b158]/55 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7a5a14]">
                             <Award size={11} /> {exec.tier}
                           </span>
-                          <span className="font-mono text-xs text-white/45" lang="ar">
+                          <span className="font-mono text-xs text-[#6b7686]" lang="ar">
                             {exec.nameAr}
                           </span>
                         </div>
 
-                        <h3 className="mt-3 font-display text-2xl font-bold text-white">{exec.name}</h3>
-                        <p className="text-sm font-medium text-[#fcf1b7]">{exec.role}</p>
+                        <h3 className="mt-3 font-display text-2xl font-bold text-[#070e1a]">{exec.name}</h3>
+                        <p className="text-sm font-medium text-[#7a5a14]">{exec.role}</p>
 
-                        <p className="mt-3.5 text-sm leading-relaxed text-white/75">{exec.bio}</p>
+                        <p className="mt-3.5 text-sm leading-relaxed text-[#4a5568]">{exec.bio}</p>
 
                         <ul className="mt-4 flex flex-wrap gap-1.5">
                           {exec.focus.map((item) => (
                             <li
                               key={item}
-                              className="rounded-[7px] border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/82"
+                              className="rounded-[7px] border border-[#e3e7ee] px-2.5 py-1 text-[11px] font-medium text-[#2a3443]"
                             >
                               {item}
                             </li>
@@ -130,16 +130,16 @@ export function TeamPortfolio({
                         </ul>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#e3e7ee] pt-4 text-xs">
                         <a
                           href={`mailto:${exec.email}`}
-                          className="inline-flex items-center gap-1.5 font-semibold text-[#d7b158] transition hover:text-[#fcf1b7]"
+                          className="inline-flex items-center gap-1.5 font-semibold text-[#7a5a14] transition hover:text-[#0e6954]"
                         >
                           <Mail size={13} /> {exec.email}
                         </a>
                         <Link
                           href={`/contact?advisor=${encodeURIComponent(exec.name)}`}
-                          className="inline-flex items-center gap-1 font-semibold text-white hover:text-[#34dfac]"
+                          className="inline-flex items-center gap-1 font-semibold text-[#070e1a] hover:text-[#0e6954]"
                         >
                           Consult 1-on-1 <ArrowUpRight size={13} />
                         </Link>
@@ -212,9 +212,9 @@ export function TeamPortfolio({
                   delay: Math.min(idx * 0.03, 0.2),
                   ease: EASE_SWISS,
                 }}
-                className="group flex flex-col overflow-hidden rounded-[16px] border border-[#e3e7ee] bg-white transition duration-200 hover:-translate-y-1 hover:border-[#070e1a]/35 hover:shadow-[0_24px_50px_-28px_rgba(7,14,26,0.25)]"
+                className="bw-spot group flex flex-col overflow-hidden"
               >
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#070e1a]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[18px] bg-[#070e1a]">
                   <img
                     src={member.portrait}
                     alt={`${member.name} — ${member.designation} at Betterway Mortgages Dubai`}

@@ -1,37 +1,14 @@
-/**
- * Site-wide floating ambient backdrop: drifting gold / emerald / steel light orbs plus
- * 21st.dev "Floating paths" (bundui) lines. Pure CSS animation, server-rendered, motion-safe.
- */
-const PATHS = [1, -1].flatMap((position) =>
-  Array.from({ length: 14 }, (_, i) => ({
-    key: `${position}-${i}`,
-    d: `M-${380 - i * 5 * position} -${189 + i * 6}C-${380 - i * 5 * position} -${189 + i * 6} -${312 - i * 5 * position} ${216 - i * 6} ${152 - i * 5 * position} ${343 - i * 6}C${616 - i * 5 * position} ${470 - i * 6} ${684 - i * 5 * position} ${875 - i * 6} ${684 - i * 5 * position} ${875 - i * 6}`,
-    width: 1.1 + i * 0.1,
-    opacity: 0.16 + i * 0.026,
-    gold: i % 4 === 0,
-    // deterministic durations: no Math.random, so server and client markup match
-    dur: 24 + ((i * 7 + (position > 0 ? 3 : 0)) % 14),
-  })),
-);
+import { GradientBackground } from '@/components/ui/cotton-bubblegum-lilac';
 
+/**
+ * Site-wide page background: 21st.dev "Cotton Bubblegum Lilac" gradient, fixed behind every page.
+ * A light white wash keeps body text at full contrast on the pastel bands.
+ */
 export default function AmbientBackdrop() {
   return (
     <div className="bw-ambient" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <svg className="bw-ambient-paths" viewBox="-420 -220 1140 1120" preserveAspectRatio="xMidYMid slice" fill="none">
-        {PATHS.map((p) => (
-          <path
-            key={p.key}
-            d={p.d}
-            stroke={p.gold ? '#b08a2e' : '#0b2340'}
-            strokeWidth={p.width}
-            strokeOpacity={p.opacity}
-            style={{ animationDuration: `${p.dur}s` }}
-          />
-        ))}
-      </svg>
+      <GradientBackground className="absolute inset-0" />
+      <div className="bw-ambient-wash" />
     </div>
   );
 }
