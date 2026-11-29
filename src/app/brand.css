@@ -1605,6 +1605,9 @@
     @keyframes bw-photo-in {
       to { opacity: 0.55; }
     }
+    html[dir='rtl'] .bwh-photo {
+      inset: auto 0 0 0;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .bwh-photo { animation: none; opacity: 0.62; }
@@ -1749,5 +1752,16 @@
     border-radius: 0 !important;
     border: 0 !important;
     padding-inline: max(var(--bw-rail-pad), calc((100vw - var(--bw-rail-max)) / 2 + var(--bw-rail-pad))) !important;
+  }
+}
+
+@layer components {
+  /* Long eyebrow labels wrap on phones instead of running off-screen */
+  .homy-tag {
+    max-width: 100%;
+  }
+  .homy-tag > span:not(.homy-tag__ring) {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }

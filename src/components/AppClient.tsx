@@ -65,7 +65,7 @@ export function CoBrandLink() {
   const url = `https://betterwaymortgages.com/calculators/mortgage-calculator?ref=${encodeURIComponent(slug)}${brnClean ? `-brn${encodeURIComponent(brnClean)}` : ''}`;
   const field = 'mt-1.5 w-full rounded-btn border border-line bg-white px-3.5 py-3 text-[15px] outline-none focus:border-teal';
   return (
-    <div className="card grid gap-4">
+    <div className="card grid grid-cols-[minmax(0,1fr)] gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium text-navy">
           Broker / agency reference

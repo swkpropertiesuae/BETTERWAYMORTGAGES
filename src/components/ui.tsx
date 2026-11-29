@@ -224,13 +224,13 @@ export function PageHero({
       <div className="wrap relative py-10 lg:py-14">
         <Crumbs items={crumbs} />
         <div className={`mt-7 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
-          <div>
+          <div className="min-w-0">
             {eyebrow && (
               <div className="mb-4">
                 <SectionTag>{eyebrow}</SectionTag>
               </div>
             )}
-            <h1 className="max-w-4xl">
+            <h1 className="max-w-4xl [overflow-wrap:anywhere]">
               {head}
               {sub && (
                 <span className="mt-3.5 block font-sans text-lg font-normal leading-snug tracking-normal text-[#4a5568] sm:text-xl">

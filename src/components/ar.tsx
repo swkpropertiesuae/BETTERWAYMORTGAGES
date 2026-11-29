@@ -59,7 +59,7 @@ export function ArHero({
           }}
         />
         {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
-        <h1 className="mt-4 max-w-4xl text-[2rem] font-bold leading-snug text-[#070e1a] sm:text-[2.6rem]">{title}</h1>
+        <h1 className="mt-4 max-w-4xl [overflow-wrap:anywhere] text-[2rem] font-bold leading-snug text-[#070e1a] sm:text-[2.6rem]">{title}</h1>
         <div
           className="mt-6 max-w-3xl bw-callout p-5"
           data-capsule
