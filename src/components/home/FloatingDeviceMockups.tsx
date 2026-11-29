@@ -23,7 +23,8 @@ const NAV = ['Overview', 'Lenders', 'Documents', 'Valuation', 'Transfer'];
 /** Laptop + phone product mockups for the home hero. Screen content scales with container query units. */
 export default function FloatingDeviceMockups() {
   const { data } = useBenchmark();
-  const { formatMoney } = useLocaleCurrency();
+  const { formatMoney, locale } = useLocaleCurrency();
+  const ar = locale === 'ar';
   const reduce = useReducedMotion();
 
   const eibor = data.latest.threeMonth;
@@ -205,15 +206,15 @@ export default function FloatingDeviceMockups() {
       <motion.div className="bwd-float bwd-float--a" {...float(0)}>
         <span className="bwd-float-ic"><BadgeCheck /></span>
         <span>
-          <b>AED 0</b>
-          Advisory consultation
+          <b>{ar ? '0 درهم' : 'AED 0'}</b>
+          {ar ? 'رسوم الاستشارة' : 'Advisory consultation'}
         </span>
       </motion.div>
       <motion.div className="bwd-float bwd-float--b" {...float(1.2)}>
         <span className="bwd-float-ic bwd-float-ic--gold"><ShieldCheck /></span>
         <span>
-          <b>24 licensed banks</b>
-          Conventional &amp; Islamic
+          <b>{ar ? '24 بنكاً مرخصاً' : '24 licensed banks'}</b>
+          {ar ? 'تقليدية وإسلامية' : 'Conventional & Islamic'}
         </span>
       </motion.div>
     </div>
