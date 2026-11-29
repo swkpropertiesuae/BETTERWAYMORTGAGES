@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ developer: st
       </Section>
 
       <Section tone="mist" title={`Model a ${d.name} handover payment`}>
-        <div className="rounded-card border border-line bg-white p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug="handover-equity-release" />
         </div>
       </Section>

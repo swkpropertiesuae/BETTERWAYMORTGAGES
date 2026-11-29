@@ -20,7 +20,7 @@ export default function Page() {
         </p>
         <div className="mt-6 space-y-4">
           {TERMS.map(([h, p]) => (
-            <div key={h} className="rounded-xl border border-line bg-mist/50 p-4">
+            <div key={h} className="bw-callout p-4">
               <h2 className="font-display text-base font-semibold text-navy">{h}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-slate">{p}</p>
             </div>

@@ -43,7 +43,7 @@ export default function EdgePage() {
   return (
     <div className="holo-canvas holo-canvas--page">
       <div className="wrap py-8 lg:py-12">
-      <section className="holo-section bw-fintech-stage !min-h-0 !rounded-[22px] !border border-[#d7b158]/25">
+      <section className="holo-section bw-fintech-stage bw-bleed !min-h-0">
         <div className="relative z-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div className="space-y-6">
             <SectionTag light>BetterCore · Proprietary Operating Core</SectionTag>
@@ -130,9 +130,7 @@ export default function EdgePage() {
         </div>
       </section>
 
-      <div className="px-4 pb-6 sm:px-6">
-        <FlagshipCta />
-      </div>
+      <FlagshipCta />
     </div>
   );
 }

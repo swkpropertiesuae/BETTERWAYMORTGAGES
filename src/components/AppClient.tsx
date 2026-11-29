@@ -40,7 +40,7 @@ export function VaultMatrix() {
       <p className="mb-3 text-sm text-slate">
         Standard UAE underwriting checklist ({rows.length} core items). Do not upload sensitive documents here; request the approved intake channel from your advisor.
       </p>
-      <div className="divide-y divide-line rounded-card border border-line bg-white">
+      <div className="divide-y divide-line bw-surface">
         {rows.map(([doc, spec, rule]) => (
           <div key={doc} className="grid gap-2 p-4 sm:grid-cols-[1.2fr_1fr_1.4fr_auto] sm:items-center">
             <p className="font-medium text-navy">{doc}</p>

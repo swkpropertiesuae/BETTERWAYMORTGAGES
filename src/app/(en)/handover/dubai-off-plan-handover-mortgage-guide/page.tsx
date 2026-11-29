@@ -56,7 +56,7 @@ export default function Page() {
         title="Model your final developer payment & valuation"
         intro="Enter your SPA price, remaining handover instalment percentage and assumed bank valuation to estimate loan capacity and registration costs."
       >
-        <div className="rounded-card border border-line p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug="handover-equity-release" />
         </div>
       </Section>

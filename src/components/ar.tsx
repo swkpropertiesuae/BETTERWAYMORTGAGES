@@ -22,7 +22,7 @@ export function ArHero({
 }) {
   const all: [string, string][] = [[AR_UI.home, '/ar'], ...crumbs];
   return (
-    <section className="border-b border-[#e3e7ee] bg-white">
+    <section>
       <div className="wrap py-10 lg:py-14">
         <nav aria-label="مسار التنقل" className="text-xs font-medium text-[#4a5568]">
           <ol className="flex flex-wrap gap-1.5">
@@ -61,7 +61,7 @@ export function ArHero({
         {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
         <h1 className="mt-4 max-w-4xl text-[2rem] font-bold leading-snug text-[#070e1a] sm:text-[2.6rem]">{title}</h1>
         <div
-          className="mt-6 max-w-3xl rounded-[14px] border border-[#e3e7ee] border-s-[3px] border-s-[#0e6954] bg-[#f7f8fa] p-5"
+          className="mt-6 max-w-3xl bw-callout p-5"
           data-capsule
         >
           <p className="text-[16px] leading-loose text-[#0b1320]">{capsule}</p>
@@ -101,7 +101,7 @@ export function ArSection({
   return (
     <section
       id={id}
-      className={`${tone === 'mist' ? 'border-y border-[#e3e7ee] bg-[#f7f8fa]' : 'bg-white'} py-14 lg:py-16`}
+      className="py-14 lg:py-16"
     >
       <div className="wrap">
         <h2 className="mb-8 text-[1.75rem] font-bold text-[#070e1a] sm:text-3xl">{title}</h2>
@@ -117,7 +117,7 @@ export function ArFacts({ facts }: { facts: [string, string][] }) {
       {facts.map(([k, v]) => (
         <div
           key={k}
-          className="rounded-[14px] border border-[#e3e7ee] bg-white p-5 max-sm:odd:last:col-span-2 sm:[&:nth-child(3n+1):last-child]:col-span-3"
+          className="bw-fact max-sm:odd:last:col-span-2 sm:[&:nth-child(3n+1):last-child]:col-span-3"
         >
           <dt className="text-xs font-semibold text-[#4a5568]">{k}</dt>
           <dd className="num mt-1.5 text-lg font-bold text-[#070e1a]" dir="ltr" style={{ textAlign: 'right' }}>

@@ -1765,3 +1765,75 @@
     .bw-cta-pill { animation: none; opacity: 1; }
   }
 }
+
+/* ---------- Site-wide blended surfaces (EN, AR and every inner page) ---------- */
+@layer components {
+  .bw-pagehero {
+    background: transparent;
+    border-bottom: 0;
+  }
+  /* Former boxed containers (calculators, tables, lists): no box, content sits on the page */
+  .bw-surface {
+    border-radius: 20px;
+    background: transparent;
+    border: 0;
+  }
+  /* Former tinted info boxes: a gold rule instead of a box */
+  .bw-callout {
+    background: transparent;
+    border: 0;
+    border-inline-start: 3px solid rgba(176, 138, 46, 0.6);
+    border-radius: 0;
+    padding-inline-start: 18px;
+  }
+  /* Former fact tiles: hairline-topped figures that light up on hover */
+  .bw-fact {
+    padding: 18px 4px 6px;
+    border-top: 1px solid var(--bw-line);
+    background: transparent;
+    transition: border-color 0.3s ease, transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .bw-fact:hover {
+    border-color: rgba(176, 138, 46, 0.7);
+    transform: translateY(-2px);
+  }
+  .homy-contact-form-box,
+  .bw-beam-box,
+  .bw-swiss-card {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  .bw-beam-box::before,
+  .bw-beam-box::after {
+    display: none !important;
+  }
+  .bw-beam-box:hover,
+  .bw-swiss-card:hover {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: #e3e7ee !important;
+    box-shadow: 0 24px 48px -30px rgba(7, 14, 26, 0.3) !important;
+  }
+}
+
+@layer components {
+  /* Page-hero intro: gold rule instead of a tinted box */
+  .bw-capsule {
+    border: 0;
+    border-inline-start: 3px solid rgba(176, 138, 46, 0.6);
+    border-radius: 0;
+    background: transparent;
+    padding: 4px 0 4px 18px;
+  }
+  html[dir='rtl'] .bw-capsule {
+    padding: 4px 18px 4px 0;
+  }
+  /* Dark bands break out of the content rail to full width, like the home dark sections */
+  .bw-bleed {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0 !important;
+    border: 0 !important;
+    padding-inline: max(var(--bw-rail-pad), calc((100vw - var(--bw-rail-max)) / 2 + var(--bw-rail-pad))) !important;
+  }
+}

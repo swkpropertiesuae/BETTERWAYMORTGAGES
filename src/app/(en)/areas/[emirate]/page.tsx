@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
         capsule={`Overview of ${list.length} designated freehold residential communities in ${e.name}. Property transfers and first-degree mortgage registrations are overseen by ${e.regulator} (${e.transferFee}). Open any community below to model your deposit and closing budget.`}
       />
       <Section title={`${list.length} freehold communities in ${e.name}`}>
-        <div className="overflow-x-auto rounded-card border border-line bg-white">
+        <div className="overflow-x-auto bw-surface">
           <table className="table-bw min-w-[640px]">
             <thead>
               <tr>

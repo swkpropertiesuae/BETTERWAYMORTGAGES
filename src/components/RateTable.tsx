@@ -5,7 +5,7 @@ import { BANKS, type Bank } from '@/data/banks';
 export default function RateTable({ banks = BANKS, limit }: { banks?: Bank[]; limit?: number }) {
   const rows = limit ? banks.slice(0, limit) : banks;
   return (
-    <div className="overflow-x-auto rounded-card border border-line bg-white">
+    <div className="overflow-x-auto bw-surface">
       <p className="border-b border-line px-4 py-3 text-xs text-slate">
         Every bank prices your profile differently. Send one application and we bring back the offers that fit you.
       </p>

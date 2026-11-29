@@ -32,7 +32,7 @@ export default function Page() {
           title={d.name}
           action={d.hub ? { label: `${d.name} hub`, href: `/handover/${d.slug}` } : undefined}
         >
-          <div className="overflow-x-auto rounded-card border border-line bg-white">
+          <div className="overflow-x-auto bw-surface">
             <table className="table-bw min-w-[560px]">
               <thead>
                 <tr>

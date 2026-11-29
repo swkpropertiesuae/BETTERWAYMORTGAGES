@@ -344,7 +344,7 @@ export function TeamPortfolio({
 
                     <p className="mt-5 text-[15px] leading-relaxed text-[#4a5568]">{selected.summary}</p>
 
-                    <div className="mt-6 rounded-[14px] border border-[#e3e7ee] bg-[#f7f8fa] p-5">
+                    <div className="mt-6 bw-callout p-5">
                       <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a5568]">
                         Core Focus Areas
                       </p>

@@ -109,7 +109,7 @@ function Topic({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: str
           capsule="UAE lenders commonly offer 1-, 2-, 3- and 5-year initial fixed periods before the loan reverts to EIBOR plus a fixed bank margin. Shorter fixed terms expose you to revert pricing sooner, whereas 3- and 5-year fixes provide longer payment certainty if you plan to hold the property."
         />
         <Section title="Compare fixed duration & revert margin on your numbers">
-          <div className="rounded-card border border-line p-5 sm:p-8">
+          <div className="bw-surface p-5 sm:p-8">
             <Calculator slug="fixed-to-revert-analyzer" />
           </div>
         </Section>
@@ -129,7 +129,7 @@ function Topic({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: str
           capsule="Many UAE banks offer both salary-transfer (STL) and non-salary-transfer (NSTL) mortgage tiers. Transferring your monthly salary to the lending bank can unlock preferential pricing or fee waivers, whereas NSTL preserves banking flexibility if you change employers or earn from multiple sources."
         />
         <Section title="Model rate differences on your loan">
-          <div className="rounded-card border border-line p-5 sm:p-8">
+          <div className="bw-surface p-5 sm:p-8">
             <Calculator slug="mortgage-calculator" />
           </div>
         </Section>
@@ -146,7 +146,7 @@ function Topic({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: str
           capsule="Under the CBUAE 50% Debt Burden Ratio rule, banks include a percentage of your total granted credit card limits—even if your monthly statement balance is paid in full—when calculating monthly debt obligations. Lowering unused card limits or obtaining formal closure letters before applying directly increases borrowing capacity."
         />
         <Section title="Test card-limit impact on your borrowing capacity">
-          <div className="rounded-card border border-line p-5 sm:p-8">
+          <div className="bw-surface p-5 sm:p-8">
             <Calculator slug="dbr-borrowing-power" />
           </div>
         </Section>
@@ -162,7 +162,7 @@ function Topic({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: str
         capsule="UAE lenders require decreasing-term life (or family takaful) protection covering the outstanding mortgage balance. Depending on bank policy, borrowers may either enroll in the bank’s group scheme or assign an approved external UAE-licensed life policy—confirm acceptance and any administration fees in writing before applying."
       />
       <Section title="Compare two written policy quotes">
-        <div className="rounded-card border border-line p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug="life-insurance-assignment-audit" />
         </div>
       </Section>

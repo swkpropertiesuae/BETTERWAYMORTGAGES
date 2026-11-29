@@ -303,7 +303,7 @@ export function LeadForm({
         </div>
       )}
       {partnerRef && (
-        <div className="rounded-2xl border border-line bg-mist px-4 py-2 text-xs text-slate">
+        <div className="bw-callout px-4 py-2 text-xs text-slate">
           Partner attribution active: <code className="font-mono font-semibold text-navy">{partnerRef}</code>
         </div>
       )}

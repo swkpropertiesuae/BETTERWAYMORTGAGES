@@ -132,7 +132,7 @@ export default function PdfLibraryBrowser() {
 
       {/* Filtered PDF Cards Grid — Pixel-Consistent Heights */}
       {filtered.length === 0 ? (
-        <div className="rounded-[26px] border border-[#dce7e2] bg-white/90 p-12 text-center backdrop-blur-md">
+        <div className="bw-surface p-12 text-center">
           <p className="font-display text-xl font-bold text-[#080b0f]">No matching PDF guides for “{query}”</p>
           <p className="mt-2 text-sm text-[#4f596b]">
             Try searching for DBR, EIBOR, Form F, Golden Visa, Islamic, off-plan, handover, buyout, or self-employed.
