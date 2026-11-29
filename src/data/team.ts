@@ -142,6 +142,7 @@ export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
     portrait1080: '/staff/rahaba-azeez-portrait-1080.webp',
     avatar: '/staff/rahaba-azeez.jpg',
     avatarWebp: '/staff/rahaba-azeez.webp',
+    main: '/staff/main/rahaba-azeez',
     aspect: 'portrait',
     summary:
       'Leads human resources, advisor onboarding, UAE MOHRE compliance, and team excellence standards across Betterway Mortgage Broker L.L.C in Dubai.',

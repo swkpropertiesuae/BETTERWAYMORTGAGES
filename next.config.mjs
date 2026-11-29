@@ -10,6 +10,8 @@ const CSP = [
   "frame-src 'self' https://www.openstreetmap.org https://www.google.com https://maps.google.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
   "form-action 'self' https://betterwayos.vercel.app",
 ].join('; ');
 

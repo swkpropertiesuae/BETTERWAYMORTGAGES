@@ -13,9 +13,15 @@ export const SITE = {
   osLeadIntakeUrl: `${OS_BASE_URL}/api/v1/intake/leads`,
   portalUrl: 'https://portal.betterwaymortgages.com',
   hubUrl: 'https://hub.betterwaymortgages.com',
-  phone: process.env.NEXT_PUBLIC_PHONE || '',
-  phoneHref: process.env.NEXT_PUBLIC_PHONE ? `tel:${process.env.NEXT_PUBLIC_PHONE.replace(/[^+\d]/g, '')}` : '',
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || '',
+  /** Main line: calls and WhatsApp. */
+  phone: '+971 55 155 4680',
+  phoneHref: 'tel:+971551554680',
+  whatsapp: '971551554680',
+  /** Additional advisory lines, shown wherever the main number appears. */
+  altPhones: [
+    { display: '+971 52 121 3708', href: 'tel:+971521213708' },
+    { display: '+971 58 585 7900', href: 'tel:+971585857900' },
+  ],
   email: 'contact@betterwaymortgages.com',
   supportEmail: 'support@betterwaymortgages.com',
   licence: '1193921',

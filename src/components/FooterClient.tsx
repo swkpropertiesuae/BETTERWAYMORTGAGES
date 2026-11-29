@@ -5,7 +5,7 @@ import { Clock, Mail, MessageCircle, Phone } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { FOOTER_LINKS_I18N } from '@/data/i18n-extended';
 import { TRUST_LABELS, TRUST_LOCALES, trustPath, type TrustLocale } from '@/data/trust-pages';
-import { ADDRESS, DISCLOSURE_FULL, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
+import { ADDRESS, DISCLOSURE_FULL, SITE, SOCIALS, waLink } from '@/data/site';
 
 const COL_KEYS: ('colBuyers' | 'colTools' | 'colSuite')[] = ['colBuyers', 'colTools', 'colSuite'];
 
@@ -42,10 +42,9 @@ export default function FooterClient() {
               />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-white/68">{f.tagline}</p>
-            <p className="text-[11px] leading-relaxed text-white/50">
-              Licensed {LICENCE.activity} · DET Dubai licence no. {LICENCE.number} · DUL {LICENCE.dul}
-            </p>
-            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/70" aria-label="Betterway on social media">
+            <p className="text-[11px] leading-relaxed text-white/50">{TRUST_LABELS[tl].licence}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45">{TRUST_LABELS[tl].follow}</p>
+            <ul className="-mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/70" aria-label={TRUST_LABELS[tl].follow}>
               {SOCIALS.map((s) => (
                 <li key={s.name}>
                   <a href={s.href} target="_blank" rel="noopener me" className="ulink hover:text-white">
@@ -86,6 +85,14 @@ export default function FooterClient() {
           <div className="bw-footer__col">
             <h3>{f.contactTitle}</h3>
             <div className="grid gap-3.5 text-sm text-white/75">
+              {[{ display: SITE.phone, href: SITE.phoneHref }, ...SITE.altPhones].map((p, i) => (
+                <a key={p.href} href={p.href} className="flex items-start gap-2.5 transition hover:text-white">
+                  <Phone size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
+                  <span className={`num ${i === 0 ? 'font-semibold text-white' : ''}`} dir="ltr">
+                    {p.display}
+                  </span>
+                </a>
+              ))}
               <a href={`mailto:${SITE.email}`} className="flex items-start gap-2.5 transition hover:text-white">
                 <Mail size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
                 <span className="truncate">{SITE.email}</span>
@@ -94,15 +101,9 @@ export default function FooterClient() {
                 <Mail size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
                 <span className="truncate">{SITE.supportEmail}</span>
               </a>
-              {SITE.phone && (
-                <a href={SITE.phoneHref} className="flex items-start gap-2.5 transition hover:text-white">
-                  <Phone size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
-                  <span className="num">{SITE.phone}</span>
-                </a>
-              )}
               <div className="flex items-start gap-2.5">
                 <Clock size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
-                <span className="text-xs text-white/70">{SITE.responsePromise}</span>
+                <span className="text-xs text-white/70">{TRUST_LABELS[tl].reply}</span>
               </div>
               <address className="text-xs not-italic leading-relaxed text-white/60">{ADDRESS.oneLine}</address>
             </div>
@@ -111,7 +112,7 @@ export default function FooterClient() {
 
         {/* Bottom Regulatory Disclosure & 6-Language Strip */}
         <div className="mt-14 space-y-4 border-t border-white/10 pt-8 text-xs text-white/55">
-          <p className="leading-relaxed">{DISCLOSURE_FULL}</p>
+          <p className="leading-relaxed">{TRUST_LABELS[tl].disclosure ?? DISCLOSURE_FULL}</p>
           <p>{fx.disclaimer}</p>
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2 text-white/75">
             <p>

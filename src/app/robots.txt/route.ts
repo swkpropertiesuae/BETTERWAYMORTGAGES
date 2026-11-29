@@ -23,7 +23,7 @@ export const GET = () =>
   text(`${bots
     .map(
       (b) =>
-        `User-agent: ${b}\nAllow: /\nDisallow: /portal/\nDisallow: /partners/dashboard\nDisallow: /partners/payouts\n`,
+        `User-agent: ${b}\nAllow: /\nDisallow: /portal/\nDisallow: /partners/dashboard\nDisallow: /partners/payouts\nDisallow: /api/os/\nDisallow: /api/cms/\n`,
     )
     .join('\n')}
 User-agent: *
@@ -31,6 +31,8 @@ Allow: /
 Disallow: /portal/
 Disallow: /partners/dashboard
 Disallow: /partners/payouts
+Disallow: /api/os/
+Disallow: /api/cms/
 
 Sitemap: ${SITE.url}/sitemap.xml
 # LLMs index: ${SITE.url}/llms.txt

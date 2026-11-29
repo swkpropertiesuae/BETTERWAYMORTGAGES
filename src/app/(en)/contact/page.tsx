@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Phone, Mail, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
 import { SectionTag } from '@/components/ui';
 import { SlotPicker, LeadForm } from '@/components/client';
-import { ADDRESS, LICENCE, SITE, waLink } from '@/data/site';
+import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP } from '@/data/team';
 
 export const metadata: Metadata = {
@@ -60,14 +60,15 @@ export default function Page() {
                   </div>
 
                   <div className="space-y-3 border-t border-white/10 pt-5 text-sm text-white/85">
-                    {SITE.phone && (
-                      <p className="flex gap-2.5">
+                    {[{ display: SITE.phone, href: SITE.phoneHref }, ...SITE.altPhones].map((p, i) => (
+                      <p key={p.href} className="flex gap-2.5">
                         <Phone className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
-                        <a href={SITE.phoneHref} className="num ulink">
-                          {SITE.phone}
+                        <a href={p.href} className={`num ulink ${i === 0 ? 'font-semibold text-white' : ''}`} dir="ltr">
+                          {p.display}
                         </a>
+                        {i === 0 && <span className="text-xs text-white/55">Main line · WhatsApp</span>}
                       </p>
-                    )}
+                    ))}
                     <p className="flex gap-2.5">
                       <Mail className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
                       <a href={`mailto:${SITE.email}`} className="ulink">
@@ -85,6 +86,13 @@ export default function Page() {
                       <span>{SITE.responsePromise}</span>
                     </p>
                     <address className="not-italic text-white/70">{ADDRESS.oneLine}</address>
+                    <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs font-semibold">
+                      {SOCIALS.map((so) => (
+                        <a key={so.name} href={so.href} target="_blank" rel="noopener me" className="ulink text-white/80 hover:text-white">
+                          {so.name}
+                        </a>
+                      ))}
+                    </p>
                   </div>
 
                   <div className="flex flex-wrap gap-3 pt-2">

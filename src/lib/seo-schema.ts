@@ -43,7 +43,7 @@ export function enhancedOrgSchema() {
     image: `${SITE.url}/og.png`,
     description:
       'Independent Dubai & UAE mortgage advisory comparing 24 licensed conventional and Islamic lenders under Central Bank of the UAE (CBUAE) and Dubai Land Department (DLD) rules.',
-    ...(SITE.phone ? { telephone: SITE.phone } : {}),
+    telephone: SITE.phoneHref.replace('tel:', ''),
     email: SITE.email,
     priceRange: 'AED',
     areaServed: [
@@ -135,13 +135,14 @@ export function enhancedOrgSchema() {
       sameAs: [p.linkedin],
       worksFor: { '@id': `${SITE.url}/#org` },
     })),
-    contactPoint: {
+    contactPoint: [SITE.phone, ...SITE.altPhones.map((p) => p.display)].map((telephone, i) => ({
       '@type': 'ContactPoint',
-      contactType: 'customer support',
-      email: SITE.email,
+      contactType: i === 0 ? 'customer service' : 'sales',
+      telephone: telephone.replace(/\s/g, ''),
+      email: i === 0 ? SITE.email : SITE.supportEmail,
       areaServed: 'AE',
       availableLanguage: ['English', 'Arabic', 'Russian', 'Chinese', 'French', 'Spanish'],
-    },
+    })),
   };
 }
 

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, Info, ShieldCheck } from 'lucide-react';
+import { TRUST_LABELS, type TrustLocale } from '@/data/trust-pages';
 import { SITE, BENCH, DISCLOSURE_SHORT, DISCLOSURE_FULL, waLink } from '@/data/site';
 import MotionReveal from '@/components/MotionReveal';
 import FooterClient from '@/components/FooterClient';
@@ -411,12 +412,20 @@ export function LinkGrid({
 }
 
 export function CtaBand({
-  title = 'Plan your Dubai mortgage with clarity.',
-  body = 'Compare lender criteria across 24 licensed UAE banks, verify CBUAE caps, and prepare every dirham before signing Form F.',
+  title,
+  body,
+  locale = 'en',
 }: {
   title?: string;
   body?: string;
+  locale?: TrustLocale;
 }) {
+  const L = TRUST_LABELS[locale];
+  title ??= locale === 'en' ? 'Plan your Dubai mortgage with clarity.' : L.ctaTitle;
+  body ??=
+    locale === 'en'
+      ? 'Compare lender criteria across 24 licensed UAE banks, verify CBUAE caps, and prepare every dirham before signing Form F.'
+      : L.ctaBody;
   return (
     <section className="bg-white py-14 lg:py-20">
       <div className="wrap">
@@ -431,7 +440,7 @@ export function CtaBand({
                   height={459}
                   className="h-9 w-auto"
                 />
-                <SectionTag light>1-on-1 Dubai Advisory Desk</SectionTag>
+                <SectionTag light>{L.ctaTag}</SectionTag>
               </div>
               <h2 className="homy-h2 mt-2 !text-white">
                 <Rich text={title} />
@@ -440,14 +449,14 @@ export function CtaBand({
             </div>
             <div className="relative z-10 mt-7 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
               <Cta href="/contact" tone="light">
-                Book Advisory Call
+                {L.ctaBook}
               </Cta>
               <a
                 href={waLink()}
                 rel="noopener"
                 className="inline-flex h-[46px] items-center gap-2 rounded-[10px] border border-white/22 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-[#d7b158] hover:bg-white/[0.12]"
               >
-                Ask on WhatsApp
+                {L.ctaWhatsApp}
               </a>
             </div>
           </div>
@@ -471,7 +480,7 @@ export function orgSchema() {
     url: SITE.url,
     logo: `${SITE.url}/brand/logo-light-4k.png`,
     image: `${SITE.url}/og.png`,
-    ...(SITE.phone ? { telephone: SITE.phone } : {}),
+    telephone: SITE.phoneHref.replace('tel:', ''),
     email: SITE.email,
     areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah'],
     openingHours: 'Mo-Sa 09:00-19:00',

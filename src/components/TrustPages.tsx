@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { CtaBand, FaqList, PageHero, Section } from '@/components/ui';
-import { SITE } from '@/data/site';
 import {
   PAID,
   SECURITY,
@@ -72,8 +71,7 @@ export function HowWeGetPaidPage({ locale }: { locale: TrustLocale }) {
           <FaqList faqs={c.faqs} />
         </div>
       </Section>
-      {/* shortcut: CtaBand buttons are English-only, so other languages skip it; translate CtaBand to add it back. */}
-      {locale === 'en' && <CtaBand title="Talk to an adviser, free." body={`No fee, no obligation. ${SITE.responsePromise}.`} />}
+      <CtaBand locale={locale} title={TRUST_LABELS[locale].ctaTitle} body={TRUST_LABELS[locale].ctaBody} />
     </div>
   );
 }
@@ -110,7 +108,7 @@ export function DataSecurityPage({ locale }: { locale: TrustLocale }) {
           <FaqList faqs={c.faqs} />
         </div>
       </Section>
-      {locale === 'en' && <CtaBand />}
+      <CtaBand locale={locale} />
     </div>
   );
 }
