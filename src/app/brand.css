@@ -22,13 +22,6 @@
 
 @layer components {
   /* ---------- Architectural Surface & Grid Helpers ---------- */
-  .bw-swiss-grid {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.036) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.036) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
   .bw-swiss-card,
   .bw-21-card {
     position: relative;
@@ -1848,5 +1841,125 @@
   .homy-tag > span:not(.homy-tag__ring) {
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+}
+
+/* ---------- Site-wide refinement pass ---------- */
+@layer components {
+  /* Headings carry themselves; the uppercase label above every section heading is retired. */
+  .homy-tag {
+    display: none;
+  }
+  /* Buttons press on click (hover lift already lives on each button). */
+  .homy-btn:active,
+  .bw-hero-chip--interactive:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 0.08s;
+  }
+}
+
+@layer components {
+  /* Real photograph in a frame; zooms a touch on hover, never on scroll. */
+  .bw-photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #e9edf2;
+    box-shadow: 0 30px 60px -40px rgba(7, 14, 26, 0.45);
+  }
+  .bw-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bw-photo-frame:hover img {
+    transform: scale(1.025);
+  }
+
+  .bw-why-list > li {
+    padding-block: 28px;
+    border-top: 1px solid #dfe4eb;
+  }
+  .bw-why-list > li:last-child {
+    border-bottom: 1px solid #dfe4eb;
+  }
+
+  /* Services as an editorial index: title, line, action. The whole row is the link. */
+  .bw-svc-list {
+    border-top: 1px solid #dfe4eb;
+  }
+  .bw-svc-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto;
+    align-items: center;
+    gap: 12px 40px;
+    padding: 28px 8px;
+    border-bottom: 1px solid #dfe4eb;
+    transition: background-color 0.35s ease, padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bw-svc-row::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+    background: #0e6954;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html[dir='rtl'] .bw-svc-row::after {
+    transform-origin: right;
+  }
+  .bw-svc-row:hover,
+  .bw-svc-row:focus-visible {
+    background: rgba(14, 105, 84, 0.04);
+    padding-inline: 20px;
+  }
+  .bw-svc-row:hover::after,
+  .bw-svc-row:focus-visible::after {
+    transform: scaleX(1);
+  }
+  .bw-svc-row__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0e6954;
+    white-space: nowrap;
+  }
+  .bw-svc-row__go svg {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bw-svc-row:hover .bw-svc-row__go svg {
+    transform: translateX(4px);
+  }
+  html[dir='rtl'] .bw-svc-row:hover .bw-svc-row__go svg {
+    transform: translateX(-4px) rotate(180deg);
+  }
+  @media (max-width: 767px) {
+    .bw-svc-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 22px 4px;
+    }
+    .bw-svc-row p {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .bw-svc-row:hover {
+      padding-inline: 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bw-photo-frame img,
+    .bw-svc-row,
+    .bw-svc-row::after,
+    .bw-svc-row__go svg {
+      transition: none;
+    }
   }
 }
