@@ -72,16 +72,12 @@ export function TeamPortfolio({
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {EXECUTIVE_LEADERSHIP.map((exec, idx) => {
+            {EXECUTIVE_LEADERSHIP.map((exec) => {
               const asMember = ALL_TEAM_MEMBERS.find((m) => m.slug === exec.slug)!;
               return (
                 <motion.article
                   key={exec.slug}
                   id={exec.slug}
-                  initial={reduce ? false : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_SWISS }}
                   className="group relative"
                 >
                   <div className="bw-spot grid overflow-hidden text-[#070e1a] sm:grid-cols-[210px_1fr]">

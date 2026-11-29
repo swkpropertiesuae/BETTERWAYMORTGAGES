@@ -43,7 +43,6 @@ export default function HomeExperience() {
   const c = HOME_COPY[locale];
   const hubIcons = [Smartphone, ShieldCheck, Building2, CheckCircle2] as const;
   const coreIcons = [Layers, ShieldCheck, Building2, CheckCircle2] as const;
-  const whyIcons = ['01', '02', '03', '04'];
 
   return (
     <div className="holo-canvas">
@@ -53,8 +52,7 @@ export default function HomeExperience() {
       <section aria-labelledby="banks-title" className="py-14 lg:py-16">
         <div className="wrap">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e6954]">{c.banks.eyebrow}</p>
-            <h2 id="banks-title" className="mt-3 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#070e1a]">
+            <h2 id="banks-title" className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#070e1a]">
               {c.banks.title}
             </h2>
             <p className="mt-3 text-[15.5px] leading-relaxed text-[#4a5568]">{c.banks.sub}</p>
@@ -113,15 +111,30 @@ export default function HomeExperience() {
       {/* Why Betterway */}
       <section className="holo-section holo-section--mint" aria-labelledby="why-title">
         <SwissReveal className="wrap">
-          <Head id="why-title" eyebrow={c.why.eyebrow} title={c.why.title} />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {c.why.items.map((it, i) => (
-              <SpotlightCard key={it.title} className="p-7">
-                <span className="num font-mono text-[11px] font-semibold tracking-[0.14em] text-[#b08a2e]">{whyIcons[i]}</span>
-                <h3 className="mt-4 font-display text-xl font-bold leading-snug text-[#070e1a]">{it.title}</h3>
-                <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
-              </SpotlightCard>
-            ))}
+          <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28">
+              <Head id="why-title" eyebrow={c.why.eyebrow} title={c.why.title} />
+              <figure className="bw-photo-frame mt-8 aspect-[4/3]">
+                <img
+                  src="/images/morning-advisory-1280.webp"
+                  srcSet="/images/morning-advisory-1280.webp 1280w, /images/morning-advisory-2560.webp 2560w"
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  alt="Advisory room above Downtown Dubai with the Burj Khalifa in view"
+                  width={2560}
+                  height={1920}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <ul className="bw-why-list">
+              {c.why.items.map((it) => (
+                <li key={it.title}>
+                  <h3 className="font-display text-[clamp(1.35rem,2vw,1.7rem)] font-semibold leading-tight tracking-[-0.025em] text-[#070e1a]">{it.title}</h3>
+                  <p className="mt-2.5 max-w-[52ch] text-[15.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
           {/* Compact Localized Dubai Executive Desk Preview Strip */}
           <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-[#e3e7ee] pt-8">
@@ -139,10 +152,7 @@ export default function HomeExperience() {
                 ))}
               </div>
               <div className="max-w-xl">
-                <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0e6954]">
-                  {swiss.leadershipBanner.eyebrow}
-                </p>
-                <p className="mt-1 font-display text-base font-bold text-[#070e1a] sm:text-lg">
+                <p className="font-display text-base font-bold text-[#070e1a] sm:text-lg">
                   {swiss.leadershipBanner.heading}
                 </p>
                 <p className="mt-0.5 text-xs text-[#4a5568]">{swiss.leadershipBanner.sub}</p>
@@ -216,22 +226,20 @@ export default function HomeExperience() {
       <section className="holo-section" aria-labelledby="services-title">
         <SwissReveal className="wrap">
           <Head id="services-title" eyebrow={c.services.eyebrow} title={c.services.title} />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="bw-svc-list mt-10">
             {c.services.items.map((it) => (
-              <SpotlightCard key={it.href} className="p-0">
-                <Link href={it.href} className="flex h-full flex-col justify-between rounded-[20px] p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e6954]">
-                <div>
-                  <h3 className="font-display text-xl font-bold text-[#070e1a]">{it.title}</h3>
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0e6954]">
-                  {c.services.cta}
-                  <ArrowRight size={14} className="transition group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
-                </span>
+              <li key={it.href}>
+                <Link href={it.href} className="bw-svc-row">
+                  <h3 className="font-display text-[clamp(1.4rem,2.4vw,2rem)] font-semibold leading-tight tracking-[-0.03em] text-[#070e1a]">{it.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-[#4a5568]">{it.body}</p>
+                  <span className="bw-svc-row__go">
+                    <span className="max-sm:hidden">{c.services.cta}</span>
+                    <ArrowRight size={16} strokeWidth={2.2} className="rtl:rotate-180" />
+                  </span>
                 </Link>
-              </SpotlightCard>
+              </li>
             ))}
-          </div>
+          </ul>
         </SwissReveal>
       </section>
 
@@ -394,10 +402,9 @@ export default function HomeExperience() {
         <SwissReveal className="wrap">
           <Head id="checks-title" eyebrow={c.checks.eyebrow} title={c.checks.title} sub={c.checks.sub} />
           <ol className="mt-10 grid gap-px overflow-hidden rounded-[18px] border border-[#e8e1d1] bg-[#e8e1d1] sm:grid-cols-2 lg:grid-cols-3">
-            {c.checks.items.map((it, i) => (
+            {c.checks.items.map((it) => (
               <li key={it.title} className="bg-white/95 p-7">
-                <span className="num text-[11px] font-semibold tracking-[0.14em] text-[#b08a2e]">0{i + 1}</span>
-                <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#070e1a]">{it.title}</h3>
+                <h3 className="font-display text-lg font-bold leading-snug text-[#070e1a]">{it.title}</h3>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
               </li>
             ))}

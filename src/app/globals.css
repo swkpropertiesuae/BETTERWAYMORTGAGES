@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource/instrument-serif/400.css';
 @import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource/ibm-plex-sans-arabic/400.css';
@@ -37,7 +38,7 @@
   --color-mint: #34dfac;
   --color-warn: #b45309;
   --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', 'Times New Roman', serif;
   /* Numbers use Inter's tabular figures: one family across the site. */
   --font-mono: 'Inter Variable', system-ui, sans-serif;
@@ -90,9 +91,13 @@
   html[lang='ar'] :is(h1, h2, h3, h4) { font-family: var(--font-arabic); letter-spacing: 0; }
   p { text-wrap: pretty; }
   img[src$='.svg'] { image-rendering: -webkit-optimize-contrast; }
-  ::selection { background: #070e1a; color: #ffffff; }
+  ::selection { background: #f3d27a; color: #070e1a; }
+  html { scrollbar-color: #9aa6b6 transparent; scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #9aa6b6; border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: #0e6954; }
   a { text-underline-offset: 0.22em; }
-  :focus-visible { outline: 2px solid var(--color-navy); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 6px; }
 }
 
 @layer components {

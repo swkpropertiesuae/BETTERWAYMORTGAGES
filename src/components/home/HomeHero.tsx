@@ -10,6 +10,7 @@ import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
 import FloatingDeviceMockups from '@/components/home/FloatingDeviceMockups';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
+import { WordsStagger } from '@/components/ui/words-stagger';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
 import { buildHeroDossier, buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase';
@@ -97,8 +98,8 @@ export default function HomeHero() {
                 <HotOffersTrigger label={t.hero.priorityDesk} variant="hero" />
               </div>
 
-              <h1 id="hero-title" className="bwh-title font-display">
-                {c.title}
+              <h1 id="hero-title" className="bwh-title font-display" aria-label={c.title}>
+                <WordsStagger text={c.title} delay={0.12} />
               </h1>
 
               <p className="mt-6 max-w-xl text-[clamp(16px,1.25vw,18.5px)] leading-[1.65] text-white/85">

@@ -15,30 +15,18 @@ export const SPRING_SNAPPY = SPRING_INSTITUTIONAL;
 export const EASE_HOMY = EASE_SWISS;
 
 /**
- * GPU-composited Swiss institutional scroll reveal (transform + opacity only).
+ * Section wrapper. Content is visible from the first paint: sections no longer fade in on scroll,
+ * so nothing sits hidden while a reader scrolls fast or prints. `delay` is kept for callers.
  */
 export function SwissReveal({
   children,
   className = '',
-  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.44, delay, ease: EASE_SWISS }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 /**
