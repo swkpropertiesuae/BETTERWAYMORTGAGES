@@ -1576,56 +1576,127 @@
     border-color: rgba(176, 138, 46, 0.55);
   }
 
-  /* Home hero photo: barely there, melted into the light background */
-  /* Home hero photo in full colour: fades in, then drifts and zooms slowly (Ken Burns), edges melted into the page */
+  /* Home hero: full-bleed photography at full strength. No white wash anywhere.
+     Frames dissolve over 2.8s while each drifts on its own slow axis, so the
+     change reads as light moving across the city rather than a slide change. */
+  .bwh {
+    background: #070e1a;
+    color: #ffffff;
+  }
+  .bwh-title {
+    color: #ffffff;
+    text-shadow: 0 1px 24px rgba(4, 9, 18, 0.35);
+  }
+  .bwh .bw-hero-chip {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(7, 14, 26, 0.42);
+    color: rgba(255, 255, 255, 0.88);
+    box-shadow: none;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .bwh .bw-hero-chip--interactive:hover {
+    border-color: rgba(215, 177, 88, 0.7);
+    background: rgba(7, 14, 26, 0.6);
+  }
+  .bwh-logo {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+  }
   .bwh-photo {
     position: absolute;
-    inset: 0 0 0 auto;
-    width: 64%;
+    inset: 0;
     pointer-events: none;
-    opacity: 0;
-    animation: bw-photo-in 1.6s 0.2s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
-    mask-image: radial-gradient(ellipse 72% 72% at 68% 44%, #000 30%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 72% 72% at 68% 44%, #000 30%, transparent 78%);
   }
-  .bwh-photo img {
+  .bwh-frame {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 2.8s cubic-bezier(0.45, 0, 0.2, 1);
+    will-change: opacity;
+  }
+  .bwh-frame[data-active='true'] {
+    opacity: 1;
+  }
+  .bwh-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform-origin: 60% 40%;
-    animation: bw-kenburns 26s ease-in-out 1.8s infinite alternate;
-    filter: saturate(1.08) contrast(1.03);
+    animation: bw-drift-a 34s ease-in-out infinite alternate;
+    will-change: transform;
   }
-  @keyframes bw-photo-in {
-    to { opacity: 0.62; }
+  .bwh-frame[data-i='0'] img { object-position: 62% 48%; transform-origin: 70% 40%; }
+  .bwh-frame[data-i='1'] img { animation-name: bw-drift-b; transform-origin: 30% 60%; }
+  .bwh-frame[data-i='2'] img { animation-duration: 38s; transform-origin: 55% 30%; }
+  .bwh-frame[data-i='3'] img { animation-name: bw-drift-b; animation-duration: 30s; transform-origin: 80% 55%; }
+  @keyframes bw-drift-a {
+    from { transform: scale(1.03) translate3d(0, 0, 0); }
+    to { transform: scale(1.11) translate3d(-1.6%, -1%, 0); }
   }
-  @keyframes bw-kenburns {
-    from { transform: scale(1.04) translate3d(0, 0, 0); }
-    to { transform: scale(1.16) translate3d(-2.5%, -1.5%, 0); }
+  @keyframes bw-drift-b {
+    from { transform: scale(1.1) translate3d(-1.2%, 0.6%, 0); }
+    to { transform: scale(1.03) translate3d(0.8%, -0.4%, 0); }
   }
-  html[dir='rtl'] .bwh-photo {
-    inset: 0 auto 0 0;
+  /* Scrim only where the copy sits; the right half of every frame stays untouched. */
+  .bwh-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(5, 11, 22, 0.88) 0%, rgba(5, 11, 22, 0.74) 32%, rgba(5, 11, 22, 0.3) 54%, transparent 70%),
+      linear-gradient(180deg, rgba(5, 11, 22, 0.35) 0%, transparent 22%, transparent 82%, rgba(5, 11, 22, 0.45) 100%);
+  }
+  html[dir='rtl'] .bwh-scrim {
     transform: scaleX(-1);
   }
+  /* Inverted primary CTA: the navy default disappears into the photograph. */
+  .bwh .homy-btn {
+    --hbtn-bg: #ffffff;
+    --hbtn-fg: #070e1a;
+    --hbtn-disc-bg: #070e1a;
+    --hbtn-disc-fg: #ffffff;
+  }
+  .bwh .homy-btn:hover {
+    background: #f3ead4;
+    box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.6);
+  }
+  /* Location plate, set like a photo credit at the foot of the copy column. */
+  .bwh-plate {
+    position: absolute;
+    z-index: 11;
+    left: max(var(--bw-rail-pad), calc((100% - var(--bw-rail-max)) / 2 + var(--bw-rail-pad)));
+    bottom: 24px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .bwh-plate__rule {
+    width: 28px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+  html[dir='rtl'] .bwh-plate {
+    left: auto;
+    right: max(var(--bw-rail-pad), calc((100% - var(--bw-rail-max)) / 2 + var(--bw-rail-pad)));
+  }
   @media (max-width: 1023px) {
-    /* Mobile: photo sits behind the device mockups at the foot of the hero, clear of the text */
-    .bwh-photo {
-      inset: auto 0 0 0;
-      width: 100%;
-      height: 27%;
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 80%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 80%, transparent 100%);
+    .bwh-scrim {
+      background: linear-gradient(180deg, rgba(5, 11, 22, 0.82) 0%, rgba(5, 11, 22, 0.7) 55%, rgba(5, 11, 22, 0.3) 78%, rgba(5, 11, 22, 0.55) 100%);
     }
-    @keyframes bw-photo-in {
-      to { opacity: 0.55; }
+    html[dir='rtl'] .bwh-scrim {
+      transform: none;
     }
-    html[dir='rtl'] .bwh-photo {
-      inset: auto 0 0 0;
+    .bwh-plate {
+      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .bwh-photo { animation: none; opacity: 0.62; }
-    .bwh-photo img { animation: none; }
+    .bwh-frame { transition: none; }
+    .bwh-frame img { animation: none; }
   }
 
   /* Gentle float for the hero devices and pulse for live dots */
