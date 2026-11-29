@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Building2, Play } from 'lucide-react';
@@ -12,15 +12,18 @@ import FloatingDeviceMockups from '@/components/home/FloatingDeviceMockups';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
-import { buildHeroDossier } from '@/lib/hero-showcase';
+import { buildHeroDossier, buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase';
+
+// Long hold + long overlapping dissolve: the eye registers a change of light, never a cut.
+const SCENE_HOLD_MS = 8000;
 
 const TRUST_LOGOS = ['emirates-nbd', 'fab', 'adcb', 'dib', 'hsbc']
   .map((k) => BANKS.find((b) => b.key === k))
   .filter((b): b is (typeof BANKS)[number] => Boolean(b));
 
 /**
- * Band 1: light corporate hero. Editorial narrative on the left,
- * laptop + phone product showcase on the right.
+ * Band 1: full-bleed photographic hero. Four native 4K–5K Dubai frames dissolve
+ * into each other while drifting; a navy scrim sits only behind the copy.
  */
 export default function HomeHero() {
   const { data } = useBenchmark();
@@ -30,13 +33,48 @@ export default function HomeHero() {
   const dossier = buildHeroDossier(data.latest.threeMonth);
   const [videoOpen, setVideoOpen] = useState(false);
   const [matchmakerOpen, setMatchmakerOpen] = useState(false);
+  const [scene, setScene] = useState(0);
+  const [mounted, setMounted] = useState(1);
+
+  useEffect(() => {
+    if (reduce) return;
+    // Mount the other frames well before the first dissolve so it never waits on the network.
+    const warm = window.setTimeout(() => setMounted(MORNING_SCENES.length), 2500);
+    const id = window.setInterval(() => setScene((cur) => nextSceneIndex(cur, MORNING_SCENES.length)), SCENE_HOLD_MS);
+    return () => {
+      window.clearInterval(id);
+      window.clearTimeout(warm);
+    };
+  }, [reduce]);
+
+  const current = MORNING_SCENES[scene];
 
   return (
     <>
       <section className="bwh -mt-[80px] max-sm:-mt-[68px]" aria-labelledby="hero-title">
         <div className="bwh-photo" aria-hidden="true">
-          <img src="/images/hero-dubai-residence.webp" alt="" width={1920} height={1080} fetchPriority="low" />
+          {MORNING_SCENES.slice(0, mounted).map((s, i) => (
+            <picture key={s.id} className="bwh-frame" data-active={i === scene} data-i={i}>
+              <source type="image/avif" srcSet={buildSrcSet(s, 'avif')} sizes="100vw" />
+              <source type="image/webp" srcSet={buildSrcSet(s, 'webp')} sizes="100vw" />
+              <img
+                src={`${s.base}-2048.webp`}
+                alt=""
+                width={s.maxW}
+                height={s.maxH}
+                fetchPriority={i === 0 ? 'high' : 'low'}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </picture>
+          ))}
         </div>
+        <div className="bwh-scrim" aria-hidden="true" />
+        <p className="bwh-plate" aria-live="off">
+          <span className="num">{current.code}</span>
+          <span className="bwh-plate__rule" aria-hidden="true" />
+          <span>{locale === 'ar' ? current.labelAr : current.label}</span>
+        </p>
 
         <div className="holo-hero__inner">
           <div className="grid min-w-0 items-center gap-14 lg:grid-cols-[1fr_1.08fr] lg:gap-8 xl:gap-12">
@@ -50,10 +88,10 @@ export default function HomeHero() {
                 <span className="bw-hero-chip">
                   <span className="bw-live-dot" aria-hidden="true" />
                   <span>{t.hero.eiborLabel}</span>
-                  <strong className="num text-[#0e6954]">{dossier.eiborFormatted}</strong>
+                  <strong className="num text-[#34dfac]">{dossier.eiborFormatted}</strong>
                 </span>
                 <button type="button" onClick={() => setVideoOpen(true)} className="bw-hero-chip bw-hero-chip--interactive">
-                  <Play size={11} fill="currentColor" className="text-[#0e6954]" />
+                  <Play size={11} fill="currentColor" className="text-[#34dfac]" />
                   <span>{t.hero.watchBriefing}</span>
                 </button>
                 <HotOffersTrigger label={t.hero.priorityDesk} variant="hero" />
@@ -63,7 +101,7 @@ export default function HomeHero() {
                 {c.title}
               </h1>
 
-              <p className="mt-6 max-w-xl text-[clamp(16px,1.25vw,18.5px)] leading-[1.65] text-[#4a5568]">
+              <p className="mt-6 max-w-xl text-[clamp(16px,1.25vw,18.5px)] leading-[1.65] text-white/85">
                 {c.sub}
               </p>
 
@@ -80,15 +118,15 @@ export default function HomeHero() {
                 <button
                   type="button"
                   onClick={() => setMatchmakerOpen(true)}
-                  className="inline-flex h-[52px] cursor-pointer items-center gap-2 rounded-[12px] border border-[#d6dce5] bg-white px-5 text-sm font-semibold text-[#070e1a] shadow-[0_1px_2px_rgba(7,14,26,0.06)] transition hover:border-[#070e1a]/40 hover:shadow-[0_8px_24px_-12px_rgba(7,14,26,0.25)]"
+                  className="inline-flex h-[52px] cursor-pointer items-center gap-2 rounded-[12px] border border-white/30 bg-white/[0.08] px-5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/[0.14]"
                 >
-                  <Building2 size={15} className="text-[#b08a2e]" />
+                  <Building2 size={15} className="text-[#d7b158]" />
                   <span>{c.ctaSecondary}</span>
                 </button>
               </div>
 
               {/* Trust row: lender logos + statutory proof points */}
-              <div className="mt-10 border-t border-[#e3e7ee] pt-7">
+              <div className="mt-10 border-t border-white/15 pt-7">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                   <div className="flex -space-x-2 rtl:space-x-reverse">
                     {TRUST_LOGOS.map((b) => (
@@ -97,21 +135,21 @@ export default function HomeHero() {
                       </span>
                     ))}
                   </div>
-                  <p className="text-[13px] leading-snug text-[#4a5568]">
-                    <b className="font-semibold text-[#070e1a]">24</b> {c.trust}
+                  <p className="text-[13px] leading-snug text-white/75">
+                    <b className="font-semibold text-white">24</b> {c.trust}
                   </p>
                 </div>
                 <dl className="mt-6 grid grid-cols-3 gap-4 max-sm:grid-cols-1 max-sm:gap-3">
                   {c.metrics.map(([figure, caption]) => (
                     <div key={figure} className="min-w-0">
-                      <dt className="num font-display text-[22px] font-bold tracking-tight text-[#070e1a]">{figure}</dt>
-                      <dd className="mt-1 text-[12px] leading-snug text-[#5b6675]">{caption}</dd>
+                      <dt className="num font-display text-[22px] font-bold tracking-tight text-white">{figure}</dt>
+                      <dd className="mt-1 text-[12px] leading-snug text-white/65">{caption}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
-              <p className="mt-5 max-w-xl text-[11.5px] leading-relaxed text-[#6b7686]">{swiss.regulatoryMicro}</p>
+              <p className="mt-5 max-w-xl text-[11.5px] leading-relaxed text-white/55">{swiss.regulatoryMicro}</p>
             </motion.div>
 
             <div className="min-w-0 w-full">

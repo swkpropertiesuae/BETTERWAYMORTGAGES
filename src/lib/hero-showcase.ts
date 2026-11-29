@@ -79,3 +79,62 @@ export function interpolateCount(target: number, progress: number): number {
   const eased = 1 - Math.pow(1 - progress, 3);
   return Math.round(target * eased);
 }
+
+/** Native 4.1K–5.1K Dubai daylight photography used by the home hero crossfade. */
+export type MorningScene = {
+  id: string;
+  code: string;
+  label: string;
+  labelAr: string;
+  maxW: number;
+  maxH: number;
+  base: string;
+  alt: string;
+};
+
+export const MORNING_SCENES: readonly MorningScene[] = [
+  {
+    id: 'downtown-dubai',
+    code: '01',
+    label: 'Downtown Dubai',
+    labelAr: 'وسط مدينة دبي',
+    maxW: 4140,
+    maxH: 2329,
+    base: '/images/hero-morning-01',
+    alt: 'Bright morning daylight aerial view of Downtown Dubai, Burj Khalifa, and clear blue skies',
+  },
+  {
+    id: 'luxury-villas',
+    code: '02',
+    label: 'Dubai Residences',
+    labelAr: 'الفلل السكنية في دبي',
+    maxW: 5120,
+    maxH: 2880,
+    base: '/images/hero-morning-02',
+    alt: 'Sunlit morning architectural photograph of a modern white Dubai residence with palms and turquoise pool',
+  },
+  {
+    id: 'dubai-marina',
+    code: '03',
+    label: 'Dubai Marina',
+    labelAr: 'مرسى دبي',
+    maxW: 5120,
+    maxH: 2880,
+    base: '/images/hero-morning-03',
+    alt: 'Crisp morning sunlight over Dubai Marina waterfront residences, yachts, and timber promenade',
+  },
+  {
+    id: 'palm-jumeirah',
+    code: '04',
+    label: 'Palm Jumeirah',
+    labelAr: 'نخلة جميرا',
+    maxW: 4500,
+    maxH: 2531,
+    base: '/images/hero-morning-04',
+    alt: 'Clear morning view from Palm Jumeirah across turquoise Gulf waters toward Dubai Harbour',
+  },
+] as const;
+
+export function buildSrcSet(scene: MorningScene, ext: 'avif' | 'webp'): string {
+  return `${scene.base}-1280.${ext} 1280w, ${scene.base}-2048.${ext} 2048w, ${scene.base}-3840.${ext} 3840w, ${scene.base}-max.${ext} ${scene.maxW}w`;
+}
