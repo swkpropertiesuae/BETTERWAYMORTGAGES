@@ -15,6 +15,7 @@ export type HomeCopy = {
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
   talk: string;
   final: { title: string; sub: string };
+  reviews: { eyebrow: string; title: string; cta: string };
 };
 
 const HREFS = [
@@ -29,8 +30,8 @@ const svc = (items: Item[]): Service[] => items.map((x, i) => ({ ...x, href: HRE
 
 const en: HomeCopy = {
   hero: {
-    title: 'Make 24 banks compete for your mortgage.',
-    sub: 'One application. Every major UAE lender. An ex-banker fighting your corner — and it costs you AED 0.',
+    title: 'Stop overpaying for your UAE mortgage.',
+    sub: 'We make 24 banks compete for your file, get you pre-approved fast and handle everything to the keys — and it costs you AED 0.',
     ctaPrimary: 'Get my best rate',
     ctaSecondary: 'Help me find a property',
     trust: 'licensed UAE banks on our panel — conventional & Islamic',
@@ -114,12 +115,13 @@ const en: HomeCopy = {
   },
   talk: 'Talk to an expert',
   final: { title: 'Ready to make the banks compete?', sub: 'Two minutes to start. AED 0 for our advice. An expert on your side until you have the keys.' },
+  reviews: { eyebrow: 'Client stories', title: 'Don’t take our word for it.', cta: 'Read our reviews on Google' },
 };
 
 const ar: HomeCopy = {
   hero: {
-    title: 'اجعل 24 بنكاً تتنافس على تمويلك العقاري.',
-    sub: 'طلب واحد. كل البنوك الكبرى في الإمارات. مصرفي سابق يدافع عن مصلحتك — وبتكلفة 0 درهم.',
+    title: 'توقّف عن دفع أكثر مما يجب على تمويلك العقاري.',
+    sub: 'نجعل 24 بنكاً تتنافس على ملفك، ونحصل لك على موافقة مبدئية بسرعة، ونتولى كل شيء حتى المفاتيح — وبتكلفة 0 درهم.',
     ctaPrimary: 'احصل على أفضل سعر',
     ctaSecondary: 'ساعدني في إيجاد عقار',
     trust: 'بنكاً مرخصاً في الإمارات ضمن شبكتنا — تقليدية وإسلامية',
@@ -189,12 +191,13 @@ const ar: HomeCopy = {
   },
   talk: 'تحدث إلى خبير',
   final: { title: 'هل أنت مستعد لجعل البنوك تتنافس؟', sub: 'دقيقتان للبدء. 0 درهم لاستشارتنا. خبير إلى جانبك حتى تستلم المفاتيح.' },
+  reviews: { eyebrow: 'قصص عملائنا', title: 'لا تكتفِ بكلامنا.', cta: 'اقرأ تقييماتنا على Google' },
 };
 
 const ru: HomeCopy = {
   hero: {
-    title: 'Пусть 24 банка поборются за вашу ипотеку.',
-    sub: 'Одна заявка. Все крупные банки ОАЭ. Бывший банкир на вашей стороне — и всё это за 0 AED.',
+    title: 'Хватит переплачивать за ипотеку в ОАЭ.',
+    sub: '24 банка соревнуются за ваше досье, мы быстро получаем предодобрение и ведём сделку до ключей — за 0 AED.',
     ctaPrimary: 'Узнать мою лучшую ставку',
     ctaSecondary: 'Помогите найти объект',
     trust: 'лицензированных банков ОАЭ в нашей сети — классических и исламских',
@@ -264,12 +267,13 @@ const ru: HomeCopy = {
   },
   talk: 'Поговорить с экспертом',
   final: { title: 'Готовы заставить банки соревноваться?', sub: 'Две минуты на старт. 0 AED за консультацию. Эксперт рядом с вами до получения ключей.' },
+  reviews: { eyebrow: 'Отзывы клиентов', title: 'Не верьте нам на слово.', cta: 'Читать отзывы в Google' },
 };
 
 const zh: HomeCopy = {
   hero: {
-    title: '让 24 家银行为您的按揭竞争。',
-    sub: '一次申请，覆盖阿联酋所有主要银行。前银行家全程为您争取 —— 您只需支付 0 迪拉姆。',
+    title: '别再为阿联酋按揭多付钱。',
+    sub: '我们让 24 家银行竞争您的申请，快速拿到预批，并全程办理至交钥匙 —— 您只需支付 0 迪拉姆。',
     ctaPrimary: '获取我的最优利率',
     ctaSecondary: '帮我找房',
     trust: '家阿联酋持牌银行加入我们的合作网络 —— 传统与伊斯兰',
@@ -339,12 +343,13 @@ const zh: HomeCopy = {
   },
   talk: '咨询专家',
   final: { title: '准备好让银行为您竞争了吗？', sub: '两分钟开始。咨询 0 迪拉姆。专家全程陪伴，直到您拿到钥匙。' },
+  reviews: { eyebrow: '客户心声', title: '听听客户怎么说。', cta: '在 Google 上查看评价' },
 };
 
 const fr: HomeCopy = {
   hero: {
-    title: 'Mettez 24 banques en concurrence pour votre prêt.',
-    sub: "Une seule demande. Toutes les grandes banques des EAU. Un ex-banquier dans votre camp — pour 0 AED.",
+    title: 'Arrêtez de trop payer votre prêt immobilier aux EAU.',
+    sub: 'Nous mettons 24 banques en concurrence sur votre dossier, obtenons vite votre pré-approbation et gérons tout jusqu’aux clés — pour 0 AED.',
     ctaPrimary: 'Obtenir mon meilleur taux',
     ctaSecondary: 'Trouver un bien',
     trust: 'banques agréées aux EAU dans notre réseau — conventionnelles et islamiques',
@@ -414,12 +419,13 @@ const fr: HomeCopy = {
   },
   talk: 'Parler à un expert',
   final: { title: 'Prêt à mettre les banques en concurrence ?', sub: 'Deux minutes pour commencer. 0 AED de conseil. Un expert à vos côtés jusqu’aux clés.' },
+  reviews: { eyebrow: 'Avis clients', title: 'Ne nous croyez pas sur parole.', cta: 'Lire nos avis Google' },
 };
 
 const es: HomeCopy = {
   hero: {
-    title: 'Haz que 24 bancos compitan por tu hipoteca.',
-    sub: 'Una solicitud. Todos los grandes bancos de EAU. Un exbanquero de tu lado — y te cuesta 0 AED.',
+    title: 'Deja de pagar de más por tu hipoteca en EAU.',
+    sub: 'Ponemos a 24 bancos a competir por tu expediente, conseguimos tu preaprobación rápido y gestionamos todo hasta las llaves — por 0 AED.',
     ctaPrimary: 'Obtener mi mejor tasa',
     ctaSecondary: 'Ayúdame a encontrar vivienda',
     trust: 'bancos autorizados en EAU en nuestra red — convencionales e islámicos',
@@ -489,6 +495,7 @@ const es: HomeCopy = {
   },
   talk: 'Hablar con un experto',
   final: { title: '¿Listo para que los bancos compitan?', sub: 'Dos minutos para empezar. 0 AED por nuestro asesoramiento. Un experto a tu lado hasta las llaves.' },
+  reviews: { eyebrow: 'Opiniones de clientes', title: 'No nos creas solo a nosotros.', cta: 'Leer nuestras reseñas en Google' },
 };
 
 // Arabic service cards link to the Arabic product pages.

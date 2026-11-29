@@ -1456,3 +1456,86 @@
     .bw-ambient { display: none; }
   }
 }
+
+/* ---------- 21st.dev-derived motion layer: floating paths, review marquee, button shine ---------- */
+@layer components {
+  .bw-ambient-paths {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .bw-ambient-paths path {
+    stroke-dasharray: 520 980; /* one period = 1500 user units, ~ path length */
+    animation: bw-path-flow 28s linear infinite;
+  }
+  @keyframes bw-path-flow {
+    to { stroke-dashoffset: -1500; }
+  }
+
+  .bw-review-marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .bw-review-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    padding-block: 6px;
+    animation: bw-bank-scroll 70s linear infinite;
+  }
+  .bw-review-track--rev {
+    animation-direction: reverse;
+    animation-duration: 80s;
+  }
+  .bw-review-marquee:hover .bw-review-track {
+    animation-play-state: paused;
+  }
+  .bw-review-card {
+    width: 320px;
+    flex-shrink: 0;
+    padding: 20px 22px;
+    border: 1px solid #e3e7ee;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 1px 2px rgba(7, 14, 26, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .bw-review-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(176, 138, 46, 0.45);
+    box-shadow: 0 22px 44px -26px rgba(7, 14, 26, 0.35);
+  }
+
+  /* Shine sweep on primary buttons */
+  .homy-btn,
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+  }
+  .homy-btn::after,
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .homy-btn--white::after,
+  .bw-btn--light::after {
+    background: linear-gradient(105deg, transparent 35%, rgba(215, 177, 88, 0.3) 50%, transparent 65%);
+  }
+  .homy-btn:hover::after,
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bw-ambient-paths path,
+    .bw-review-track { animation: none; }
+    .bw-review-marquee { overflow-x: auto; }
+  }
+}

@@ -12,6 +12,8 @@ import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { waLink } from '@/data/site';
+import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
+import ReviewsMarquee from '@/components/ReviewsMarquee';
 
 function Head({ eyebrow, title, sub, id, light }: { eyebrow: string; title: string; sub?: string; id: string; light?: boolean }) {
   return (
@@ -121,6 +123,19 @@ export default function HomeExperience() {
             </div>
           </div>
         </SwissReveal>
+      </section>
+
+      {/* Client reviews */}
+      <section className="holo-section" aria-labelledby="reviews-title">
+        <div className="wrap flex flex-wrap items-end justify-between gap-6">
+          <Head id="reviews-title" eyebrow={c.reviews.eyebrow} title={c.reviews.title} />
+          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="homy-btn homy-btn--outline bw-btn--sm">
+            {c.reviews.cta}
+          </a>
+        </div>
+        <div className="mt-10">
+          <ReviewsMarquee />
+        </div>
       </section>
 
       {/* Services */}
