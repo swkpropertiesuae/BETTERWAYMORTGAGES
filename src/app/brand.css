@@ -1751,11 +1751,3 @@
     padding-inline: max(var(--bw-rail-pad), calc((100vw - var(--bw-rail-max)) / 2 + var(--bw-rail-pad))) !important;
   }
 }
-
-@layer components {
-  .bw-ambient-wash {
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.4);
-  }
-}
