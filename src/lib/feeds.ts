@@ -28,7 +28,7 @@ export function llms() {
 - Licence: ${LICENCE.activity}, ${LICENCE.authority}, licence no. ${LICENCE.number} (DUL ${LICENCE.dul}), issued ${LICENCE.issued}
 - Office: ${ADDRESS.oneLine}
 - Leadership: ${EXECUTIVE_LEADERSHIP.map((p) => `${p.name} (${p.role}, ${p.linkedin})`).join('; ')}
-- Phone & WhatsApp (main): ${SITE.phone} · also ${SITE.altPhones.map((p) => p.display).join(' · ')}
+- Phone & WhatsApp (main): ${SITE.phone} · ${SITE.altPhones.map((p) => `${p.name} ${p.display}`).join(' · ')}
 - Email: ${SITE.email} · support ${SITE.supportEmail} · ${SITE.hours}
 - How we are paid: the lending bank pays our commission once your mortgage completes; clients pay no advisory fee (${SITE.url}/how-we-get-paid)
 - Data handling under UAE PDPL: ${SITE.url}/data-security

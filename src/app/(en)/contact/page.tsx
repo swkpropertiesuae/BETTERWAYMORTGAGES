@@ -60,13 +60,13 @@ export default function Page() {
                   </div>
 
                   <div className="space-y-3 border-t border-white/10 pt-5 text-sm text-white/85">
-                    {[{ display: SITE.phone, href: SITE.phoneHref }, ...SITE.altPhones].map((p, i) => (
+                    {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p, i) => (
                       <p key={p.href} className="flex gap-2.5">
                         <Phone className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
                         <a href={p.href} className={`num ulink ${i === 0 ? 'font-semibold text-white' : ''}`} dir="ltr">
                           {p.display}
                         </a>
-                        {i === 0 && <span className="text-xs text-white/55">Main line · WhatsApp</span>}
+                        <span className="text-xs text-white/55">{i === 0 ? 'Main line · WhatsApp' : p.name}</span>
                       </p>
                     ))}
                     <p className="flex gap-2.5">
@@ -100,7 +100,7 @@ export default function Page() {
                       <a
                         key={p.slug}
                         className="homy-btn homy-btn--white bw-btn--sm"
-                        href={waLink(`Hi ${p.name.split(' ')[0]}, I would like to discuss my mortgage.`)}
+                        href={waLink(`Hi ${p.name.split(' ')[0]}, I would like to discuss my mortgage.`, p.phone.whatsapp)}
                         rel="noopener"
                       >
                         <MessageCircle size={14} /> WhatsApp {p.name.split(' ')[0]}

@@ -19,8 +19,8 @@ export const SITE = {
   whatsapp: '971551554680',
   /** Additional advisory lines, shown wherever the main number appears. */
   altPhones: [
-    { display: '+971 52 121 3708', href: 'tel:+971521213708' },
-    { display: '+971 58 585 7900', href: 'tel:+971585857900' },
+    { display: '+971 52 121 3708', href: 'tel:+971521213708', name: 'Shabib Siraj' },
+    { display: '+971 58 585 7900', href: 'tel:+971585857900', name: 'Warda Kapadia' },
   ],
   email: 'contact@betterwaymortgages.com',
   supportEmail: 'support@betterwaymortgages.com',

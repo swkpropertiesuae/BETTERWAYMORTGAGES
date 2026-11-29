@@ -150,14 +150,19 @@ export function TeamPortfolio({
                           LinkedIn <ArrowUpRight size={13} />
                         </a>
                         <a
-                          href={waLink(`Hi ${exec.name.split(' ')[0]}, I found you on the Betterway website and would like to discuss my mortgage.`)}
+                          href={waLink(`Hi ${exec.name.split(' ')[0]}, I found you on the Betterway website and would like to discuss my mortgage.`, exec.phone.whatsapp)}
                           rel="noopener"
                           className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#0e6954] px-3 py-1.5 font-semibold text-white transition hover:bg-[#179373]"
                         >
                           <MessageCircle size={13} /> WhatsApp {exec.name.split(' ')[0]}
                         </a>
                       </div>
-                      <p className="mt-2 text-[11px] text-white/50">{SITE.responsePromise}.</p>
+                      <p className="mt-2 text-[11px] text-white/50">
+                        <a href={exec.phone.href} dir="ltr" className="num font-semibold text-white/80 hover:text-white">
+                          {exec.phone.display}
+                        </a>{' '}
+                        · {SITE.responsePromise}.
+                      </p>
                     </div>
                   </div>
                 </motion.article>

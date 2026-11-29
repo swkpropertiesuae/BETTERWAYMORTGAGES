@@ -10,6 +10,7 @@ import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
 import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
+import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { AR_UI } from '@/data/ar';
 
 export const metadata: Metadata = {
@@ -110,9 +111,10 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                 className="h-11 w-auto max-w-full"
               />
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-white/80">
-                {[{ display: SITE.phone, href: SITE.phoneHref }, ...SITE.altPhones].map((p) => (
-                  <a key={p.href} href={p.href} dir="ltr" className="num ulink">
-                    {p.display}
+                {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p) => (
+                  <a key={p.href} href={p.href} className="ulink">
+                    <span dir="ltr" className="num">{p.display}</span>
+                    {p.name && <span className="ms-1.5 text-xs text-white/55">{EXECUTIVE_LEADERSHIP.find((e) => e.name === p.name)?.nameAr ?? p.name}</span>}
                   </a>
                 ))}
                 <a href={`mailto:${SITE.email}`} className="ulink">{SITE.email}</a>

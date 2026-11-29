@@ -131,11 +131,13 @@ export function enhancedOrgSchema() {
       name: p.name,
       jobTitle: p.role,
       email: p.email,
+      telephone: p.phone.href.replace('tel:', ''),
       image: `${SITE.url}${p.portrait1080}`,
       sameAs: [p.linkedin],
       worksFor: { '@id': `${SITE.url}/#org` },
     })),
     contactPoint: [SITE.phone, ...SITE.altPhones.map((p) => p.display)].map((telephone, i) => ({
+      ...(i > 0 ? { name: SITE.altPhones[i - 1].name } : {}),
       '@type': 'ContactPoint',
       contactType: i === 0 ? 'customer service' : 'sales',
       telephone: telephone.replace(/\s/g, ''),

@@ -16,6 +16,8 @@ export interface ExecutiveProfile {
   bio: string;
   credentials?: string;
   linkedin: string;
+  /** Direct line, also used for this person's WhatsApp button. */
+  phone: { display: string; href: string; whatsapp: string };
   focus: string[];
   initials: string;
 }
@@ -58,6 +60,7 @@ export const EXECUTIVE_LEADERSHIP: readonly ExecutiveProfile[] = [
     main: '/staff/main/warda-kapadia',
     bio: 'Founder & Managing Director of Betterway Mortgage Broker L.L.C in Dubai, championing transparent, CBUAE-aligned borrower disclosures, multi-lender neutrality across 24 UAE banks, and disciplined one-on-one client advocacy.',
     linkedin: 'https://ae.linkedin.com/in/warda-kapadia-b6b328132',
+    phone: { display: '+971 58 585 7900', href: 'tel:+971585857900', whatsapp: '971585857900' },
     focus: ['Founder Vision & Strategy', 'CBUAE Governance & Standards', 'Institutional Bank Partnerships'],
     initials: 'WK',
   },
@@ -79,6 +82,7 @@ export const EXECUTIVE_LEADERSHIP: readonly ExecutiveProfile[] = [
       '15+ years of banking in-house experience across world-class banks & Personal Investment Advisor handling HNWI for UAE Real Estate for the past 8+ years.',
     bio: 'Brings 15+ years of in-house banking experience across world-class financial institutions alongside 8+ years as a Personal Investment Advisor handling High-Net-Worth Individuals (HNWI) in UAE Real Estate, structuring complex residential, commercial, and portfolio acquisitions.',
     linkedin: 'https://ae.linkedin.com/in/shabib-siraj-bbaa2b301',
+    phone: { display: '+971 52 121 3708', href: 'tel:+971521213708', whatsapp: '971521213708' },
     focus: [
       '15+ Years In-House Banking Experience',
       '8+ Years HNWI UAE Real Estate Advisory',
