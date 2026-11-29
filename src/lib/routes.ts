@@ -42,7 +42,7 @@ export const ROUTES: Route[] = [
   ...['login', 'dashboard', 'vault', 'closing-pack', 'homeowner-radar'].map((s) => r(`/portal/${s}`, 11, 2, `Portal: ${s}`, 'core')),
   r('/partners', 11, 2, 'Partner Hub', 'core'), ...['register', 'dashboard', 'co-branded-tools', 'payouts'].map((s) => r(`/partners/${s}`, 11, 2, `Partners: ${s}`, 'core')),
   // Silo 12 (60)
-  r('/ar', 12, 3, 'العربية', 'ar'),
+  r('/ar', 12, 3, 'العربية', 'ar'), r('/ar/how-we-get-paid', 12, 3, 'كيف نتقاضى أجرنا', 'ar'), r('/ar/data-security', 12, 3, 'أمن البيانات', 'ar'),
   ...Object.keys(AR_PRODUCTS).map((s) => r(`/ar/mortgages/${s}`, 12, 3, s, 'ar')),
   ...AR_CALCS.map((s) => r(`/ar/calculators/${s}`, 12, 3, s, 'ar')),
   ...BANKS.map((b) => r(`/ar/rates/${b.slug}`, 12, 3, b.ar, 'ar')),

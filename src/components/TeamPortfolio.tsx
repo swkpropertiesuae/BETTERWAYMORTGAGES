@@ -92,12 +92,14 @@ export function TeamPortfolio({
                       className="relative aspect-[3/4] w-full overflow-hidden bg-[#0c1524] sm:h-full sm:aspect-auto cursor-pointer"
                     >
                       <img
-                        src={exec.portrait}
+                        src={exec.main ? `${exec.main}-sm.webp` : exec.portrait}
+                        srcSet={exec.main ? `${exec.main}-sm.webp 900w, ${exec.main}-lg.webp 1800w` : undefined}
+                        sizes="(min-width: 640px) 210px, 100vw"
                         alt={`${exec.name} — ${exec.role} at Betterway Mortgages Dubai`}
                         width={900}
                         height={1200}
                         loading="eager"
-                        className="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.02]"
+                        className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.02]"
                       />
                       <span className="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-[7px] border border-white/20 bg-[#070e1a]/80 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#fcf1b7] backdrop-blur-md">
                         <Expand size={11} /> Profile
@@ -233,13 +235,15 @@ export function TeamPortfolio({
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#070e1a]">
                   <img
-                    src={member.portrait}
+                    src={member.main ? `${member.main}-sm.webp` : member.portrait}
+                    srcSet={member.main ? `${member.main}-sm.webp 900w, ${member.main}-lg.webp 1800w` : undefined}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     alt={`${member.name} — ${member.designation} at Betterway Mortgages Dubai`}
                     width={900}
                     height={1200}
                     loading="eager"
                     decoding="sync"
-                    className="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"
@@ -333,11 +337,11 @@ export function TeamPortfolio({
 
                   <div className="relative aspect-[3/4] bg-[#070e1a] md:aspect-auto md:min-h-[540px]">
                     <img
-                      src={view8k ? selected.portrait8k : selected.portrait}
+                      src={selected.main ? `${selected.main}-lg.webp` : view8k ? selected.portrait8k : selected.portrait}
                       alt={`${selected.name} studio portrait`}
-                      className="h-full w-full object-cover object-center"
+                      className="h-full w-full object-cover object-top"
                     />
-                    <div className="absolute bottom-3 start-3">
+                    <div className={`absolute bottom-3 start-3 ${selected.main ? 'hidden' : ''}`}>
                       <button
                         type="button"
                         onClick={() => setView8k((v) => !v)}

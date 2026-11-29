@@ -9,7 +9,7 @@ import AmbientBackdrop from '@/components/ui/AmbientBackdrop';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
-import { SITE, waLink } from '@/data/site';
+import { LICENCE, SITE, waLink } from '@/data/site';
 import { AR_UI } from '@/data/ar';
 
 export const metadata: Metadata = {
@@ -111,7 +111,16 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
               />
               <p className="max-w-3xl text-xs leading-relaxed text-white/55">{AR_UI.disclosure}</p>
               <p className="border-t border-white/10 pt-5 text-xs text-white/60">
-                © 2026 Betterway Mortgage Broker L.L.C ·{' '}
+                © 2026 Betterway Mortgage Broker L.L.C · وسيط رهن عقاري مرخّص من دائرة الاقتصاد والسياحة في دبي، رخصة رقم{' '}
+                {LICENCE.number} ·{' '}
+                <Link href="/ar/how-we-get-paid" className="ulink text-white/85">
+                  كيف نتقاضى أجرنا
+                </Link>{' '}
+                ·{' '}
+                <Link href="/ar/data-security" className="ulink text-white/85">
+                  أمن البيانات
+                </Link>{' '}
+                ·{' '}
                 <Link href="/privacy-and-cbuae-disclosure" className="ulink text-white/85">
                   الإفصاح والخصوصية
                 </Link>

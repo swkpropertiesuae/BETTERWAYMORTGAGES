@@ -11,6 +11,8 @@ export interface ExecutiveProfile {
   portrait1080: string;
   avatar: string;
   avatarWebp: string;
+  /** Base path of the full-length studio portrait (append -sm.webp / -lg.webp). */
+  main?: string;
   bio: string;
   credentials?: string;
   linkedin: string;
@@ -31,6 +33,8 @@ export interface TeamSpecialist {
   portrait1080: string;
   avatar: string;
   avatarWebp: string;
+  /** Base path of the full-length studio portrait (append -sm.webp / -lg.webp). */
+  main?: string;
   aspect: 'portrait' | 'tall';
   summary: string;
   specialties: string[];
@@ -51,6 +55,7 @@ export const EXECUTIVE_LEADERSHIP: readonly ExecutiveProfile[] = [
     portrait1080: '/staff/warda-kapadia-portrait-1080.webp',
     avatar: '/staff/warda-kapadia.jpg',
     avatarWebp: '/staff/warda-kapadia.webp',
+    main: '/staff/main/warda-kapadia',
     bio: 'Founder & Managing Director of Betterway Mortgage Broker L.L.C in Dubai, championing transparent, CBUAE-aligned borrower disclosures, multi-lender neutrality across 24 UAE banks, and disciplined one-on-one client advocacy.',
     linkedin: 'https://ae.linkedin.com/in/warda-kapadia-b6b328132',
     focus: ['Founder Vision & Strategy', 'CBUAE Governance & Standards', 'Institutional Bank Partnerships'],
@@ -69,6 +74,7 @@ export const EXECUTIVE_LEADERSHIP: readonly ExecutiveProfile[] = [
     portrait1080: '/staff/shabib-siraj-portrait-1080.webp',
     avatar: '/staff/shabib-siraj.jpg',
     avatarWebp: '/staff/shabib-siraj.webp',
+    main: '/staff/main/shabib-siraj',
     credentials:
       '15+ years of banking in-house experience across world-class banks & Personal Investment Advisor handling HNWI for UAE Real Estate for the past 8+ years.',
     bio: 'Brings 15+ years of in-house banking experience across world-class financial institutions alongside 8+ years as a Personal Investment Advisor handling High-Net-Worth Individuals (HNWI) in UAE Real Estate, structuring complex residential, commercial, and portfolio acquisitions.',
@@ -96,6 +102,7 @@ export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
     portrait1080: '/staff/daniel-xavier-portrait-1080.webp',
     avatar: '/staff/daniel-xavier.jpg',
     avatarWebp: '/staff/daniel-xavier.webp',
+    main: '/staff/main/daniel-xavier',
     aspect: 'portrait',
     summary:
       'Leads the Dubai mortgage advisory desk, guiding UAE residents, investors, and business owners through lender policy comparison, stressed DBR planning, and structured pre-approval preparation.',
@@ -115,6 +122,7 @@ export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
     portrait1080: '/staff/elton-frank-portrait-1080.webp',
     avatar: '/staff/elton-frank.jpg',
     avatarWebp: '/staff/elton-frank.webp',
+    main: '/staff/main/elton-frank',
     aspect: 'portrait',
     summary:
       'Oversees end-to-end mortgage operations across bank valuation panels, developer NOC portals, Final Offer Letter verification, and Dubai Land Department Trustee transfer milestones.',
@@ -153,6 +161,7 @@ export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
     portrait1080: '/staff/mohammad-nusrik-portrait-1080.webp',
     avatar: '/staff/mohammad-nusrik.jpg',
     avatarWebp: '/staff/mohammad-nusrik.webp',
+    main: '/staff/main/mohammad-nusrik',
     aspect: 'portrait',
     summary:
       'Leads Betterway’s IT architecture, BetterHub & BetterCore digital ecosystem, multilingual web growth, and data-driven marketing connecting UAE property buyers to our advisors.',
@@ -172,6 +181,7 @@ export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
     portrait1080: '/staff/asif-khan-portrait-1080.webp',
     avatar: '/staff/asif-khan.jpg',
     avatarWebp: '/staff/asif-khan.webp',
+    main: '/staff/main/asif-khan',
     aspect: 'portrait',
     summary:
       'Advises homebuyers and existing UAE borrowers 1-on-1 on fixed-to-revert rate structures, buyout refinancing break-even analysis, and upfront Dubai Land Department closing budgets.',
@@ -191,6 +201,7 @@ export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
     portrait1080: '/staff/reshma-rajan-portrait-1080.webp',
     avatar: '/staff/reshma-rajan.jpg',
     avatarWebp: '/staff/reshma-rajan.webp',
+    main: '/staff/main/reshma-rajan',
     aspect: 'portrait',
     summary:
       'Guides prospective buyers 1-on-1 through initial eligibility discovery, CBUAE DBR checks, and tailored lender checklists so every client moves smoothly toward written approval.',
@@ -214,6 +225,7 @@ export const ALL_TEAM_MEMBERS: readonly TeamSpecialist[] = [
     portrait1080: e.portrait1080,
     avatar: e.avatar,
     avatarWebp: e.avatarWebp,
+    main: e.main,
     aspect: 'portrait' as const,
     summary: e.bio,
     specialties: e.focus,

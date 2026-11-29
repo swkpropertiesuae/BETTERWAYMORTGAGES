@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'How We Get Paid — Mortgage Broker Fees in Dubai Explained',
   description:
     'Betterway does not charge you an advisory fee. The bank you choose pays our commission when your mortgage completes. Here is exactly how that works, and how we keep it from steering advice.',
-  alternates: { canonical: '/how-we-get-paid' },
+  alternates: { canonical: '/how-we-get-paid', languages: { 'en-AE': '/how-we-get-paid', 'ar-AE': '/ar/how-we-get-paid' } },
 };
 
 const STEPS: [string, string][] = [

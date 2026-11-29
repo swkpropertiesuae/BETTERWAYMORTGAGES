@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Data Security & UAE PDPL — How We Handle Your Documents',
   description:
     'Passports, salary certificates and bank statements are sensitive. How Betterway collects them, who sees them, how long we keep them, and your rights under the UAE Personal Data Protection Law.',
-  alternates: { canonical: '/data-security' },
+  alternates: { canonical: '/data-security', languages: { 'en-AE': '/data-security', 'ar-AE': '/ar/data-security' } },
 };
 
 const BLOCKS: [string, string[]][] = [

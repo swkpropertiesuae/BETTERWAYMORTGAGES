@@ -65,8 +65,8 @@ test('overpayment saves interest', () => {
   assert.ok(r.saved > 0 && r.months < 300);
 });
 
-test('blueprint inventory has exactly 362 unique URLs', async () => {
+test('blueprint inventory has exactly 364 unique URLs', async () => {
   const { ROUTES } = await import('./routes.ts');
-  assert.equal(ROUTES.length, 362);
-  assert.equal(new Set(ROUTES.map((r) => r.path)).size, 362);
+  assert.equal(ROUTES.length, 364);
+  assert.equal(new Set(ROUTES.map((r) => r.path)).size, 364);
 });
