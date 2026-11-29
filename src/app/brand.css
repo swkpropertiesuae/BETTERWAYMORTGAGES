@@ -1963,3 +1963,118 @@
     }
   }
 }
+
+/* ---------- Inner-page masthead: the home hero's language on every page ----------
+   Unlayered on purpose so it wins over Tailwind utilities written for the old light hero.
+   Navy over a real DIFC photograph; type and controls in the main column flip to light. */
+.bw-pagehero {
+  position: relative;
+  isolation: isolate;
+  color: #ffffff;
+  border-bottom: 0;
+  border-top: 0;
+  background:
+    linear-gradient(100deg, rgba(5, 11, 22, 0.95) 0%, rgba(5, 11, 22, 0.86) 40%, rgba(5, 11, 22, 0.55) 100%),
+    image-set(url('/images/morning-difc-2560.webp') type('image/webp')) center 42% / cover no-repeat,
+    #070e1a;
+}
+@media (max-width: 1023px) {
+  .bw-pagehero {
+    background:
+      linear-gradient(180deg, rgba(5, 11, 22, 0.92) 0%, rgba(5, 11, 22, 0.86) 100%),
+      image-set(url('/images/morning-difc-1280.webp') type('image/webp')) center / cover no-repeat,
+      #070e1a;
+  }
+}
+.bw-pagehero :is(h1, h2, .holo-display-h2, .holo-display-h3) {
+  color: #ffffff;
+}
+.bw-pagehero nav {
+  color: rgba(255, 255, 255, 0.66);
+}
+.bw-pagehero nav a:hover,
+.bw-pagehero nav [aria-current] {
+  color: #ffffff;
+}
+.bw-pagehero nav [aria-hidden] {
+  color: rgba(255, 255, 255, 0.35);
+}
+.bw-ph-main :is(.holo-lead, .text-ink, .text-navy, .text-slate, [class*='text-[#0'], [class*='text-[#4'], [class*='text-[#5'], [class*='text-[#6']) {
+  color: rgba(255, 255, 255, 0.8);
+}
+.bw-ph-main :is(h1, h2, h3) [class*='text-[#'] {
+  color: rgba(255, 255, 255, 0.75);
+}
+/* The lead paragraph under an inner h1: no bar down the side, just the text. */
+.bw-pagehero .bw-capsule {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.bw-pagehero .bw-capsule p:first-child {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+}
+.bw-pagehero .bw-capsule p + p {
+  color: rgba(255, 255, 255, 0.55);
+}
+.bw-ph-main :is(.btn-primary, .btn-dark) {
+  background: #ffffff;
+  color: #070e1a;
+}
+.bw-ph-main .btn-primary:hover {
+  background: #f3ead4;
+}
+.bw-ph-main .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+.bw-ph-main .btn-ghost:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #070e1a;
+}
+.bw-ph-main .homy-btn:not(.homy-btn--outline) {
+  --hbtn-bg: #ffffff;
+  --hbtn-fg: #070e1a;
+  --hbtn-disc-bg: #070e1a;
+  --hbtn-disc-fg: #ffffff;
+}
+.bw-ph-main .homy-btn:not(.homy-btn--outline):hover {
+  background: #f3ead4;
+}
+.bw-ph-main .homy-btn--outline {
+  --hbtn-fg: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.bw-ph-main .homy-btn--outline:hover {
+  --hbtn-fg: #070e1a;
+  background: #ffffff;
+  color: #070e1a;
+}
+
+/* One heading voice everywhere: an emphasised phrase keeps the display face and weight and
+   takes the brand colour instead of switching to a serif italic. */
+:is(h1, h2, h3, h4) .serif {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: #0e6954;
+}
+:is(.bw-pagehero, .holo-section--dark, .holo-section--photo, .bw-final-cta, .bwh) :is(h1, h2, h3, h4) .serif {
+  color: #f3d27a;
+}
+
+@layer components {
+  /* Every holo-section's content sits on the same 1320px rail as the header and home. */
+  .holo-section:not(:has(> .wrap)) {
+    padding-inline: max(var(--bw-rail-pad), calc((100% - var(--bw-rail-max)) / 2 + 2rem));
+  }
+}
+
+/* A white card set on the masthead photo keeps its own dark type. */
+.bw-pagehero .card :is(h1, h2, h3) {
+  color: #070e1a;
+}

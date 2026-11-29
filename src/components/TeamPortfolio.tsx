@@ -61,8 +61,7 @@ export function TeamPortfolio({
         <div className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">Executive Leadership</p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
                 Founder &amp; <span className="serif font-normal">executive direction.</span>
               </h2>
             </div>
@@ -173,8 +172,7 @@ export function TeamPortfolio({
         {!compact && (
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="eyebrow">Core team · Dubai</p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
                 The people who own <span className="serif font-normal">your file.</span>
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate">

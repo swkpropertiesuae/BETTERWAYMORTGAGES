@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Phone, Mail, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
-import { SectionTag } from '@/components/ui';
+import { PageHero } from '@/components/ui';
 import { SlotPicker, LeadForm } from '@/components/client';
 import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP } from '@/data/team';
@@ -15,24 +15,15 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div>
-      {/* Swiss Institutional Consultation Split */}
-      <section className="border-b border-[#e3e7ee] py-12 lg:py-16">
+      <PageHero
+        crumbs={[{ name: 'Contact', href: '/contact' }]}
+        title="Structure your UAE mortgage with clarity."
+        capsule="Book a 1-on-1 call with our underwriting specialists and compare 24 licensed UAE banks before signing Form F."
+        updated={false}
+        aside={false}
+      />
+      <section className="py-12 lg:py-16">
         <div className="wrap">
-          <div className="homy-head">
-            <div className="homy-head__left">
-              <SectionTag>Dubai Advisory Desk</SectionTag>
-              <h1 className="homy-h2 !text-[clamp(32px,4vw,50px)]">
-                Structure your UAE mortgage <span className="serif font-normal">with clarity.</span>
-              </h1>
-            </div>
-            <div className="homy-head__right">
-              <p className="homy-sub">
-                Book a 1-on-1 call with our underwriting specialists and compare 24 licensed UAE banks before signing
-                Form F.
-              </p>
-            </div>
-          </div>
-
           <div className="grid gap-6 lg:grid-cols-[0.94fr_1.06fr] lg:items-start">
             {/* Left: Midnight Navy Institutional Office Card + Consultation Slot Picker */}
             <div className="space-y-6">

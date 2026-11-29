@@ -42,10 +42,10 @@ const TIERS = [
 export default function EdgePage() {
   return (
     <div className="holo-canvas holo-canvas--page">
-      <div className="wrap py-8 lg:py-12">
-      <section className="holo-section bw-fintech-stage bw-bleed !min-h-0">
+      <div className="wrap pb-8 lg:pb-12">
+      <section className="holo-section bw-fintech-stage bw-pagehero bw-bleed !min-h-0">
         <div className="relative z-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="space-y-6">
+          <div className="bw-ph-main space-y-6">
             <SectionTag light>BetterCore · Proprietary Operating Core</SectionTag>
             <h1 className="font-display text-[clamp(36px,4.8vw,68px)] font-extrabold leading-[1.03] tracking-[-0.03em] text-white">
               Run your UAE mortgage practice on BetterCore.

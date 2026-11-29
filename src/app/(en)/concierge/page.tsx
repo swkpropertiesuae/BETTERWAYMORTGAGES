@@ -43,9 +43,9 @@ export default function ConciergePage() {
   return (
     <div className="holo-canvas holo-canvas--page">
       {/* Rounded Concierge Hero */}
-      <section className="holo-section">
+      <section className="holo-section bw-pagehero">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="space-y-6">
+          <div className="bw-ph-main space-y-6">
             <SectionTag>BetterClose · Buying &amp; Transfer Desk</SectionTag>
             <h1 className="holo-display-h2">
               Confirm your financing before you sign Form F.

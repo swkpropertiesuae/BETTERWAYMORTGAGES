@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 export default function DownloadsPage() {
   return (
     <div className="holo-canvas holo-canvas--page">
-      <section className="holo-section">
-        <div className="mx-auto max-w-[1220px] space-y-8">
+      <section className="holo-section bw-pagehero">
+        <div className="bw-ph-main mx-auto max-w-[1220px] space-y-8">
           <Crumbs items={[{ name: '52 Free PDF Guides', href: '/downloads' }]} />
 
           {/* Hero Banner Over Global Pipo Background */}
@@ -52,7 +52,11 @@ export default function DownloadsPage() {
               </Cta>
             </div>
           </div>
+        </div>
+      </section>
 
+      <section className="holo-section">
+        <div className="mx-auto max-w-[1220px] space-y-8">
           {/* Searchable + 8-Category Animated Filterable Library */}
           <PdfLibraryBrowser />
 

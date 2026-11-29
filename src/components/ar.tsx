@@ -22,8 +22,8 @@ export function ArHero({
 }) {
   const all: [string, string][] = [[AR_UI.home, '/ar'], ...crumbs];
   return (
-    <section>
-      <div className="wrap py-10 lg:py-14">
+    <section className="bw-pagehero">
+      <div className="bw-ph-main wrap py-10 lg:py-14">
         <nav aria-label="مسار التنقل" className="text-xs font-medium text-[#4a5568]">
           <ol className="flex flex-wrap gap-1.5">
             {all.map(([n, h], i) => (
@@ -58,10 +58,9 @@ export function ArHero({
             })),
           }}
         />
-        {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
-        <h1 className="mt-4 max-w-4xl [overflow-wrap:anywhere] text-[2rem] font-bold leading-snug text-[#070e1a] sm:text-[2.6rem]">{title}</h1>
+        <h1 className="mt-7 max-w-4xl [overflow-wrap:anywhere] text-[2rem] font-bold leading-snug text-[#070e1a] sm:text-[2.6rem]">{title}</h1>
         <div
-          className="mt-6 max-w-3xl bw-callout p-5"
+          className="bw-capsule mt-6 max-w-3xl"
           data-capsule
         >
           <p className="text-[16px] leading-loose text-[#0b1320]">{capsule}</p>

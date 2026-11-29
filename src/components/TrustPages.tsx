@@ -47,10 +47,9 @@ export function HowWeGetPaidPage({ locale }: { locale: TrustLocale }) {
       />
       <Section title={c.stepsTitle} tone="mist">
         <ol className="grid gap-4 md:grid-cols-3">
-          {c.steps.map(([h, p], i) => (
+          {c.steps.map(([h, p]) => (
             <li key={h} className="rounded-[16px] border border-[#e3e7ee] bg-white p-6">
-              <span className="num text-sm font-semibold text-[#0e6954]">0{i + 1}</span>
-              <h3 className="mt-2 font-display text-lg font-semibold text-[#070e1a]">{h}</h3>
+              <h3 className="font-display text-lg font-semibold text-[#070e1a]">{h}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#4a5568]">{p}</p>
             </li>
           ))}

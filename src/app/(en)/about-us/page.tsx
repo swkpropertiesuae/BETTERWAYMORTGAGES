@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Section, CtaBand, LinkGrid, SectionTag } from '@/components/ui';
+import { Section, CtaBand, LinkGrid, PageHero } from '@/components/ui';
 import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import LogoMarquee from '@/components/LogoMarquee';
@@ -15,55 +15,35 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="bw-page-spacer bg-transparent">
-      {/* Institutional Two-Column About Hero */}
-      <section className="py-12 lg:py-20">
-        <div className="wrap grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-          <div className="flex min-w-0 flex-col gap-6">
-            <SectionTag>About Betterway Mortgages</SectionTag>
-            <h1 className="homy-h2 !text-[clamp(36px,4.2vw,54px)]">
-              Independent mortgage advice, grounded in written bank terms
-            </h1>
-            <p className="homy-sub max-w-lg">
-              Founded in Dubai by Managing Director Warda Kapadia with Executive Director Shabib Siraj — bringing 15+
-              years of world-class in-house banking experience and 8+ years advising High-Net-Worth UAE real estate
-              investors — Betterway Mortgage Broker L.L.C operates with one clear promise: show
-              every borrower the whole written offer before they sign.
-            </p>
-            <p className="max-w-lg text-sm leading-relaxed text-[#464c5c]">
-              We educate clients one-on-one across 24 licensed conventional and Islamic lenders, clarify CBUAE 50% DBR
-              caps and 4% DLD transfer fees upfront, and manage every milestone calmly through valuation and keys.
-            </p>
-            <div className="mt-2 overflow-hidden rounded-[22px] border border-white/80 shadow-[0_22px_50px_-28px_rgba(8,15,28,0.28)]">
-              <img
-                src="/images/dubai-waterfront-1280.webp"
-                alt="Sunlit morning architectural view of Dubai Marina crystal waterfront residences and skyline"
-                width={1280}
-                height={720}
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </div>
-          </div>
+      <PageHero
+        crumbs={[{ name: 'About us', href: '/about-us' }]}
+        title="Independent mortgage advice, grounded in written bank terms"
+        capsule="Founded in Dubai by Managing Director Warda Kapadia with Executive Director Shabib Siraj — bringing 15+ years of world-class in-house banking experience and 8+ years advising High-Net-Worth UAE real estate investors — Betterway Mortgage Broker L.L.C operates with one clear promise: show every borrower the whole written offer before they sign."
+        updated={false}
+        aside={
+          <figure className="bw-photo-frame aspect-[4/3] max-lg:hidden">
+            <img
+              src="/images/villa-courtyard-1792.webp"
+              alt="Sunlit morning architectural view of DIFC Gate Building and Downtown Dubai skyline"
+              width={1792}
+              height={2400}
+            />
+          </figure>
+        }
+      >
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#464c5c]">
+          We educate clients one-on-one across 24 licensed conventional and Islamic lenders, clarify CBUAE 50% DBR caps
+          and 4% DLD transfer fees upfront, and manage every milestone calmly through valuation and keys.
+        </p>
+      </PageHero>
 
-          <div className="flex min-w-0 flex-col gap-6">
-            <div className="overflow-hidden rounded-[22px] border border-white/80 shadow-[0_22px_50px_-28px_rgba(8,15,28,0.28)]">
-              <img
-                src="/images/villa-courtyard-1792.webp"
-                alt="Sunlit morning architectural view of DIFC Gate Building and Downtown Dubai skyline"
-                width={1792}
-                height={2400}
-                className="aspect-[4/4.3] w-full object-cover"
-              />
-            </div>
-            <div className="min-w-0 overflow-hidden rounded-[18px] border border-[#dce7e2] bg-white/88 px-5 py-4 backdrop-blur-md">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#4b5b63]">
-                {BANKS.length} Licensed UAE Banks Compared
-              </p>
-              <LogoMarquee
-                label="UAE banks in the lender directory"
-                items={BANKS.map((b) => ({ id: b.key, label: b.name, logo: b.logo, href: `/rates/${b.slug}` }))}
-              />
-            </div>
-          </div>
+      <section aria-label={`${BANKS.length} licensed UAE banks compared`} className="py-12">
+        <div className="wrap">
+          <p className="mb-5 text-center text-[13px] font-semibold text-[#4a5568]">{BANKS.length} licensed UAE banks compared</p>
+          <LogoMarquee
+            label="UAE banks in the lender directory"
+            items={BANKS.map((b) => ({ id: b.key, label: b.name, logo: b.logo, href: `/rates/${b.slug}` }))}
+          />
         </div>
       </section>
 
