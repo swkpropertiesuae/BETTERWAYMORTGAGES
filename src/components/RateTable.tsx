@@ -7,7 +7,7 @@ export default function RateTable({ banks = BANKS, limit }: { banks?: Bank[]; li
   return (
     <div className="overflow-x-auto rounded-card border border-line bg-white">
       <p className="border-b border-line px-4 py-3 text-xs text-slate">
-        UAE licensed mortgage lenders. Individual profit/interest rates, revert margins, floor rates and fees depend on borrower profile and must be confirmed in a written Final Offer Letter.
+        Every bank prices your profile differently. Send one application and we bring back the offers that fit you.
       </p>
       <table className="table-bw min-w-[780px]">
         <caption className="sr-only">UAE mortgage lender directory</caption>
@@ -36,7 +36,7 @@ export default function RateTable({ banks = BANKS, limit }: { banks?: Bank[]; li
               <td className="font-sans text-sm text-slate">{b.note}</td>
               <td className="font-sans">
                 <Link href={`/rates/${b.slug}`} className="text-sm font-semibold text-teal hover:underline">
-                  Review terms →
+                  Get my offer →
                 </Link>
               </td>
             </tr>

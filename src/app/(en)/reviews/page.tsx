@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { PageHero, Section, CtaBand, aed } from '@/components/ui';
 import { Filter } from '@/components/client';
 import { buyoutSavings, borrowingPower, cashToClose } from '@/lib/math';
+import ReviewsMarquee from '@/components/ReviewsMarquee';
+import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
 
 export const metadata: Metadata = {
-  title: 'Worked UAE Mortgage Scenarios & Reviews',
+  title: 'Client Reviews & Worked UAE Mortgage Scenarios',
   description: 'Illustrative UAE mortgage planning scenarios applying statutory CBUAE 50% DBR, LTV and early-settlement rules.',
   alternates: { canonical: '/reviews' },
 };
@@ -63,6 +65,12 @@ export default function Page() {
         title="Worked statutory mortgage scenarios"
         capsule="Illustrative planning examples demonstrating how CBUAE Debt Burden Ratio, Loan-to-Value and Dubai Land Department fee rules operate in practice. These are educational illustrations, not customer testimonials or guaranteed lending outcomes."
       />
+      <Section title="What our clients say">
+        <ReviewsMarquee />
+        <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="btn btn-primary mt-8">
+          Read our reviews on Google
+        </a>
+      </Section>
       <Section tone="mist" title="Worked rulebook scenarios by profile">
         <Filter
           tags={['Resident', 'Non-resident', 'Self-employed', 'Handover', 'Buyout', 'Golden Visa']}

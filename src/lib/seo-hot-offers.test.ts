@@ -96,8 +96,8 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
 
   assert.doesNotMatch(enLayout, /<GlobalShaderBackdrop\b/);
   assert.doesNotMatch(arLayout, /<GlobalShaderBackdrop\b/);
-  assert.match(enLayout, /bg-white/);
-  assert.match(arLayout, /bg-white/);
+  assert.match(enLayout, /<AmbientBackdrop \/>/);
+  assert.match(arLayout, /<AmbientBackdrop \/>/);
   assert.match(enLayout, /<ExecutiveConciergeDock\b/);
   assert.match(arLayout, /<ExecutiveConciergeDock\b/);
   assert.match(arLayout, /showHotOffersTrigger=\{false\}/);
@@ -111,8 +111,9 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
 
   assert.match(brandCss, /\.holo-canvas--page/);
   assert.doesNotMatch(readFileSync(repo('public/favicon.svg'), 'utf8'), /fill="#070E1A"/);
-  assert.match(homeExp, /InteractiveReadinessStudio/);
-  assert.match(homeExp, /FlagshipCta/);
+  assert.match(homeExp, /HOME_COPY/);
+  assert.doesNotMatch(homeExp, /InteractiveReadinessStudio|FEATURED_PDFS/);
+  assert.match(homeExp, /final-cta-title/);
   assert.doesNotMatch(homeExp, /HomyAdvisorsCarousel/);
   assert.doesNotMatch(homeExp, /DisclosureToast/);
   assert.match(aboutPage, /<TeamPortfolio\b/);

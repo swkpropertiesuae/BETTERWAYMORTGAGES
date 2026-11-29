@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ bank: str
   const b = find((await params).bank);
   return b
     ? {
-        title: `دليل التمويل العقاري لدى ${b.ar} — ضوابط المصرف المركزي وشروط العرض`,
+        title: `تمويل عقاري من ${b.ar} — احصل على عرضك عبر بيترواي`,
         alternates: { canonical: `/ar/rates/${b.slug}`, languages: { 'en-AE': `/rates/${b.slug}` } },
       }
     : {};
@@ -30,8 +30,8 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
           [b.ar, `/ar/rates/${b.slug}`],
         ]}
         eyebrow={`${AR_TYPE[b.type]} · ${b.name}`}
-        title={`دليل التمويل العقاري لدى ${b.ar} وقائمة التحقق من العرض النهائي`}
-        capsule={`يُعد ${b.ar} مؤسسة مالية مرخصة (${AR_TYPE[b.type]}) مقرها الرئيسي في ${b.hq}. نظراً لاختلاف معدلات الفائدة أو الربح وهوامش إيبور والرسوم حسب ملف المتقدم وتحويل الراتب وقيمة العقار، يرجى دائماً التحقق من الشروط النهائية كتابياً في خطاب العرض الرسمي الصادر عن البنك.`}
+        title={`تريد تمويلاً من ${b.ar}؟ احصل عليه عبرنا.`}
+        capsule={`${b.ar} واحد من 24 بنكاً مرخصاً ضمن شبكتنا. قدّم عبر بيترواي ونقارن ملفك مع كل البنوك الأخرى أيضاً — البنك نفسه إن كان الأفضل، أو بنك أفضل إن لم يكن. رسوم استشارة 0 درهم.`}
         en={`/rates/${b.slug}`}
       />
       <ArSection title="الإطار التنظيمي وضوابط المصرف المركزي">
@@ -46,12 +46,12 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
           ]}
         />
       </ArSection>
-      <ArSection tone="mist" title="احسب القسط والتكاليف وفق عرضك المكتوب">
+      <ArSection tone="mist" title="قدّر قسطك الشهري">
         <div className="rounded-card border border-line bg-white p-5 sm:p-8">
           <Calculator slug="mortgage-calculator" lang="ar" />
         </div>
       </ArSection>
-      <ArSection title="جهات تمويلية أخرى">
+      <ArSection title="بنوك أخرى ضمن شبكتنا">
         <ArLinks
           links={BANKS.filter((x) => x.slug !== b.slug && x.type === b.type)
             .slice(0, 4)

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import HomeExperience from '@/components/home/HomeExperience';
 import { JsonLd } from '@/components/ui';
-import { I18N } from '@/data/i18n';
+import { HOME_COPY } from '@/data/home-copy';
 import { speakablePageSchema } from '@/lib/seo-schema';
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function ChineseLandingPage() {
   return (
     <>
       <HomeExperience />
-      <JsonLd data={speakablePageSchema('/zh', '迪拜及阿联酋房贷顾问 | Betterway Mortgages', I18N.zh.hero.subtitle)} />
+      <JsonLd data={speakablePageSchema('/zh', '迪拜及阿联酋房贷顾问 | Betterway Mortgages', HOME_COPY.zh.hero.sub)} />
     </>
   );
 }

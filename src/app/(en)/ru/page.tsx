@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import HomeExperience from '@/components/home/HomeExperience';
 import { JsonLd } from '@/components/ui';
-import { I18N } from '@/data/i18n';
+import { HOME_COPY } from '@/data/home-copy';
 import { speakablePageSchema } from '@/lib/seo-schema';
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function RussianLandingPage() {
   return (
     <>
       <HomeExperience />
-      <JsonLd data={speakablePageSchema('/ru', 'Ипотека в Дубае и ОАЭ | Betterway Mortgages', I18N.ru.hero.subtitle)} />
+      <JsonLd data={speakablePageSchema('/ru', 'Ипотека в Дубае и ОАЭ | Betterway Mortgages', HOME_COPY.ru.hero.sub)} />
     </>
   );
 }

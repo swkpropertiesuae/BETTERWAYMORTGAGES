@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="bg-white">
+    <div>
       {/* Swiss Institutional Consultation Split */}
       <section className="border-b border-[#e3e7ee] py-12 lg:py-16">
         <div className="wrap">

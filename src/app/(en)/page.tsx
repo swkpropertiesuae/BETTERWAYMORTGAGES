@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import HomeExperience from '@/components/home/HomeExperience';
 import { JsonLd } from '@/components/ui';
-import { I18N } from '@/data/i18n';
+import { HOME_COPY } from '@/data/home-copy';
 import { TRENDING_UAE_KEYWORDS, pdfCatalogSchema, speakablePageSchema } from '@/lib/seo-schema';
 
 export const metadata: Metadata = {
-  title: 'Betterway Mortgages — Independent Dubai & UAE Mortgage Advisory across 24 Banks',
+  title: 'Stop Overpaying for Your UAE Mortgage | Betterway Mortgages',
   description:
-    'Independent Dubai & UAE mortgage advisory comparing 24 licensed conventional and Islamic lenders. Live multi-currency calculator, 6 languages, CBUAE 50% DBR clarity, and 1-on-1 Dubai specialists.',
+    'Find your best UAE mortgage rate: 24 banks compete for your file, fast pre-approval and ex-bankers who handle everything to the keys. AED 0 advisory fee.',
   keywords: TRENDING_UAE_KEYWORDS,
   alternates: {
     canonical: '/',
@@ -30,8 +30,8 @@ export default function Home() {
       <JsonLd
         data={speakablePageSchema(
           '/',
-          'Betterway Mortgages — Independent Dubai & UAE Mortgage Advisory across 24 Banks',
-          'Compare 24 UAE banks neutrally, calculate monthly repayments and 4% DLD upfront costs in live multi-currency, and speak 1-on-1 with our UAE mortgage advisors.',
+          'Stop Overpaying for Your UAE Mortgage | Betterway Mortgages',
+          HOME_COPY.en.hero.sub,
         )}
       />
       <JsonLd data={pdfCatalogSchema()} />
@@ -39,7 +39,7 @@ export default function Home() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: I18N.en.faq.items.map((f) => ({
+          mainEntity: HOME_COPY.en.faq.items.map((f) => ({
             '@type': 'Question',
             name: f.q,
             acceptedAnswer: { '@type': 'Answer', text: f.a },

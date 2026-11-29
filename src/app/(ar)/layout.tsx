@@ -50,7 +50,7 @@ const NAV: [string, string][] = [
 export default function ArLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
-      <body className="relative min-h-screen bg-white text-ink">
+      <body className="relative min-h-screen bg-transparent text-ink">
         <AmbientBackdrop />
         <LocaleCurrencyProvider initialLocale="ar">
           <LiveAnnouncementBar />
