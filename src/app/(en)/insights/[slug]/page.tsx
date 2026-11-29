@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2, FileDown, ShieldCheck } from 'lucide-react';
-import { Cta, Crumbs, JsonLd, SectionTag } from '@/components/ui';
+import { Cta, Crumbs, JsonLd } from '@/components/ui';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import { PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
 import { SITE } from '@/data/site';
@@ -86,42 +86,31 @@ export default async function InsightTopicPage({
 
   return (
     <div className="holo-canvas holo-canvas--page">
+      <header className="bw-pagehero">
+        <div className="wrap py-10 lg:py-14">
+          <div className="bw-ph-main max-w-[960px] space-y-6">
+            <Crumbs
+              items={[
+                { name: 'Insights', href: '/insights' },
+                { name: topic.h1, href: `/insights/${topic.slug}` },
+              ]}
+            />
+            <h1 className="holo-display-h2">{topic.h1}</h1>
+            <p data-aeo-answer="true" className="max-w-3xl text-[16.5px] leading-relaxed text-[#070e1a]">
+              {topic.answerCapsule}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Cta href={topic.primaryCalc}>{topic.primaryCalcLabel}</Cta>
+              <Cta href="/get-started" tone="ghost">
+                Start 60s Pre-Approval
+              </Cta>
+              <HotOffersTrigger label="Hot UAE Offers" variant="dark" />
+            </div>
+          </div>
+        </div>
+      </header>
       <article className="holo-section">
         <div className="mx-auto max-w-[960px] space-y-6">
-          <Crumbs
-            items={[
-              { name: 'Insights', href: '/insights' },
-              { name: topic.h1, href: `/insights/${topic.slug}` },
-            ]}
-          />
-          <div className="flex flex-wrap items-center gap-2">
-            <SectionTag>{topic.category}</SectionTag>
-            <span className="rounded-full bg-[#eef7f4] px-3 py-1 text-xs font-semibold text-[#0e6954]">
-              CBUAE &amp; DLD Verified Reference
-            </span>
-          </div>
-
-          <h1 className="holo-display-h2">{topic.h1}</h1>
-
-          {/* Direct AEO / GEO / Speakable Answer Capsule */}
-          <div
-            data-aeo-answer="true"
-            className="rounded-[20px] border-s-4 border-[#179373] bg-[#eef7f4] p-6 text-[16px] leading-relaxed text-[#070e1a]"
-          >
-            <p className="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-[#0e6954]">
-              Quick Answer · Betterway UAE Advisory
-            </p>
-            <p>{topic.answerCapsule}</p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Cta href={topic.primaryCalc}>{topic.primaryCalcLabel}</Cta>
-            <Cta href="/get-started" tone="ghost">
-              Start 60s Pre-Approval
-            </Cta>
-            <HotOffersTrigger label="Hot UAE Offers" variant="dark" />
-          </div>
-
           {/* Key Statutory Facts */}
           <div className="rounded-[22px] border border-[#e5e7eb] bg-[#f8f9fa] p-6 sm:p-8">
             <h2 className="font-display text-2xl font-bold text-[#070e1a]">Key UAE Rules &amp; Planning Points</h2>

@@ -31,8 +31,8 @@ const CATEGORIES = [
 export default function InsightsHubPage() {
   return (
     <div className="holo-canvas holo-canvas--page">
-      <section className="holo-section">
-        <div className="mx-auto max-w-[1220px] space-y-6">
+      <section className="holo-section bw-pagehero">
+        <div className="bw-ph-main mx-auto max-w-[1220px] space-y-6">
           <Crumbs items={[{ name: 'Insights & Guides', href: '/insights' }]} />
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl space-y-4">

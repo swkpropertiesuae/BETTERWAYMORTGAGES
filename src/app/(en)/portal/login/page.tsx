@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'BetterVault — Client & Advisor Por
 
 export default function Page() {
   return (
-    <section className="bw-page-spacer bg-transparent py-20">
+    <section className="bw-page-spacer bw-pagehero py-20">
       <div className="wrap max-w-md">
         <div className="card !p-8 text-center">
           <img

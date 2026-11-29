@@ -41,9 +41,9 @@ const AGENT_BENEFITS = [
 export default function HubPage() {
   return (
     <div className="holo-canvas holo-canvas--page">
-      <section className="holo-section holo-section--mint">
+      <section className="holo-section bw-pagehero">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="space-y-6">
+          <div className="bw-ph-main space-y-6">
             <SectionTag>BetterHub · For RERA Agencies</SectionTag>
             <h1 className="holo-display-h2">
               Bring financing-ready buyers to every viewing and transfer.

@@ -74,8 +74,8 @@ export default async function HotOffersPage() {
 
   return (
     <div className="holo-canvas holo-canvas--page">
-      <section className="holo-section holo-section--dark">
-        <div className="wrap space-y-6">
+      <section className="holo-section holo-section--dark bw-pagehero">
+        <div className="bw-ph-main wrap space-y-6">
           <div className="[&_a]:text-white/70 [&_nav]:text-white/60 [&_span[aria-current]]:text-white">
             <Crumbs items={[{ name: 'Priority Offers Desk', href: '/hot-offers' }]} />
           </div>

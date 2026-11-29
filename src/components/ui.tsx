@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, Info, ShieldCheck } from 'lucide-react';
 import { TRUST_LABELS, type TrustLocale } from '@/data/trust-pages';
-import { SITE, BENCH, DISCLOSURE_SHORT, DISCLOSURE_FULL, waLink } from '@/data/site';
+import { SITE, DISCLOSURE_SHORT, DISCLOSURE_FULL, waLink } from '@/data/site';
 import MotionReveal from '@/components/MotionReveal';
 import FooterClient from '@/components/FooterClient';
 import type { Faq as FaqT } from '@/data/products';
@@ -160,46 +160,6 @@ export function Crumbs({
   );
 }
 
-/** Swiss Midnight Navy CBUAE Statutory Reference Card (preserves MiniPhone export). */
-export function MiniPhone() {
-  return (
-    <div
-      className="bw-callout relative mx-auto hidden w-[280px] py-2 text-[#070e1a] lg:block"
-      aria-hidden="true"
-    >
-      <div className="flex items-center gap-2.5">
-        <img src="/brand/icon.png" alt="" width={26} height={26} className="h-[26px] w-[26px] object-contain" />
-        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">
-          CBUAE Statutory Reference
-        </span>
-      </div>
-      <div className="mt-4">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">CBUAE Max DBR</p>
-        <p className="num mt-1 text-[32px] font-bold text-[#070e1a]">{BENCH.maxDbrPct}%</p>
-      </div>
-      <div className="mt-2.5 space-y-1.5 text-[12px]">
-        {[
-          ['Expat first home', `Up to ${BENCH.expatFirstHomeLtv}% LTV`],
-          ['UAE National', `Up to ${BENCH.nationalFirstHomeLtv}% LTV`],
-          ['Max tenure', `${BENCH.maxTenureYears} years`],
-          ['Lender directory', `${BENCH.bankCount} banks`],
-        ].map(([a, b]) => (
-          <div
-            key={a}
-            className="flex justify-between border-b border-[#e3e7ee] py-2"
-          >
-            <span className="text-[#4a5568]">{a}</span>
-            <span className="num font-semibold text-[#0e6954]">{b}</span>
-          </div>
-        ))}
-      </div>
-      <a href="/get-started" className="homy-btn bw-btn--sm mt-4 w-full">
-        Compare 24 UAE banks for me
-      </a>
-    </div>
-  );
-}
-
 export function PageHero({
   crumbs,
   eyebrow,
@@ -221,19 +181,15 @@ export function PageHero({
 }) {
   const cut = title.indexOf(': ');
   const [head, sub] = cut > 0 ? [title.slice(0, cut), title.slice(cut + 2)] : [title, ''];
-  const side = aside === undefined ? <MiniPhone /> : aside;
-  const sideCols =
-    aside === undefined
-      ? 'lg:grid-cols-[minmax(0,1fr)_280px]'
-      : side
-        ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)]'
-        : '';
+  // No default side card: the photograph behind the masthead carries the right half, as on home.
+  const side = aside || null;
+  const sideCols = side ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)]' : '';
   return (
     <section className="bw-pagehero">
       <div className="wrap relative py-10 lg:py-14">
         <Crumbs items={crumbs} home={home} />
         <div className={`mt-7 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
-          <div className="min-w-0">
+          <div className="bw-ph-main min-w-0">
             {eyebrow && (
               <div className="mb-4">
                 <SectionTag>{eyebrow}</SectionTag>
