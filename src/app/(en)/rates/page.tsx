@@ -5,8 +5,8 @@ import { BANKS } from '@/data/banks';
 import { COMPARISONS } from '@/data/compare';
 
 export const metadata: Metadata = {
-  title: 'UAE Mortgage Lenders, EIBOR Benchmark & Offer Comparison Guide',
-  description: 'Directory of 24 UAE mortgage banks, published CBUAE EIBOR fixings, and 15 side-by-side underwriting and structure comparisons.',
+  title: 'Our 24-Bank UAE Mortgage Panel | Betterway Mortgages',
+  description: 'Betterway works with 24 licensed UAE banks, conventional and Islamic. One application, every lender, AED 0 advisory fee.',
   alternates: { canonical: '/rates' },
 };
 
@@ -15,9 +15,9 @@ export default function Page() {
     <>
       <PageHero
         crumbs={[{ name: 'Rates', href: '/rates' }]}
-        eyebrow="Lenders & benchmarks"
-        title="UAE mortgage lenders, EIBOR fixings and offer structures"
-        capsule="Betterway covers 24 licensed conventional and Islamic mortgage lenders across the UAE alongside daily published CBUAE EIBOR fixings. Because banks revise pricing by borrower profile, property tier and salary-transfer status, always compare written Final Offer Letters across fixed period, revert margin, minimum floor rate and fees."
+        eyebrow="Our 24-bank panel"
+        title="24 banks. We make them compete for you."
+        capsule="Conventional and Islamic, every major UAE lender. Each bank prices your profile differently — so instead of guessing, send us one application and we will bring back the offers that fit you. AED 0 advisory fee."
       />
       <Section title="Benchmarks & lender directory">
         <LinkGrid

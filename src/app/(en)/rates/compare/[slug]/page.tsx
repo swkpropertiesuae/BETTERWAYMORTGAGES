@@ -5,7 +5,7 @@ import { PageHero, Section, CtaBand, LinkGrid } from '@/components/ui';
 import RateTable from '@/components/RateTable';
 import Calculator from '@/components/calc/Calculator';
 import { COMPARISONS, type Comparison } from '@/data/compare';
-import { BANKS, bankBy, type Bank } from '@/data/banks';
+import { BANKS, bankBy } from '@/data/banks';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COMPARISONS.map((c) => ({ slug: c.slug }));
@@ -47,69 +47,34 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 function BankPair({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: string }[] }) {
   const a = bankBy(c.a!)!;
   const b = bankBy(c.b!)!;
-  const rows: [string, (x: Bank) => string][] = [
-    ['Financing structure', (x) => x.type],
-    ['Headquarters', (x) => x.hq],
-    ['Lending profile', (x) => x.note],
-    ['Regulator', () => 'Central Bank of the UAE (CBUAE)'],
-    ['Statutory DBR ceiling', () => '50% of verified monthly income'],
-    ['Statutory early-settlement cap', () => '1% of balance or AED 10,000 (+5% VAT), whichever is lower'],
-    ['Written terms to compare', () => 'Fixed rate & term, EIBOR margin, floor clause, processing & insurance terms'],
-  ];
-  const focusNote =
-    c.focus === 'non-resident'
-      ? 'For non-resident applicants, verify eligible residence countries, minimum monthly income, currency haircuts and maximum LTV directly with each bank.'
-      : c.focus === 'self-employed'
-        ? 'For business owners, compare audited financial statement requirements, company age minimums and annual partial-overpayment allowances in writing.'
-        : 'Request dated written Final Offer Letters from both lenders on the same loan amount and tenure before comparing total cost.';
-
   return (
     <>
       <PageHero
         crumbs={crumbs}
-        eyebrow="Side-by-side comparison"
-        title={`${c.title}: how to compare written offers`}
-        capsule={`${a.name} (${a.type}, ${a.hq}) and ${b.name} (${b.type}, ${b.hq}) are both CBUAE-licensed UAE mortgage lenders. ${focusNote}`}
-      />
-      <Section title="Institutional profile & statutory framework">
-        <div className="overflow-x-auto rounded-card border border-line bg-white">
-          <table className="table-bw min-w-[560px]">
-            <thead>
-              <tr>
-                <th>Attribute</th>
-                <th>
-                  <Link href={`/rates/${a.slug}`} className="inline-flex items-center gap-2 text-teal">
-                    <img src={a.logo} alt="" className="h-4 w-auto max-w-[60px] object-contain" />
-                    <span>{a.name}</span>
-                  </Link>
-                </th>
-                <th>
-                  <Link href={`/rates/${b.slug}`} className="inline-flex items-center gap-2 text-teal">
-                    <img src={b.logo} alt="" className="h-4 w-auto max-w-[60px] object-contain" />
-                    <span>{b.name}</span>
-                  </Link>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([k, f]) => (
-                <tr key={k}>
-                  <th scope="row" className="font-sans font-medium text-navy">
-                    {k}
-                  </th>
-                  <td className="font-sans text-sm text-ink">{f(a)}</td>
-                  <td className="font-sans text-sm text-ink">{f(b)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        eyebrow="Both on our panel"
+        title={`${a.short} or ${b.short}? It depends on you.`}
+        capsule={`${a.name} and ${b.name} are both on the Betterway panel. Which one wins depends on your salary, residency, loan size and property — not on a generic table. Share your profile and we will run both, plus 22 more banks, for you. AED 0 advisory fee.`}
+      >
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          {[a, b].map((x) => (
+            <Link
+              key={x.slug}
+              href={`/rates/${x.slug}`}
+              className="inline-flex h-14 items-center rounded-2xl border border-line bg-white px-5 shadow-sm"
+            >
+              <img src={x.logo} alt={`${x.name} logo`} className="h-8 w-auto max-w-[160px] object-contain" />
+            </Link>
+          ))}
         </div>
-      </Section>
-      <Section title="Test both written quotes side by side">
-        <div className="rounded-card border border-line p-5 sm:p-8">
-          <Calculator slug="fixed-to-revert-analyzer" />
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/get-started" className="btn btn-primary">
+            Compare them for me
+          </Link>
+          <Link href="/contact" className="btn btn-ghost">
+            Talk to an expert
+          </Link>
         </div>
-      </Section>
+      </PageHero>
     </>
   );
 }

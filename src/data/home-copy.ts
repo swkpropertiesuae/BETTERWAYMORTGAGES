@@ -1,0 +1,497 @@
+import type { LocaleCode } from '@/data/i18n';
+
+// Home page narrative: short, ad-style, outcome-led. Names the 24-bank panel but never ranks banks or quotes per-bank pricing.
+
+type Item = { title: string; body: string };
+type Service = Item & { href: string };
+
+export type HomeCopy = {
+  hero: { title: string; sub: string; ctaPrimary: string; ctaSecondary: string; trust: string; metrics: [string, string][] };
+  banks: { eyebrow: string; title: string; sub: string };
+  why: { eyebrow: string; title: string; items: Item[] };
+  vs: { title: string; sub: string; us: string; usItems: string[]; direct: string; directItems: string[] };
+  services: { eyebrow: string; title: string; cta: string; items: Service[] };
+  steps: { eyebrow: string; title: string; items: Item[] };
+  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  talk: string;
+  final: { title: string; sub: string };
+};
+
+const HREFS = [
+  '/mortgages/uae-residents',
+  '/mortgages/uae-nationals',
+  '/mortgages/non-resident-dubai',
+  '/mortgages/mortgage-buyout-refinance',
+  '/mortgages/equity-release',
+  '/mortgages/under-construction-off-plan',
+] as const;
+const svc = (items: Item[]): Service[] => items.map((x, i) => ({ ...x, href: HREFS[i] }));
+
+const en: HomeCopy = {
+  hero: {
+    title: 'Make 24 banks compete for your mortgage.',
+    sub: 'One application. Every major UAE lender. An ex-banker fighting your corner — and it costs you AED 0.',
+    ctaPrimary: 'Get my best rate',
+    ctaSecondary: 'Help me find a property',
+    trust: 'licensed UAE banks on our panel — conventional & Islamic',
+    metrics: [
+      ['AED 0', 'Fees for our advice. Ever.'],
+      ['1', 'Application. We do the legwork.'],
+      ['15+ yrs', 'Banking experience on your case'],
+    ],
+  },
+  banks: {
+    eyebrow: 'Our panel',
+    title: '24 banks. One conversation.',
+    sub: "Conventional and Islamic, Dubai to Abu Dhabi. We know who says yes to your profile — so you don't find out the hard way.",
+  },
+  why: {
+    eyebrow: 'Why Betterway',
+    title: 'The bank works for the bank. We work for you.',
+    items: [
+      { title: 'Banks compete. You win.', body: 'Your file goes to the whole panel — so you see real offers, not just the one your own bank wants to sell.' },
+      { title: 'AED 0. Seriously.', body: 'Our advice is free. Banks pay us when your mortgage completes — never you.' },
+      { title: 'Ex-bankers in your corner', body: 'Our team spent 15+ years inside leading banks. We know how credit teams think — and how to get to yes.' },
+      { title: 'First call to keys', body: "Documents, valuation, final offer, transfer day. We chase all of it, so you don't have to." },
+    ],
+  },
+  vs: {
+    title: 'Betterway vs walking into a bank',
+    sub: 'Same banks. Very different outcome.',
+    us: 'With Betterway',
+    usItems: [
+      '24 banks compared for you',
+      'One application, not five',
+      'We negotiate on your behalf',
+      'Salaried, self-employed or non-resident — covered',
+      'One dedicated expert, offer to keys',
+      'AED 0 advisory fee',
+    ],
+    direct: 'Going direct',
+    directItems: [
+      'One bank, one set of rates',
+      'Paperwork again at every branch',
+      'You negotiate alone',
+      'Standard criteria, standard answers',
+      'A new person every time you call',
+      "Nobody comparing on your side",
+    ],
+  },
+  services: {
+    eyebrow: 'What we do',
+    title: "Whatever you're buying, we'll finance it.",
+    cta: 'Get started',
+    items: svc([
+      { title: 'First home', body: "Get approved before you fall in love with a property — not after." },
+      { title: 'UAE Nationals', body: 'Up to 85% financing on your first home, with lenders that move fast for nationals.' },
+      { title: 'Non-residents', body: 'Buying in the UAE from abroad? We work with the banks that lend to you — remotely.' },
+      { title: 'Switch & save', body: "Paying too much? Move your mortgage to a better deal. We handle the buyout." },
+      { title: 'Equity release', body: 'Unlock cash from the home you already own — without selling it.' },
+      { title: 'Off-plan handover', body: 'Handover coming up? Line up your mortgage before the final payment lands.' },
+    ]),
+  },
+  steps: {
+    eyebrow: 'How it works',
+    title: 'Four steps. Zero runaround.',
+    items: [
+      { title: 'Tell us about you', body: 'Two minutes. No credit check, no commitment.' },
+      { title: 'We shop 24 banks', body: 'Your expert takes your profile to the lenders most likely to say yes.' },
+      { title: 'Get pre-approved', body: 'Know exactly what you can borrow before you make an offer.' },
+      { title: 'Collect your keys', body: 'We run valuation, final offer and transfer day with you.' },
+    ],
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Quick answers',
+    items: [
+      { q: 'How much does Betterway cost?', a: "Nothing. Our advice is free — the bank pays us when your mortgage completes." },
+      { q: 'Which banks do you work with?', a: "24 licensed UAE banks, conventional and Islamic. Share your profile and we'll show you which ones fit — and what they'll offer you." },
+      { q: 'Can non-residents get a UAE mortgage?', a: "Yes. Several banks on our panel lend to non-residents. We'll confirm your eligibility and exactly which documents you need." },
+      { q: 'How much deposit do I need?', a: "Usually from 20% for expat residents and 15% for UAE Nationals on a first home under AED 5M, plus purchase costs. We'll map your exact cash needed." },
+      { q: 'Will talking to you affect my credit score?', a: "No. Our first conversation and estimate involve no credit check. We only go to a bank when you're ready." },
+      { q: 'Can you help me refinance?', a: "Yes. If you're paying too much, we compare switching options and handle the buyout end to end." },
+    ],
+  },
+  talk: 'Talk to an expert',
+  final: { title: 'Ready to make the banks compete?', sub: 'Two minutes to start. AED 0 for our advice. An expert on your side until you have the keys.' },
+};
+
+const ar: HomeCopy = {
+  hero: {
+    title: 'اجعل 24 بنكاً تتنافس على تمويلك العقاري.',
+    sub: 'طلب واحد. كل البنوك الكبرى في الإمارات. مصرفي سابق يدافع عن مصلحتك — وبتكلفة 0 درهم.',
+    ctaPrimary: 'احصل على أفضل سعر',
+    ctaSecondary: 'ساعدني في إيجاد عقار',
+    trust: 'بنكاً مرخصاً في الإمارات ضمن شبكتنا — تقليدية وإسلامية',
+    metrics: [
+      ['0 درهم', 'رسوم استشارتنا. دائماً.'],
+      ['1', 'طلب واحد. ونحن نتولى الباقي.'],
+      ['+15 عاماً', 'خبرة مصرفية تعمل على ملفك'],
+    ],
+  },
+  banks: {
+    eyebrow: 'شبكتنا',
+    title: '24 بنكاً. محادثة واحدة.',
+    sub: 'تقليدية وإسلامية، من دبي إلى أبوظبي. نعرف من يوافق على ملفك — فلا تضطر لاكتشاف ذلك بالطريقة الصعبة.',
+  },
+  why: {
+    eyebrow: 'لماذا بيترواي',
+    title: 'البنك يعمل لمصلحة البنك. ونحن نعمل لمصلحتك.',
+    items: [
+      { title: 'البنوك تتنافس. وأنت تربح.', body: 'نعرض ملفك على الشبكة كاملة — فترى عروضاً حقيقية، لا العرض الوحيد الذي يريد بنكك بيعه.' },
+      { title: '0 درهم. حقاً.', body: 'استشارتنا مجانية. البنوك تدفع لنا عند إتمام تمويلك — وليس أنت.' },
+      { title: 'مصرفيون سابقون إلى جانبك', body: 'فريقنا أمضى أكثر من 15 عاماً داخل بنوك رائدة. نعرف كيف تفكر لجان الائتمان — وكيف نصل إلى الموافقة.' },
+      { title: 'من أول اتصال حتى المفاتيح', body: 'المستندات، التقييم، العرض النهائي، يوم النقل. نتابع كل شيء بدلاً عنك.' },
+    ],
+  },
+  vs: {
+    title: 'بيترواي مقابل الذهاب إلى البنك مباشرة',
+    sub: 'البنوك نفسها. ونتيجة مختلفة تماماً.',
+    us: 'مع بيترواي',
+    usItems: ['مقارنة 24 بنكاً لأجلك', 'طلب واحد بدلاً من خمسة', 'نفاوض نيابةً عنك', 'موظف أو صاحب عمل أو غير مقيم — نغطيك', 'خبير واحد مخصص حتى استلام المفاتيح', 'رسوم استشارة 0 درهم'],
+    direct: 'مباشرة مع البنك',
+    directItems: ['بنك واحد وأسعار واحدة', 'أوراق من جديد في كل فرع', 'تفاوض وحدك', 'معايير قياسية وإجابات قياسية', 'شخص مختلف في كل اتصال', 'لا أحد يقارن لصالحك'],
+  },
+  services: {
+    eyebrow: 'خدماتنا',
+    title: 'مهما كان ما تشتريه، سنموّله.',
+    cta: 'ابدأ الآن',
+    items: svc([
+      { title: 'المسكن الأول', body: 'احصل على الموافقة قبل أن تقع في حب العقار — لا بعده.' },
+      { title: 'مواطنو الإمارات', body: 'تمويل حتى 85% لمسكنك الأول مع بنوك تتحرك بسرعة للمواطنين.' },
+      { title: 'غير المقيمين', body: 'تشتري في الإمارات من الخارج؟ نعمل مع البنوك التي تموّلك — عن بُعد.' },
+      { title: 'انقل ووفّر', body: 'تدفع أكثر مما يجب؟ انقل تمويلك إلى عرض أفضل ونحن نتولى الاستحواذ.' },
+      { title: 'تحرير السيولة', body: 'استفد من قيمة منزلك الحالي دون بيعه.' },
+      { title: 'تسليم المشاريع على الخارطة', body: 'موعد التسليم يقترب؟ رتّب تمويلك قبل استحقاق الدفعة الأخيرة.' },
+    ]),
+  },
+  steps: {
+    eyebrow: 'كيف نعمل',
+    title: 'أربع خطوات. بلا تعقيد.',
+    items: [
+      { title: 'أخبرنا عنك', body: 'دقيقتان. بلا فحص ائتماني وبلا التزام.' },
+      { title: 'نعرضك على 24 بنكاً', body: 'خبيرك يقدّم ملفك للبنوك الأقرب للموافقة.' },
+      { title: 'احصل على الموافقة المبدئية', body: 'اعرف بالضبط كم يمكنك اقتراضه قبل تقديم عرضك.' },
+      { title: 'استلم مفاتيحك', body: 'ندير التقييم والعرض النهائي ويوم النقل معك.' },
+    ],
+  },
+  faq: {
+    eyebrow: 'الأسئلة الشائعة',
+    title: 'إجابات سريعة',
+    items: [
+      { q: 'كم تكلّف خدمات بيترواي؟', a: 'لا شيء. استشارتنا مجانية — يدفع لنا البنك عند إتمام تمويلك.' },
+      { q: 'مع أي بنوك تعملون؟', a: '24 بنكاً مرخصاً في الإمارات، تقليدية وإسلامية. شاركنا ملفك وسنريك أيها يناسبك — وماذا ستعرض عليك.' },
+      { q: 'هل يمكن لغير المقيمين الحصول على تمويل عقاري؟', a: 'نعم. عدة بنوك في شبكتنا تموّل غير المقيمين. سنؤكد أهليتك والمستندات المطلوبة بدقة.' },
+      { q: 'كم الدفعة الأولى المطلوبة؟', a: 'عادةً من 20% للمقيمين الوافدين و15% للمواطنين على المسكن الأول دون 5 ملايين درهم، إضافة إلى تكاليف الشراء. سنحدد لك المبلغ النقدي المطلوب بدقة.' },
+      { q: 'هل يؤثر التحدث معكم على سجلي الائتماني؟', a: 'لا. المحادثة الأولى والتقدير لا يتضمنان أي فحص ائتماني. لا نتقدم إلى البنك إلا عندما تكون مستعداً.' },
+      { q: 'هل يمكنكم مساعدتي في إعادة التمويل؟', a: 'نعم. إن كنت تدفع أكثر مما يجب، نقارن خيارات النقل ونتولى الاستحواذ من البداية للنهاية.' },
+    ],
+  },
+  talk: 'تحدث إلى خبير',
+  final: { title: 'هل أنت مستعد لجعل البنوك تتنافس؟', sub: 'دقيقتان للبدء. 0 درهم لاستشارتنا. خبير إلى جانبك حتى تستلم المفاتيح.' },
+};
+
+const ru: HomeCopy = {
+  hero: {
+    title: 'Пусть 24 банка поборются за вашу ипотеку.',
+    sub: 'Одна заявка. Все крупные банки ОАЭ. Бывший банкир на вашей стороне — и всё это за 0 AED.',
+    ctaPrimary: 'Узнать мою лучшую ставку',
+    ctaSecondary: 'Помогите найти объект',
+    trust: 'лицензированных банков ОАЭ в нашей сети — классических и исламских',
+    metrics: [
+      ['0 AED', 'За нашу консультацию. Всегда.'],
+      ['1', 'Заявка. Остальное делаем мы.'],
+      ['15+ лет', 'Банковского опыта в вашем деле'],
+    ],
+  },
+  banks: {
+    eyebrow: 'Наша сеть',
+    title: '24 банка. Один разговор.',
+    sub: 'Классические и исламские, от Дубая до Абу-Даби. Мы знаем, кто одобрит именно ваш профиль — без проб и ошибок.',
+  },
+  why: {
+    eyebrow: 'Почему Betterway',
+    title: 'Банк работает на банк. Мы работаем на вас.',
+    items: [
+      { title: 'Банки соревнуются. Вы выигрываете.', body: 'Ваше досье видит вся сеть — и вы получаете реальные предложения, а не одно, которое хочет продать ваш банк.' },
+      { title: '0 AED. Правда.', body: 'Наша консультация бесплатна. Нам платит банк после выдачи ипотеки — не вы.' },
+      { title: 'Бывшие банкиры на вашей стороне', body: 'Наша команда 15+ лет работала в ведущих банках. Мы знаем, как думают кредитные комитеты, и как получить «да».' },
+      { title: 'От первого звонка до ключей', body: 'Документы, оценка, финальное предложение, день передачи — всё ведём мы.' },
+    ],
+  },
+  vs: {
+    title: 'Betterway или поход в банк',
+    sub: 'Те же банки. Совсем другой результат.',
+    us: 'С Betterway',
+    usItems: ['Сравниваем 24 банка за вас', 'Одна заявка вместо пяти', 'Ведём переговоры от вашего имени', 'Работаем по найму, бизнес, нерезиденты — да', 'Один персональный эксперт до ключей', 'Консультация 0 AED'],
+    direct: 'Напрямую в банк',
+    directItems: ['Один банк — одни ставки', 'Документы заново в каждом отделении', 'Торгуетесь в одиночку', 'Стандартные критерии и ответы', 'Каждый раз новый сотрудник', 'Никто не сравнивает в вашу пользу'],
+  },
+  services: {
+    eyebrow: 'Что мы делаем',
+    title: 'Что бы вы ни покупали — профинансируем.',
+    cta: 'Начать',
+    items: svc([
+      { title: 'Первое жильё', body: 'Получите одобрение до того, как влюбитесь в квартиру, а не после.' },
+      { title: 'Граждане ОАЭ', body: 'До 85% финансирования первого жилья с банками, которые быстро работают с гражданами.' },
+      { title: 'Нерезиденты', body: 'Покупаете в ОАЭ из-за рубежа? Работаем с банками, которые вас кредитуют — дистанционно.' },
+      { title: 'Рефинансирование', body: 'Переплачиваете? Переведите ипотеку на лучшие условия — выкуп берём на себя.' },
+      { title: 'Кредит под залог', body: 'Получите деньги под уже имеющееся жильё — без продажи.' },
+      { title: 'Сдача off-plan', body: 'Скоро передача ключей? Оформите ипотеку до последнего платежа.' },
+    ]),
+  },
+  steps: {
+    eyebrow: 'Как это работает',
+    title: 'Четыре шага. Без беготни.',
+    items: [
+      { title: 'Расскажите о себе', body: 'Две минуты. Без кредитной проверки и обязательств.' },
+      { title: 'Мы опрашиваем 24 банка', body: 'Эксперт подаёт ваш профиль туда, где одобрят с наибольшей вероятностью.' },
+      { title: 'Предодобрение', body: 'Точно знайте свой бюджет до того, как делать предложение.' },
+      { title: 'Получите ключи', body: 'Оценка, финальное предложение и день сделки — вместе с нами.' },
+    ],
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Коротко о главном',
+    items: [
+      { q: 'Сколько стоят услуги Betterway?', a: 'Ничего. Консультация бесплатна — нам платит банк после выдачи ипотеки.' },
+      { q: 'С какими банками вы работаете?', a: '24 лицензированных банка ОАЭ, классических и исламских. Расскажите о себе — покажем, какие подходят и что они вам предложат.' },
+      { q: 'Может ли нерезидент получить ипотеку в ОАЭ?', a: 'Да. Несколько банков нашей сети кредитуют нерезидентов. Подтвердим вашу пригодность и точный список документов.' },
+      { q: 'Какой нужен первоначальный взнос?', a: 'Обычно от 20% для экспатов-резидентов и от 15% для граждан ОАЭ на первое жильё до 5 млн AED, плюс расходы на покупку. Рассчитаем точную сумму.' },
+      { q: 'Повлияет ли разговор с вами на кредитную историю?', a: 'Нет. Первая консультация и расчёт — без кредитной проверки. В банк подаём только когда вы готовы.' },
+      { q: 'Поможете с рефинансированием?', a: 'Да. Если вы переплачиваете, сравним варианты и проведём выкуп от начала до конца.' },
+    ],
+  },
+  talk: 'Поговорить с экспертом',
+  final: { title: 'Готовы заставить банки соревноваться?', sub: 'Две минуты на старт. 0 AED за консультацию. Эксперт рядом с вами до получения ключей.' },
+};
+
+const zh: HomeCopy = {
+  hero: {
+    title: '让 24 家银行为您的按揭竞争。',
+    sub: '一次申请，覆盖阿联酋所有主要银行。前银行家全程为您争取 —— 您只需支付 0 迪拉姆。',
+    ctaPrimary: '获取我的最优利率',
+    ctaSecondary: '帮我找房',
+    trust: '家阿联酋持牌银行加入我们的合作网络 —— 传统与伊斯兰',
+    metrics: [
+      ['0 AED', '咨询费用，永远免费'],
+      ['1', '次申请，其余交给我们'],
+      ['15+ 年', '银行从业经验为您服务'],
+    ],
+  },
+  banks: {
+    eyebrow: '合作银行',
+    title: '24 家银行，一次沟通。',
+    sub: '传统与伊斯兰银行，从迪拜到阿布扎比。我们清楚哪家会批准您的资料 —— 无需您反复试错。',
+  },
+  why: {
+    eyebrow: '为什么选择 Betterway',
+    title: '银行为银行着想，我们为您着想。',
+    items: [
+      { title: '银行竞争，您受益', body: '您的资料同时提交给整个合作网络 —— 看到真实报价，而不只是您的银行想卖给您的那一个。' },
+      { title: '0 迪拉姆，真的', body: '我们的咨询免费。按揭完成后由银行支付我们 —— 从不向您收费。' },
+      { title: '前银行家站在您这边', body: '我们的团队在顶尖银行工作超过 15 年，深知信贷审批的思路，以及如何拿到批准。' },
+      { title: '从第一通电话到拿钥匙', body: '文件、估值、正式批贷、过户当天 —— 全部由我们跟进。' },
+    ],
+  },
+  vs: {
+    title: 'Betterway 与直接找银行',
+    sub: '同样的银行，截然不同的结果。',
+    us: '选择 Betterway',
+    usItems: ['为您比较 24 家银行', '一次申请，而非五次', '代表您进行谈判', '受薪、自雇或非居民 —— 均可', '专属顾问全程跟进至交钥匙', '0 迪拉姆咨询费'],
+    direct: '直接找银行',
+    directItems: ['一家银行，一种利率', '每家网点重复提交材料', '独自谈判', '标准条件，标准答复', '每次来电都是新面孔', '没有人站在您这边比较'],
+  },
+  services: {
+    eyebrow: '我们的服务',
+    title: '无论您买什么，我们都能融资。',
+    cta: '立即开始',
+    items: svc([
+      { title: '首套房', body: '在爱上一套房之前就拿到批准 —— 而不是之后。' },
+      { title: '阿联酋公民', body: '首套房最高 85% 融资，对接为公民快速审批的银行。' },
+      { title: '非居民', body: '在海外购买阿联酋房产？我们对接愿意为您放贷的银行 —— 全程远程。' },
+      { title: '转贷省钱', body: '利息付多了？转到更优方案，转贷手续由我们处理。' },
+      { title: '房产套现', body: '无需出售，即可释放现有房产的价值。' },
+      { title: '期房交付', body: '即将交房？在尾款到期前安排好按揭。' },
+    ]),
+  },
+  steps: {
+    eyebrow: '服务流程',
+    title: '四步完成，不再奔波。',
+    items: [
+      { title: '告诉我们您的情况', body: '两分钟。不查征信，无需承诺。' },
+      { title: '我们询价 24 家银行', body: '顾问将您的资料提交给最可能批准的银行。' },
+      { title: '获得预批', body: '出价前就清楚自己能贷多少。' },
+      { title: '领取钥匙', body: '估值、正式批贷与过户当天，我们与您同行。' },
+    ],
+  },
+  faq: {
+    eyebrow: '常见问题',
+    title: '快速解答',
+    items: [
+      { q: 'Betterway 收费吗？', a: '不收费。咨询免费 —— 按揭完成后由银行支付我们。' },
+      { q: '你们与哪些银行合作？', a: '24 家阿联酋持牌银行，包括传统与伊斯兰银行。告诉我们您的情况，我们会告诉您哪些适合 —— 以及它们会给您什么报价。' },
+      { q: '非居民能在阿联酋申请按揭吗？', a: '可以。我们网络中有多家银行为非居民放贷。我们会确认您的资格及所需文件。' },
+      { q: '首付需要多少？', a: '500 万迪拉姆以下首套房，外籍居民通常 20% 起，阿联酋公民 15% 起，另加购房费用。我们会为您算清所需现金。' },
+      { q: '咨询会影响我的信用记录吗？', a: '不会。首次沟通和估算不查征信。只有在您准备好后我们才会提交银行。' },
+      { q: '可以帮我转贷吗？', a: '可以。如果您付得太多，我们会比较转贷方案并全程办理。' },
+    ],
+  },
+  talk: '咨询专家',
+  final: { title: '准备好让银行为您竞争了吗？', sub: '两分钟开始。咨询 0 迪拉姆。专家全程陪伴，直到您拿到钥匙。' },
+};
+
+const fr: HomeCopy = {
+  hero: {
+    title: 'Mettez 24 banques en concurrence pour votre prêt.',
+    sub: "Une seule demande. Toutes les grandes banques des EAU. Un ex-banquier dans votre camp — pour 0 AED.",
+    ctaPrimary: 'Obtenir mon meilleur taux',
+    ctaSecondary: 'Trouver un bien',
+    trust: 'banques agréées aux EAU dans notre réseau — conventionnelles et islamiques',
+    metrics: [
+      ['0 AED', 'De frais de conseil. Jamais.'],
+      ['1', 'Demande. On s’occupe du reste.'],
+      ['15+ ans', 'D’expérience bancaire sur votre dossier'],
+    ],
+  },
+  banks: {
+    eyebrow: 'Notre réseau',
+    title: '24 banques. Une seule conversation.',
+    sub: 'Conventionnelles et islamiques, de Dubaï à Abu Dhabi. Nous savons qui dira oui à votre profil — sans essais ratés.',
+  },
+  why: {
+    eyebrow: 'Pourquoi Betterway',
+    title: 'La banque travaille pour la banque. Nous, pour vous.',
+    items: [
+      { title: 'Les banques rivalisent. Vous gagnez.', body: "Votre dossier va à tout le réseau — vous voyez de vraies offres, pas seulement celle que votre banque veut vendre." },
+      { title: '0 AED. Vraiment.', body: 'Notre conseil est gratuit. La banque nous rémunère quand votre prêt est signé — jamais vous.' },
+      { title: 'D’ex-banquiers à vos côtés', body: 'Notre équipe a passé 15+ ans dans de grandes banques. Nous savons comment pensent les comités de crédit — et comment obtenir un oui.' },
+      { title: 'Du premier appel aux clés', body: 'Documents, évaluation, offre finale, jour du transfert. On relance tout, à votre place.' },
+    ],
+  },
+  vs: {
+    title: 'Betterway ou aller seul à la banque',
+    sub: 'Les mêmes banques. Un résultat très différent.',
+    us: 'Avec Betterway',
+    usItems: ['24 banques comparées pour vous', 'Une demande au lieu de cinq', 'Nous négocions pour vous', 'Salarié, indépendant ou non-résident — couvert', 'Un expert dédié jusqu’aux clés', '0 AED de frais de conseil'],
+    direct: 'En direct',
+    directItems: ['Une banque, une grille de taux', 'Les mêmes papiers à chaque agence', 'Vous négociez seul', 'Critères standard, réponses standard', 'Un nouvel interlocuteur à chaque appel', 'Personne ne compare pour vous'],
+  },
+  services: {
+    eyebrow: 'Nos solutions',
+    title: 'Quel que soit votre achat, on le finance.',
+    cta: 'Commencer',
+    items: svc([
+      { title: 'Premier logement', body: 'Soyez pré-approuvé avant de tomber amoureux d’un bien — pas après.' },
+      { title: 'Ressortissants des EAU', body: 'Jusqu’à 85 % de financement sur votre premier logement, avec des banques rapides pour les nationaux.' },
+      { title: 'Non-résidents', body: 'Vous achetez aux EAU depuis l’étranger ? Nous travaillons avec les banques qui vous prêtent — à distance.' },
+      { title: 'Rachat de crédit', body: 'Vous payez trop ? Transférez votre prêt vers une meilleure offre. On gère le rachat.' },
+      { title: 'Libération de capital', body: 'Débloquez de la trésorerie sur votre bien — sans le vendre.' },
+      { title: 'Remise des clés off-plan', body: 'Livraison imminente ? Bouclez votre prêt avant le dernier paiement.' },
+    ]),
+  },
+  steps: {
+    eyebrow: 'Comment ça marche',
+    title: 'Quatre étapes. Zéro galère.',
+    items: [
+      { title: 'Parlez-nous de vous', body: 'Deux minutes. Sans vérification de crédit, sans engagement.' },
+      { title: 'On sollicite 24 banques', body: 'Votre expert présente votre profil aux banques les plus susceptibles de dire oui.' },
+      { title: 'Pré-approbation', body: 'Sachez exactement combien emprunter avant de faire une offre.' },
+      { title: 'Récupérez vos clés', body: 'Évaluation, offre finale et transfert — on les gère avec vous.' },
+    ],
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Réponses rapides',
+    items: [
+      { q: 'Combien coûte Betterway ?', a: 'Rien. Notre conseil est gratuit — la banque nous rémunère à la signature de votre prêt.' },
+      { q: 'Avec quelles banques travaillez-vous ?', a: '24 banques agréées aux EAU, conventionnelles et islamiques. Partagez votre profil : nous vous dirons lesquelles conviennent — et ce qu’elles vous proposeront.' },
+      { q: 'Un non-résident peut-il emprunter aux EAU ?', a: 'Oui. Plusieurs banques de notre réseau prêtent aux non-résidents. Nous confirmons votre éligibilité et les documents exacts.' },
+      { q: 'Quel apport faut-il ?', a: 'Généralement 20 % pour les expatriés résidents et 15 % pour les nationaux sur un premier logement de moins de 5 M AED, plus les frais d’achat. Nous calculons votre besoin exact.' },
+      { q: 'Vous parler affecte-t-il mon score de crédit ?', a: 'Non. Le premier échange et l’estimation se font sans vérification de crédit. Nous allons à la banque seulement quand vous êtes prêt.' },
+      { q: 'Pouvez-vous m’aider à renégocier ?', a: 'Oui. Si vous payez trop, nous comparons les options et gérons le rachat de bout en bout.' },
+    ],
+  },
+  talk: 'Parler à un expert',
+  final: { title: 'Prêt à mettre les banques en concurrence ?', sub: 'Deux minutes pour commencer. 0 AED de conseil. Un expert à vos côtés jusqu’aux clés.' },
+};
+
+const es: HomeCopy = {
+  hero: {
+    title: 'Haz que 24 bancos compitan por tu hipoteca.',
+    sub: 'Una solicitud. Todos los grandes bancos de EAU. Un exbanquero de tu lado — y te cuesta 0 AED.',
+    ctaPrimary: 'Obtener mi mejor tasa',
+    ctaSecondary: 'Ayúdame a encontrar vivienda',
+    trust: 'bancos autorizados en EAU en nuestra red — convencionales e islámicos',
+    metrics: [
+      ['0 AED', 'Por nuestro asesoramiento. Siempre.'],
+      ['1', 'Solicitud. Nosotros hacemos el resto.'],
+      ['15+ años', 'De experiencia bancaria en tu caso'],
+    ],
+  },
+  banks: {
+    eyebrow: 'Nuestra red',
+    title: '24 bancos. Una sola conversación.',
+    sub: 'Convencionales e islámicos, de Dubái a Abu Dabi. Sabemos quién dirá que sí a tu perfil — sin ensayo y error.',
+  },
+  why: {
+    eyebrow: 'Por qué Betterway',
+    title: 'El banco trabaja para el banco. Nosotros, para ti.',
+    items: [
+      { title: 'Los bancos compiten. Tú ganas.', body: 'Tu expediente llega a toda la red: ves ofertas reales, no solo la que tu banco quiere venderte.' },
+      { title: '0 AED. En serio.', body: 'Nuestro asesoramiento es gratis. El banco nos paga cuando se firma tu hipoteca — nunca tú.' },
+      { title: 'Exbanqueros de tu lado', body: 'Nuestro equipo pasó 15+ años en bancos líderes. Sabemos cómo piensan los comités de crédito y cómo llegar al sí.' },
+      { title: 'De la primera llamada a las llaves', body: 'Documentos, tasación, oferta final, día del traspaso. Lo perseguimos todo por ti.' },
+    ],
+  },
+  vs: {
+    title: 'Betterway vs ir directo al banco',
+    sub: 'Los mismos bancos. Un resultado muy distinto.',
+    us: 'Con Betterway',
+    usItems: ['24 bancos comparados por ti', 'Una solicitud, no cinco', 'Negociamos en tu nombre', 'Asalariado, autónomo o no residente — cubierto', 'Un experto dedicado hasta las llaves', '0 AED de honorarios'],
+    direct: 'Directo al banco',
+    directItems: ['Un banco, una tarifa', 'Papeleo repetido en cada sucursal', 'Negocias solo', 'Criterios estándar, respuestas estándar', 'Alguien nuevo en cada llamada', 'Nadie compara a tu favor'],
+  },
+  services: {
+    eyebrow: 'Lo que hacemos',
+    title: 'Compres lo que compres, lo financiamos.',
+    cta: 'Empezar',
+    items: svc([
+      { title: 'Primera vivienda', body: 'Obtén la aprobación antes de enamorarte de una propiedad, no después.' },
+      { title: 'Ciudadanos de EAU', body: 'Hasta 85% de financiación en tu primera vivienda, con bancos ágiles para ciudadanos.' },
+      { title: 'No residentes', body: '¿Compras en EAU desde el extranjero? Trabajamos con los bancos que te prestan, en remoto.' },
+      { title: 'Cambia y ahorra', body: '¿Pagas de más? Pasa tu hipoteca a una oferta mejor. Nosotros gestionamos el traspaso.' },
+      { title: 'Liberar capital', body: 'Obtén liquidez de la vivienda que ya tienes, sin venderla.' },
+      { title: 'Entrega off-plan', body: '¿Se acerca la entrega? Ten tu hipoteca lista antes del último pago.' },
+    ]),
+  },
+  steps: {
+    eyebrow: 'Cómo funciona',
+    title: 'Cuatro pasos. Cero vueltas.',
+    items: [
+      { title: 'Cuéntanos de ti', body: 'Dos minutos. Sin consulta de crédito ni compromiso.' },
+      { title: 'Consultamos 24 bancos', body: 'Tu experto lleva tu perfil a los bancos con más probabilidad de aprobarte.' },
+      { title: 'Preaprobación', body: 'Sabe exactamente cuánto puedes pedir antes de ofertar.' },
+      { title: 'Recoge tus llaves', body: 'Tasación, oferta final y traspaso, contigo en cada paso.' },
+    ],
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Respuestas rápidas',
+    items: [
+      { q: '¿Cuánto cuesta Betterway?', a: 'Nada. Nuestro asesoramiento es gratis: el banco nos paga cuando se firma tu hipoteca.' },
+      { q: '¿Con qué bancos trabajáis?', a: '24 bancos autorizados en EAU, convencionales e islámicos. Cuéntanos tu perfil y te diremos cuáles encajan y qué te ofrecerán.' },
+      { q: '¿Un no residente puede obtener hipoteca en EAU?', a: 'Sí. Varios bancos de nuestra red prestan a no residentes. Confirmamos tu elegibilidad y los documentos exactos.' },
+      { q: '¿Cuánta entrada necesito?', a: 'Normalmente desde el 20% para expatriados residentes y el 15% para ciudadanos en una primera vivienda de menos de 5 M AED, más gastos de compra. Calculamos tu efectivo exacto.' },
+      { q: '¿Hablar con vosotros afecta mi historial de crédito?', a: 'No. La primera conversación y la estimación no implican consulta de crédito. Solo vamos al banco cuando estés listo.' },
+      { q: '¿Me ayudáis a refinanciar?', a: 'Sí. Si pagas de más, comparamos opciones y gestionamos el traspaso de principio a fin.' },
+    ],
+  },
+  talk: 'Hablar con un experto',
+  final: { title: '¿Listo para que los bancos compitan?', sub: 'Dos minutos para empezar. 0 AED por nuestro asesoramiento. Un experto a tu lado hasta las llaves.' },
+};
+
+// Arabic service cards link to the Arabic product pages.
+ar.services.items = ar.services.items.map((x) => ({ ...x, href: `/ar${x.href}` }));
+
+export const HOME_COPY: Record<LocaleCode, HomeCopy> = { en, ar, ru, zh, fr, es };
