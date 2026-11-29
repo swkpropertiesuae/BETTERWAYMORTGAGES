@@ -7,6 +7,7 @@ import MotionReveal from '@/components/MotionReveal';
 import FooterClient from '@/components/FooterClient';
 import type { Faq as FaqT } from '@/data/products';
 import { GradientBackground } from '@/components/ui/dark-gradient-background';
+import { WordsStagger } from '@/components/ui/words-stagger';
 
 export const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
 export const aedM = (n: number) => `AED ${n >= 10 ? n.toFixed(1) : n.toFixed(2)}M`;
@@ -195,8 +196,8 @@ export function PageHero({
                 <SectionTag>{eyebrow}</SectionTag>
               </div>
             )}
-            <h1 className="max-w-4xl [overflow-wrap:anywhere]">
-              {head}
+            <h1 className="max-w-4xl [overflow-wrap:anywhere]" aria-label={sub ? `${head}: ${sub}` : head}>
+              <WordsStagger text={head} delay={0.08} />
               {sub && (
                 <span className="mt-3.5 block font-sans text-lg font-normal leading-snug tracking-normal text-[#4a5568] sm:text-xl">
                   {sub}

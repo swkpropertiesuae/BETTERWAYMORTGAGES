@@ -2066,3 +2066,15 @@
 :is(.bw-pagehero, .holo-section--dark, .holo-section--photo, .bw-final-cta, .bwh) :is(h1, h2, h3, h4) .serif {
   color: #f3d27a;
 }
+
+@layer components {
+  /* Every holo-section's content sits on the same 1320px rail as the header and home. */
+  .holo-section:not(:has(> .wrap)) {
+    padding-inline: max(var(--bw-rail-pad), calc((100% - var(--bw-rail-max)) / 2 + 2rem));
+  }
+}
+
+/* A white card set on the masthead photo keeps its own dark type. */
+.bw-pagehero .card :is(h1, h2, h3) {
+  color: #070e1a;
+}

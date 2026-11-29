@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, FileDown, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FileDown, ShieldCheck } from 'lucide-react';
 import { Cta, Crumbs, JsonLd, SectionTag } from '@/components/ui';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import { TEAM_SPECIALISTS } from '@/data/team';
@@ -81,9 +81,6 @@ export default async function HotOffersPage() {
           </div>
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="space-y-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#d7b158]/35 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#fcf1b7]">
-                <Sparkles size={13} /> Priority UAE Bank Desk
-              </span>
               <h1 className="font-display text-[clamp(32px,4.2vw,54px)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
                 Compare {BANKS.length} UAE banks in one structured offer dossier.
               </h1>

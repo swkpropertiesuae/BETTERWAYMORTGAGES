@@ -52,7 +52,11 @@ export default function DownloadsPage() {
               </Cta>
             </div>
           </div>
+        </div>
+      </section>
 
+      <section className="holo-section">
+        <div className="mx-auto max-w-[1220px] space-y-8">
           {/* Searchable + 8-Category Animated Filterable Library */}
           <PdfLibraryBrowser />
 
