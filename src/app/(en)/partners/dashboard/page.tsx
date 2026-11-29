@@ -21,7 +21,7 @@ export default function Page() {
         </p>
         <ol className="mt-6 grid gap-4 sm:grid-cols-2">
           {WORKFLOW.map(([s, h, p]) => (
-            <li key={s} className="rounded-xl border border-line bg-mist/50 p-4">
+            <li key={s} className="bw-callout p-4">
               <span className="eyebrow">{s}</span>
               <h2 className="mt-1 font-display text-base font-semibold text-navy">{h}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-slate">{p}</p>

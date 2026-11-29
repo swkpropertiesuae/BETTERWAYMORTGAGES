@@ -21,7 +21,7 @@ export default function EiborChart() {
   const ticks = Array.from({ length: 5 }, (_, i) => min + ((max - min) * i) / 4);
   const last = rows[rows.length - 1];
   return (
-    <figure className="rounded-card border border-line bg-white p-4 sm:p-6">
+    <figure className="bw-surface p-4 sm:p-6">
       <div className="mb-3 flex flex-wrap gap-4 text-sm">
         {series.map((s) => (
           <span key={s.k} className="flex items-center gap-2">

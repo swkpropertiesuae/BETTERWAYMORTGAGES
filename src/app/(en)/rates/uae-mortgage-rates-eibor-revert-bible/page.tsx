@@ -44,7 +44,7 @@ export default function Page() {
       </Section>
 
       <Section title="Test your written bank offer">
-        <div className="rounded-card border border-line p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug="fixed-to-revert-analyzer" />
         </div>
       </Section>

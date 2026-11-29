@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
         />
       </ArSection>
       <ArSection tone="mist" title="احسب القسط والرسوم المقدمة">
-        <div className="rounded-card border border-line bg-white p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug="mortgage-calculator" lang="ar" />
         </div>
       </ArSection>

@@ -180,23 +180,23 @@ export default async function InsightTopicPage({
               </span>
             </a>
 
-            <div className="flex flex-col justify-between rounded-[20px] border border-[#e5e7eb] bg-[#070e1a] p-6 text-white">
+            <div className="bw-callout flex flex-col justify-between py-2 text-[#070e1a]">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f1d57e]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#7a5a14]">
                   <ShieldCheck size={14} /> BetterClose · Dubai Closing Desk
                 </span>
-                <h3 className="mt-2 font-display text-lg font-bold text-white">
+                <h3 className="mt-2 font-display text-lg font-bold text-[#070e1a]">
                   Align 24-bank pre-approval before signing Form F
                 </h3>
-                <p className="mt-1 text-sm text-white/75">
+                <p className="mt-1 text-sm text-[#4a5568]">
                   Review 60 UAE freehold communities alongside CBUAE 50% DBR structuring and 1-on-1 closing support.
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-4 text-xs font-bold">
-                <Link href="/areas" className="text-[#34dfac] hover:underline">
+                <Link href="/areas" className="text-[#0e6954] hover:underline">
                   60 UAE Communities →
                 </Link>
-                <Link href="/concierge" className="text-[#f1d57e] hover:underline">
+                <Link href="/concierge" className="text-[#7a5a14] hover:underline">
                   Open BetterClose →
                 </Link>
               </div>

@@ -1,13 +1,12 @@
+import { GradientBackground } from '@/components/ui/light-mint-cream-gradient-hero-background';
+
 /**
- * Site-wide ambient backdrop: three static, very soft gold / emerald / steel light washes.
- * Deliberately motionless — the corporate look relies on restraint, not drifting effects.
+ * Site-wide page background: 21st.dev "Light Mint Cream" gradient, fixed behind every page.
  */
 export default function AmbientBackdrop() {
   return (
     <div className="bw-ambient" aria-hidden="true">
-      <i />
-      <i />
-      <i />
+      <GradientBackground className="absolute inset-0" />
     </div>
   );
 }

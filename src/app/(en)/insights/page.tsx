@@ -72,7 +72,7 @@ export default function InsightsHubPage() {
                   <Link
                     key={topic.slug}
                     href={`/insights/${topic.slug}`}
-                    className="flex flex-col justify-between rounded-[20px] border border-[#e5e7eb] bg-[#f8f9fa] p-6 transition-colors hover:border-[#179373] hover:bg-white"
+                    className="card flex flex-col justify-between"
                   >
                     <div>
                       <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0e6954] border border-[#e5e7eb]">
@@ -117,7 +117,7 @@ export default function InsightsHubPage() {
                 key={pdf.id}
                 href={pdf.file}
                 download
-                className="flex flex-col justify-between rounded-[22px] border border-[#dce7e2] bg-white/90 p-6 backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#179373] hover:bg-white hover:shadow-[0_18px_38px_-24px_rgba(8,15,28,0.22)]"
+                className="card flex flex-col justify-between"
               >
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef7f4] px-3 py-1 text-[11px] font-bold text-[#0e6954]">

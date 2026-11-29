@@ -381,7 +381,7 @@ export default function HotOffersPopup() {
 
                   <p className="mt-4 text-sm leading-relaxed text-[#4a5568]">{offer.summary}</p>
 
-                  <ul className="mt-4 space-y-2 rounded-[14px] border border-[#e3e7ee] bg-[#f7f8fa] p-4">
+                  <ul className="mt-4 space-y-2 bw-callout p-4">
                     {offer.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2.5 text-[13px] font-medium text-[#0b1320]">
                         <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#0e6954]" />

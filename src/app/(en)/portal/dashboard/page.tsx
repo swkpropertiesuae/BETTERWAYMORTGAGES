@@ -22,7 +22,7 @@ export default function Page() {
         </p>
         <ol className="mt-6 space-y-4">
           {STAGES.map(([step, title, desc]) => (
-            <li key={step} className="rounded-xl border border-line bg-mist/50 p-4">
+            <li key={step} className="bw-callout p-4">
               <span className="eyebrow">{step}</span>
               <h2 className="mt-1 font-display text-lg font-semibold text-navy">{title}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-slate">{desc}</p>

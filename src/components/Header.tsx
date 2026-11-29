@@ -515,7 +515,7 @@ export default function Header() {
                 </details>
               ))}
 
-              <div className="mt-5 space-y-3 rounded-[14px] border border-[#e3e7ee] bg-[#f7f8fa] p-4">
+              <div className="mt-5 space-y-3 bw-callout p-4">
                 <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4a5568]">
                   Language
                 </p>

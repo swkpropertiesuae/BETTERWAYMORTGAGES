@@ -44,7 +44,6 @@ export interface TrustLabels {
   licence: string;
   reply: string;
   follow: string;
-  ctaTag: string;
   ctaTitle: string;
   ctaBody: string;
   ctaBook: string;
@@ -62,20 +61,18 @@ export const TRUST_LABELS: Record<TrustLocale, TrustLabels> = {
     licence: `Licensed Mortgage Broker · DET Dubai licence no. ${L} · DUL ${D}`,
     reply: 'We reply within 30 minutes, Mon–Sat 09:00–19:00 GST',
     follow: 'Follow us',
-    ctaTag: '1-on-1 Dubai advisory desk',
     ctaTitle: 'Talk to an adviser, free.',
     ctaBody: 'No fee, no obligation. We reply within 30 minutes, Mon–Sat 09:00–19:00 GST.',
-    ctaBook: 'Book a call', ctaWhatsApp: 'Ask on WhatsApp',
+    ctaBook: 'Get my best rate', ctaWhatsApp: 'Talk to an expert',
   },
   ru: {
     home: 'Главная', paid: 'Как мы зарабатываем', security: 'Защита данных',
     licence: `Лицензированный ипотечный брокер · лицензия DET Дубай № ${L} · DUL ${D}`,
     reply: 'Отвечаем в течение 30 минут, пн–сб 09:00–19:00 (GST)',
     follow: 'Мы в соцсетях',
-    ctaTag: 'Персональная консультация в Дубае',
     ctaTitle: 'Поговорите с консультантом бесплатно.',
     ctaBody: 'Без комиссии и обязательств. Отвечаем в течение 30 минут, пн–сб 09:00–19:00 (GST).',
-    ctaBook: 'Записаться на звонок', ctaWhatsApp: 'Написать в WhatsApp',
+    ctaBook: 'Получить лучшую ставку', ctaWhatsApp: 'Поговорить с экспертом',
     disclosure: 'Опубликованные ставки EIBOR указываются с датой официального источника ЦБ ОАЭ. Калькуляторы моделируют выбранные пользователем допущения вместе с опубликованными правилами ЦБ ОАЭ и земельного реестра исключительно для планирования и не являются ипотечным предложением или финансовой консультацией. Перед подачей заявки письменно подтвердите действующие процентные ставки или ставки прибыли, маржу после фиксированного периода, минимальную ставку, банковские сборы, требования к страхованию и вознаграждение брокера. Решения о кредитовании и оценке принимает исключительно лицензированное финансовое учреждение.',
   },
   zh: {
@@ -83,10 +80,9 @@ export const TRUST_LABELS: Record<TrustLocale, TrustLabels> = {
     licence: `持牌房贷经纪 · 迪拜经济与旅游局牌照号 ${L} · DUL ${D}`,
     reply: '周一至周六 09:00–19:00（海湾标准时间），30 分钟内回复',
     follow: '关注我们',
-    ctaTag: '迪拜一对一顾问服务',
     ctaTitle: '免费咨询顾问。',
     ctaBody: '无费用，无义务。周一至周六 09:00–19:00（海湾标准时间），30 分钟内回复。',
-    ctaBook: '预约通话', ctaWhatsApp: 'WhatsApp 咨询',
+    ctaBook: '获取最优利率', ctaWhatsApp: '咨询专家',
     disclosure: '公布的 EIBOR 定价均标注阿联酋中央银行的官方来源日期。计算器仅基于用户选择的假设以及已公布的中央银行和土地登记规则进行规划测算，不构成贷款要约或财务建议。申请前，请以书面形式确认当前利率或利润率、浮动利差、最低利率条款、银行费用、保险要求以及任何经纪报酬。贷款和估值决定完全由持牌金融机构作出。',
   },
   fr: {
@@ -94,10 +90,9 @@ export const TRUST_LABELS: Record<TrustLocale, TrustLabels> = {
     licence: `Courtier en prêts immobiliers agréé · licence DET Dubaï n° ${L} · DUL ${D}`,
     reply: 'Réponse sous 30 minutes, du lundi au samedi, 9 h–19 h (GST)',
     follow: 'Suivez-nous',
-    ctaTag: 'Conseil individuel à Dubaï',
     ctaTitle: 'Parlez gratuitement à un conseiller.',
     ctaBody: 'Sans frais ni engagement. Réponse sous 30 minutes, du lundi au samedi, 9 h–19 h (GST).',
-    ctaBook: 'Réserver un appel', ctaWhatsApp: 'Écrire sur WhatsApp',
+    ctaBook: 'Obtenir mon meilleur taux', ctaWhatsApp: 'Parler à un expert',
     disclosure: 'Les taux EIBOR publiés indiquent la date de leur source officielle (Banque centrale des EAU). Les simulateurs appliquent les hypothèses choisies par l’utilisateur ainsi que les règles publiées de la Banque centrale et du registre foncier, à des fins de planification uniquement ; ils ne constituent ni une offre de prêt ni un conseil financier. Avant toute demande, faites confirmer par écrit les taux d’intérêt ou de profit en vigueur, les marges après la période fixe, les taux planchers, les frais bancaires, les exigences d’assurance et toute rémunération du courtier. Les décisions de prêt et d’évaluation relèvent exclusivement de l’établissement financier agréé.',
   },
   es: {
@@ -105,10 +100,9 @@ export const TRUST_LABELS: Record<TrustLocale, TrustLabels> = {
     licence: `Bróker hipotecario autorizado · licencia DET Dubái n.º ${L} · DUL ${D}`,
     reply: 'Respondemos en 30 minutos, de lunes a sábado, 09:00–19:00 (GST)',
     follow: 'Síguenos',
-    ctaTag: 'Asesoría personal en Dubái',
     ctaTitle: 'Hable con un asesor, gratis.',
     ctaBody: 'Sin comisiones ni compromiso. Respondemos en 30 minutos, de lunes a sábado, 09:00–19:00 (GST).',
-    ctaBook: 'Reservar llamada', ctaWhatsApp: 'Preguntar por WhatsApp',
+    ctaBook: 'Obtener mi mejor tipo', ctaWhatsApp: 'Hablar con un experto',
     disclosure: 'Los tipos EIBOR publicados muestran la fecha de su fuente oficial (Banco Central de los EAU). Las calculadoras aplican los supuestos elegidos por el usuario junto con las normas publicadas del Banco Central y del registro de la propiedad, solo con fines de planificación; no constituyen una oferta hipotecaria ni asesoramiento financiero. Antes de solicitar, confirme por escrito los tipos de interés o de beneficio vigentes, los márgenes tras el periodo fijo, los tipos mínimos, las comisiones bancarias, los requisitos de seguro y cualquier remuneración del bróker. Las decisiones de préstamo y tasación corresponden exclusivamente a la entidad financiera autorizada.',
   },
 };

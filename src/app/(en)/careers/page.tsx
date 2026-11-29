@@ -17,7 +17,7 @@ export default function Page() {
       <PageHero crumbs={[{ name: 'Careers', href: '/careers' }]} eyebrow="Careers" title="Build a career in mortgage advice."
         capsule="Interested in mortgage advisory, application support or property progression? Send an expression of interest to our team. We will confirm whether a suitable role is currently available." updated={false} />
       <Section title="Areas of interest">
-        <div className="divide-y divide-line rounded-card border border-line">
+        <div className="divide-y divide-line bw-surface">
           {ROLES.map(([t, d, b]) => (
             <div key={t} className="flex flex-wrap items-center justify-between gap-4 p-6">
               <div className="max-w-2xl"><p className="font-display text-lg font-semibold text-navy">{t}</p><p className="text-sm text-teal">{d}</p><p className="mt-2 text-sm text-slate">{b}</p></div>

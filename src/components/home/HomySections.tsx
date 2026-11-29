@@ -247,7 +247,7 @@ export function HomyAdvisorsCarousel() {
                   {selected.designation} · <span lang="ar">{selected.nameAr}</span>
                 </p>
                 <p className="mt-4 text-[15px] leading-relaxed text-[#4a5568]">{selected.summary}</p>
-                <div className="mt-5 rounded-[14px] border border-[#e3e7ee] bg-[#f7f8fa] p-5">
+                <div className="mt-5 bw-callout p-5">
                   <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a5568]">
                     Core Focus Areas
                   </p>
