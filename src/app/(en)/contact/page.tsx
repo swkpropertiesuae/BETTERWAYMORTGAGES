@@ -36,37 +36,37 @@ export default function Page() {
           <div className="grid gap-6 lg:grid-cols-[0.94fr_1.06fr] lg:items-start">
             {/* Left: Midnight Navy Institutional Office Card + Consultation Slot Picker */}
             <div className="space-y-6">
-              <div className="bw-fintech-stage p-7 sm:p-8">
+              <div className="bw-surface p-1">
                 <div className="relative z-10 space-y-5">
                   <div className="flex items-center justify-between gap-3">
                     <img
-                      src="/brand/logo-horizontal-dark.png"
+                      src="/brand/logo-horizontal-light.png"
                       alt="Betterway Mortgages"
                       width={1400}
                       height={459}
                       className="h-9 w-auto"
                     />
-                    <span className="rounded-[7px] border border-[#d7b158]/35 bg-[#070e1a] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7]">
+                    <span className="rounded-[7px] border border-[#d7b158]/50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">
                       Advisory Desk
                     </span>
                   </div>
 
-                  <div className="border-t border-white/10 pt-5">
-                    <h2 className="font-display text-2xl font-bold text-white">Our Institutional Standard</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-white/74">
-                      Side-by-side written bank comparisons, verified 50% CBUAE DBR calculations, and full 4% DLD fee
-                      itemization — with zero upfront consultation fee.
+                  <div className="border-t border-[#e3e7ee] pt-5">
+                    <h2 className="font-display text-2xl font-bold text-[#070e1a]">What you get, free</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-[#4a5568]">
+                      Your real borrowing limit, offers from the banks that fit your profile, and every purchase fee
+                      mapped before you sign. AED 0 for our advice.
                     </p>
                   </div>
 
-                  <div className="space-y-3 border-t border-white/10 pt-5 text-sm text-white/85">
+                  <div className="space-y-3 border-t border-[#e3e7ee] pt-5 text-sm text-[#0b1320]">
                     {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p, i) => (
                       <p key={p.href} className="flex gap-2.5">
                         <Phone className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
-                        <a href={p.href} className={`num ulink ${i === 0 ? 'font-semibold text-white' : ''}`} dir="ltr">
+                        <a href={p.href} className={`num ulink ${i === 0 ? 'font-semibold text-[#070e1a]' : ''}`} dir="ltr">
                           {p.display}
                         </a>
-                        <span className="text-xs text-white/55">{i === 0 ? 'Main line · WhatsApp' : p.name}</span>
+                        <span className="text-xs text-[#5b6675]">{i === 0 ? 'Main line · WhatsApp' : p.name}</span>
                       </p>
                     ))}
                     <p className="flex gap-2.5">
@@ -85,10 +85,10 @@ export default function Page() {
                       <Clock className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
                       <span>{SITE.responsePromise}</span>
                     </p>
-                    <address className="not-italic text-white/70">{ADDRESS.oneLine}</address>
+                    <address className="not-italic text-[#4a5568]">{ADDRESS.oneLine}</address>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs font-semibold">
                       {SOCIALS.map((so) => (
-                        <a key={so.name} href={so.href} target="_blank" rel="noopener me" className="ulink text-white/80 hover:text-white">
+                        <a key={so.name} href={so.href} target="_blank" rel="noopener me" className="ulink text-[#0e6954] hover:text-[#070e1a]">
                           {so.name}
                         </a>
                       ))}
@@ -99,7 +99,7 @@ export default function Page() {
                     {EXECUTIVE_LEADERSHIP.map((p) => (
                       <a
                         key={p.slug}
-                        className="homy-btn homy-btn--white bw-btn--sm"
+                        className="homy-btn bw-btn--sm"
                         href={waLink(`Hi ${p.name.split(' ')[0]}, I would like to discuss my mortgage.`, p.phone.whatsapp)}
                         rel="noopener"
                       >
@@ -107,15 +107,15 @@ export default function Page() {
                       </a>
                     ))}
                     <a
-                      className="inline-flex h-10 items-center rounded-[10px] border border-white/22 px-4 text-xs font-semibold text-white transition hover:border-[#d7b158] hover:text-[#fcf1b7]"
+                      className="inline-flex h-10 items-center rounded-[10px] border border-[#d6dce5] px-4 text-xs font-semibold text-[#070e1a] transition hover:-translate-y-0.5 hover:border-[#b08a2e]"
                       href={`mailto:${SITE.email}`}
                     >
                       Email an advisor
                     </a>
                   </div>
 
-                  <p className="flex items-start gap-2 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-white/55">
-                    <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#34dfac]" />
+                  <p className="flex items-start gap-2 border-t border-[#e3e7ee] pt-4 text-[11.5px] leading-relaxed text-[#5b6675]">
+                    <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#0e6954]" />
                     <span>
                       {SITE.legalName} is a licensed mortgage broker (Dubai DET licence no. {LICENCE.number}), not a
                       bank. Lending approvals and Final Offer Letters are issued directly by licensed UAE lenders.

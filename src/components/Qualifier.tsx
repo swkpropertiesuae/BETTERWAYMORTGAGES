@@ -30,7 +30,7 @@ export default function Qualifier() {
             : 'Up to 80% (CBUAE)';
 
   return (
-    <div className="rounded-card border border-line bg-white p-5 shadow-[0_20px_60px_-30px_rgb(2_34_72/0.45)] sm:p-6">
+    <div className="bw-surface p-5 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
         <p className="text-sm font-semibold text-navy">Mortgage framework check</p>
         <p className="num text-xs text-slate">{Math.min(step + 1, 4)}/4</p>

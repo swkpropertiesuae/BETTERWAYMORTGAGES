@@ -129,9 +129,7 @@ export default function HubPage() {
         </div>
       </section>
 
-      <div className="px-4 pb-6 sm:px-6">
-        <FlagshipCta />
-      </div>
+      <FlagshipCta />
     </div>
   );
 }

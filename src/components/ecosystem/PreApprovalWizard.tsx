@@ -146,7 +146,7 @@ export default function PreApprovalWizard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa]">
+    <div className="min-h-screen">
       {/* Swiss Institutional Top Progress Rail aligned cleanly beneath 80px/68px sticky header */}
       <div className="sticky top-[80px] z-30 h-1 w-full bg-[#e3e7ee] max-sm:top-[68px]">
         <motion.div

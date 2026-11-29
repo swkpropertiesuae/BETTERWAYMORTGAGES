@@ -64,7 +64,7 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
       </Section>
 
       <Section tone="mist" title={`Calculate repayments & upfront costs for ${c.name}`}>
-        <div className="rounded-card border border-line bg-white p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug="mortgage-calculator" />
         </div>
       </Section>

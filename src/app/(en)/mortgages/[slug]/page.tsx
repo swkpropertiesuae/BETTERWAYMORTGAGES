@@ -65,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </Section>
       <Section title={tool.name} intro={tool.capsule}>
-        <div className="rounded-card border border-line p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug={p.calc} />
         </div>
       </Section>
@@ -154,7 +154,7 @@ function CountryPage({ slug, c }: { slug: string; c: (typeof COUNTRIES)[number] 
       </Section>
 
       <Section title="Model property cash flow & closing costs">
-        <div className="rounded-card border border-line p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug="non-resident-rental-coverage" />
         </div>
       </Section>

@@ -121,7 +121,7 @@ export default async function HotOffersPage() {
         </div>
       </section>
 
-      <section className="holo-section bg-[#f7f8fa]">
+      <section className="holo-section">
         <div className="wrap">
           <SectionTag>Three CBUAE-Compliant Priority Tracks</SectionTag>
           <div className="mt-6 grid gap-6 md:grid-cols-3">

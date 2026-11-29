@@ -474,22 +474,22 @@
     background: transparent;
     min-height: 60vh;
   }
-  /* Section tones: white → stone → sand → photo-backed navy. Each section is solid and
-     separated by a hairline so the page reads as distinct chapters, never one long scroll. */
+  /* Section tones over the Light Mint Cream page background: clear (mint shows through) →
+     translucent stone → translucent sand → photo-backed navy, each separated by a hairline. */
   .holo-section {
     padding: 72px var(--bw-rail-pad);
-    background: #ffffff;
+    background: transparent;
     border-top: 1px solid var(--bw-line);
   }
   .holo-section--mint {
     background:
-      radial-gradient(900px 420px at 100% 0%, rgba(14, 105, 84, 0.05), transparent 65%),
-      var(--bw-stone);
+      radial-gradient(900px 420px at 100% 0%, rgba(14, 105, 84, 0.06), transparent 65%),
+      rgba(247, 248, 250, 0.78);
   }
   .holo-section--sand {
     background:
-      radial-gradient(1000px 460px at 0% 0%, rgba(215, 177, 88, 0.1), transparent 62%),
-      linear-gradient(180deg, #fbf8f1 0%, #f8f5ee 100%);
+      radial-gradient(1000px 460px at 0% 0%, rgba(215, 177, 88, 0.12), transparent 62%),
+      rgba(250, 246, 237, 0.82);
   }
   /* Dark band over a real Dubai photograph; the navy overlay keeps text at AA contrast. */
   .holo-section--photo {
@@ -917,21 +917,7 @@
     padding-top: 136px;
     padding-bottom: 88px;
     color: #070e1a;
-    border-bottom: 1px solid #e3e7ee;
-    background:
-      radial-gradient(900px 520px at 85% 0%, rgba(215, 177, 88, 0.16), transparent 60%),
-      radial-gradient(800px 500px at 0% 100%, rgba(14, 105, 84, 0.08), transparent 60%),
-      linear-gradient(180deg, #fbfaf6 0%, #ffffff 100%);
-  }
-  .bwh-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgba(7, 14, 26, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(7, 14, 26, 0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 80%);
+    background: transparent;
   }
   .bwh-title {
     font-size: clamp(2.4rem, 3.9vw, 3.6rem);
@@ -1427,47 +1413,6 @@
     pointer-events: none;
     contain: strict;
   }
-  .bw-ambient i {
-    position: absolute;
-    width: 72vmax;
-    height: 72vmax;
-    border-radius: 50%;
-  }
-  .bw-ambient i:nth-child(1) {
-    top: -32vmax;
-    right: -22vmax;
-    background: radial-gradient(closest-side, rgba(215, 177, 88, 0.14), rgba(215, 177, 88, 0.05) 55%, transparent 72%);
-  }
-  .bw-ambient i:nth-child(2) {
-    bottom: -38vmax;
-    left: -26vmax;
-    background: radial-gradient(closest-side, rgba(14, 105, 84, 0.1), rgba(14, 105, 84, 0.03) 55%, transparent 72%);
-    animation-name: bw-drift-b;
-    animation-duration: 46s;
-  }
-  .bw-ambient i:nth-child(3) {
-    top: 28%;
-    left: 30%;
-    width: 52vmax;
-    height: 52vmax;
-    background: radial-gradient(closest-side, rgba(64, 92, 140, 0.06), transparent 70%);
-    animation-name: bw-drift-c;
-    animation-duration: 54s;
-  }
-  @keyframes bw-drift-a {
-    to { transform: translate3d(-9vmax, 7vmax, 0) scale(1.08); }
-  }
-  @keyframes bw-drift-b {
-    to { transform: translate3d(10vmax, -8vmax, 0) scale(1.1); }
-  }
-  @keyframes bw-drift-c {
-    0% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(-12vmax, 6vmax, 0) scale(1.12); }
-    100% { transform: translate3d(8vmax, -6vmax, 0) scale(0.94); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bw-ambient i { animation: none; }
-  }
   @media print {
     .bw-ambient { display: none; }
   }
@@ -1475,20 +1420,6 @@
 
 /* ---------- 21st.dev-derived motion layer: floating paths, review marquee, button shine ---------- */
 @layer components {
-  .bw-ambient-paths {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .bw-ambient-paths path {
-    stroke-dasharray: 760 740; /* one period = 1500 user units, ~ path length */
-    animation: bw-path-flow 28s linear infinite;
-  }
-  @keyframes bw-path-flow {
-    to { stroke-dashoffset: -1500; }
-  }
-
   .bw-review-marquee {
     overflow: hidden;
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
@@ -1550,39 +1481,301 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bw-ambient-paths path,
     .bw-review-track { animation: none; }
     .bw-review-marquee { overflow-x: auto; }
   }
 }
 
-/* ---------- Fade floating lines behind headings ---------- */
+/* ---------- Blended layout + 21st.dev interaction layer ---------- */
 @layer components {
-  /* Soft white backdrop behind headings hides background lines on light surfaces */
-  :root {
-    --bw-heading-halo: rgba(255, 255, 255, 0.96);
+  /* Arrow button: one clean arrow in a soft disc that glides on hover (replaces the clipped two-arrow track) */
+  .homy-btn__disc {
+    transition: transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)), background 0.2s ease;
   }
-  /* Dark surfaces: no halo (lines are hidden there anyway, and a white glow would bloom) */
-  [class*='bg-[#0'],
-  .holo-section--dark,
-  .holo-section--photo,
-  .bw-fintech-stage,
-  .bw-footer,
-  .text-white,
-  [class*='!text-white'] {
-    --bw-heading-halo: transparent;
+  .homy-btn__arrow-track {
+    width: auto;
+    gap: 0;
+    transform: none;
+    transition: transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1));
   }
-  /* Isolated stacking context: ::before sits under the text but above the fixed background lines */
-  :is(h1, h2) {
+  .homy-btn__arrow-track > svg + svg {
+    display: none;
+  }
+  .homy-btn:hover .homy-btn__arrow-track {
+    transform: translateX(2px);
+  }
+  .homy-btn:hover .homy-btn__disc {
+    transform: scale(1.08);
+  }
+  html[dir='rtl'] .homy-btn__arrow-track {
+    transform: scaleX(-1);
+  }
+  html[dir='rtl'] .homy-btn:hover .homy-btn__arrow-track {
+    transform: scaleX(-1) translateX(2px);
+  }
+
+  /* 21st.dev Spotlight Card: transparent at rest, cursor-following gold light + lift on hover */
+  .bw-spot {
+    border-radius: 20px;
+    border: 1px solid transparent;
+    transition: transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)), background 0.3s ease, border-color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+  .bw-spot__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(340px circle at var(--sx, 50%) var(--sy, 50%), var(--spot), transparent 70%);
+  }
+  .bw-spot > :not(.bw-spot__glow) {
     position: relative;
-    isolation: isolate;
+    z-index: 1;
   }
-  :is(h1, h2)::before {
+  .bw-spot:hover,
+  .bw-spot:focus-within {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(176, 138, 46, 0.28);
+    box-shadow: 0 28px 56px -34px rgba(7, 14, 26, 0.4);
+  }
+  .bw-spot:hover .bw-spot__glow,
+  .bw-spot:focus-within .bw-spot__glow {
+    opacity: 1;
+  }
+  .bw-spot--dark:hover,
+  .bw-spot--dark:focus-within {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(215, 177, 88, 0.35);
+  }
+
+  /* Cards blend into the page at rest; section bands keep their tones (defined with .holo-section above). */
+  .card {
+    border-color: transparent;
+    background: transparent;
+    transition: transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)), background 0.3s ease, border-color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.75);
+    border-color: #e3e7ee;
+    box-shadow: 0 24px 48px -30px rgba(7, 14, 26, 0.3);
+  }
+  .homy-faq-item {
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--bw-line);
+    background: transparent;
+  }
+  .homy-faq-item[data-open='true'],
+  .homy-faq-item[open] {
+    border-color: rgba(176, 138, 46, 0.55);
+  }
+
+  /* Home hero photo: barely there, melted into the light background */
+  /* Home hero photo in full colour: fades in, then drifts and zooms slowly (Ken Burns), edges melted into the page */
+  .bwh-photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 64%;
+    pointer-events: none;
+    opacity: 0;
+    animation: bw-photo-in 1.6s 0.2s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+    mask-image: radial-gradient(ellipse 72% 72% at 68% 44%, #000 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 72% at 68% 44%, #000 30%, transparent 78%);
+  }
+  .bwh-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: 60% 40%;
+    animation: bw-kenburns 26s ease-in-out 1.8s infinite alternate;
+    filter: saturate(1.08) contrast(1.03);
+  }
+  @keyframes bw-photo-in {
+    to { opacity: 0.62; }
+  }
+  @keyframes bw-kenburns {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to { transform: scale(1.16) translate3d(-2.5%, -1.5%, 0); }
+  }
+  html[dir='rtl'] .bwh-photo {
+    inset: 0 auto 0 0;
+    transform: scaleX(-1);
+  }
+  @media (max-width: 1023px) {
+    /* Mobile: photo sits behind the device mockups at the foot of the hero, clear of the text */
+    .bwh-photo {
+      inset: auto 0 0 0;
+      width: 100%;
+      height: 27%;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 80%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 80%, transparent 100%);
+    }
+    @keyframes bw-photo-in {
+      to { opacity: 0.55; }
+    }
+    html[dir='rtl'] .bwh-photo {
+      inset: auto 0 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bwh-photo { animation: none; opacity: 0.62; }
+    .bwh-photo img { animation: none; }
+  }
+
+  /* Gentle float for the hero devices and pulse for live dots */
+  @keyframes bw-pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(52, 223, 172, 0.45); }
+    100% { box-shadow: 0 0 0 9px rgba(52, 223, 172, 0); }
+  }
+  .bw-live-dot {
+    animation: bw-pulse-ring 1.8s ease-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bw-live-dot { animation: none; }
+    .bw-spot:hover, .card:hover { transform: none; }
+  }
+}
+
+@layer components {
+  /* Final CTA: fade the gradient's cyan base into the navy footer so the seam disappears */
+  .bw-final-cta {
+    position: relative;
+  }
+  .bw-final-cta::after {
     content: '';
     position: absolute;
-    inset: -28px -48px;
-    z-index: -1;
+    inset: auto 0 0 0;
+    height: 120px;
+    z-index: 11;
     pointer-events: none;
-    background: radial-gradient(farthest-side, var(--bw-heading-halo) 55%, transparent 100%);
+    background: linear-gradient(to bottom, transparent, #070e1a);
+  }
+  .bw-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(7, 14, 26, 0.45);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    animation: bw-pill-in 0.6s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) forwards;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .bw-cta-pill:hover {
+    transform: translateY(-2px);
+    border-color: rgba(243, 210, 122, 0.6);
+  }
+  @keyframes bw-pill-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Review cards blend: no box at rest, glass on hover */
+  .bw-review-card {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    border-inline-start: 2px solid rgba(176, 138, 46, 0.45);
+    border-radius: 0 18px 18px 0;
+  }
+  .bw-review-card:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(176, 138, 46, 0.35);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bw-cta-pill { animation: none; opacity: 1; }
+  }
+}
+
+/* ---------- Site-wide blended surfaces (EN, AR and every inner page) ---------- */
+@layer components {
+  .bw-pagehero {
+    background: transparent;
+    border-bottom: 0;
+  }
+  /* Former boxed containers (calculators, tables, lists): no box, content sits on the page */
+  .bw-surface {
+    border-radius: 20px;
+    background: transparent;
+    border: 0;
+  }
+  /* Former tinted info boxes: a gold rule instead of a box */
+  .bw-callout {
+    background: transparent;
+    border: 0;
+    border-inline-start: 3px solid rgba(176, 138, 46, 0.6);
+    border-radius: 0;
+    padding-inline-start: 18px;
+  }
+  /* Former fact tiles: hairline-topped figures that light up on hover */
+  .bw-fact {
+    padding: 18px 4px 6px;
+    border-top: 1px solid var(--bw-line);
+    background: transparent;
+    transition: border-color 0.3s ease, transform 0.35s var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .bw-fact:hover {
+    border-color: rgba(176, 138, 46, 0.7);
+    transform: translateY(-2px);
+  }
+  .homy-contact-form-box,
+  .bw-beam-box,
+  .bw-swiss-card {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  .bw-beam-box::before,
+  .bw-beam-box::after {
+    display: none !important;
+  }
+  .bw-beam-box:hover,
+  .bw-swiss-card:hover {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border-color: #e3e7ee !important;
+    box-shadow: 0 24px 48px -30px rgba(7, 14, 26, 0.3) !important;
+  }
+}
+
+@layer components {
+  /* Page-hero intro: gold rule instead of a tinted box */
+  .bw-capsule {
+    border: 0;
+    border-inline-start: 3px solid rgba(176, 138, 46, 0.6);
+    border-radius: 0;
+    background: transparent;
+    padding: 4px 0 4px 18px;
+  }
+  html[dir='rtl'] .bw-capsule {
+    padding: 4px 18px 4px 0;
+  }
+  /* Dark bands break out of the content rail to full width, like the home dark sections */
+  .bw-bleed {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0 !important;
+    border: 0 !important;
+    padding-inline: max(var(--bw-rail-pad), calc((100vw - var(--bw-rail-max)) / 2 + var(--bw-rail-pad))) !important;
+  }
+}
+
+@layer components {
+  /* Long eyebrow labels wrap on phones instead of running off-screen */
+  .homy-tag {
+    max-width: 100%;
+  }
+  .homy-tag > span:not(.homy-tag__ring) {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }

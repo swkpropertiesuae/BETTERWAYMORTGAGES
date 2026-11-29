@@ -65,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </p>
         </Section>
         <Section tone="mist" title="Enter your exact obligations & card limits">
-          <div className="rounded-card border border-line bg-white p-5 sm:p-8">
+          <div className="bw-surface p-5 sm:p-8">
             <Calculator slug="dbr-borrowing-power" initial={{ salary: Math.min(300_000, s) }} />
           </div>
         </Section>
@@ -109,7 +109,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         capsule={`For an expat resident buying a first home at AED ${p.toLocaleString('en-US')} in Dubai, CBUAE regulations cap LTV at ${ltv}%—requiring at least ${100 - ltv}% down (${aed(c.down)}). Adding the 4% DLD transfer fee, mortgage registration, trustee, valuation and standard agency commission brings estimated cash to close to ${aed(c.total)}.`}
       />
       <Section title="Statutory down payment & Dubai closing costs">
-        <div className="overflow-hidden rounded-card border border-line bg-white">
+        <div className="overflow-hidden bw-surface">
           <table className="table-bw">
             <tbody className="num">
               {[
@@ -146,7 +146,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </Section>
       <Section tone="mist" title="Adjust rate, deposit & tenure">
-        <div className="rounded-card border border-line bg-white p-5 sm:p-8">
+        <div className="bw-surface p-5 sm:p-8">
           <Calculator slug="mortgage-calculator" initial={{ price: Math.min(30_000_000, p), down: 100 - ltv }} />
         </div>
       </Section>

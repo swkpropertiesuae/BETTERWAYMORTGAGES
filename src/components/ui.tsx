@@ -6,6 +6,7 @@ import { SITE, BENCH, DISCLOSURE_SHORT, DISCLOSURE_FULL, waLink } from '@/data/s
 import MotionReveal from '@/components/MotionReveal';
 import FooterClient from '@/components/FooterClient';
 import type { Faq as FaqT } from '@/data/products';
+import { GradientBackground } from '@/components/ui/dark-gradient-background';
 
 export const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
 export const aedM = (n: number) => `AED ${n >= 10 ? n.toFixed(1) : n.toFixed(2)}M`;
@@ -163,18 +164,18 @@ export function Crumbs({
 export function MiniPhone() {
   return (
     <div
-      className="relative mx-auto hidden w-[280px] overflow-hidden rounded-[18px] border border-[#d7b158]/30 bg-[#070e1a] p-5 text-white shadow-[0_24px_56px_-26px_rgba(7,14,26,0.5)] lg:block"
+      className="bw-callout relative mx-auto hidden w-[280px] py-2 text-[#070e1a] lg:block"
       aria-hidden="true"
     >
       <div className="flex items-center gap-2.5">
         <img src="/brand/icon.png" alt="" width={26} height={26} className="h-[26px] w-[26px] object-contain" />
-        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7]">
+        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">
           CBUAE Statutory Reference
         </span>
       </div>
-      <div className="mt-4 rounded-[12px] border border-white/12 bg-[#0c1524] p-4">
-        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#d7b158]">CBUAE Max DBR</p>
-        <p className="num mt-1 text-[28px] font-bold text-white">{BENCH.maxDbrPct}%</p>
+      <div className="mt-4">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">CBUAE Max DBR</p>
+        <p className="num mt-1 text-[32px] font-bold text-[#070e1a]">{BENCH.maxDbrPct}%</p>
       </div>
       <div className="mt-2.5 space-y-1.5 text-[12px]">
         {[
@@ -185,16 +186,16 @@ export function MiniPhone() {
         ].map(([a, b]) => (
           <div
             key={a}
-            className="flex justify-between rounded-[9px] border border-white/10 bg-white/[0.04] px-3 py-2"
+            className="flex justify-between border-b border-[#e3e7ee] py-2"
           >
-            <span className="text-white/70">{a}</span>
-            <span className="num font-semibold text-[#34dfac]">{b}</span>
+            <span className="text-[#4a5568]">{a}</span>
+            <span className="num font-semibold text-[#0e6954]">{b}</span>
           </div>
         ))}
       </div>
-      <div className="mt-3 rounded-[9px] bg-white py-2 text-center text-xs font-semibold text-[#070e1a]">
-        Compare 24 UAE Banks
-      </div>
+      <a href="/get-started" className="homy-btn bw-btn--sm mt-4 w-full">
+        Compare 24 UAE banks for me
+      </a>
     </div>
   );
 }
@@ -232,13 +233,13 @@ export function PageHero({
       <div className="wrap relative py-10 lg:py-14">
         <Crumbs items={crumbs} home={home} />
         <div className={`mt-7 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
-          <div>
+          <div className="min-w-0">
             {eyebrow && (
               <div className="mb-4">
                 <SectionTag>{eyebrow}</SectionTag>
               </div>
             )}
-            <h1 className="max-w-4xl">
+            <h1 className="max-w-4xl [overflow-wrap:anywhere]">
               {head}
               {sub && (
                 <span className="mt-3.5 block font-sans text-lg font-normal leading-snug tracking-normal text-[#4a5568] sm:text-xl">
@@ -278,12 +279,8 @@ export function Section({
   tone?: 'white' | 'mist' | 'navy';
   action?: { label: string; href: string };
 }) {
-  const bg =
-    tone === 'mist'
-      ? 'bg-[#f7f8fa] border-y border-[#e3e7ee]'
-      : tone === 'navy'
-        ? 'bg-[#070e1a] text-white'
-        : 'bg-white';
+  // Light tones blend into the page background; only navy keeps its own surface.
+  const bg = tone === 'navy' ? 'bg-[#070e1a] text-white' : '';
   const dark = tone === 'navy';
   return (
     <section id={id} className={`${bg} py-16 lg:py-20`}>
@@ -318,7 +315,7 @@ export function Facts({ facts }: { facts: [string, string][] }) {
       {facts.map(([k, v]) => (
         <div
           key={k}
-          className="rounded-[14px] border border-[#e3e7ee] bg-white p-5 max-sm:odd:last:col-span-2"
+          className="bw-fact max-sm:odd:last:col-span-2"
         >
           <dt className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]">{k}</dt>
           <dd
@@ -421,47 +418,36 @@ export function CtaBand({
   locale?: TrustLocale;
 }) {
   const L = TRUST_LABELS[locale];
-  title ??= locale === 'en' ? 'Plan your Dubai mortgage with clarity.' : L.ctaTitle;
+  title ??= locale === 'en' ? 'Stop overpaying. Let 24 banks compete for you.' : L.ctaTitle;
   body ??=
     locale === 'en'
-      ? 'Compare lender criteria across 24 licensed UAE banks, verify CBUAE caps, and prepare every dirham before signing Form F.'
+      ? 'One application, AED 0 advisory fee, and an ex-banker on your side until you have the keys.'
       : L.ctaBody;
   return (
-    <section className="bg-white py-14 lg:py-20">
-      <div className="wrap">
-        <div className="bw-hot-beam-shell overflow-hidden p-[1px] shadow-[0_28px_70px_-32px_rgba(7,14,26,0.48)]">
-          <div className="bw-fintech-stage !rounded-[21px] !border-0 p-8 sm:p-12 lg:flex lg:items-end lg:justify-between lg:gap-12">
-            <div className="relative z-10 max-w-2xl">
-              <div className="mb-4 flex flex-wrap items-center gap-3">
-                <img
-                  src="/brand/logo-horizontal-dark.png"
-                  alt="Betterway Mortgages"
-                  width={1400}
-                  height={459}
-                  className="h-9 w-auto"
-                />
-                <SectionTag light>{L.ctaTag}</SectionTag>
-              </div>
-              <h2 className="homy-h2 mt-2 !text-white">
-                <Rich text={title} />
-              </h2>
-              <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-white/75">{body}</p>
-            </div>
-            <div className="relative z-10 mt-7 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-              <Cta href="/contact" tone="light">
-                {L.ctaBook}
-              </Cta>
-              <a
-                href={waLink()}
-                rel="noopener"
-                className="inline-flex h-[46px] items-center gap-2 rounded-[10px] border border-white/22 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-[#d7b158] hover:bg-white/[0.12]"
-              >
-                {L.ctaWhatsApp}
-              </a>
-            </div>
+    <section className="bw-final-cta" aria-label="Talk to a Betterway mortgage expert">
+      <GradientBackground className="!min-h-0">
+        <div className="wrap pb-36 pt-20 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:pb-44 lg:pt-24">
+          <div className="max-w-2xl">
+            <img src="/brand/logo-horizontal-dark.png" alt="Betterway Mortgages" width={1400} height={459} className="h-10 w-auto" />
+            <h2 className="homy-h2 mt-6 !text-white">
+              <Rich text={title} />
+            </h2>
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/85">{body}</p>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
+            <Cta href="/get-started" tone="light">
+              {L.ctaBook}
+            </Cta>
+            <a
+              href={waLink()}
+              rel="noopener"
+              className="inline-flex h-[46px] items-center gap-2 rounded-[10px] border border-white/35 bg-white/[0.06] px-5 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-[#f3d27a] hover:text-[#f3d27a]"
+            >
+              {L.ctaWhatsApp}
+            </a>
           </div>
         </div>
-      </div>
+      </GradientBackground>
     </section>
   );
 }

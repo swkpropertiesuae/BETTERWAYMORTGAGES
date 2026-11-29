@@ -7,6 +7,9 @@ import { HomyFaqAccordion } from '@/components/home/HomySections';
 import HoloMortgageCalc from '@/components/ecosystem/HoloMortgageCalc';
 import LogoMarquee from '@/components/LogoMarquee';
 import { SwissReveal } from '@/components/ui/MotionPrimitives';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
+import { GradientBackground } from '@/components/ui/dark-gradient-background';
+import { TextWordFlip } from '@/components/ui/text-word-flip';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
@@ -47,7 +50,7 @@ export default function HomeExperience() {
       <HomeHero />
 
       {/* 24-bank panel */}
-      <section aria-labelledby="banks-title" className="border-b border-[#e3e7ee] bg-white py-14 lg:py-16">
+      <section aria-labelledby="banks-title" className="py-14 lg:py-16">
         <div className="wrap">
           <div className="mx-auto max-w-2xl text-center">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e6954]">{c.banks.eyebrow}</p>
@@ -73,7 +76,7 @@ export default function HomeExperience() {
                 ['Licensed since', '2023', `DET no. ${LICENCE.number}`],
               ] as const
             ).map(([k, v, note]) => (
-              <div key={k} className="bg-white px-5 py-6 text-center max-lg:last:col-span-2 sm:max-lg:last:col-span-1">
+              <div key={k} className="bg-white/90 px-5 py-6 text-center max-lg:last:col-span-2 sm:max-lg:last:col-span-1">
                 <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]">{k}</dt>
                 <dd className="mt-1.5 font-display text-2xl font-bold text-[#070e1a] num">{v}</dd>
                 <dd className="mt-1 text-xs text-[#4a5568]">{note}</dd>
@@ -113,136 +116,15 @@ export default function HomeExperience() {
           <Head id="why-title" eyebrow={c.why.eyebrow} title={c.why.title} />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {c.why.items.map((it, i) => (
-              <div
-                key={it.title}
-                className="relative rounded-[18px] border border-[#e3e7ee] bg-white p-7 shadow-[0_1px_2px_rgba(7,14,26,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(7,14,26,0.35)]"
-              >
+              <SpotlightCard key={it.title} className="p-7">
                 <span className="num font-mono text-[11px] font-semibold tracking-[0.14em] text-[#b08a2e]">{whyIcons[i]}</span>
                 <h3 className="mt-4 font-display text-xl font-bold leading-snug text-[#070e1a]">{it.title}</h3>
                 <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
-        </SwissReveal>
-      </section>
-
-      {/* Betterway vs going direct */}
-      <section className="holo-section" aria-labelledby="vs-title">
-        <SwissReveal className="wrap">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 id="vs-title" className="holo-display-h3">{c.vs.title}</h2>
-            <p className="holo-lead mt-3">{c.vs.sub}</p>
-          </div>
-          <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
-            <div className="rounded-[20px] bg-[#070e1a] p-8 text-white shadow-[0_32px_70px_-34px_rgba(7,14,26,0.6)]">
-              <p className="flex items-center gap-2.5 font-display text-lg font-bold">
-                <img src="/brand/icon.png" alt="" width={28} height={28} className="h-7 w-7" />
-                {c.vs.us}
-              </p>
-              <ul className="mt-6 space-y-3.5">
-                {c.vs.usItems.map((x) => (
-                  <li key={x} className="flex items-start gap-3 text-[15px] text-white/90">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#34dfac]/15 text-[#34dfac]">
-                      <Check size={13} strokeWidth={3} />
-                    </span>
-                    {x}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-[20px] border border-[#e3e7ee] bg-white p-8">
-              <p className="font-display text-lg font-bold text-[#5b6675]">{c.vs.direct}</p>
-              <ul className="mt-6 space-y-3.5">
-                {c.vs.directItems.map((x) => (
-                  <li key={x} className="flex items-start gap-3 text-[15px] text-[#5b6675]">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#f1f3f6] text-[#8a94a3]">
-                      <X size={12} strokeWidth={3} />
-                    </span>
-                    {x}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </SwissReveal>
-      </section>
-
-      {/* Client reviews */}
-      <section className="holo-section holo-section--sand" aria-labelledby="reviews-title">
-        <div className="wrap flex flex-wrap items-end justify-between gap-6">
-          <Head id="reviews-title" eyebrow={c.reviews.eyebrow} title={c.reviews.title} />
-          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="homy-btn homy-btn--outline bw-btn--sm">
-            {c.reviews.cta}
-          </a>
-        </div>
-        <div className="mt-10">
-          <ReviewsMarquee />
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="holo-section" aria-labelledby="services-title">
-        <SwissReveal className="wrap">
-          <Head id="services-title" eyebrow={c.services.eyebrow} title={c.services.title} />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {c.services.items.map((it) => (
-              <Link
-                key={it.href}
-                href={it.href}
-                className="group flex flex-col justify-between rounded-[18px] border border-[#e3e7ee] bg-white p-7 transition hover:border-[#070e1a]/30 hover:shadow-[0_24px_48px_-28px_rgba(7,14,26,0.35)]"
-              >
-                <div>
-                  <h3 className="font-display text-xl font-bold text-[#070e1a]">{it.title}</h3>
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0e6954]">
-                  {c.services.cta}
-                  <ArrowRight size={14} className="transition group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </SwissReveal>
-      </section>
-
-      {/* How it works */}
-      <section className="holo-section holo-section--photo" aria-labelledby="steps-title">
-        <SwissReveal className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <Head id="steps-title" eyebrow={c.steps.eyebrow} title={c.steps.title} light />
-            <Link href="/get-started" className="homy-btn homy-btn--white bw-btn--sm">
-              <span>{c.hero.ctaPrimary}</span>
-              <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">
-                <ArrowRight size={13} strokeWidth={2.2} />
-              </span>
-            </Link>
-          </div>
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {c.steps.items.map((it, i) => (
-              <li key={it.title} className="relative rounded-[18px] border border-white/12 bg-[#0c1524] p-7">
-                <span className="num grid h-10 w-10 place-items-center rounded-[11px] bg-[#d7b158] font-display text-sm font-bold text-[#070e1a]">
-                  {i + 1}
-                </span>
-                <h3 className="mt-5 font-display text-lg font-bold text-white">{it.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{it.body}</p>
-              </li>
-            ))}
-          </ol>
-        </SwissReveal>
-      </section>
-
-      {/* Quick estimate */}
-      <section id="calculator" className="holo-section holo-section--mint" aria-label="Mortgage calculator">
-        <SwissReveal className="wrap">
-          <HoloMortgageCalc />
-        </SwissReveal>
-      </section>
-
-      {/* Ex-bankers + partners */}
-      <section className="holo-section" aria-labelledby="suite-title">
-        <div className="wrap space-y-14">
           {/* Compact Localized Dubai Executive Desk Preview Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-[18px] border border-[#e3e7ee] bg-[#f7f8fa] p-6 sm:px-8">
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-[#e3e7ee] pt-8">
             <div className="flex items-center gap-4">
               <div className="flex -space-x-3 rtl:space-x-reverse">
                 {EXECUTIVE_LEADERSHIP.map((exec) => (
@@ -273,23 +155,138 @@ export default function HomeExperience() {
               </span>
             </Link>
           </div>
+        </SwissReveal>
+      </section>
 
+      {/* Betterway vs going direct */}
+      <section className="holo-section" aria-labelledby="vs-title">
+        <SwissReveal className="wrap">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 id="vs-title" className="holo-display-h3">{c.vs.title}</h2>
+            <p className="holo-lead mt-3">{c.vs.sub}</p>
+          </div>
+          <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
+            <SpotlightCard className="p-8">
+              <p className="flex items-center gap-2.5 font-display text-lg font-bold text-[#070e1a]">
+                <img src="/brand/icon.png" alt="" width={28} height={28} className="h-7 w-7" />
+                {c.vs.us}
+              </p>
+              <ul className="mt-6 space-y-3.5">
+                {c.vs.usItems.map((x) => (
+                  <li key={x} className="flex items-start gap-3 text-[15px] font-medium text-[#0b1320]">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0e6954] text-white">
+                      <Check size={13} strokeWidth={3} />
+                    </span>
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </SpotlightCard>
+            <SpotlightCard className="p-8 md:border-s md:!border-s-[#e3e7ee] md:rounded-none md:hover:rounded-[20px]">
+              <p className="font-display text-lg font-bold text-[#4a5568]">{c.vs.direct}</p>
+              <ul className="mt-6 space-y-3.5">
+                {c.vs.directItems.map((x) => (
+                  <li key={x} className="flex items-start gap-3 text-[15px] text-[#4a5568]">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#f1f3f6] text-[#8a94a3]">
+                      <X size={12} strokeWidth={3} />
+                    </span>
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </SpotlightCard>
+          </div>
+        </SwissReveal>
+      </section>
+
+      {/* Client reviews */}
+      <section className="holo-section holo-section--sand" aria-labelledby="reviews-title">
+        <div className="wrap flex flex-wrap items-end justify-between gap-6">
+          <Head id="reviews-title" eyebrow={c.reviews.eyebrow} title={c.reviews.title} />
+          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="homy-btn homy-btn--outline bw-btn--sm">
+            {c.reviews.cta}
+          </a>
+        </div>
+        <div className="mt-10">
+          <ReviewsMarquee />
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="holo-section" aria-labelledby="services-title">
+        <SwissReveal className="wrap">
+          <Head id="services-title" eyebrow={c.services.eyebrow} title={c.services.title} />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {c.services.items.map((it) => (
+              <SpotlightCard key={it.href} className="p-0">
+                <Link href={it.href} className="flex h-full flex-col justify-between rounded-[20px] p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e6954]">
+                <div>
+                  <h3 className="font-display text-xl font-bold text-[#070e1a]">{it.title}</h3>
+                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
+                </div>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0e6954]">
+                  {c.services.cta}
+                  <ArrowRight size={14} className="transition group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+                </span>
+                </Link>
+              </SpotlightCard>
+            ))}
+          </div>
+        </SwissReveal>
+      </section>
+
+      {/* How it works */}
+      <section className="holo-section holo-section--photo" aria-labelledby="steps-title">
+        <SwissReveal className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Head id="steps-title" eyebrow={c.steps.eyebrow} title={c.steps.title} light />
+            <Link href="/get-started" className="homy-btn homy-btn--white bw-btn--sm">
+              <span>{c.hero.ctaPrimary}</span>
+              <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">
+                <ArrowRight size={13} strokeWidth={2.2} />
+              </span>
+            </Link>
+          </div>
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {c.steps.items.map((it, i) => (
+              <li key={it.title} className="bw-spot bw-spot--dark relative p-7">
+                <span className="num grid h-10 w-10 place-items-center rounded-[11px] bg-[#d7b158] font-display text-sm font-bold text-[#070e1a]">
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 font-display text-lg font-bold text-white">{it.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{it.body}</p>
+              </li>
+            ))}
+          </ol>
+        </SwissReveal>
+      </section>
+
+      {/* Quick estimate */}
+      <section id="calculator" className="holo-section holo-section--mint" aria-label="Mortgage calculator">
+        <SwissReveal className="wrap">
+          <HoloMortgageCalc />
+        </SwissReveal>
+      </section>
+
+      {/* Ex-bankers + partners */}
+      <section className="holo-section holo-section--dark" aria-labelledby="suite-title">
+        <div className="wrap space-y-14">
           {/* Part B: BetterHub & BetterCore Platform Infrastructure */}
           <div>
             <div className="max-w-3xl space-y-3">
-              <span className="homy-tag">
+              <span className="homy-tag homy-tag--light">
                 <span className="homy-tag__ring" aria-hidden="true" />
                 <span>{t.suite.eyebrow}</span>
               </span>
-              <h2 id="suite-title" className="holo-display-h3">
+              <h2 id="suite-title" className="holo-display-h3 !text-white">
                 {t.suite.heading}
               </h2>
-              <p className="max-w-2xl text-[15.5px] leading-relaxed text-[#4a5568]">{t.suite.sub}</p>
+              <p className="max-w-2xl text-[15.5px] leading-relaxed text-white/75">{t.suite.sub}</p>
             </div>
 
             <div className="mt-9 grid items-stretch gap-6 lg:grid-cols-2">
               {/* BetterHub — For RERA Real Estate Agencies */}
-              <div className="flex h-full flex-col justify-between rounded-[20px] border border-white/12 bg-[#0c1524] p-7 transition hover:border-[#d7b158]/45">
+              <div className="bw-spot bw-spot--dark flex h-full flex-col justify-between p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 rounded-[8px] border border-white/14 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-white">
@@ -306,11 +303,11 @@ export default function HomeExperience() {
                       return (
                         <div
                           key={title}
-                          className="rounded-[12px] border border-white/10 bg-[#070e1a] px-3.5 py-3"
+                          className="rounded-[12px] border border-white/10 bg-white/[0.03] px-3.5 py-3"
                         >
                           <Comp size={14} className="text-[#34dfac]" />
                           <p className="mt-1.5 font-display text-xs font-semibold text-white">{title}</p>
-                          <p className="mt-0.5 text-[11px] text-white/60">{sub}</p>
+                          <p className="mt-0.5 text-[11px] text-white/70">{sub}</p>
                         </div>
                       );
                     })}
@@ -339,7 +336,7 @@ export default function HomeExperience() {
               </div>
 
               {/* BetterCore — Brokerage Operating Infrastructure */}
-              <div className="flex h-full flex-col justify-between rounded-[20px] border border-white/12 bg-[#0c1524] p-7 transition hover:border-[#d7b158]/45">
+              <div className="bw-spot bw-spot--dark flex h-full flex-col justify-between p-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 rounded-[8px] border border-white/14 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-white">
@@ -356,11 +353,11 @@ export default function HomeExperience() {
                       return (
                         <div
                           key={title}
-                          className="rounded-[12px] border border-white/10 bg-[#070e1a] px-3.5 py-3"
+                          className="rounded-[12px] border border-white/10 bg-white/[0.03] px-3.5 py-3"
                         >
                           <Comp size={14} className="text-[#d7b158]" />
                           <p className="mt-1.5 font-display text-xs font-semibold text-white">{title}</p>
-                          <p className="mt-0.5 text-[11px] text-white/60">{sub}</p>
+                          <p className="mt-0.5 text-[11px] text-white/70">{sub}</p>
                         </div>
                       );
                     })}
@@ -437,40 +434,46 @@ export default function HomeExperience() {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="wrap pb-20 pt-4" aria-labelledby="final-cta-title">
-        <div className="relative overflow-hidden rounded-[28px] bg-[#070e1a] px-8 py-14 text-center shadow-[0_40px_90px_-40px_rgba(7,14,26,0.7)] sm:px-14 lg:py-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(600px 300px at 85% 0%, rgba(215,177,88,0.22), transparent 60%), radial-gradient(520px 300px at 10% 100%, rgba(14,105,84,0.28), transparent 60%)',
-            }}
-          />
-          <div className="relative mx-auto max-w-2xl">
+      {/* Final CTA: 21st.dev dark gradient background, full-bleed, rotating hook */}
+      <section aria-labelledby="final-cta-title" className="bw-final-cta">
+        <GradientBackground className="!min-h-0">
+          <div className="wrap pb-40 pt-24 text-center lg:pb-52 lg:pt-32">
             <img src="/brand/logo-horizontal-dark.png" alt="Betterway Mortgages" width={1400} height={459} className="mx-auto h-12 w-auto" />
-            <h2 id="final-cta-title" className="mt-8 font-display text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
-              {c.final.title}
+            <h2 id="final-cta-title" className="mx-auto mt-9 max-w-3xl font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+              <span className="block">{c.final.lead}</span>
+              <TextWordFlip words={c.final.words} className="block min-h-[1.15em] text-[#f3d27a]" />
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-[16px] leading-relaxed text-white/72">{c.final.sub}</p>
+            <p className="mx-auto mt-5 max-w-lg text-[16.5px] leading-relaxed text-white/85">{c.final.sub}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Link href="/get-started" className="homy-btn homy-btn--white !h-[52px] !px-6">
+              <Link href="/get-started" className="homy-btn homy-btn--white !h-[54px] !px-7">
                 <span>{c.hero.ctaPrimary}</span>
                 <span className="homy-btn__disc" aria-hidden="true">
-                  <ArrowRight size={14} strokeWidth={2.2} />
+                  <span className="homy-btn__arrow-track">
+                    <ArrowRight size={14} strokeWidth={2.2} />
+                  </span>
                 </span>
               </Link>
               <a
                 href={waLink()}
                 rel="noopener"
-                className="inline-flex h-[52px] items-center rounded-[12px] border border-white/25 px-6 text-sm font-semibold text-white transition hover:border-[#d7b158] hover:text-[#fcf1b7]"
+                className="inline-flex h-[54px] items-center rounded-[12px] border border-white/35 bg-white/[0.06] px-7 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-[#f3d27a] hover:text-[#f3d27a]"
               >
                 {c.talk}
               </a>
             </div>
+            <ul className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-2.5">
+              {c.hero.metrics.map(([fig, cap], i) => (
+                <li
+                  key={fig}
+                  className="bw-cta-pill"
+                  style={{ animationDelay: `${0.15 * i}s` }}
+                >
+                  <b className="num text-[#f3d27a]">{fig}</b> <span>{cap}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </GradientBackground>
       </section>
     </div>
   );

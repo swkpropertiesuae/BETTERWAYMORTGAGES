@@ -102,7 +102,7 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
 
       {out.text && (
         <div className="lg:col-span-2">
-          <div className="relative rounded-card border border-line bg-white">
+          <div className="relative bw-surface">
             <button type="button" className="btn btn-ghost absolute end-3 top-3 !px-3 !py-1.5 text-xs"
               onClick={() => { navigator.clipboard?.writeText(out.text!); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>
               {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? 'Copied' : 'Copy clauses'}

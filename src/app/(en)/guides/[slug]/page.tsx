@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           ))}
         </ol>
       </Section>
-      {tool && <Section tone="mist" title={tool.name} intro={tool.capsule}><div className="rounded-card border border-line bg-white p-5 sm:p-8"><Calculator slug={tool.slug} /></div><Link href={`/${tool.base}/${tool.slug}`} className="btn btn-ghost mt-6">Open full tool</Link></Section>}
+      {tool && <Section tone="mist" title={tool.name} intro={tool.capsule}><div className="bw-surface p-5 sm:p-8"><Calculator slug={tool.slug} /></div><Link href={`/${tool.base}/${tool.slug}`} className="btn btn-ghost mt-6">Open full tool</Link></Section>}
       <Section title="FAQ"><div className="max-w-3xl"><FaqList faqs={g.faqs} /></div></Section>
       <Section tone="mist" title="More playbooks"><LinkGrid links={GUIDES.filter((x) => x.slug !== g.slug).slice(0, 6).map((x) => ({ title: x.title, href: `/guides/${x.slug}` }))} /></Section>
       <CtaBand />
