@@ -1396,3 +1396,62 @@
     .bwd-float { display: none; }
   }
 }
+
+/* ---------- Site-wide floating ambient backdrop ---------- */
+@layer components {
+  /* z-index 0 + first in <body>: tints plain section surfaces, while positioned cards/content paint above it */
+  .bw-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+  .bw-ambient i {
+    position: absolute;
+    width: 72vmax;
+    height: 72vmax;
+    border-radius: 50%;
+    will-change: transform;
+    animation: bw-drift-a 38s ease-in-out infinite alternate;
+  }
+  .bw-ambient i:nth-child(1) {
+    top: -32vmax;
+    right: -22vmax;
+    background: radial-gradient(closest-side, rgba(215, 177, 88, 0.14), rgba(215, 177, 88, 0.05) 55%, transparent 72%);
+  }
+  .bw-ambient i:nth-child(2) {
+    bottom: -38vmax;
+    left: -26vmax;
+    background: radial-gradient(closest-side, rgba(14, 105, 84, 0.1), rgba(14, 105, 84, 0.03) 55%, transparent 72%);
+    animation-name: bw-drift-b;
+    animation-duration: 46s;
+  }
+  .bw-ambient i:nth-child(3) {
+    top: 28%;
+    left: 30%;
+    width: 52vmax;
+    height: 52vmax;
+    background: radial-gradient(closest-side, rgba(64, 92, 140, 0.06), transparent 70%);
+    animation-name: bw-drift-c;
+    animation-duration: 54s;
+  }
+  @keyframes bw-drift-a {
+    to { transform: translate3d(-9vmax, 7vmax, 0) scale(1.08); }
+  }
+  @keyframes bw-drift-b {
+    to { transform: translate3d(10vmax, -8vmax, 0) scale(1.1); }
+  }
+  @keyframes bw-drift-c {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-12vmax, 6vmax, 0) scale(1.12); }
+    100% { transform: translate3d(8vmax, -6vmax, 0) scale(0.94); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bw-ambient i { animation: none; }
+  }
+  @media print {
+    .bw-ambient { display: none; }
+  }
+}
