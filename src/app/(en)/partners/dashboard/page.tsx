@@ -13,12 +13,8 @@ const WORKFLOW = [
 
 export default function Page() {
   return (
-    <AppShell title="Partner Hub" nav={HUB_NAV} active="/partners/dashboard">
+    <AppShell heading="Real estate agent referral workflow" sub="How RERA-licensed brokers coordinate buyer mortgage readiness from initial viewing through DLD trustee transfer. Live partner pipeline tracking is available only to onboarded introducers under a written agreement." title="Partner Hub" nav={HUB_NAV} active="/partners/dashboard">
       <div className="card">
-        <h1 className="font-display text-2xl font-bold">Real estate agent referral workflow</h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate">
-          How RERA-licensed brokers coordinate buyer mortgage readiness from initial viewing through DLD trustee transfer. Live partner pipeline tracking is available only to onboarded introducers under a written agreement.
-        </p>
         <ol className="mt-6 grid gap-4 sm:grid-cols-2">
           {WORKFLOW.map(([s, h, p]) => (
             <li key={s} className="bw-callout p-4">

@@ -6,11 +6,7 @@ export const metadata: Metadata = { title: 'Transfer-Day Closing Checklist', rob
 
 export default function Page() {
   return (
-    <AppShell title="Transaction guide" nav={PORTAL_NAV} active="/portal/closing-pack">
-      <h1 className="mb-2 font-display text-2xl font-bold">Transfer-day cheque &amp; originals checklist</h1>
-      <p className="mb-6 text-slate">
-        Estimate standard manager’s cheque splits for a Dubai trustee transfer and review the original documents typically required on completion day.
-      </p>
+    <AppShell heading="Transfer-day cheque &amp; originals checklist" sub="Estimate standard manager’s cheque splits for a Dubai trustee transfer and review the original documents typically required on completion day." title="Transaction guide" nav={PORTAL_NAV} active="/portal/closing-pack">
       <div className="card">
         <Calculator slug="transfer-day-cheque-calculator" />
       </div>

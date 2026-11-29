@@ -14,12 +14,8 @@ const STAGES = [
 
 export default function Page() {
   return (
-    <AppShell title="Transaction guide" nav={PORTAL_NAV} active="/portal/dashboard">
+    <AppShell heading="Standard UAE mortgage progression stages" sub="Reference roadmap from initial affordability planning through Dubai Land Department trustee completion. Timelines depend on document readiness, lender underwriting, developer NOC procedures and seller mortgage clearance." title="Transaction guide" nav={PORTAL_NAV} active="/portal/dashboard">
       <div className="card">
-        <h1 className="font-display text-2xl font-bold">Standard UAE mortgage progression stages</h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate">
-          Reference roadmap from initial affordability planning through Dubai Land Department trustee completion. Timelines depend on document readiness, lender underwriting, developer NOC procedures and seller mortgage clearance.
-        </p>
         <ol className="mt-6 space-y-4">
           {STAGES.map(([step, title, desc]) => (
             <li key={step} className="bw-callout p-4">
