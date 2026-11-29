@@ -2,23 +2,44 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight, Info } from 'lucide-react';
 import { SITE } from '@/data/site';
+import { WordsStagger } from '@/components/ui/words-stagger';
 
 /** Shared chrome for /portal/* and /partners/* reference views, interconnected with Betterway OS. */
-export default function AppShell({ title, nav, active, children }: { title: string; sub?: string; nav: [string, string][]; active: string; children: ReactNode }) {
+export default function AppShell({
+  title,
+  heading,
+  sub,
+  nav,
+  active,
+  children,
+}: {
+  title: string;
+  heading: string;
+  sub?: string;
+  nav: [string, string][];
+  active: string;
+  children: ReactNode;
+}) {
   const isPartner = active.startsWith('/partners');
   const liveOsHref = isPartner ? SITE.osPartnerHubUrl : SITE.osPortalUrl;
   return (
     <div className="bw-page-spacer bg-transparent">
-      <div className="border-y border-[#0a1424]/[0.08] bg-white/70 backdrop-blur-md">
-        <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-          <p className="flex items-center gap-2 text-slate">
-            <Info size={15} className="text-teal" /> Connected with Betterway OS. Browse the workflow guide below or launch the live portal.
+      <section className="bw-pagehero">
+        <div className="bw-ph-main wrap py-10 lg:py-14">
+          <h1 className="max-w-4xl" aria-label={heading}>
+            <WordsStagger text={heading} delay={0.08} />
+          </h1>
+          {sub && <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#4a5568]">{sub}</p>}
+          <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-[#4a5568]">
+            <a href={liveOsHref} className="btn btn-primary">
+              Launch live {isPartner ? 'Partner Hub' : 'Client Portal'} <ArrowUpRight size={15} />
+            </a>
+            <span className="inline-flex items-center gap-2">
+              <Info size={15} /> Connected with Betterway OS. The workflow guide is below.
+            </span>
           </p>
-          <a href={liveOsHref} className="inline-flex items-center gap-1.5 font-semibold text-navy hover:text-teal text-xs">
-            Launch Live {isPartner ? 'Partner Hub' : 'Client Portal'} on OS <ArrowUpRight size={14} />
-          </a>
         </div>
-      </div>
+      </section>
       <div className="wrap grid gap-8 py-10 lg:grid-cols-[220px_1fr]">
         <aside className="min-w-0">
           <p className="eyebrow mb-4">{title}</p>

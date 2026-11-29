@@ -12,12 +12,8 @@ const TERMS = [
 
 export default function Page() {
   return (
-    <AppShell title="Partner Hub" nav={HUB_NAV} active="/partners/payouts">
+    <AppShell heading="Commercial &amp; settlement principles" sub="We do not publish generic commission percentages or sample payout tables online. Commercial schedules are agreed in writing with verified corporate partners." title="Partner Hub" nav={HUB_NAV} active="/partners/payouts">
       <div className="card">
-        <h1 className="font-display text-2xl font-bold">Commercial &amp; settlement principles</h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate">
-          We do not publish generic commission percentages or sample payout tables online. Commercial schedules are agreed in writing with verified corporate partners.
-        </p>
         <div className="mt-6 space-y-4">
           {TERMS.map(([h, p]) => (
             <div key={h} className="bw-callout p-4">

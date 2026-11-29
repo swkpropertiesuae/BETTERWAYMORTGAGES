@@ -18,7 +18,6 @@ import {
   Plus,
   RefreshCw,
   Send,
-  ShieldCheck,
   Wallet,
 } from 'lucide-react';
 import { BANKS } from '@/data/banks';
@@ -35,6 +34,7 @@ import {
   type PropertyStageKey,
   type ResidencyKey,
 } from '@/lib/journey';
+import { WordsStagger } from '@/components/ui/words-stagger';
 import { EASE_HOMY } from '@/components/ui/MotionPrimitives';
 
 const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
@@ -157,6 +157,17 @@ export default function PreApprovalWizard() {
         />
       </div>
 
+      <section className="bw-pagehero">
+        <div className="bw-ph-main wrap py-10 lg:py-12">
+          <h1 className="max-w-3xl" aria-label="Free 60-second eligibility check">
+            <WordsStagger text="Free 60-second eligibility check" delay={0.08} />
+          </h1>
+          <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#4a5568]">
+            Six short steps. Your answers build a CBUAE and 24-bank mortgage dossier. No credit check, no commitment.
+          </p>
+        </div>
+      </section>
+
       <div className="wrap py-10 sm:py-16">
         <div className={`mx-auto ${state.step === 5 ? 'max-w-[1040px]' : 'max-w-[640px]'}`}>
           {/* Step Counter + Back Navigation */}
@@ -170,9 +181,7 @@ export default function PreApprovalWizard() {
                 <ArrowLeft size={14} /> Back
               </button>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-[#0e6954]">
-                <ShieldCheck size={14} /> Free 60-Second Eligibility Check
-              </span>
+              <span />
             )}
             <span className="num">Step {state.step + 1} of 6 · {progressPct}%</span>
           </div>
@@ -188,9 +197,9 @@ export default function PreApprovalWizard() {
                 transition={{ duration: 0.25, ease: EASE_HOMY }}
                 className="space-y-4"
               >
-                <h1 className="font-display text-center text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
+                <h2 className="font-display text-center text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
                   How can we help you?
-                </h1>
+                </h2>
                 <p className="text-center text-[15px] text-[#6c6c89]">
                   Select your goal below to build a custom CBUAE &amp; 24-bank mortgage dossier.
                 </p>
@@ -243,9 +252,9 @@ export default function PreApprovalWizard() {
                 transition={{ duration: 0.25, ease: EASE_HOMY }}
                 className="space-y-4"
               >
-                <h1 className="font-display text-center text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
+                <h2 className="font-display text-center text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
                   What is your residency status?
-                </h1>
+                </h2>
                 <p className="text-center text-[15px] text-[#6c6c89]">
                   Central Bank of the UAE (CBUAE) rules set your maximum loan-to-value by residency.
                 </p>
@@ -297,9 +306,9 @@ export default function PreApprovalWizard() {
                 transition={{ duration: 0.25, ease: EASE_HOMY }}
                 className="space-y-4"
               >
-                <h1 className="font-display text-center text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
+                <h2 className="font-display text-center text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
                   Have you found a property yet?
-                </h1>
+                </h2>
                 <p className="text-center text-[15px] text-[#6c6c89]">
                   This determines whether we model 4% DLD transfer fees or off-plan handover fees.
                 </p>
@@ -338,9 +347,9 @@ export default function PreApprovalWizard() {
                 className="space-y-6"
               >
                 <div className="text-center">
-                  <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
                     Set your target budget
-                  </h1>
+                  </h2>
                   <p className="mt-2 text-[15px] text-[#6c6c89]">
                     We automatically calculate itemised DLD, trustee &amp; mortgage registration fees.
                   </p>
@@ -462,9 +471,9 @@ export default function PreApprovalWizard() {
                 className="space-y-6"
               >
                 <div className="text-center">
-                  <h1 className="font-display text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#121217] sm:text-5xl">
                     Check your 50% DBR headroom
-                  </h1>
+                  </h2>
                   <p className="mt-2 text-[15px] text-[#6c6c89]">
                     UAE banks count 5% of total credit card limits towards your 50% CBUAE debt cap — even if paid in full every month.
                   </p>
@@ -603,9 +612,9 @@ export default function PreApprovalWizard() {
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef7f4] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0e6954]">
                       <CheckCircle2 size={13} /> Personalised Betterway Readiness Dossier
                     </span>
-                    <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#121217] sm:text-4xl">
+                    <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#121217] sm:text-4xl">
                       Your UAE Mortgage Blueprint
-                    </h1>
+                    </h2>
                   </div>
                   <button
                     type="button"

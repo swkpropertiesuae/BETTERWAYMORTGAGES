@@ -6,11 +6,7 @@ export const metadata: Metadata = { title: 'Partner Programme Enquiry', robots: 
 
 export default function Page() {
   return (
-    <AppShell title="Partner Hub" nav={HUB_NAV} active="/partners/register">
-      <h1 className="mb-2 font-display text-2xl font-bold">Enquire about our real estate partner programme</h1>
-      <p className="mb-6 max-w-2xl text-slate">
-        Share your brokerage name, RERA registration details and contact information. Our team will respond with onboarding requirements and written introducer terms.
-      </p>
+    <AppShell heading="Enquire about our real estate partner programme" sub="Share your brokerage name, RERA registration details and contact information. Our team will respond with onboarding requirements and written introducer terms." title="Partner Hub" nav={HUB_NAV} active="/partners/register">
       <div className="max-w-xl">
         <LeadForm topic="Partner Hub enquiry (RERA brokerage onboarding)" partnerMode />
       </div>
