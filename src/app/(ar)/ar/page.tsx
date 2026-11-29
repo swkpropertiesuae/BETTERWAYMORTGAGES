@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="bg-white">
+    <div>
       {/* Light corporate RTL hero (matches English home hero) */}
       <section className="bwh pt-14 lg:pt-20" dir="rtl" aria-labelledby="ar-hero-title">
         <div className="bwh-bg" aria-hidden="true" />

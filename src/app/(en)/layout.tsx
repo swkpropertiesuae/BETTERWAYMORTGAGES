@@ -99,7 +99,7 @@ export const viewport: Viewport = { themeColor: '#070E1A', width: 'device-width'
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr">
-      <body className="relative min-h-screen bg-white text-ink">
+      <body className="relative min-h-screen bg-transparent text-ink">
         <AmbientBackdrop />
         <LocaleCurrencyProvider initialLocale="en">
           <a

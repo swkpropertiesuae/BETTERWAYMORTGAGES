@@ -73,7 +73,7 @@
     font-synthesis: none;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-transparent font-sans text-ink antialiased; /* html paints the white canvas; ambient glow sits between */
     overflow-x: clip;
     font-feature-settings: 'cv11', 'ss01';
     font-optical-sizing: auto;
