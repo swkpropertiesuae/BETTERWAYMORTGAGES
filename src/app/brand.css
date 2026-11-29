@@ -474,16 +474,34 @@
     background: transparent;
     min-height: 60vh;
   }
+  /* Section tones over the Light Mint Cream page background: clear (mint shows through) →
+     translucent stone → translucent sand → photo-backed navy, each separated by a hairline. */
   .holo-section {
     padding: 72px var(--bw-rail-pad);
     background: transparent;
+    border-top: 1px solid var(--bw-line);
   }
   .holo-section--mint {
-    background: var(--bw-stone);
-    border-top: 1px solid var(--bw-line);
-    border-bottom: 1px solid var(--bw-line);
+    background:
+      radial-gradient(900px 420px at 100% 0%, rgba(14, 105, 84, 0.06), transparent 65%),
+      rgba(247, 248, 250, 0.78);
+  }
+  .holo-section--sand {
+    background:
+      radial-gradient(1000px 460px at 0% 0%, rgba(215, 177, 88, 0.12), transparent 62%),
+      rgba(250, 246, 237, 0.82);
+  }
+  /* Dark band over a real Dubai photograph; the navy overlay keeps text at AA contrast. */
+  .holo-section--photo {
+    color: #ffffff;
+    border-top: 0;
+    background:
+      linear-gradient(180deg, rgba(7, 14, 26, 0.9) 0%, rgba(7, 14, 26, 0.82) 50%, rgba(7, 14, 26, 0.94) 100%),
+      image-set(url('/images/morning-difc-2560.webp') type('image/webp')) center / cover no-repeat,
+      #070e1a;
   }
   .holo-section--dark {
+    border-top: 0;
     background:
       radial-gradient(820px 380px at 85% 0%, rgba(215, 177, 88, 0.08), transparent 60%),
       radial-gradient(640px 360px at 10% 100%, rgba(23, 147, 115, 0.1), transparent 60%),
@@ -1534,11 +1552,7 @@
     border-color: rgba(215, 177, 88, 0.35);
   }
 
-  /* Sections and cards blend into the page: no tinted bands, no boxes at rest */
-  .holo-section--mint {
-    background: transparent;
-    border: 0;
-  }
+  /* Cards blend into the page at rest; section bands keep their tones (defined with .holo-section above). */
   .card {
     border-color: transparent;
     background: transparent;

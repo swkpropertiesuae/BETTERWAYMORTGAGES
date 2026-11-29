@@ -14,7 +14,8 @@ import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
-import { waLink } from '@/data/site';
+import { LICENCE, waLink } from '@/data/site';
+import { DEVELOPERS } from '@/data/developers';
 import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
 import ReviewsMarquee from '@/components/ReviewsMarquee';
 
@@ -65,11 +66,52 @@ export default function HomeExperience() {
               speed={64}
             />
           </div>
+          <dl className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#e3e7ee] bg-[#e3e7ee] sm:grid-cols-3 lg:grid-cols-5">
+            {(
+              [
+                ['Panel banks', '24', 'Conventional and Islamic'],
+                ['Emirates covered', '7', 'Dubai to Fujairah'],
+                ['Advisory fee', 'AED 0', 'The bank pays us'],
+                ['Languages', '6', 'Including Arabic and Russian'],
+                ['Licensed since', '2023', `DET no. ${LICENCE.number}`],
+              ] as const
+            ).map(([k, v, note]) => (
+              <div key={k} className="bg-white/90 px-5 py-6 text-center max-lg:last:col-span-2 sm:max-lg:last:col-span-1">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]">{k}</dt>
+                <dd className="mt-1.5 font-display text-2xl font-bold text-[#070e1a] num">{v}</dd>
+                <dd className="mt-1 text-xs text-[#4a5568]">{note}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mx-auto mt-12 max-w-5xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e6954]">
+              We finance homes from every major developer
+            </p>
+            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+              {DEVELOPERS.map((d) => (
+                <li key={d.name}>
+                  <img
+                    src={d.logo}
+                    alt={d.name}
+                    width={120}
+                    height={36}
+                    loading="lazy"
+                    className="h-8 w-[120px] object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
+                  />
+                </li>
+              ))}
+            </ul>
+            <p className="mx-auto mt-8 max-w-3xl text-[11px] leading-relaxed text-[#6b7584]">
+              Bank and developer names and logos are trademarks of their owners and are shown to identify the lenders on
+              our panel and the developers whose projects we arrange finance for. Their use does not mean any of them
+              endorses Betterway Mortgages.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Why Betterway */}
-      <section className="holo-section" aria-labelledby="why-title">
+      <section className="holo-section holo-section--mint" aria-labelledby="why-title">
         <SwissReveal className="wrap">
           <Head id="why-title" eyebrow={c.why.eyebrow} title={c.why.title} />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -158,7 +200,7 @@ export default function HomeExperience() {
       </section>
 
       {/* Client reviews */}
-      <section className="holo-section" aria-labelledby="reviews-title">
+      <section className="holo-section holo-section--sand" aria-labelledby="reviews-title">
         <div className="wrap flex flex-wrap items-end justify-between gap-6">
           <Head id="reviews-title" eyebrow={c.reviews.eyebrow} title={c.reviews.title} />
           <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className="homy-btn homy-btn--outline bw-btn--sm">
@@ -194,7 +236,7 @@ export default function HomeExperience() {
       </section>
 
       {/* How it works */}
-      <section className="holo-section holo-section--dark" aria-labelledby="steps-title">
+      <section className="holo-section holo-section--photo" aria-labelledby="steps-title">
         <SwissReveal className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Head id="steps-title" eyebrow={c.steps.eyebrow} title={c.steps.title} light />
@@ -220,7 +262,7 @@ export default function HomeExperience() {
       </section>
 
       {/* Quick estimate */}
-      <section id="calculator" className="holo-section" aria-label="Mortgage calculator">
+      <section id="calculator" className="holo-section holo-section--mint" aria-label="Mortgage calculator">
         <SwissReveal className="wrap">
           <HoloMortgageCalc />
         </SwissReveal>
@@ -345,6 +387,22 @@ export default function HomeExperience() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Six checks before a bank sees the file */}
+      <section className="holo-section holo-section--sand" aria-labelledby="checks-title">
+        <SwissReveal className="wrap">
+          <Head id="checks-title" eyebrow={c.checks.eyebrow} title={c.checks.title} sub={c.checks.sub} />
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-[18px] border border-[#e8e1d1] bg-[#e8e1d1] sm:grid-cols-2 lg:grid-cols-3">
+            {c.checks.items.map((it, i) => (
+              <li key={it.title} className="bg-white/95 p-7">
+                <span className="num text-[11px] font-semibold tracking-[0.14em] text-[#b08a2e]">0{i + 1}</span>
+                <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#070e1a]">{it.title}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
+              </li>
+            ))}
+          </ol>
+        </SwissReveal>
       </section>
 
       {/* FAQ */}

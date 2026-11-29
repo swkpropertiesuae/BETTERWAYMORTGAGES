@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Phone, Mail, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
 import { SectionTag } from '@/components/ui';
 import { SlotPicker, LeadForm } from '@/components/client';
-import { SITE, waLink } from '@/data/site';
+import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
+import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP } from '@/data/team';
 
 export const metadata: Metadata = {
   title: 'Contact Betterway Mortgages — Book a UAE Mortgage Consultation',
@@ -59,14 +60,15 @@ export default function Page() {
                   </div>
 
                   <div className="space-y-3 border-t border-[#e3e7ee] pt-5 text-sm text-[#0b1320]">
-                    {SITE.phone && (
-                      <p className="flex gap-2.5">
+                    {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p, i) => (
+                      <p key={p.href} className="flex gap-2.5">
                         <Phone className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
-                        <a href={SITE.phoneHref} className="num ulink">
-                          {SITE.phone}
+                        <a href={p.href} className={`num ulink ${i === 0 ? 'font-semibold text-[#070e1a]' : ''}`} dir="ltr">
+                          {p.display}
                         </a>
+                        <span className="text-xs text-[#5b6675]">{i === 0 ? 'Main line · WhatsApp' : p.name}</span>
                       </p>
-                    )}
+                    ))}
                     <p className="flex gap-2.5">
                       <Mail className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
                       <a href={`mailto:${SITE.email}`} className="ulink">
@@ -74,15 +76,36 @@ export default function Page() {
                       </a>
                     </p>
                     <p className="flex gap-2.5">
+                      <Mail className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
+                      <a href={`mailto:${SITE.supportEmail}`} className="ulink">
+                        {SITE.supportEmail}
+                      </a>
+                    </p>
+                    <p className="flex gap-2.5">
                       <Clock className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
-                      <span>{SITE.hours}</span>
+                      <span>{SITE.responsePromise}</span>
+                    </p>
+                    <address className="not-italic text-[#4a5568]">{ADDRESS.oneLine}</address>
+                    <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs font-semibold">
+                      {SOCIALS.map((so) => (
+                        <a key={so.name} href={so.href} target="_blank" rel="noopener me" className="ulink text-[#0e6954] hover:text-[#070e1a]">
+                          {so.name}
+                        </a>
+                      ))}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-3 pt-2">
-                    <a className="homy-btn bw-btn--sm" href={waLink()} rel="noopener">
-                      <MessageCircle size={14} /> Message on WhatsApp
-                    </a>
+                    {EXECUTIVE_LEADERSHIP.map((p) => (
+                      <a
+                        key={p.slug}
+                        className="homy-btn bw-btn--sm"
+                        href={waLink(`Hi ${p.name.split(' ')[0]}, I would like to discuss my mortgage.`, p.phone.whatsapp)}
+                        rel="noopener"
+                      >
+                        <MessageCircle size={14} /> WhatsApp {p.name.split(' ')[0]}
+                      </a>
+                    ))}
                     <a
                       className="inline-flex h-10 items-center rounded-[10px] border border-[#d6dce5] px-4 text-xs font-semibold text-[#070e1a] transition hover:-translate-y-0.5 hover:border-[#b08a2e]"
                       href={`mailto:${SITE.email}`}
@@ -94,11 +117,26 @@ export default function Page() {
                   <p className="flex items-start gap-2 border-t border-[#e3e7ee] pt-4 text-[11.5px] leading-relaxed text-[#5b6675]">
                     <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#0e6954]" />
                     <span>
-                      Betterway Mortgages LLC is an independent mortgage adviser, not a bank. Lending approvals and
-                      Final Offer Letters are issued directly by licensed UAE lenders.
+                      {SITE.legalName} is a licensed mortgage broker (Dubai DET licence no. {LICENCE.number}), not a
+                      bank. Lending approvals and Final Offer Letters are issued directly by licensed UAE lenders.
                     </span>
                   </p>
                 </div>
+              </div>
+
+              <div className="rounded-[18px] border border-[#e3e7ee] bg-white p-6">
+                <h2 className="font-display text-lg font-semibold text-[#070e1a]">Write to someone directly</h2>
+                <ul className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
+                  {ALL_TEAM_MEMBERS.map((m) => (
+                    <li key={m.slug}>
+                      <span className="block font-semibold text-[#070e1a]">{m.name}</span>
+                      <span className="block text-xs text-[#4a5568]">{m.designation}</span>
+                      <a href={`mailto:${m.email}`} className="ulink text-[#0e6954]">
+                        {m.email}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <SlotPicker />

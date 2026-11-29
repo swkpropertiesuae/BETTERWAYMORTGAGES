@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Award, Briefcase, CheckCircle2, Expand, Mail, ShieldCheck, X } from 'lucide-react';
+import { ArrowUpRight, Award, Briefcase, CheckCircle2, Expand, Mail, MessageCircle, ShieldCheck, X } from 'lucide-react';
+import { SITE, waLink } from '@/data/site';
 import { EASE_SWISS, SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP, type TeamSpecialist } from '@/data/team';
 
@@ -66,7 +67,7 @@ export function TeamPortfolio({
               </h2>
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#e3e7ee] bg-[#edf7f4] px-3.5 py-1.5 text-xs font-semibold text-[#0e6954]">
-              <ShieldCheck size={14} /> Betterway Mortgages LLC · Dubai
+              <ShieldCheck size={14} /> Betterway Mortgage Broker L.L.C · Dubai
             </span>
           </div>
 
@@ -76,6 +77,7 @@ export function TeamPortfolio({
               return (
                 <motion.article
                   key={exec.slug}
+                  id={exec.slug}
                   initial={reduce ? false : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
@@ -90,12 +92,14 @@ export function TeamPortfolio({
                       className="relative aspect-[3/4] w-full overflow-hidden rounded-[18px] sm:h-full sm:aspect-auto cursor-pointer"
                     >
                       <img
-                        src={exec.portrait}
+                        src={exec.main ? `${exec.main}-sm.webp` : exec.portrait}
+                        srcSet={exec.main ? `${exec.main}-sm.webp 900w, ${exec.main}-lg.webp 1800w` : undefined}
+                        sizes="(min-width: 640px) 210px, 100vw"
                         alt={`${exec.name} — ${exec.role} at Betterway Mortgages Dubai`}
                         width={900}
                         height={1200}
                         loading="eager"
-                        className="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.02]"
+                        className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.02]"
                       />
                       <span className="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-[7px] border border-white/20 bg-[#070e1a]/80 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#fcf1b7] backdrop-blur-md">
                         <Expand size={11} /> Profile
@@ -137,13 +141,28 @@ export function TeamPortfolio({
                         >
                           <Mail size={13} /> {exec.email}
                         </a>
-                        <Link
-                          href={`/contact?advisor=${encodeURIComponent(exec.name)}`}
-                          className="inline-flex items-center gap-1 font-semibold text-[#070e1a] hover:text-[#0e6954]"
+                        <a
+                          href={exec.linkedin}
+                          target="_blank"
+                          rel="noopener"
+                          className="inline-flex items-center gap-1.5 font-semibold text-[#070e1a] transition hover:text-[#0e6954]"
                         >
-                          Consult 1-on-1 <ArrowUpRight size={13} />
-                        </Link>
+                          LinkedIn <ArrowUpRight size={13} />
+                        </a>
+                        <a
+                          href={waLink(`Hi ${exec.name.split(' ')[0]}, I found you on the Betterway website and would like to discuss my mortgage.`, exec.phone.whatsapp)}
+                          rel="noopener"
+                          className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#0e6954] px-3 py-1.5 font-semibold text-white transition hover:bg-[#179373]"
+                        >
+                          <MessageCircle size={13} /> WhatsApp {exec.name.split(' ')[0]}
+                        </a>
                       </div>
+                      <p className="mt-2 text-[11px] text-[#5b6675]">
+                        <a href={exec.phone.href} dir="ltr" className="num font-semibold text-[#070e1a] hover:text-[#0e6954]">
+                          {exec.phone.display}
+                        </a>{' '}
+                        · {SITE.responsePromise}.
+                      </p>
                     </div>
                   </div>
                 </motion.article>
@@ -158,10 +177,15 @@ export function TeamPortfolio({
         {!compact && (
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div>
-              <p className="eyebrow">Betterway Dubai Team · All 8 Specialists</p>
+              <p className="eyebrow">Core team · Dubai</p>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-                Every leader &amp; advisor <span className="serif font-normal">behind your mortgage.</span>
+                The people who own <span className="serif font-normal">your file.</span>
               </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate">
+                These eight people put their names to every case we take on. Around them is the wider circle we work
+                with every week: relationship managers at our panel banks, RICS valuers, conveyancers and Dubai Land
+                Department trustee offices. You deal with one of us from first call to keys.
+              </p>
             </div>
 
             <div
@@ -216,13 +240,15 @@ export function TeamPortfolio({
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[18px] bg-[#070e1a]">
                   <img
-                    src={member.portrait}
+                    src={member.main ? `${member.main}-sm.webp` : member.portrait}
+                    srcSet={member.main ? `${member.main}-sm.webp 900w, ${member.main}-lg.webp 1800w` : undefined}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     alt={`${member.name} — ${member.designation} at Betterway Mortgages Dubai`}
                     width={900}
                     height={1200}
                     loading="eager"
                     decoding="sync"
-                    className="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <div
                     aria-hidden="true"
@@ -316,11 +342,11 @@ export function TeamPortfolio({
 
                   <div className="relative aspect-[3/4] bg-[#070e1a] md:aspect-auto md:min-h-[540px]">
                     <img
-                      src={view8k ? selected.portrait8k : selected.portrait}
+                      src={selected.main ? `${selected.main}-lg.webp` : view8k ? selected.portrait8k : selected.portrait}
                       alt={`${selected.name} studio portrait`}
-                      className="h-full w-full object-cover object-center"
+                      className="h-full w-full object-cover object-top"
                     />
-                    <div className="absolute bottom-3 start-3">
+                    <div className={`absolute bottom-3 start-3 ${selected.main ? 'hidden' : ''}`}>
                       <button
                         type="button"
                         onClick={() => setView8k((v) => !v)}

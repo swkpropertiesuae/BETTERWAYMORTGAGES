@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, Info, ShieldCheck } from 'lucide-react';
+import { TRUST_LABELS, type TrustLocale } from '@/data/trust-pages';
 import { SITE, BENCH, DISCLOSURE_SHORT, DISCLOSURE_FULL, waLink } from '@/data/site';
 import MotionReveal from '@/components/MotionReveal';
 import FooterClient from '@/components/FooterClient';
@@ -111,8 +112,14 @@ export function Disclosure({ dark = false }: { dark?: boolean }) {
   );
 }
 
-export function Crumbs({ items }: { items: { name: string; href: string }[] }) {
-  const all = [{ name: 'Home', href: '/' }, ...items];
+export function Crumbs({
+  items,
+  home = { name: 'Home', href: '/' },
+}: {
+  items: { name: string; href: string }[];
+  home?: { name: string; href: string };
+}) {
+  const all = [home, ...items];
   return (
     <>
       <nav aria-label="Breadcrumb" className="text-xs font-medium text-[#4a5568]">
@@ -201,7 +208,9 @@ export function PageHero({
   children,
   aside,
   updated = true,
+  home,
 }: {
+  home?: { name: string; href: string };
   crumbs: { name: string; href: string }[];
   eyebrow?: string;
   title: string;
@@ -222,7 +231,7 @@ export function PageHero({
   return (
     <section className="bw-pagehero">
       <div className="wrap relative py-10 lg:py-14">
-        <Crumbs items={crumbs} />
+        <Crumbs items={crumbs} home={home} />
         <div className={`mt-7 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
           <div className="min-w-0">
             {eyebrow && (
@@ -400,12 +409,20 @@ export function LinkGrid({
 }
 
 export function CtaBand({
-  title = 'Stop overpaying. Let 24 banks compete for you.',
-  body = 'One application, AED 0 advisory fee, and an ex-banker on your side until you have the keys.',
+  title,
+  body,
+  locale = 'en',
 }: {
   title?: string;
   body?: string;
+  locale?: TrustLocale;
 }) {
+  const L = TRUST_LABELS[locale];
+  title ??= locale === 'en' ? 'Stop overpaying. Let 24 banks compete for you.' : L.ctaTitle;
+  body ??=
+    locale === 'en'
+      ? 'One application, AED 0 advisory fee, and an ex-banker on your side until you have the keys.'
+      : L.ctaBody;
   return (
     <section className="bw-final-cta" aria-label="Talk to a Betterway mortgage expert">
       <GradientBackground className="!min-h-0">
@@ -419,14 +436,14 @@ export function CtaBand({
           </div>
           <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
             <Cta href="/get-started" tone="light">
-              Get my best rate
+              {L.ctaBook}
             </Cta>
             <a
               href={waLink()}
               rel="noopener"
               className="inline-flex h-[46px] items-center gap-2 rounded-[10px] border border-white/35 bg-white/[0.06] px-5 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-[#f3d27a] hover:text-[#f3d27a]"
             >
-              Talk to an expert
+              {L.ctaWhatsApp}
             </a>
           </div>
         </div>
@@ -449,7 +466,7 @@ export function orgSchema() {
     url: SITE.url,
     logo: `${SITE.url}/brand/logo-light-4k.png`,
     image: `${SITE.url}/og.png`,
-    ...(SITE.phone ? { telephone: SITE.phone } : {}),
+    telephone: SITE.phoneHref.replace('tel:', ''),
     email: SITE.email,
     areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah'],
     openingHours: 'Mo-Sa 09:00-19:00',

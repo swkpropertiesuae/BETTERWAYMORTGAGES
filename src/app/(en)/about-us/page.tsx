@@ -8,7 +8,7 @@ import { BANKS } from '@/data/banks';
 export const metadata: Metadata = {
   title: 'About Betterway Mortgages — Dubai & UAE',
   description:
-    'Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgages LLC team and see how we structure UAE finance transparently.',
+    'Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgage Broker L.L.C team and see how we structure UAE finance transparently.',
   alternates: { canonical: '/about-us' },
 };
 
@@ -26,7 +26,7 @@ export default function Page() {
             <p className="homy-sub max-w-lg">
               Founded in Dubai by Managing Director Warda Kapadia with Executive Director Shabib Siraj — bringing 15+
               years of world-class in-house banking experience and 8+ years advising High-Net-Worth UAE real estate
-              investors — Betterway Mortgages LLC operates with one clear promise: show
+              investors — Betterway Mortgage Broker L.L.C operates with one clear promise: show
               every borrower the whole written offer before they sign.
             </p>
             <p className="max-w-lg text-sm leading-relaxed text-[#464c5c]">

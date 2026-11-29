@@ -13,6 +13,7 @@ export type HomeCopy = {
   services: { eyebrow: string; title: string; cta: string; items: Service[] };
   steps: { eyebrow: string; title: string; items: Item[] };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  checks: { eyebrow: string; title: string; sub: string; items: Item[] };
   talk: string;
   final: { title: string; sub: string; lead: string; words: string[] };
   reviews: { eyebrow: string; title: string; cta: string };
@@ -42,7 +43,7 @@ const en: HomeCopy = {
     ],
   },
   banks: {
-    eyebrow: 'Our panel',
+    eyebrow: 'Panel partner with 24 UAE banks',
     title: '24 banks. One conversation.',
     sub: "Conventional and Islamic, Dubai to Abu Dhabi. We know which ones say yes to a profile like yours, before you apply.",
   },
@@ -111,6 +112,19 @@ const en: HomeCopy = {
       { q: 'How much deposit do I need?', a: "Usually from 20% for expat residents and 15% for UAE Nationals on a first home under AED 5M, plus purchase costs. We'll map your exact cash needed." },
       { q: 'Will talking to you affect my credit score?', a: "No. Our first conversation and estimate involve no credit check. We only go to a bank when you're ready." },
       { q: 'Can you help me refinance?', a: "Yes. If you're paying too much, we compare switching options and handle the buyout end to end." },
+    ],
+  },
+  checks: {
+    eyebrow: "Before you apply",
+    title: "Six checks before any bank sees your file",
+    sub: "Most mortgage rejections in the UAE are avoidable. We find the problem before the bank does, so your file only goes to banks that will say yes.",
+    items: [
+      { title: "Your real borrowing limit", body: "Debt burden worked out at each bank's stress rate, with every credit-card limit counted as a monthly debt, not just the balance." },
+      { title: "Your AECB credit report", body: "We read it with you first. A late payment explained upfront is a footnote; one the bank finds on its own is a decline." },
+      { title: "Your employer and salary", body: "Whether your company is on each bank's approved list, how long you have been there, and whether a salary transfer is required." },
+      { title: "The property itself", body: "Title type, developer, building age and a realistic valuation, so a low bank valuation doesn't shrink your loan at the last minute." },
+      { title: "Your cash on transfer day", body: "Down payment plus 4% DLD, registration, trustee, agency and bank fees. The full figure, not just the 20%." },
+      { title: "The loan after year three", body: "What the rate reverts to, the floor rate, early-settlement cost and when refinancing makes sense, before you sign." },
     ],
   },
   talk: 'Talk to an expert',
@@ -189,6 +203,19 @@ const ar: HomeCopy = {
       { q: 'هل يمكنكم مساعدتي في إعادة التمويل؟', a: 'نعم. إن كنت تدفع أكثر مما يجب، نقارن خيارات النقل ونتولى الاستحواذ من البداية للنهاية.' },
     ],
   },
+  checks: {
+    eyebrow: "قبل أن تقدّم",
+    title: "ست نقاط نتحقق منها قبل أن يرى أي بنك ملفك",
+    sub: "معظم حالات رفض التمويل العقاري في الإمارات يمكن تجنبها. نكتشف المشكلة قبل البنك، فلا يذهب ملفك إلا إلى البنوك التي ستوافق.",
+    items: [
+      { title: "حدّ التمويل الحقيقي", body: "نحسب نسبة عبء الدين وفق معدل الضغط لدى كل بنك، مع احتساب حد كل بطاقة ائتمان كالتزام شهري، لا رصيدها فقط." },
+      { title: "تقرير الاتحاد للمعلومات الائتمانية", body: "نراجعه معك أولاً. التأخر في السداد الموضّح مسبقاً مجرد ملاحظة، أما الذي يكتشفه البنك بنفسه فيعني الرفض." },
+      { title: "جهة عملك وراتبك", body: "هل شركتك مدرجة لدى كل بنك، ومدة خدمتك، وهل يُشترط تحويل الراتب." },
+      { title: "العقار نفسه", body: "نوع سند الملكية والمطوّر وعمر المبنى وتقييم واقعي، حتى لا يقلّص تقييم البنك المنخفض قيمة تمويلك في اللحظة الأخيرة." },
+      { title: "السيولة المطلوبة يوم النقل", body: "الدفعة الأولى مع 4% رسوم دائرة الأراضي والتسجيل والأمين والوسيط ورسوم البنك. المبلغ الكامل، لا 20% فقط." },
+      { title: "التمويل بعد السنة الثالثة", body: "النسبة التي يتحول إليها التمويل، والحد الأدنى، وتكلفة السداد المبكر، ومتى تكون إعادة التمويل مجدية، قبل أن توقّع." },
+    ],
+  },
   talk: 'تحدث إلى خبير',
   final: { title: 'هل أنت مستعد لجعل البنوك تتنافس؟', sub: 'دقيقتان للبدء. 0 درهم لاستشارتنا. خبير إلى جانبك حتى تستلم المفاتيح.', lead: 'هل أنت مستعد', words: ['لخفض سعرك؟', 'للتفوق على عرض بنكك؟', 'لموافقة مبدئية سريعة؟', 'للتوقف عن الدفع الزائد؟'] },
   reviews: { eyebrow: 'قصص عملائنا', title: 'لا تكتفِ بكلامنا.', cta: 'اقرأ تقييماتنا على Google' },
@@ -263,6 +290,19 @@ const ru: HomeCopy = {
       { q: 'Какой нужен первоначальный взнос?', a: 'Обычно от 20% для экспатов-резидентов и от 15% для граждан ОАЭ на первое жильё до 5 млн AED, плюс расходы на покупку. Рассчитаем точную сумму.' },
       { q: 'Повлияет ли разговор с вами на кредитную историю?', a: 'Нет. Первая консультация и расчёт — без кредитной проверки. В банк подаём только когда вы готовы.' },
       { q: 'Поможете с рефинансированием?', a: 'Да. Если вы переплачиваете, сравним варианты и проведём выкуп от начала до конца.' },
+    ],
+  },
+  checks: {
+    eyebrow: "Перед подачей заявки",
+    title: "Шесть проверок до того, как банк увидит ваше дело",
+    sub: "Большинство отказов по ипотеке в ОАЭ можно предотвратить. Мы находим проблему раньше банка, и ваше дело уходит только в те банки, которые одобрят.",
+    items: [
+      { title: "Ваш реальный лимит", body: "Долговая нагрузка по стресс-ставке каждого банка, где лимит каждой кредитной карты считается ежемесячным долгом, а не только остаток." },
+      { title: "Кредитная история AECB", body: "Сначала мы изучаем её вместе с вами. Просрочка, объяснённая заранее, — сноска; найденная банком самостоятельно — отказ." },
+      { title: "Работодатель и зарплата", body: "Есть ли ваша компания в списке одобренных у каждого банка, ваш стаж и нужен ли перевод зарплаты." },
+      { title: "Сам объект", body: "Тип права собственности, застройщик, возраст здания и реалистичная оценка, чтобы низкая оценка банка не урезала кредит в последний момент." },
+      { title: "Деньги в день сделки", body: "Первый взнос плюс 4% DLD, регистрация, трасти, агентство и сборы банка. Полная сумма, а не только 20%." },
+      { title: "Кредит после третьего года", body: "Ставка после фиксированного периода, минимальная ставка, стоимость досрочного погашения и когда выгодно рефинансирование — до подписания." },
     ],
   },
   talk: 'Поговорить с экспертом',
@@ -341,6 +381,19 @@ const zh: HomeCopy = {
       { q: '可以帮我转贷吗？', a: '可以。如果您付得太多，我们会比较转贷方案并全程办理。' },
     ],
   },
+  checks: {
+    eyebrow: "申请之前",
+    title: "在任何银行看到您的资料之前，我们先做六项核查",
+    sub: "阿联酋的大多数房贷拒批都可以避免。我们比银行更早发现问题，只把您的资料递交给会批准的银行。",
+    items: [
+      { title: "您真实的贷款额度", body: "按各银行的压力利率计算负债比，并把每张信用卡的额度（而不只是欠款）计为每月负债。" },
+      { title: "您的 AECB 信用报告", body: "我们先和您一起查看。提前说明的逾期只是备注；被银行自己发现的逾期则意味着拒批。" },
+      { title: "雇主与薪资", body: "您的公司是否在各银行的认可名单上、您的在职时长，以及是否要求工资转账。" },
+      { title: "房产本身", body: "产权类型、开发商、楼龄和合理估值，避免银行估值偏低在最后一刻缩减您的贷款。" },
+      { title: "过户当天需要的现金", body: "首付加上 4% 土地局费用、登记费、托管费、中介费和银行费用。是全部金额，而不只是 20%。" },
+      { title: "第三年之后的贷款", body: "固定期结束后的利率、最低利率、提前还款成本以及何时适合转贷，签约前全部说清。" },
+    ],
+  },
   talk: '咨询专家',
   final: { title: '准备好让银行为您竞争了吗？', sub: '两分钟开始。咨询 0 迪拉姆。专家全程陪伴，直到您拿到钥匙。', lead: '准备好', words: ['降低您的利率了吗？', '超越银行报价了吗？', '快速拿到预批了吗？', '不再多付钱了吗？'] },
   reviews: { eyebrow: '客户心声', title: '听听客户怎么说。', cta: '在 Google 上查看评价' },
@@ -417,6 +470,19 @@ const fr: HomeCopy = {
       { q: 'Pouvez-vous m’aider à renégocier ?', a: 'Oui. Si vous payez trop, nous comparons les options et gérons le rachat de bout en bout.' },
     ],
   },
+  checks: {
+    eyebrow: "Avant votre demande",
+    title: "Six vérifications avant qu’une banque ne voie votre dossier",
+    sub: "La plupart des refus de prêt aux EAU sont évitables. Nous repérons le problème avant la banque, et votre dossier ne part qu’aux banques qui diront oui.",
+    items: [
+      { title: "Votre vraie capacité d’emprunt", body: "Taux d’endettement calculé au taux de stress de chaque banque, chaque plafond de carte de crédit compté comme une dette mensuelle, pas seulement le solde." },
+      { title: "Votre rapport de crédit AECB", body: "Nous le lisons d’abord avec vous. Un retard expliqué en amont est une note ; découvert par la banque, c’est un refus." },
+      { title: "Votre employeur et votre salaire", body: "Votre entreprise est-elle agréée par chaque banque, depuis quand y travaillez-vous, et faut-il domicilier votre salaire." },
+      { title: "Le bien lui-même", body: "Type de titre, promoteur, âge de l’immeuble et évaluation réaliste, pour qu’une estimation basse de la banque ne réduise pas votre prêt au dernier moment." },
+      { title: "Votre apport le jour du transfert", body: "Apport plus 4 % DLD, enregistrement, trustee, agence et frais bancaires. Le montant total, pas seulement les 20 %." },
+      { title: "Le prêt après la troisième année", body: "Le taux après la période fixe, le taux plancher, le coût d’un remboursement anticipé et le bon moment pour renégocier, avant de signer." },
+    ],
+  },
   talk: 'Parler à un expert',
   final: { title: 'Prêt à mettre les banques en concurrence ?', sub: 'Deux minutes pour commencer. 0 AED de conseil. Un expert à vos côtés jusqu’aux clés.', lead: 'Prêt à', words: ['baisser votre taux ?', 'battre l’offre de votre banque ?', 'être pré-approuvé vite ?', 'arrêter de trop payer ?'] },
   reviews: { eyebrow: 'Avis clients', title: 'Ne nous croyez pas sur parole.', cta: 'Lire nos avis Google' },
@@ -491,6 +557,19 @@ const es: HomeCopy = {
       { q: '¿Cuánta entrada necesito?', a: 'Normalmente desde el 20% para expatriados residentes y el 15% para ciudadanos en una primera vivienda de menos de 5 M AED, más gastos de compra. Calculamos tu efectivo exacto.' },
       { q: '¿Hablar con vosotros afecta mi historial de crédito?', a: 'No. La primera conversación y la estimación no implican consulta de crédito. Solo vamos al banco cuando estés listo.' },
       { q: '¿Me ayudáis a refinanciar?', a: 'Sí. Si pagas de más, comparamos opciones y gestionamos el traspaso de principio a fin.' },
+    ],
+  },
+  checks: {
+    eyebrow: "Antes de solicitar",
+    title: "Seis comprobaciones antes de que un banco vea su expediente",
+    sub: "La mayoría de los rechazos hipotecarios en los EAU se pueden evitar. Detectamos el problema antes que el banco, y su expediente solo va a los bancos que dirán que sí.",
+    items: [
+      { title: "Su capacidad real de endeudamiento", body: "Ratio de deuda calculado al tipo de estrés de cada banco, contando el límite de cada tarjeta de crédito como deuda mensual, no solo el saldo." },
+      { title: "Su informe de crédito AECB", body: "Lo revisamos primero con usted. Un retraso explicado de antemano es una nota; uno que descubre el banco es un rechazo." },
+      { title: "Su empleador y su salario", body: "Si su empresa está aprobada por cada banco, cuánto tiempo lleva en ella y si se exige domiciliar la nómina." },
+      { title: "La propiedad", body: "Tipo de título, promotor, antigüedad del edificio y una tasación realista, para que una tasación baja del banco no reduzca su préstamo en el último momento." },
+      { title: "El efectivo el día de la transferencia", body: "Entrada más 4% DLD, registro, fideicomisario, agencia y comisiones bancarias. La cifra completa, no solo el 20%." },
+      { title: "El préstamo después del tercer año", body: "El tipo tras el periodo fijo, el tipo mínimo, el coste de amortización anticipada y cuándo conviene refinanciar, antes de firmar." },
     ],
   },
   talk: 'Hablar con un experto',

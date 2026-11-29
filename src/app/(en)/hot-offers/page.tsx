@@ -157,7 +157,7 @@ export default async function HotOffersPage() {
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#e3e7ee] bg-white p-5 text-xs text-[#4a5568]">
             <span className="flex items-center gap-2">
               <ShieldCheck size={16} className="shrink-0 text-[#0e6954]" />
-              Betterway Mortgages LLC is an independent mortgage adviser, not a bank. Final pricing and approval rest
+              Betterway Mortgage Broker L.L.C is an independent mortgage adviser, not a bank. Final pricing and approval rest
               solely with the licensed UAE lender.
             </span>
             <a
