@@ -1409,6 +1409,9 @@
   @media print {
     .bw-ambient { display: none; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .bw-ambient *, .bw-ambient *::after { animation: none !important; }
+  }
 }
 
 /* ---------- 21st.dev-derived motion layer: floating paths, review marquee, button shine ---------- */
