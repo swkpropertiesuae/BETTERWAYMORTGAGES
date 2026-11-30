@@ -11,7 +11,7 @@
   --bw-navy-surface: #0c1524;
   --bw-stone: #f7f8fa;
   --bw-stone-2: #eff2f5;
-  --bw-line: #e3e7ee;
+  --bw-line: #dedad0;
   --bw-teal: #0e6954;
   --bw-emerald: #179373;
   --bw-emerald-light: #34dfac;
@@ -2029,3 +2029,61 @@ html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::be
   }
 }
 
+
+/* ==========================================================================
+   Corporate tone (Nov 2026): no pure-white glare, no aurora wash.
+   Canvas = warm paper #f1efe9, raised surfaces = #fbfaf7, alt bands = #e9e5dc,
+   hairlines = #dedad0. Navy and emerald stay the brand anchors.
+   Unlayered on purpose so these win over the layered legacy rules above.
+   ========================================================================== */
+:root {
+  --bw-paper: #f1efe9;
+  --bw-paper-2: #e9e5dc;
+  --bw-surface: #fbfaf7;
+}
+.bw-ambient { display: none; }
+.bw-header,
+.bw-header[data-scrolled='true'] {
+  background: rgba(241, 239, 233, 0.9);
+  border-bottom-color: var(--bw-line);
+}
+.bw-header[data-scrolled='true'] { box-shadow: 0 10px 30px -24px rgba(7, 14, 26, 0.22); }
+.holo-section { border-top-color: var(--bw-line); }
+.holo-section--mint { background: var(--bw-paper-2); }
+.holo-section--sand {
+  background:
+    radial-gradient(900px 420px at 0% 0%, rgba(215, 177, 88, 0.08), transparent 62%),
+    #ece6d8;
+}
+.card:hover,
+.bw-spot:hover,
+.bw-spot:focus-within,
+.bw-beam-box:hover,
+.bw-swiss-card:hover {
+  background: var(--bw-surface) !important;
+  border-color: var(--bw-line) !important;
+}
+.bw-spot--dark:hover,
+.bw-spot--dark:focus-within {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(215, 177, 88, 0.35) !important;
+}
+.table-bw th { background: var(--bw-paper-2); }
+
+/* Quiet, consistent motion: one easing, one distance, everywhere. */
+.bw-rise { transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo); }
+.bw-rise[data-in='false'] { opacity: 0; transform: translateY(14px); }
+@media print { .bw-rise[data-in='false'] { opacity: 1; transform: none; } }
+
+/* Editorial prose blocks on the home page */
+.bw-prose p { font-size: 16.5px; line-height: 1.75; color: #3d4654; }
+.bw-prose p + p { margin-top: 1.1em; }
+.bw-prose strong { color: #0b1320; font-weight: 600; }
+.bw-prose a { color: #0e6954; text-decoration: underline; text-decoration-color: rgba(14,105,84,.35); }
+.bw-prose a:hover { text-decoration-color: currentColor; }
+
+/* Inner-page masthead photo: quieter, so the sky never reads as a white-blue glare. */
+.bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
+  opacity: 0.4;
+  filter: saturate(0.6) sepia(0.12);
+}

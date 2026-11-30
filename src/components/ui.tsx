@@ -375,10 +375,10 @@ export function CtaBand({
   locale?: TrustLocale;
 }) {
   const L = TRUST_LABELS[locale];
-  title ??= locale === 'en' ? 'Stop overpaying. Let 24 banks compete for you.' : L.ctaTitle;
+  title ??= locale === 'en' ? 'Find out what the banks will offer you' : L.ctaTitle;
   body ??=
     locale === 'en'
-      ? 'One application, AED 0 advisory fee, and an ex-banker on your side until you have the keys.'
+      ? 'Share your income and the property you have in mind. We will come back with a realistic budget and the lenders worth applying to, usually the same day.'
       : L.ctaBody;
   return (
     <section className="bw-final-cta" aria-label="Talk to a Betterway mortgage expert">

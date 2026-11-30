@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -15,8 +15,9 @@ export const SPRING_SNAPPY = SPRING_INSTITUTIONAL;
 export const EASE_HOMY = EASE_SWISS;
 
 /**
- * Section wrapper. Content is visible from the first paint: sections no longer fade in on scroll,
- * so nothing sits hidden while a reader scrolls fast or prints. `delay` is kept for callers.
+ * Section wrapper with a quiet rise-in. Content is in the server HTML and visible without JS;
+ * only sections that start below the fold are hidden on mount and revealed once, as they
+ * scroll in (14px, 0.7s, one easing site-wide). Print and reduced-motion always show content.
  */
 export function SwissReveal({
   children,
@@ -26,7 +27,30 @@ export function SwissReveal({
   className?: string;
   delay?: number;
 }) {
-  return <div className={className}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    el.dataset.in = 'false';
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.dataset.in = 'true';
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`bw-rise ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 /**

@@ -1,7 +1,23 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Building2, Check, CheckCircle2, Cpu, Layers, ShieldCheck, Smartphone, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  Building2,
+  Check,
+  CheckCircle2,
+  Cpu,
+  Globe2,
+  HardHat,
+  Landmark,
+  Layers,
+  RefreshCw,
+  ShieldCheck,
+  Smartphone,
+  UserRound,
+  X,
+} from 'lucide-react';
 import HomeHero from '@/components/home/HomeHero';
 import { HomyFaqAccordion } from '@/components/home/HomySections';
 import HoloMortgageCalc from '@/components/ecosystem/HoloMortgageCalc';
@@ -10,11 +26,14 @@ import { SwissReveal } from '@/components/ui/MotionPrimitives';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { GradientBackground } from '@/components/ui/dark-gradient-background';
 import { TextWordFlip } from '@/components/ui/text-word-flip';
+import { FeatureSection } from '@/components/ui/feature-section';
+import { Timeline } from '@/components/ui/timeline';
+import { NumberTicker } from '@/components/ui/number-ticker';
+import { cashToClose } from '@/lib/math';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
 import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
-import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { LICENCE, waLink } from '@/data/site';
 import { DEVELOPERS } from '@/data/developers';
 import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
@@ -22,7 +41,7 @@ import ReviewsMarquee from '@/components/ReviewsMarquee';
 
 function Head({ eyebrow, title, sub, id, light }: { eyebrow: string; title: string; sub?: string; id: string; light?: boolean }) {
   return (
-    <div className="max-w-2xl space-y-3">
+    <div className="max-w-3xl space-y-3">
       <span className={`homy-tag ${light ? 'homy-tag--light' : ''}`}>
         <span className="homy-tag__ring" aria-hidden="true" />
         <span>{eyebrow}</span>
@@ -30,7 +49,7 @@ function Head({ eyebrow, title, sub, id, light }: { eyebrow: string; title: stri
       <h2 id={id} className={`holo-display-h3 ${light ? '!text-white' : ''}`}>
         {title}
       </h2>
-      {sub && <p className={light ? 'text-[15.5px] leading-relaxed text-white/70' : 'holo-lead'}>{sub}</p>}
+      {sub && <p className={light ? 'text-[16px] leading-relaxed text-white/70' : 'holo-lead !text-[16.5px]'}>{sub}</p>}
     </div>
   );
 }
@@ -40,10 +59,29 @@ function Head({ eyebrow, title, sub, id, light }: { eyebrow: string; title: stri
  * services -> how it works -> estimate -> partners -> FAQ -> CTA. Names the panel, never per-bank pricing.
  */
 export default function HomeExperience() {
-  const { t, ext, swiss, locale } = useLocaleCurrency();
+  const { t, ext, locale } = useLocaleCurrency();
   const c = HOME_COPY[locale];
   const hubIcons = [Smartphone, ShieldCheck, Building2, CheckCircle2] as const;
   const coreIcons = [Layers, ShieldCheck, Building2, CheckCircle2] as const;
+  const profileIcons: Record<string, typeof UserRound> = {
+    expat: UserRound,
+    nationals: Landmark,
+    nonres: Globe2,
+    self: Briefcase,
+    switch: RefreshCw,
+    offplan: HardHat,
+  };
+  const example = cashToClose({ price: 2_000_000, downPct: 20, bankFeePct: 1 });
+  const fmt = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
+  const costRows: [string, string, number][] = [
+    ['Deposit', '20% of the purchase price', example.down],
+    ['DLD transfer fee', '4% of the price + AED 580 title deed fee', example.dld],
+    ['Mortgage registration', '0.25% of the loan + AED 290', example.mortgageReg],
+    ['Real estate agency', '2% of the price + 5% VAT', example.agencyFee],
+    ['Bank processing fee', 'Up to 1% of the loan (often reduced or waived)', example.bankFee],
+    ['Trustee office fee', 'AED 4,000 + VAT', example.trustee],
+    ['Property valuation', 'Paid to the bank’s valuer, incl. VAT', example.valuation],
+  ];
 
   return (
     <div className="holo-canvas">
@@ -65,20 +103,22 @@ export default function HomeExperience() {
               speed={64}
             />
           </div>
-          <dl className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#e3e7ee] bg-[#e3e7ee] sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#dedad0] bg-[#dedad0] lg:grid-cols-4">
             {(
               [
-                ['Panel banks', '24', 'Conventional and Islamic'],
-                ['Emirates covered', '7', 'Dubai to Fujairah'],
-                ['Advisory fee', 'AED 0', 'The bank pays us'],
-                ['Languages', '6', 'Including Arabic and Russian'],
-                ['Licensed since', '2023', `DET no. ${LICENCE.number}`],
+                ['Panel lenders', BANKS.length, '', 'Conventional and Islamic'],
+                ['Emirates covered', 7, '', 'Dubai to Fujairah'],
+                ['Languages spoken', 6, '', 'Including Arabic and Russian'],
+                ['Licensed since', 2023, '', `DET no. ${LICENCE.number}`],
               ] as const
-            ).map(([k, v, note]) => (
-              <div key={k} className="bg-white/90 px-5 py-6 text-center max-lg:last:col-span-2 sm:max-lg:last:col-span-1">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]">{k}</dt>
-                <dd className="mt-1.5 font-display text-2xl font-bold text-[#070e1a] num">{v}</dd>
-                <dd className="mt-1 text-xs text-[#4a5568]">{note}</dd>
+            ).map(([k, v, suffix, note]) => (
+              <div key={k} className="bg-[#fbfaf7] px-5 py-6 text-center">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5260]">{k}</dt>
+                <dd className="mt-1.5 font-display text-[28px] font-bold text-[#070e1a]">
+                  <NumberTicker target={v} from={k === 'Licensed since' ? 2000 : 0} />
+                  {suffix}
+                </dd>
+                <dd className="mt-1 text-xs text-[#4a5260]">{note}</dd>
               </div>
             ))}
           </dl>
@@ -109,6 +149,37 @@ export default function HomeExperience() {
         </div>
       </section>
 
+      {/* What a broker does: long-form, English only */}
+      {c.intro && (
+        <section className="holo-section" aria-labelledby="intro-title">
+          <SwissReveal className="wrap">
+            <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+              <div>
+                <Head id="intro-title" eyebrow={c.intro.eyebrow} title={c.intro.title} />
+                <dl className="mt-9 space-y-5 border-t border-[#dedad0] pt-7">
+                  {c.intro.facts.map(([k, v]) => (
+                    <div key={k} className="flex gap-4">
+                      <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0e6954] text-white">
+                        <Check size={12} strokeWidth={3} />
+                      </span>
+                      <div>
+                        <dt className="font-display text-[15px] font-semibold text-[#070e1a]">{k}</dt>
+                        <dd className="mt-0.5 text-[14px] text-[#4a5260]">{v}</dd>
+                      </div>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="bw-prose">
+                {c.intro.paragraphs.map((p) => (
+                  <p key={p.slice(0, 24)} dangerouslySetInnerHTML={{ __html: p }} />
+                ))}
+              </div>
+            </div>
+          </SwissReveal>
+        </section>
+      )}
+
       {/* Why Betterway */}
       <section className="holo-section holo-section--mint" aria-labelledby="why-title">
         <SwissReveal className="wrap">
@@ -132,39 +203,10 @@ export default function HomeExperience() {
               {c.why.items.map((it) => (
                 <li key={it.title}>
                   <h3 className="font-display text-[clamp(1.35rem,2vw,1.7rem)] font-semibold leading-tight tracking-[-0.025em] text-[#070e1a]">{it.title}</h3>
-                  <p className="mt-2.5 max-w-[52ch] text-[15.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
+                  <p className="mt-2.5 max-w-[60ch] text-[15.5px] leading-[1.7] text-[#4a5260]">{it.body}</p>
                 </li>
               ))}
             </ul>
-          </div>
-          {/* Compact Localized Dubai Executive Desk Preview Strip */}
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border-t border-[#e3e7ee] pt-8">
-            <div className="flex items-center gap-4">
-              <div className="flex -space-x-3 rtl:space-x-reverse">
-                {EXECUTIVE_LEADERSHIP.map((exec) => (
-                  <img
-                    key={exec.slug}
-                    src={exec.portrait}
-                    alt={exec.name}
-                    width={56}
-                    height={56}
-                    className="h-14 w-14 rounded-full border-2 border-white object-cover object-top shadow-sm"
-                  />
-                ))}
-              </div>
-              <div className="max-w-xl">
-                <p className="font-display text-base font-bold text-[#070e1a] sm:text-lg">
-                  {swiss.leadershipBanner.heading}
-                </p>
-                <p className="mt-0.5 text-xs text-[#4a5568]">{swiss.leadershipBanner.sub}</p>
-              </div>
-            </div>
-            <Link href="/about-us" className="homy-btn bw-btn--sm">
-              <span>{swiss.leadershipBanner.cta}</span>
-              <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">
-                <ArrowRight size={13} strokeWidth={2.2} />
-              </span>
-            </Link>
           </div>
         </SwissReveal>
       </section>
@@ -223,7 +265,58 @@ export default function HomeExperience() {
         </div>
       </section>
 
-      {/* Services */}
+      {/* Who we help: 21st.dev Feature Section (EN) / services list (other locales) */}
+      {c.profiles ? (
+        <section className="holo-section holo-section--mint" aria-labelledby="profiles-title">
+          <SwissReveal className="wrap">
+            <Head id="profiles-title" eyebrow={c.profiles.eyebrow} title={c.profiles.title} sub={c.profiles.sub} />
+            <FeatureSection
+              className="mt-10"
+              label={c.profiles.title}
+              features={c.profiles.items.map((it) => {
+                const Icon = profileIcons[it.id] ?? UserRound;
+                return {
+                  id: it.id,
+                  title: it.title,
+                  icon: <Icon aria-hidden />,
+                  description: it.summary,
+                  visual: (
+                    <div className="flex h-full flex-col p-7 sm:p-9">
+                      <h3 className="font-display text-[clamp(1.4rem,2.2vw,1.8rem)] font-bold tracking-[-0.025em] text-[#070e1a]">
+                        {it.title}
+                      </h3>
+                      <p className="mt-3 text-[15.5px] leading-[1.7] text-[#3d4654]">{it.body}</p>
+                      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-[#dedad0] bg-[#dedad0]">
+                        {it.facts.map(([k, v]) => (
+                          <div key={k} className="bg-[#f1efe9] px-4 py-3">
+                            <dt className="text-[11.5px] leading-snug text-[#5b6472]">{k}</dt>
+                            <dd className="num mt-1 font-display text-[16px] font-bold text-[#070e1a]">{v}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6518]">Documents you will need</p>
+                      <ul className="mt-2.5 flex flex-wrap gap-2">
+                        {it.docs.map((d) => (
+                          <li key={d} className="rounded-full border border-[#dedad0] px-3 py-1 text-[12.5px] text-[#3d4654]">
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                      <Link
+                        href={it.href}
+                        className="group mt-auto inline-flex items-center gap-2 pt-7 text-[14px] font-semibold text-[#0e6954]"
+                      >
+                        {c.services.cta}: {it.title.toLowerCase()}
+                        <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" />
+                      </Link>
+                    </div>
+                  ),
+                };
+              })}
+            />
+          </SwissReveal>
+        </section>
+      ) : (
       <section className="holo-section" aria-labelledby="services-title">
         <SwissReveal className="wrap">
           <Head id="services-title" eyebrow={c.services.eyebrow} title={c.services.title} />
@@ -243,8 +336,47 @@ export default function HomeExperience() {
           </ul>
         </SwissReveal>
       </section>
+      )}
 
-      {/* How it works */}
+      {/* How it works: 21st.dev / Aceternity scroll-beam timeline (EN) / step band (other locales) */}
+      {c.process ? (
+        <section className="holo-section" aria-labelledby="process-title">
+          <div className="wrap">
+            <SwissReveal className="flex flex-wrap items-end justify-between gap-6">
+              <Head id="process-title" eyebrow={c.process.eyebrow} title={c.process.title} sub={c.process.sub} />
+              <Link href="/get-started" className="homy-btn bw-btn--sm">
+                <span>{c.hero.ctaPrimary}</span>
+                <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">
+                  <ArrowRight size={13} strokeWidth={2.2} />
+                </span>
+              </Link>
+            </SwissReveal>
+            <div className="mt-12">
+              <Timeline
+                data={c.process.items.map((it) => ({
+                  kicker: it.kicker,
+                  title: it.title,
+                  content: (
+                    <div className="max-w-2xl pb-2">
+                      <p className="text-[16px] leading-[1.75] text-[#3d4654]">{it.body}</p>
+                      <ul className="mt-5 space-y-2.5">
+                        {it.list.map((x) => (
+                          <li key={x} className="flex items-start gap-3 text-[14.5px] text-[#0b1320]">
+                            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#e4e0d6] text-[#0e6954]">
+                              <Check size={12} strokeWidth={3} />
+                            </span>
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ),
+                }))}
+              />
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className="holo-section holo-section--photo" aria-labelledby="steps-title">
         <SwissReveal className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -269,15 +401,65 @@ export default function HomeExperience() {
           </ol>
         </SwissReveal>
       </section>
+      )}
+
+      {/* Buying costs worked example (EN) */}
+      {c.costs && (
+        <section className="holo-section holo-section--mint" aria-labelledby="costs-title">
+          <SwissReveal className="wrap">
+            <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+              <div>
+                <Head id="costs-title" eyebrow={c.costs.eyebrow} title={c.costs.title} sub={c.costs.sub} />
+                <p className="mt-6 max-w-md text-[13px] leading-relaxed text-[#5b6472]">{c.costs.note}</p>
+              </div>
+              <div className="overflow-hidden rounded-[18px] border border-[#dedad0] bg-[#fbfaf7]">
+                <table className="w-full text-start text-[14.5px]">
+                  <caption className="sr-only">{c.costs.title}</caption>
+                  <thead>
+                    <tr className="border-b border-[#dedad0] text-[11px] uppercase tracking-[0.12em] text-[#5b6472]">
+                      <th scope="col" className="px-5 py-3.5 text-start font-semibold sm:px-7">Item</th>
+                      <th scope="col" className="px-5 py-3.5 text-end font-semibold sm:px-7">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {costRows.map(([label, basis, amount]) => (
+                      <tr key={label} className="border-b border-[#e7e3da] transition-colors hover:bg-[#f1efe9]">
+                        <th scope="row" className="px-5 py-4 text-start font-normal sm:px-7">
+                          <span className="block font-semibold text-[#070e1a]">{label}</span>
+                          <span className="mt-0.5 block text-[12.5px] text-[#5b6472]">{basis}</span>
+                        </th>
+                        <td className="num px-5 py-4 text-end font-semibold text-[#070e1a] sm:px-7">{fmt(amount)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr className="bg-[#070e1a] text-white">
+                      <th scope="row" className="px-5 py-5 text-start sm:px-7">
+                        <span className="block font-display text-[16px] font-bold">Cash needed before transfer</span>
+                        <span className="mt-0.5 block text-[12.5px] font-normal text-white/65">
+                          Loan from the bank: {fmt(example.loan)}
+                        </span>
+                      </th>
+                      <td className="num px-5 py-5 text-end font-display text-[20px] font-bold text-[#f3d27a] sm:px-7">
+                        {fmt(example.total)}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </SwissReveal>
+        </section>
+      )}
 
       {/* Quick estimate */}
-      <section id="calculator" className="holo-section holo-section--mint" aria-label="Mortgage calculator">
+      <section id="calculator" className="holo-section" aria-label="Mortgage calculator">
         <SwissReveal className="wrap">
           <HoloMortgageCalc />
         </SwissReveal>
       </section>
 
-      {/* Ex-bankers + partners */}
+      {/* Partner platforms */}
       <section className="holo-section holo-section--dark" aria-labelledby="suite-title">
         <div className="wrap space-y-14">
           {/* Part B: BetterHub & BetterCore Platform Infrastructure */}
@@ -451,7 +633,7 @@ export default function HomeExperience() {
               <span className="block">{c.final.lead}</span>
               <TextWordFlip words={c.final.words} className="block min-h-[1.15em] text-[#f3d27a]" />
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-[16.5px] leading-relaxed text-white/85">{c.final.sub}</p>
+            <p className="mx-auto mt-5 max-w-xl text-[16.5px] leading-relaxed text-white/80">{c.final.sub}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Link href="/get-started" className="homy-btn homy-btn--white !h-[54px] !px-7">
                 <span>{c.hero.ctaPrimary}</span>
@@ -469,17 +651,6 @@ export default function HomeExperience() {
                 {c.talk}
               </a>
             </div>
-            <ul className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-2.5">
-              {c.hero.metrics.map(([fig, cap], i) => (
-                <li
-                  key={fig}
-                  className="bw-cta-pill"
-                  style={{ animationDelay: `${0.15 * i}s` }}
-                >
-                  <b className="num text-[#f3d27a]">{fig}</b> <span>{cap}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </GradientBackground>
       </section>

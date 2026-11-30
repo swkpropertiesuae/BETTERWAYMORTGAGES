@@ -96,8 +96,9 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
 
   assert.doesNotMatch(enLayout, /<GlobalShaderBackdrop\b/);
   assert.doesNotMatch(arLayout, /<GlobalShaderBackdrop\b/);
-  assert.match(enLayout, /<AmbientBackdrop \/>/);
-  assert.match(arLayout, /<AmbientBackdrop \/>/);
+  // The aurora wash was retired for a calm paper canvas (Nov 2026): no ambient backdrop on either layout.
+  assert.doesNotMatch(enLayout, /<AmbientBackdrop \/>/);
+  assert.doesNotMatch(arLayout, /<AmbientBackdrop \/>/);
   assert.match(enLayout, /<ExecutiveConciergeDock\b/);
   assert.match(arLayout, /<ExecutiveConciergeDock\b/);
   assert.match(arLayout, /showHotOffersTrigger=\{false\}/);
