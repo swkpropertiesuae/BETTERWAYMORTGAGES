@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PHOTOS, srcOf } from '@/data/images';
+import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
 import { PageHero, Section, CtaBand, JsonLd } from '@/components/ui';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import { EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '@/data/team';
@@ -75,6 +75,7 @@ export default function Page() {
         aside={
           <img
             src={srcOf(PHOTOS.underwritersNight)}
+            srcSet={srcSetOf(PHOTOS.underwritersNight)}
             sizes="(min-width: 1024px) 540px, 100vw"
             alt={PHOTOS.underwritersNight.alt}
             width={PHOTOS.underwritersNight.width}

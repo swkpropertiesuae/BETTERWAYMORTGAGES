@@ -490,7 +490,7 @@
     border-top: 0;
     background:
       linear-gradient(180deg, rgba(7, 14, 26, 0.9) 0%, rgba(7, 14, 26, 0.82) 50%, rgba(7, 14, 26, 0.94) 100%),
-      image-set(url('/images/dubai-waterfront-3344.webp') type('image/webp')) center / cover no-repeat,
+      image-set(url('/images/marina-towers-2560.avif') type('image/avif'), url('/images/marina-towers-2560.webp') type('image/webp')) center / cover no-repeat,
       #070e1a;
   }
   .holo-section--dark {
@@ -1970,7 +1970,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: image-set(url('/images/morning-difc-2560.webp') type('image/webp')) 70% 42% / cover no-repeat;
+  background: image-set(url('/images/downtown-day-3840.avif') type('image/avif'), url('/images/downtown-day-3840.webp') type('image/webp')) 70% 42% / cover no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
     linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
   -webkit-mask-composite: source-in;
@@ -1988,7 +1988,7 @@ html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::be
   /* Stacked: the copy fills the width, so the photo stays a faint wash at the foot only. */
   .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before,
   html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
-    background-image: image-set(url('/images/morning-difc-1280.webp') type('image/webp'));
+    background-image: image-set(url('/images/downtown-day-1280.avif') type('image/avif'), url('/images/downtown-day-1280.webp') type('image/webp'));
     opacity: 0.3;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 68%, #000 90%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0%, transparent 68%, #000 90%, transparent 100%);
