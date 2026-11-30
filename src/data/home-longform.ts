@@ -19,6 +19,7 @@ export type HomeUi = {
   pause: string;
   play: string;
   developers: string;
+  tools: { eyebrow: string; title: string; sub: string; prev: string; next: string };
 };
 
 export type HomeLongform = {
@@ -51,6 +52,7 @@ const enUi: HomeUi = {
   pause: 'Pause',
   play: 'Play',
   developers: 'We finance homes from every major developer',
+  tools: { eyebrow: 'Free calculators', title: 'Run the numbers before you speak to a bank', sub: 'Twelve calculators built on the Central Bank and Dubai Land Department rules we use with clients every day: borrowing power, upfront costs, fixed-versus-variable, buyouts, handover and more.', prev: 'Previous', next: 'Next' },
   docs: 'Documents you will need',
   costItem: 'Item',
   costAmount: 'Amount',
@@ -204,6 +206,7 @@ const ar: HomeLongform = {
     pause: 'إيقاف',
     play: 'تشغيل',
     developers: 'نموّل منازل من كبار المطوّرين',
+    tools: { eyebrow: 'حاسبات مجانية', title: 'احسب أرقامك قبل أن تتحدث إلى أي بنك', sub: 'اثنتا عشرة حاسبة مبنية على أنظمة المصرف المركزي ودائرة الأراضي والأملاك التي نستخدمها مع عملائنا يومياً: القدرة على الاقتراض، والتكاليف المقدمة، والثابت مقابل المتغير، ونقل القرض، والتسليم وغيرها.', prev: 'السابق', next: 'التالي' },
     docs: 'المستندات المطلوبة',
     costItem: 'البند',
     costAmount: 'المبلغ',
@@ -358,6 +361,7 @@ const ru: HomeLongform = {
     pause: 'Пауза',
     play: 'Продолжить',
     developers: 'Финансируем объекты всех крупных застройщиков',
+    tools: { eyebrow: 'Бесплатные калькуляторы', title: 'Посчитайте всё до разговора с банком', sub: 'Двенадцать калькуляторов на правилах Центрального банка и Земельного департамента Дубая, которыми мы пользуемся с клиентами каждый день: сколько можно занять, расходы на покупку, фиксированная или плавающая ставка, рефинансирование, передача объекта и другое.', prev: 'Назад', next: 'Вперёд' },
     docs: 'Какие документы понадобятся',
     costItem: 'Статья',
     costAmount: 'Сумма',
@@ -512,6 +516,7 @@ const zh: HomeLongform = {
     pause: '暂停',
     play: '播放',
     developers: '我们为各大开发商的房产提供融资',
+    tools: { eyebrow: '免费计算器', title: '联系银行之前，先算清楚', sub: '十二款计算器，基于我们每天为客户使用的阿联酋央行和迪拜土地局规则：贷款能力、前期费用、固定与浮动利率、转按、期房交付等。', prev: '上一个', next: '下一个' },
     docs: '需要准备的材料',
     costItem: '项目',
     costAmount: '金额',
@@ -666,6 +671,7 @@ const fr: HomeLongform = {
     pause: 'Pause',
     play: 'Lecture',
     developers: 'Nous finançons les biens de tous les grands promoteurs',
+    tools: { eyebrow: 'Calculateurs gratuits', title: 'Faites vos calculs avant de parler à une banque', sub: 'Douze calculateurs fondés sur les règles de la Banque centrale et du Dubai Land Department que nous appliquons chaque jour avec nos clients : capacité d’emprunt, frais d’achat, fixe ou variable, rachat de prêt, livraison sur plan et plus encore.', prev: 'Précédent', next: 'Suivant' },
     docs: 'Pièces à fournir',
     costItem: 'Poste',
     costAmount: 'Montant',
@@ -820,6 +826,7 @@ const es: HomeLongform = {
     pause: 'Pausa',
     play: 'Reproducir',
     developers: 'Financiamos viviendas de los principales promotores',
+    tools: { eyebrow: 'Calculadoras gratuitas', title: 'Haz tus números antes de hablar con un banco', sub: 'Doce calculadoras basadas en las normas del Banco Central y del Dubai Land Department que usamos con clientes cada día: capacidad de endeudamiento, gastos de compra, fijo o variable, subrogación, entrega sobre plano y más.', prev: 'Anterior', next: 'Siguiente' },
     docs: 'Documentos que necesitarás',
     costItem: 'Concepto',
     costAmount: 'Importe',

@@ -8,6 +8,7 @@ import FooterClient from '@/components/FooterClient';
 import type { Faq as FaqT } from '@/data/products';
 import { GradientBackground } from '@/components/ui/dark-gradient-background';
 import { WordsStagger } from '@/components/ui/words-stagger';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 
 export const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
 export const aedM = (n: number) => `AED ${n >= 10 ? n.toFixed(1) : n.toFixed(2)}M`;
@@ -237,10 +238,10 @@ export function Section({
   action?: { label: string; href: string };
 }) {
   // Light tones blend into the page background; only navy keeps its own surface.
-  const bg = tone === 'navy' ? 'bg-[#070e1a] text-white' : '';
+  const bg = tone === 'navy' ? 'bw-section--navy bg-[#070e1a] text-white' : tone === 'mist' ? 'bw-section--mist' : '';
   const dark = tone === 'navy';
   return (
-    <section id={id} className={`${bg} py-16 lg:py-20`}>
+    <section id={id} className={`bw-section ${bg} py-[72px] lg:py-[92px]`}>
       <MotionReveal className="wrap relative z-10">
         <div className="homy-head">
           <div className="homy-head__left">
@@ -331,14 +332,10 @@ export function LinkGrid({
   return (
     <div className={`grid gap-4 sm:grid-cols-2 ${c}`}>
       {links.map((l) => (
-        <Link
-          key={l.href}
-          href={l.href}
-          className="card group flex flex-col justify-between transition duration-200 hover:-translate-y-0.5 hover:border-[#070e1a]/35"
-        >
+        <Link key={l.href} href={l.href} className="bw-tile group">
           <div>
             {l.logo && (
-              <span className="mb-4 inline-flex h-11 w-[132px] items-center justify-start rounded-[10px] border border-[#e3e7ee] bg-[#f7f8fa] px-3 py-1.5">
+              <span className="mb-4 inline-flex h-11 w-[132px] items-center justify-start rounded-[10px] border border-[#dedad0] bg-white px-3 py-1.5">
                 <img
                   src={l.logo}
                   alt=""
@@ -351,13 +348,13 @@ export function LinkGrid({
               </span>
             )}
             {l.tag && <span className="tag mb-3 self-start">{l.tag}</span>}
-            <span className="block font-display text-[17px] font-bold text-[#070e1a] group-hover:text-[#0e6954]">
+            <span className="block font-display text-[18px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">
               {l.title}
             </span>
-            {l.body && <span className="mt-2 block text-sm leading-relaxed text-[#4a5568]">{l.body}</span>}
+            {l.body && <span className="mt-2.5 block text-[14.5px] leading-relaxed text-[#4a5260]">{l.body}</span>}
           </div>
-          <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#070e1a] group-hover:text-[#0e6954]">
-            Explore <ArrowRight size={13} className="transition group-hover:translate-x-0.5" />
+          <span className="bw-tile__go self-end" aria-hidden="true">
+            <ArrowRight size={16} className="rtl:rotate-180" />
           </span>
         </Link>
       ))}
@@ -385,7 +382,7 @@ export function CtaBand({
       <GradientBackground className="!min-h-0">
         <div className="wrap pb-36 pt-20 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:pb-44 lg:pt-24">
           <div className="max-w-2xl">
-            <img src="/brand/logo-horizontal-dark.png" alt="Betterway Mortgages" width={1400} height={459} className="h-10 w-auto" />
+            <img src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1120} height={330} className="h-10 w-auto" />
             <h2 className="homy-h2 mt-6 !text-white">
               <Rich text={title} />
             </h2>
@@ -398,8 +395,9 @@ export function CtaBand({
             <a
               href={waLink()}
               rel="noopener"
-              className="inline-flex h-[46px] items-center gap-2 rounded-[10px] border border-white/35 bg-white/[0.06] px-5 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-[#f3d27a] hover:text-[#f3d27a]"
+              className="bw-wa-btn bw-wa-btn--dark"
             >
+              <WhatsAppIcon size={17} brand />
               {L.ctaWhatsApp}
             </a>
           </div>

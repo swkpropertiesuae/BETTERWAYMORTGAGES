@@ -56,7 +56,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
           <header className="bw-header" data-scrolled="true">
             <div className="wrap bw-header__bar">
               <Link href="/ar" aria-label="بيترواي" className="bw-header__logo shrink-0">
-                <img src="/brand/logo-horizontal-light.png" alt="Betterway Mortgages" width={1400} height={459} fetchPriority="high" />
+                <img src="/brand/logo-horizontal-light.svg" alt="Betterway Mortgages" width={1120} height={330} fetchPriority="high" />
               </Link>
               <nav className="hidden gap-4 lg:flex" aria-label="الرئيسية">
                 {NAV.map(([l, h]) => (
@@ -102,10 +102,10 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
             />
             <div className="wrap space-y-5 py-14 text-sm">
               <img
-                src="/brand/logo-horizontal-dark.png"
+                src="/brand/logo-horizontal-dark.svg"
                 alt="Betterway Mortgages"
-                width={1400}
-                height={459}
+                width={1120}
+                height={330}
                 className="h-11 w-auto max-w-full"
               />
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-white/80">

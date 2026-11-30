@@ -28,7 +28,7 @@ test('Footer removes the oversized bw-footer__mark Betterway wordmark while keep
   const ui = readFileSync(repoFile('src/components/ui.tsx'), 'utf8');
   const brand = readFileSync(repoFile('src/app/brand.css'), 'utf8');
 
-  assert.match(ui, /\/brand\/logo-horizontal-dark\.png/);
+  assert.match(ui, /\/brand\/logo-horizontal-dark\.svg/);
   assert.doesNotMatch(ui, /bw-footer__mark/);
   assert.doesNotMatch(ui, /data-reveal="mark"/);
   assert.doesNotMatch(brand, /\.bw-footer__mark\b/);

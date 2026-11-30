@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Clock, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, Phone } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { FOOTER_LINKS_I18N } from '@/data/i18n-extended';
 import { TRUST_LABELS, TRUST_LOCALES, trustPath, type TrustLocale } from '@/data/trust-pages';
@@ -34,10 +35,10 @@ export default function FooterClient() {
           <div className="space-y-5">
             <Link href="/" aria-label="Betterway Mortgages home" className="inline-block">
               <img
-                src="/brand/logo-horizontal-dark.png"
+                src="/brand/logo-horizontal-dark.svg"
                 alt="Betterway Mortgages"
-                width={1400}
-                height={459}
+                width={1120}
+                height={330}
                 className="h-11 w-auto sm:h-12"
               />
             </Link>
@@ -59,7 +60,7 @@ export default function FooterClient() {
                 rel="noopener"
                 className="inline-flex items-center gap-2 rounded-[10px] border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#d7b158]/60 hover:bg-white/[0.08]"
               >
-                <MessageCircle size={14} className="text-[#34dfac]" />
+                <WhatsAppIcon size={14} brand />
                 <span>{swiss.concierge.whatsappDesk}</span>
               </a>
             </div>

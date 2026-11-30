@@ -61,7 +61,7 @@ export default function ExecutiveConciergeDock({
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-[#d7b158]/35 bg-[#0c1524]">
-                    <img src="/brand/icon.png" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
+                    <img src="/brand/icon.svg" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                     <span className="absolute -bottom-0.5 -end-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#070e1a] bg-[#34dfac]" />
                   </span>
                   <div>
@@ -173,7 +173,7 @@ export default function ExecutiveConciergeDock({
         className="inline-flex h-11 items-center gap-2.5 rounded-full border border-[#d7b158]/50 bg-[#070e1a] px-4 text-xs font-semibold text-white shadow-[0_18px_40px_-14px_rgba(7,14,26,0.55)] transition duration-200 hover:-translate-y-0.5 hover:border-[#d7b158] sm:h-12 sm:px-5 sm:text-[13px] cursor-pointer"
       >
         <span className="bw-live-dot" aria-hidden="true" />
-        <img src="/brand/icon.png" alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+        <img src="/brand/icon.svg" alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
         <span className="hidden sm:inline">{swiss.concierge.launcher}</span>
         <span className="sm:hidden">{swiss.concierge.mobileLauncher}</span>
       </button>

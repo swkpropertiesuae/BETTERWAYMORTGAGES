@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Phone, Mail, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, Clock, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { PageHero } from '@/components/ui';
 import { SlotPicker, LeadForm } from '@/components/client';
 import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
@@ -31,10 +32,10 @@ export default function Page() {
                 <div className="relative z-10 space-y-5">
                   <div className="flex items-center justify-between gap-3">
                     <img
-                      src="/brand/logo-horizontal-light.png"
+                      src="/brand/logo-horizontal-light.svg"
                       alt="Betterway Mortgages"
-                      width={1400}
-                      height={459}
+                      width={1120}
+                      height={330}
                       className="h-9 w-auto"
                     />
                     <span className="rounded-[7px] border border-[#d7b158]/50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">
@@ -94,7 +95,7 @@ export default function Page() {
                         href={waLink(`Hi ${p.name.split(' ')[0]}, I would like to discuss my mortgage.`, p.phone.whatsapp)}
                         rel="noopener"
                       >
-                        <MessageCircle size={14} /> WhatsApp {p.name.split(' ')[0]}
+                        <WhatsAppIcon size={14} /> WhatsApp {p.name.split(' ')[0]}
                       </a>
                     ))}
                     <a

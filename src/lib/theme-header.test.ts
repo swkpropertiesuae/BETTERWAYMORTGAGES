@@ -107,15 +107,15 @@ test('English and Arabic corporate headers render 4K transparent PNG logo-horizo
   const arLayout = read('src/app/(ar)/layout.tsx');
   const brand = read('src/app/brand.css');
 
-  assert.match(header, /\/brand\/logo-horizontal-light\.png/);
-  assert.match(header, /\/brand\/logo-horizontal-dark\.png/);
+  assert.match(header, /\/brand\/logo-horizontal-light\.svg/);
+  assert.match(header, /\/brand\/logo-horizontal-dark\.svg/);
   assert.match(header, /t\.nav\.home/);
   assert.match(header, /Contact us|t\.nav\.contact/i);
   assert.match(header, /min-\[1200px\]/);
   assert.match(header, /LOCALES/);
   assert.match(header, /CURRENCIES/);
 
-  assert.match(arLayout, /<header[\s\S]*\/brand\/logo-horizontal-light\.png[\s\S]*<\/header>/);
+  assert.match(arLayout, /<header[\s\S]*\/brand\/logo-horizontal-light\.svg[\s\S]*<\/header>/);
   assert.match(brand, /\.bw-header\[data-over-hero='true'\]\[data-scrolled='false'\]\s*\{[^}]*background:\s*transparent/);
 });
 

@@ -30,6 +30,9 @@ import { FeatureSection } from '@/components/ui/feature-section';
 import { Timeline } from '@/components/ui/timeline';
 import { NumberTicker } from '@/components/ui/number-ticker';
 import { cashToClose } from '@/lib/math';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
+import { CardCarousel } from '@/components/ui/card-carousel';
+import { AR_CALCS, TOOLS, toolHref } from '@/data/tools';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
@@ -224,7 +227,7 @@ export default function HomeExperience() {
           <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
             <SpotlightCard className="p-8">
               <p className="flex items-center gap-2.5 font-display text-lg font-bold text-[#070e1a]">
-                <img src="/brand/icon.png" alt="" width={28} height={28} className="h-7 w-7" />
+                <img src="/brand/icon.svg" alt="" width={28} height={28} className="h-7 w-7" />
                 {c.vs.us}
               </p>
               <ul className="mt-6 space-y-3.5">
@@ -464,6 +467,31 @@ export default function HomeExperience() {
         </SwissReveal>
       </section>
 
+      {/* Calculators carousel */}
+      <section className="holo-section holo-section--mint" aria-labelledby="tools-title">
+        <SwissReveal className="wrap">
+          <Head id="tools-title" eyebrow={c.ui.tools.eyebrow} title={c.ui.tools.title} sub={c.ui.tools.sub} />
+          <CardCarousel className="mt-10" label={c.ui.tools.title} prevLabel={c.ui.tools.prev} nextLabel={c.ui.tools.next}>
+            {TOOLS.map((tool, i) => (
+              <Link key={tool.slug} href={locale === 'ar' && tool.base === 'calculators' && AR_CALCS.includes(tool.slug) ? `/ar${toolHref(tool)}` : toolHref(tool)} className="bw-tile group h-full">
+                <div>
+                  <span className="num inline-grid h-9 min-w-9 place-items-center rounded-[10px] bg-[#070e1a] px-2 text-[12px] font-bold text-[#f3d27a]">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-5 font-display text-[19px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">
+                    {locale === 'ar' ? tool.ar : tool.name}
+                  </h3>
+                  {locale === 'en' && <p className="mt-2.5 line-clamp-4 text-[14px] leading-relaxed text-[#4a5260]">{tool.capsule}</p>}
+                </div>
+                <span className="bw-tile__go self-end" aria-hidden="true">
+                  <ArrowRight size={16} className="rtl:rotate-180" />
+                </span>
+              </Link>
+            ))}
+          </CardCarousel>
+        </SwissReveal>
+      </section>
+
       {/* Partner platforms */}
       <section className="holo-section holo-section--dark" aria-labelledby="suite-title">
         <div className="wrap space-y-14">
@@ -619,7 +647,8 @@ export default function HomeExperience() {
                     <ArrowRight size={13} strokeWidth={2.2} />
                   </span>
                 </Link>
-                <a href={waLink()} rel="noopener" className="homy-btn homy-btn--outline bw-btn--sm">
+                <a href={waLink()} rel="noopener" className="bw-wa-btn !h-[40px]">
+                  <WhatsAppIcon size={16} brand />
                   {c.talk}
                 </a>
               </div>
@@ -633,7 +662,7 @@ export default function HomeExperience() {
       <section aria-labelledby="final-cta-title" className="bw-final-cta">
         <GradientBackground className="!min-h-0">
           <div className="wrap pb-40 pt-24 text-center lg:pb-52 lg:pt-32">
-            <img src="/brand/logo-horizontal-dark.png" alt="Betterway Mortgages" width={1400} height={459} className="mx-auto h-12 w-auto" />
+            <img src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1120} height={330} className="mx-auto h-12 w-auto" />
             <h2 id="final-cta-title" className="mx-auto mt-9 max-w-3xl font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
               <span className="block">{c.final.lead}</span>
               <TextWordFlip words={c.final.words} className="block min-h-[1.15em] text-[#f3d27a]" />
@@ -648,11 +677,8 @@ export default function HomeExperience() {
                   </span>
                 </span>
               </Link>
-              <a
-                href={waLink()}
-                rel="noopener"
-                className="inline-flex h-[54px] items-center rounded-[12px] border border-white/35 bg-white/[0.06] px-7 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-[#f3d27a] hover:text-[#f3d27a]"
-              >
+              <a href={waLink()} rel="noopener" className="bw-wa-btn bw-wa-btn--dark !h-[54px] !px-6">
+                <WhatsAppIcon size={18} brand />
                 {c.talk}
               </a>
             </div>

@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Award, Briefcase, CheckCircle2, Expand, Mail, MessageCircle, ShieldCheck, X } from 'lucide-react';
+import { ArrowUpRight, Award, Briefcase, CheckCircle2, Expand, Mail, ShieldCheck, X } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { SITE, waLink } from '@/data/site';
 import { EASE_SWISS, SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP, type TeamSpecialist } from '@/data/team';
@@ -149,7 +150,7 @@ export function TeamPortfolio({
                           rel="noopener"
                           className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#0e6954] px-3 py-1.5 font-semibold text-white transition hover:bg-[#179373]"
                         >
-                          <MessageCircle size={13} /> WhatsApp {exec.name.split(' ')[0]}
+                          <WhatsAppIcon size={13} /> WhatsApp {exec.name.split(' ')[0]}
                         </a>
                       </div>
                       <p className="mt-2 text-[11px] text-[#5b6675]">

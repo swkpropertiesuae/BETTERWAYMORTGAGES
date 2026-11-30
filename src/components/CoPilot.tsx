@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Send, Sparkles, X } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { cashToClose, borrowingPower, earlySettlementFee } from '@/lib/math';
 import { waLink } from '@/data/site';
 import { SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
@@ -201,7 +202,7 @@ export default function CoPilot({
           className="homy-btn bw-btn--sm w-full justify-between"
         >
           <span className="inline-flex items-center gap-2">
-            <MessageCircle size={14} /> {cp.askAdvisor}
+            <WhatsAppIcon size={14} /> {cp.askAdvisor}
           </span>
           <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">
             <Send size={11} />
@@ -229,7 +230,7 @@ export default function CoPilot({
           >
             <div className="flex items-center justify-between bg-[#070e1a] px-5 py-4 text-white">
               <div className="flex items-center gap-2.5">
-                <img src="/brand/icon.png" alt="" width={26} height={26} className="h-6 w-6 shrink-0 object-contain" />
+                <img src="/brand/icon.svg" alt="" width={26} height={26} className="h-6 w-6 shrink-0 object-contain" />
                 <div>
                   <p className="font-display text-sm font-semibold leading-tight text-white">{cp.title}</p>
                   <p className="text-[11px] text-white/60">{cp.subtitle}</p>
