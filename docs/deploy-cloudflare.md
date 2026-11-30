@@ -12,7 +12,21 @@ Everything below fits Cloudflare's free tiers.
 
 Workers Queues is a paid product, so revalidation uses the in-memory queue.
 
-## One-time setup
+## Automatic deploys (GitHub Actions)
+
+`.github/workflows/deploy-cloudflare.yml` deploys on every push to `main`, and from
+Actions → Deploy to Cloudflare → Run workflow. It creates the R2 bucket and D1 database
+on its first run, so steps 2–4 below happen for you. Add these repository secrets first:
+
+- `CLOUDFLARE_API_TOKEN`: dash.cloudflare.com → My Profile → API Tokens → Create Token →
+  "Edit Cloudflare Workers" template, then add **D1: Edit** and **Workers R2 Storage: Edit**.
+- `CLOUDFLARE_ACCOUNT_ID`: Workers & Pages overview, right-hand column.
+- Optional: `BW_INTAKE_HMAC_SECRET`, `BW_CMS_REVALIDATE_SECRET`, `BW_OS_INTERNAL_URL`
+  (pushed as Worker secrets), and repository *variables* `NEXT_PUBLIC_*` for build time.
+
+R2 still needs to be turned on once in the dashboard (step 2).
+
+## One-time setup (manual deploys)
 
 1. Log in: `npx wrangler login` (or set `CLOUDFLARE_API_TOKEN`).
 2. Turn on R2 in the dashboard (R2 asks for a card on file even on the free tier; nothing is charged inside the free allowance).

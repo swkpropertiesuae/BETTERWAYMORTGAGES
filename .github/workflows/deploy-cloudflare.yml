@@ -1,0 +1,70 @@
+name: Deploy to Cloudflare
+
+# Builds the site with OpenNext and deploys it to the `betterway-mortgages` Worker.
+# Runs on every push to main, and on demand from the Actions tab.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   required  token from the "Edit Cloudflare Workers" template, plus D1:Edit and Workers R2 Storage:Edit
+#   CLOUDFLARE_ACCOUNT_ID  required  Cloudflare dashboard → Workers & Pages → Account ID
+#   BW_INTAKE_HMAC_SECRET, BW_CMS_REVALIDATE_SECRET, BW_OS_INTERNAL_URL   optional, pushed as Worker secrets
+# Repository variables (optional, read at build time):
+#   NEXT_PUBLIC_OS_URL, NEXT_PUBLIC_PHONE, NEXT_PUBLIC_WHATSAPP, NEXT_PUBLIC_LICENCE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      NEXT_PUBLIC_OS_URL: ${{ vars.NEXT_PUBLIC_OS_URL }}
+      NEXT_PUBLIC_PHONE: ${{ vars.NEXT_PUBLIC_PHONE }}
+      NEXT_PUBLIC_WHATSAPP: ${{ vars.NEXT_PUBLIC_WHATSAPP }}
+      NEXT_PUBLIC_LICENCE: ${{ vars.NEXT_PUBLIC_LICENCE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Check Cloudflare credentials
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository secrets (see docs/deploy-cloudflare.md)."
+            exit 1
+          fi
+
+      # Creates the R2 bucket and D1 database on the first run; later runs reuse them.
+      - name: Provision R2 and D1
+        run: |
+          npx wrangler r2 bucket list | grep -q 'betterway-mortgages-cache' \
+            || npx wrangler r2 bucket create betterway-mortgages-cache
+          D1_ID=$(npx wrangler d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));const d=l.find(x=>x.name==="betterway-mortgages-tags");process.stdout.write(d?d.uuid:"")')
+          if [ -z "$D1_ID" ]; then
+            npx wrangler d1 create betterway-mortgages-tags
+            D1_ID=$(npx wrangler d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));process.stdout.write(l.find(x=>x.name==="betterway-mortgages-tags").uuid)')
+          fi
+          sed -i "s/REPLACE_WITH_D1_ID/$D1_ID/" wrangler.jsonc
+          grep -q "$D1_ID" wrangler.jsonc
+
+      - run: npm run cf:deploy
+
+      - name: Push Worker secrets
+        env:
+          BW_INTAKE_HMAC_SECRET: ${{ secrets.BW_INTAKE_HMAC_SECRET }}
+          BW_CMS_REVALIDATE_SECRET: ${{ secrets.BW_CMS_REVALIDATE_SECRET }}
+          BW_OS_INTERNAL_URL: ${{ secrets.BW_OS_INTERNAL_URL }}
+        run: |
+          node -e 'const k=["BW_INTAKE_HMAC_SECRET","BW_CMS_REVALIDATE_SECRET","BW_OS_INTERNAL_URL"];const o={};for(const n of k)if(process.env[n])o[n]=process.env[n];require("fs").writeFileSync("/tmp/secrets.json",JSON.stringify(o))'
+          if [ "$(cat /tmp/secrets.json)" != "{}" ]; then npx wrangler secret bulk /tmp/secrets.json; fi
+          rm -f /tmp/secrets.json

@@ -16,7 +16,7 @@ npm test           # math engine tests + "exactly 360 unique blueprint URLs" che
 node scripts/check-links.mjs   # after build: every internal link resolves
 ```
 
-**Deploy (Cloudflare Pages or any static host):** set the build command to `npm run build` and the output directory to `out`. Turn on clean URLs, so `/about-us` serves `about-us.html`.
+**Deploy:** Cloudflare Workers via OpenNext. Pushes to `main` deploy automatically once the Cloudflare secrets are set; see [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 
 ## Architecture
 
