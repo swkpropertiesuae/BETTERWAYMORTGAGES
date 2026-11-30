@@ -33,6 +33,7 @@ import { cashToClose } from '@/lib/math';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { CardCarousel } from '@/components/ui/card-carousel';
 import { AR_CALCS, TOOLS, toolHref } from '@/data/tools';
+import { TOOL_I18N } from '@/data/tool-i18n';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
@@ -472,22 +473,25 @@ export default function HomeExperience() {
         <SwissReveal className="wrap">
           <Head id="tools-title" eyebrow={c.ui.tools.eyebrow} title={c.ui.tools.title} sub={c.ui.tools.sub} />
           <CardCarousel className="mt-10" label={c.ui.tools.title} prevLabel={c.ui.tools.prev} nextLabel={c.ui.tools.next}>
-            {TOOLS.map((tool, i) => (
+            {TOOLS.map((tool, i) => {
+              const tr = locale === 'en' ? undefined : TOOL_I18N[tool.slug]?.[locale];
+              return (
               <Link key={tool.slug} href={locale === 'ar' && tool.base === 'calculators' && AR_CALCS.includes(tool.slug) ? `/ar${toolHref(tool)}` : toolHref(tool)} className="bw-tile group h-full">
                 <div>
                   <span className="num inline-grid h-9 min-w-9 place-items-center rounded-[10px] bg-[#070e1a] px-2 text-[12px] font-bold text-[#f3d27a]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <h3 className="mt-5 font-display text-[19px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">
-                    {locale === 'ar' ? tool.ar : tool.name}
+                    {locale === 'ar' ? tool.ar : (tr?.name ?? tool.name)}
                   </h3>
-                  {locale === 'en' && <p className="mt-2.5 line-clamp-4 text-[14px] leading-relaxed text-[#4a5260]">{tool.capsule}</p>}
+                  <p className="mt-2.5 line-clamp-4 text-[14px] leading-relaxed text-[#4a5260]">{tr?.blurb ?? tool.capsule}</p>
                 </div>
                 <span className="bw-tile__go self-end" aria-hidden="true">
                   <ArrowRight size={16} className="rtl:rotate-180" />
                 </span>
               </Link>
-            ))}
+              );
+            })}
           </CardCarousel>
         </SwissReveal>
       </section>
