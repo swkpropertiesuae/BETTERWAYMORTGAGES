@@ -45,7 +45,8 @@ Rule of thumb: 80% white and stone, 15% navy, 5% emerald and gold.
 - No stock handshakes, no people pointing at laptops, no AI-generated faces.
 - Serve images as AVIF with WebP fallback at two widths (around 1000px and 2000px). Nothing above 300 KB.
 - **One photograph, one place.** Every site photo is listed in `src/data/images.ts` with the single place it is used. Components take the photo from there, never from a typed path. `src/lib/images.test.ts` fails the build if a photo appears in two places or skips the registry.
-- Current assignments: home hero (Downtown, Marina, Palm), About (villa), home “Why Betterway” (advisory room), Concierge (penthouse interior), Our underwriters (Downtown at night), home “How it works” band (waterfront), inner-page masthead (DIFC).
+- Current assignments: home hero (Downtown, Marina, Palm), About (villa), home “Why Betterway” (conference room), Concierge (penthouse living room), Our underwriters (Downtown at night), home “How it works” band (Marina towers, 8.6K original), inner-page masthead (Downtown by day). Each entry in `src/data/images.ts` records its source.
+- Stock comes from Pexels (free for commercial use, no attribution required). Keep the original in the registry's `source` note so the licence can be traced.
 
 ## Motion
 

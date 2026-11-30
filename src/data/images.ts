@@ -20,6 +20,8 @@ export type SitePhoto = {
   height: number;
   alt: string;
   usedIn: string;
+  /** Where the original came from (free-licence stock unless noted). */
+  source?: string;
   css?: true;
 };
 
@@ -63,45 +65,55 @@ export const PHOTOS = P({
     usedIn: 'About us, page header (src/app/(en)/about-us/page.tsx)',
   },
   homeAdvisory: {
-    base: '/images/morning-advisory',
-    widths: [1280, 2560],
-    width: 2560,
-    height: 1920,
-    alt: 'Advisory room above Downtown Dubai with the Burj Khalifa in view',
+    base: '/images/conference-room',
+    widths: [1280, 2560, 4000],
+    avif: true,
+    width: 4000,
+    height: 2856,
+    alt: 'Modern conference room with a long timber table and a view of the city',
     usedIn: 'Home, “Why Betterway” section (src/components/home/HomeExperience.tsx)',
+    source: 'Pexels photo 34823908 (Pexels licence)',
   },
   conciergeInterior: {
-    base: '/images/dubai-interior',
-    widths: [1280, 2560],
-    width: 2560,
-    height: 1440,
-    alt: 'Sunlit travertine penthouse interior overlooking the Dubai Marina skyline',
+    base: '/images/penthouse-living',
+    widths: [1280, 2560, 3840, 5472],
+    avif: true,
+    width: 5472,
+    height: 3648,
+    alt: 'Luxury apartment living room with floor-to-ceiling windows over the city skyline',
     usedIn: 'BetterClose concierge page (src/app/(en)/concierge/page.tsx)',
+    source: 'Pexels photo 13201477 (Pexels licence)',
   },
   underwritersNight: {
-    base: '/images/footer-dubai-night-villa',
-    widths: [2560],
-    width: 2560,
-    height: 1440,
+    base: '/images/downtown-night',
+    widths: [1280, 2560, 3840, 5760],
+    avif: true,
+    width: 5760,
+    height: 3840,
     alt: 'Downtown Dubai and the Burj Khalifa lit up at night',
     usedIn: 'Our underwriters, page header (src/app/(en)/our-underwriters/page.tsx)',
+    source: 'Pexels photo 33338662 (Pexels licence)',
   },
   homeStepsBand: {
-    base: '/images/dubai-waterfront',
-    widths: [1280, 3344],
-    width: 3344,
-    height: 1882,
-    alt: 'Dubai waterfront residences and marina towers',
+    base: '/images/marina-towers',
+    widths: [1280, 2560, 3840, 7680],
+    avif: true,
+    width: 8604,
+    height: 5694,
+    alt: 'Dubai Marina towers above the waterfront on a clear day',
     usedIn: 'Home, “How it works” photo band (.holo-section--photo in src/app/brand.css)',
+    source: 'Pexels photo 30416576 (Pexels licence)',
     css: true,
   },
   pageMasthead: {
-    base: '/images/morning-difc',
-    widths: [1280, 2560],
-    width: 2560,
-    height: 1429,
-    alt: 'DIFC and Downtown Dubai in morning light',
+    base: '/images/downtown-day',
+    widths: [1280, 2560, 3840, 6000],
+    avif: true,
+    width: 6000,
+    height: 4000,
+    alt: 'Downtown Dubai skyline with the Burj Khalifa on a bright day',
     usedIn: 'Inner-page masthead background, shared by every PageHero (.bw-pagehero in src/app/brand.css)',
+    source: 'Pexels photo 34218532 (Pexels licence)',
     css: true,
   },
 });
@@ -112,7 +124,7 @@ export type PhotoId = keyof typeof PHOTOS;
 export const srcSetOf = (p: SitePhoto, ext: 'webp' | 'avif' = 'webp') =>
   p.widths.map((w) => `${p.base}-${w}.${ext} ${w}w`).join(', ');
 
-/** Largest WebP, used as the plain `src` fallback. */
-export const srcOf = (p: SitePhoto) => `${p.base}-${p.widths[p.widths.length - 1]}.webp`;
+/** Plain `src` fallback: the widest WebP up to 2560px, so browsers without srcset never pull an 8K file. */
+export const srcOf = (p: SitePhoto) => `${p.base}-${p.widths.filter((w) => w <= 2560).pop() ?? p.widths[0]}.webp`;
 
 export const ALL_PHOTOS: readonly SitePhoto[] = Object.values(PHOTOS);
