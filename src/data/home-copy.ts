@@ -1,6 +1,7 @@
 import type { LocaleCode } from '@/data/i18n';
+import { HOME_LONGFORM, type HomeUi } from '@/data/home-longform';
 
-// Home page narrative. English carries the long-form, keyword-led sections; other locales use the short layout.
+// Home page narrative. Long-form sections for non-English locales live in home-longform.ts and are merged below.
 // Original note: outcome-led. Names the 24-bank panel but never ranks banks or quotes per-bank pricing.
 
 type Item = { title: string; body: string };
@@ -28,6 +29,7 @@ export type HomeCopy = {
   };
   process?: { eyebrow: string; title: string; sub: string; items: { kicker: string; title: string; body: string; list: string[] }[] };
   costs?: { eyebrow: string; title: string; sub: string; note: string };
+  ui: HomeUi;
 };
 
 const HREFS = [
@@ -40,7 +42,7 @@ const HREFS = [
 ] as const;
 const svc = (items: Item[]): Service[] => items.map((x, i) => ({ ...x, href: HREFS[i] }));
 
-const en: HomeCopy = {
+const en: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'Stop overpaying for your UAE mortgage.',
     sub: 'Betterway is an independent mortgage broker in Dubai. We put your application in front of the UAE banks most likely to approve it, compare the written offers line by line and stay with you until the title deed is in your name.',
@@ -270,7 +272,7 @@ const en: HomeCopy = {
   reviews: { eyebrow: 'Client reviews', title: 'What our clients say', cta: 'Read our reviews on Google' },
 };
 
-const ar: HomeCopy = {
+const ar: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'توقّف عن دفع أكثر مما يجب على تمويلك العقاري.',
     sub: 'نجعل 24 بنكاً تتنافس على ملفك، ونحصل لك على موافقة مبدئية بسرعة، ونتولى كل شيء حتى المفاتيح — وبتكلفة 0 درهم.',
@@ -359,7 +361,7 @@ const ar: HomeCopy = {
   reviews: { eyebrow: 'قصص عملائنا', title: 'لا تكتفِ بكلامنا.', cta: 'اقرأ تقييماتنا على Google' },
 };
 
-const ru: HomeCopy = {
+const ru: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'Хватит переплачивать за ипотеку в ОАЭ.',
     sub: '24 банка соревнуются за ваше досье, мы быстро получаем предодобрение и ведём сделку до ключей — за 0 AED.',
@@ -448,7 +450,7 @@ const ru: HomeCopy = {
   reviews: { eyebrow: 'Отзывы клиентов', title: 'Не верьте нам на слово.', cta: 'Читать отзывы в Google' },
 };
 
-const zh: HomeCopy = {
+const zh: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: '别再为阿联酋按揭多付钱。',
     sub: '我们让 24 家银行竞争您的申请，快速拿到预批，并全程办理至交钥匙 —— 您只需支付 0 迪拉姆。',
@@ -537,7 +539,7 @@ const zh: HomeCopy = {
   reviews: { eyebrow: '客户心声', title: '听听客户怎么说。', cta: '在 Google 上查看评价' },
 };
 
-const fr: HomeCopy = {
+const fr: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'Arrêtez de trop payer votre prêt immobilier aux EAU.',
     sub: 'Nous mettons 24 banques en concurrence sur votre dossier, obtenons vite votre pré-approbation et gérons tout jusqu’aux clés — pour 0 AED.',
@@ -626,7 +628,7 @@ const fr: HomeCopy = {
   reviews: { eyebrow: 'Avis clients', title: 'Ne nous croyez pas sur parole.', cta: 'Lire nos avis Google' },
 };
 
-const es: HomeCopy = {
+const es: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'Deja de pagar de más por tu hipoteca en EAU.',
     sub: 'Ponemos a 24 bancos a competir por tu expediente, conseguimos tu preaprobación rápido y gestionamos todo hasta las llaves — por 0 AED.',
@@ -718,4 +720,16 @@ const es: HomeCopy = {
 // Arabic service cards link to the Arabic product pages.
 ar.services.items = ar.services.items.map((x) => ({ ...x, href: `/ar${x.href}` }));
 
-export const HOME_COPY: Record<LocaleCode, HomeCopy> = { en, ar, ru, zh, fr, es };
+function withLongform(locale: LocaleCode, base: Omit<HomeCopy, 'ui'>): HomeCopy {
+  const { hero, ...long } = HOME_LONGFORM[locale];
+  return { ...base, ...long, hero: hero ? { ...base.hero, ...hero } : base.hero };
+}
+
+export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
+  en: withLongform('en', en),
+  ar: withLongform('ar', ar),
+  ru: withLongform('ru', ru),
+  zh: withLongform('zh', zh),
+  fr: withLongform('fr', fr),
+  es: withLongform('es', es),
+};

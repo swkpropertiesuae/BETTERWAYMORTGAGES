@@ -27,6 +27,8 @@ export interface FeatureSectionProps {
   visualClassName?: string;
   className?: string;
   label?: string;
+  pauseLabel?: string;
+  playLabel?: string;
 }
 
 export function FeatureSection({
@@ -36,6 +38,8 @@ export function FeatureSection({
   visualClassName,
   className,
   label = 'Features',
+  pauseLabel = 'Pause',
+  playLabel = 'Play',
 }: FeatureSectionProps) {
   const reduce = useReducedMotion();
   const baseId = useId();
@@ -196,11 +200,11 @@ export function FeatureSection({
             <button
               type="button"
               onClick={() => setStopped(!stopped)}
-              aria-label={stopped ? 'Resume autoplay' : 'Pause autoplay'}
+              aria-label={stopped ? playLabel : pauseLabel}
               className="mt-3 inline-flex h-8 cursor-pointer items-center gap-1.5 self-start rounded-full px-3 text-[12px] text-[#4a5260] outline-none hover:bg-[#fbfaf7] hover:text-[#070e1a] focus-visible:ring-2 focus-visible:ring-[#0e6954]"
             >
               {stopped ? <Play aria-hidden className="size-3" /> : <Pause aria-hidden className="size-3" />}
-              {stopped ? 'Play' : 'Pause'}
+              {stopped ? playLabel : pauseLabel}
             </button>
           ) : null}
         </div>

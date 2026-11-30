@@ -73,15 +73,16 @@ export default function HomeExperience() {
   };
   const example = cashToClose({ price: 2_000_000, downPct: 20, bankFeePct: 1 });
   const fmt = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
-  const costRows: [string, string, number][] = [
-    ['Deposit', '20% of the purchase price', example.down],
-    ['DLD transfer fee', '4% of the price + AED 580 title deed fee', example.dld],
-    ['Mortgage registration', '0.25% of the loan + AED 290', example.mortgageReg],
-    ['Real estate agency', '2% of the price + 5% VAT', example.agencyFee],
-    ['Bank processing fee', 'Up to 1% of the loan (often reduced or waived)', example.bankFee],
-    ['Trustee office fee', 'AED 4,000 + VAT', example.trustee],
-    ['Property valuation', 'Paid to the bank’s valuer, incl. VAT', example.valuation],
+  const costAmounts = [
+    example.down,
+    example.dld,
+    example.mortgageReg,
+    example.agencyFee,
+    example.bankFee,
+    example.trustee,
+    example.valuation,
   ];
+  const costRows = c.ui.costRows.map(([label, basis], i) => [label, basis, costAmounts[i]] as const);
 
   return (
     <div className="holo-canvas">
@@ -106,25 +107,27 @@ export default function HomeExperience() {
           <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#dedad0] bg-[#dedad0] lg:grid-cols-4">
             {(
               [
-                ['Panel lenders', BANKS.length, '', 'Conventional and Islamic'],
-                ['Emirates covered', 7, '', 'Dubai to Fujairah'],
-                ['Languages spoken', 6, '', 'Including Arabic and Russian'],
-                ['Licensed since', 2023, '', `DET no. ${LICENCE.number}`],
+                [BANKS.length, 0],
+                [7, 0],
+                [6, 0],
+                [2023, 2000],
               ] as const
-            ).map(([k, v, suffix, note]) => (
+            ).map(([v, from], i) => {
+              const [k, note] = c.ui.stats[i];
+              return (
               <div key={k} className="bg-[#fbfaf7] px-5 py-6 text-center">
                 <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5260]">{k}</dt>
                 <dd className="mt-1.5 font-display text-[28px] font-bold text-[#070e1a]">
-                  <NumberTicker target={v} from={k === 'Licensed since' ? 2000 : 0} />
-                  {suffix}
+                  <NumberTicker target={v} from={from} />
                 </dd>
-                <dd className="mt-1 text-xs text-[#4a5260]">{note}</dd>
+                <dd className="mt-1 text-xs text-[#4a5260]">{note.replace('{licence}', LICENCE.number)}</dd>
               </div>
-            ))}
+              );
+            })}
           </dl>
           <div className="mx-auto mt-12 max-w-5xl text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e6954]">
-              We finance homes from every major developer
+              {c.ui.developers}
             </p>
             <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
               {DEVELOPERS.map((d) => (
@@ -273,6 +276,8 @@ export default function HomeExperience() {
             <FeatureSection
               className="mt-10"
               label={c.profiles.title}
+              pauseLabel={c.ui.pause}
+              playLabel={c.ui.play}
               features={c.profiles.items.map((it) => {
                 const Icon = profileIcons[it.id] ?? UserRound;
                 return {
@@ -294,7 +299,7 @@ export default function HomeExperience() {
                           </div>
                         ))}
                       </dl>
-                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6518]">Documents you will need</p>
+                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6518]">{c.ui.docs}</p>
                       <ul className="mt-2.5 flex flex-wrap gap-2">
                         {it.docs.map((d) => (
                           <li key={d} className="rounded-full border border-[#dedad0] px-3 py-1 text-[12.5px] text-[#3d4654]">
@@ -417,8 +422,8 @@ export default function HomeExperience() {
                   <caption className="sr-only">{c.costs.title}</caption>
                   <thead>
                     <tr className="border-b border-[#dedad0] text-[11px] uppercase tracking-[0.12em] text-[#5b6472]">
-                      <th scope="col" className="px-5 py-3.5 text-start font-semibold sm:px-7">Item</th>
-                      <th scope="col" className="px-5 py-3.5 text-end font-semibold sm:px-7">Amount</th>
+                      <th scope="col" className="px-5 py-3.5 text-start font-semibold sm:px-7">{c.ui.costItem}</th>
+                      <th scope="col" className="px-5 py-3.5 text-end font-semibold sm:px-7">{c.ui.costAmount}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -435,9 +440,9 @@ export default function HomeExperience() {
                   <tfoot>
                     <tr className="bg-[#070e1a] text-white">
                       <th scope="row" className="px-5 py-5 text-start sm:px-7">
-                        <span className="block font-display text-[16px] font-bold">Cash needed before transfer</span>
+                        <span className="block font-display text-[16px] font-bold">{c.ui.costTotal}</span>
                         <span className="mt-0.5 block text-[12.5px] font-normal text-white/65">
-                          Loan from the bank: {fmt(example.loan)}
+                          {c.ui.costLoan.replace('{amount}', fmt(example.loan))}
                         </span>
                       </th>
                       <td className="num px-5 py-5 text-end font-display text-[20px] font-bold text-[#f3d27a] sm:px-7">
