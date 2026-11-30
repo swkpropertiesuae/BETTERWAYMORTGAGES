@@ -1942,45 +1942,57 @@
 }
 
 /* ---------- Inner-page masthead: the home hero's language on every page ----------
-   Unlayered on purpose so it wins over Tailwind utilities written for the old light hero.
-   Navy over a real DIFC photograph; type and controls in the main column flip to light. */
+   Unlayered on purpose so it wins over Tailwind utilities. Same treatment as the home hero:
+   no navy band, no scrim. The DIFC photograph sits on the right and is masked to transparent
+   towards the copy and the section foot, so it melts into the page background. */
 .bw-pagehero {
   position: relative;
   isolation: isolate;
-  color: #ffffff;
+  color: #070e1a;
   border-bottom: 0;
   border-top: 0;
+  background: transparent;
+}
+/* Pages that deliberately open on a dark stage (/edge, /hot-offers) keep it: navy, no photo. */
+.bw-pagehero:is(.holo-section--dark, .bw-fintech-stage) {
+  color: #ffffff;
   background:
-    linear-gradient(100deg, rgba(5, 11, 22, 0.95) 0%, rgba(5, 11, 22, 0.86) 40%, rgba(5, 11, 22, 0.55) 100%),
-    image-set(url('/images/morning-difc-2560.webp') type('image/webp')) center 42% / cover no-repeat,
+    radial-gradient(820px 380px at 85% 0%, rgba(215, 177, 88, 0.08), transparent 60%),
+    radial-gradient(640px 360px at 10% 100%, rgba(23, 147, 115, 0.1), transparent 60%),
     #070e1a;
 }
+.bw-pagehero:is(.holo-section--dark, .bw-fintech-stage)::before {
+  content: none;
+}
+.bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: image-set(url('/images/morning-difc-2560.webp') type('image/webp')) 70% 42% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
+  mask-composite: intersect;
+}
+html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
+  -webkit-mask-image: linear-gradient(270deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(270deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
+}
 @media (max-width: 1023px) {
-  .bw-pagehero {
-    background:
-      linear-gradient(180deg, rgba(5, 11, 22, 0.92) 0%, rgba(5, 11, 22, 0.86) 100%),
-      image-set(url('/images/morning-difc-1280.webp') type('image/webp')) center / cover no-repeat,
-      #070e1a;
+  /* Stacked: the copy fills the width, so the photo stays a faint wash at the foot only. */
+  .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before,
+  html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
+    background-image: image-set(url('/images/morning-difc-1280.webp') type('image/webp'));
+    opacity: 0.3;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 68%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, transparent 68%, #000 90%, transparent 100%);
   }
-}
-.bw-pagehero :is(h1, h2, .holo-display-h2, .holo-display-h3) {
-  color: #ffffff;
-}
-.bw-pagehero nav {
-  color: rgba(255, 255, 255, 0.66);
-}
-.bw-pagehero nav a:hover,
-.bw-pagehero nav [aria-current] {
-  color: #ffffff;
-}
-.bw-pagehero nav [aria-hidden] {
-  color: rgba(255, 255, 255, 0.35);
-}
-.bw-ph-main :is(.holo-lead, .text-ink, .text-navy, .text-slate, [class*='text-[#0'], [class*='text-[#4'], [class*='text-[#5'], [class*='text-[#6']) {
-  color: rgba(255, 255, 255, 0.8);
-}
-.bw-ph-main :is(h1, h2, h3) [class*='text-[#'] {
-  color: rgba(255, 255, 255, 0.75);
 }
 /* The lead paragraph under an inner h1: no bar down the side, just the text. */
 .bw-pagehero .bw-capsule {
@@ -1991,44 +2003,10 @@
 .bw-pagehero .bw-capsule p:first-child {
   font-size: 16.5px;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.86);
+  color: #334155;
 }
 .bw-pagehero .bw-capsule p + p {
-  color: rgba(255, 255, 255, 0.55);
-}
-.bw-ph-main :is(.btn-primary, .btn-dark) {
-  background: #ffffff;
-  color: #070e1a;
-}
-.bw-ph-main .btn-primary:hover {
-  background: #f3ead4;
-}
-.bw-ph-main .btn-ghost {
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-}
-.bw-ph-main .btn-ghost:hover {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: #070e1a;
-}
-.bw-ph-main .homy-btn:not(.homy-btn--outline) {
-  --hbtn-bg: #ffffff;
-  --hbtn-fg: #070e1a;
-  --hbtn-disc-bg: #070e1a;
-  --hbtn-disc-fg: #ffffff;
-}
-.bw-ph-main .homy-btn:not(.homy-btn--outline):hover {
-  background: #f3ead4;
-}
-.bw-ph-main .homy-btn--outline {
-  --hbtn-fg: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
-}
-.bw-ph-main .homy-btn--outline:hover {
-  --hbtn-fg: #070e1a;
-  background: #ffffff;
-  color: #070e1a;
+  color: #5b6675;
 }
 
 /* One heading voice everywhere: an emphasised phrase keeps the display face and weight and
@@ -2040,7 +2018,7 @@
   letter-spacing: inherit;
   color: #0e6954;
 }
-:is(.bw-pagehero, .holo-section--dark, .holo-section--photo, .bw-final-cta, .bwh) :is(h1, h2, h3, h4) .serif {
+:is(.holo-section--dark, .holo-section--photo, .bw-final-cta, .bw-fintech-stage) :is(h1, h2, h3, h4) .serif {
   color: #f3d27a;
 }
 
@@ -2051,7 +2029,3 @@
   }
 }
 
-/* A white card set on the masthead photo keeps its own dark type. */
-.bw-pagehero .card :is(h1, h2, h3) {
-  color: #070e1a;
-}
