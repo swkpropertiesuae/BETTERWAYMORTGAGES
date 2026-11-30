@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
 import { Section, CtaBand, LinkGrid, PageHero } from '@/components/ui';
 import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
@@ -22,12 +23,17 @@ export default function Page() {
         updated={false}
         aside={
           <figure className="bw-photo-frame aspect-[4/3] max-lg:hidden">
-            <img
-              src="/images/villa-courtyard-1792.webp"
-              alt="Sunlit morning architectural view of DIFC Gate Building and Downtown Dubai skyline"
-              width={1792}
-              height={2400}
-            />
+            <picture>
+              <source type="image/avif" srcSet={srcSetOf(PHOTOS.aboutResidence, 'avif')} sizes="(min-width: 1024px) 40vw, 100vw" />
+              <img
+                src={srcOf(PHOTOS.aboutResidence)}
+                srcSet={srcSetOf(PHOTOS.aboutResidence)}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                alt={PHOTOS.aboutResidence.alt}
+                width={PHOTOS.aboutResidence.width}
+                height={PHOTOS.aboutResidence.height}
+              />
+            </picture>
           </figure>
         }
       >

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
+import { PHOTOS, srcOf } from '@/data/images';
 import { PageHero, Section, CtaBand, JsonLd } from '@/components/ui';
-import { Photo } from '@/components/media';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import { EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '@/data/team';
 import { SITE } from '@/data/site';
@@ -73,12 +73,14 @@ export default function Page() {
         eyebrow="People & Portfolio"
         title="The team behind every UAE mortgage."
         aside={
-          <Photo
-            name="advisor-consultation"
-            priority
+          <img
+            src={srcOf(PHOTOS.underwritersNight)}
             sizes="(min-width: 1024px) 540px, 100vw"
-            alt="Sunlit morning Dubai executive private banking boardroom overlooking the skyline"
-            className="bw-window aspect-[16/10] w-full"
+            alt={PHOTOS.underwritersNight.alt}
+            width={PHOTOS.underwritersNight.width}
+            height={PHOTOS.underwritersNight.height}
+            fetchPriority="high"
+            className="bw-window aspect-[16/10] w-full object-cover"
           />
         }
         capsule="Meet the leadership and specialist desks at Betterway Mortgage Broker L.L.C in Dubai. Our advisors help you compare terms, structure documentation, and coordinate valuation and transfer; lending decisions rest solely with the licensed bank."

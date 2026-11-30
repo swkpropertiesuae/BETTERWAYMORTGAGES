@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
 import Link from 'next/link';
 import { ArrowRight, Building2, CheckCircle2, FileCheck2, MapPin, ShieldCheck } from 'lucide-react';
 import { Cta, CtaBand, SectionTag } from '@/components/ui';
@@ -65,12 +66,12 @@ export default function ConciergePage() {
 
           <div className="overflow-hidden rounded-[24px] border border-white/80 shadow-[0_24px_56px_-28px_rgba(8,15,28,0.3)]">
             <img
-              src="/images/dubai-interior-2560.webp"
-              srcSet="/images/dubai-interior-1280.webp 1280w, /images/dubai-interior-2560.webp 2560w"
+              src={srcOf(PHOTOS.conciergeInterior)}
+              srcSet={srcSetOf(PHOTOS.conciergeInterior)}
               sizes="(min-width: 1024px) 46vw, 100vw"
-              alt="Sunlit morning travertine luxury Dubai penthouse interior overlooking the marina skyline"
-              width={2560}
-              height={1440}
+              alt={PHOTOS.conciergeInterior.alt}
+              width={PHOTOS.conciergeInterior.width}
+              height={PHOTOS.conciergeInterior.height}
               className="aspect-[16/11] w-full object-cover"
             />
           </div>

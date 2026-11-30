@@ -23,8 +23,8 @@ const TRUST_LOGOS = ['emirates-nbd', 'fab', 'adcb', 'dib', 'hsbc']
   .filter((b): b is (typeof BANKS)[number] => Boolean(b));
 
 /**
- * Band 1: full-bleed photographic hero. Four native 4K–5K Dubai frames dissolve
- * into each other while drifting; a navy scrim sits only behind the copy.
+ * Band 1: photographic hero. Four native 4K–5K Dubai frames dissolve into each other
+ * while drifting, masked so they melt into the page background behind the copy.
  */
 export default function HomeHero() {
   const { data } = useBenchmark();
@@ -89,10 +89,10 @@ export default function HomeHero() {
                 <span className="bw-hero-chip">
                   <span className="bw-live-dot" aria-hidden="true" />
                   <span>{t.hero.eiborLabel}</span>
-                  <strong className="num text-[#34dfac]">{dossier.eiborFormatted}</strong>
+                  <strong className="num text-[#0e6954]">{dossier.eiborFormatted}</strong>
                 </span>
                 <button type="button" onClick={() => setVideoOpen(true)} className="bw-hero-chip bw-hero-chip--interactive">
-                  <Play size={11} fill="currentColor" className="text-[#34dfac]" />
+                  <Play size={11} fill="currentColor" className="text-[#0e6954]" />
                   <span>{t.hero.watchBriefing}</span>
                 </button>
                 <HotOffersTrigger label={t.hero.priorityDesk} variant="hero" />
@@ -102,7 +102,7 @@ export default function HomeHero() {
                 <WordsStagger text={c.title} delay={0.12} />
               </h1>
 
-              <p className="mt-6 max-w-xl text-[clamp(16px,1.25vw,18.5px)] leading-[1.65] text-white/85">
+              <p className="mt-6 max-w-xl text-[clamp(16px,1.25vw,18.5px)] leading-[1.65] text-[#334155]">
                 {c.sub}
               </p>
 
@@ -119,15 +119,15 @@ export default function HomeHero() {
                 <button
                   type="button"
                   onClick={() => setMatchmakerOpen(true)}
-                  className="inline-flex h-[52px] cursor-pointer items-center gap-2 rounded-[12px] border border-white/30 bg-white/[0.08] px-5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/[0.14]"
+                  className="inline-flex h-[52px] cursor-pointer items-center gap-2 rounded-[12px] border border-[#d6dce5] bg-white/70 px-5 text-sm font-semibold text-[#070e1a] backdrop-blur-md transition hover:border-[#b08a2e] hover:bg-white"
                 >
-                  <Building2 size={15} className="text-[#d7b158]" />
+                  <Building2 size={15} className="text-[#b08a2e]" />
                   <span>{c.ctaSecondary}</span>
                 </button>
               </div>
 
               {/* Trust row: lender logos + statutory proof points */}
-              <div className="mt-10 border-t border-white/15 pt-7">
+              <div className="mt-10 border-t border-[#d6dce5] pt-7">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                   <div className="flex -space-x-2 rtl:space-x-reverse">
                     {TRUST_LOGOS.map((b) => (
@@ -136,21 +136,21 @@ export default function HomeHero() {
                       </span>
                     ))}
                   </div>
-                  <p className="text-[13px] leading-snug text-white/75">
-                    <b className="font-semibold text-white">24</b> {c.trust}
+                  <p className="text-[13px] leading-snug text-[#4a5568]">
+                    <b className="font-semibold text-[#070e1a]">24</b> {c.trust}
                   </p>
                 </div>
                 <dl className="mt-6 grid grid-cols-3 gap-4 max-sm:grid-cols-1 max-sm:gap-3">
                   {c.metrics.map(([figure, caption]) => (
                     <div key={figure} className="min-w-0">
-                      <dt className="num font-display text-[22px] font-bold tracking-tight text-white">{figure}</dt>
-                      <dd className="mt-1 text-[12px] leading-snug text-white/65">{caption}</dd>
+                      <dt className="num font-display text-[22px] font-bold tracking-tight text-[#070e1a]">{figure}</dt>
+                      <dd className="mt-1 text-[12px] leading-snug text-[#4a5568]">{caption}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
-              <p className="mt-5 max-w-xl text-[11.5px] leading-relaxed text-white/55">{swiss.regulatoryMicro}</p>
+              <p className="mt-5 max-w-xl text-[11.5px] leading-relaxed text-[#5b6675]">{swiss.regulatoryMicro}</p>
             </motion.div>
 
             <div className="min-w-0 w-full">

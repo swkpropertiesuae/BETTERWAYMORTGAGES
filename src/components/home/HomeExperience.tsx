@@ -13,6 +13,7 @@ import { TextWordFlip } from '@/components/ui/text-word-flip';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
+import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { LICENCE, waLink } from '@/data/site';
 import { DEVELOPERS } from '@/data/developers';
@@ -116,12 +117,12 @@ export default function HomeExperience() {
               <Head id="why-title" eyebrow={c.why.eyebrow} title={c.why.title} />
               <figure className="bw-photo-frame mt-8 aspect-[4/3]">
                 <img
-                  src="/images/morning-advisory-1280.webp"
-                  srcSet="/images/morning-advisory-1280.webp 1280w, /images/morning-advisory-2560.webp 2560w"
+                  src={srcOf(PHOTOS.homeAdvisory)}
+                  srcSet={srcSetOf(PHOTOS.homeAdvisory)}
                   sizes="(min-width: 1024px) 600px, 100vw"
-                  alt="Advisory room above Downtown Dubai with the Burj Khalifa in view"
-                  width={2560}
-                  height={1920}
+                  alt={PHOTOS.homeAdvisory.alt}
+                  width={PHOTOS.homeAdvisory.width}
+                  height={PHOTOS.homeAdvisory.height}
                   loading="lazy"
                   decoding="async"
                 />
