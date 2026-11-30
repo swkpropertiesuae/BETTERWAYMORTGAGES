@@ -6,3 +6,8 @@ next-env.d.ts
 .DS_Store
 
 .next-dev
+
+# Cloudflare (OpenNext / wrangler)
+.open-next
+.wrangler
+.dev.vars
