@@ -72,8 +72,7 @@ test('uploaded Betterway 4K transparent PNG brand assets and complete favicon su
     'public/maskable-icon-512x512.png',
     'public/safari-pinned-tab.svg',
     'public/site.webmanifest',
-    'public/images/hero-dubai-residence.webp',
-    'public/images/footer-dubai-night-villa.webp',
+    'public/images/footer-dubai-night-villa-2560.webp',
   ];
   for (const f of required) {
     assert.equal(hasFile(f), true, `Missing required brand/UI asset: ${f}`);

@@ -490,7 +490,7 @@
     border-top: 0;
     background:
       linear-gradient(180deg, rgba(7, 14, 26, 0.9) 0%, rgba(7, 14, 26, 0.82) 50%, rgba(7, 14, 26, 0.94) 100%),
-      image-set(url('/images/morning-difc-2560.webp') type('image/webp')) center / cover no-repeat,
+      image-set(url('/images/dubai-waterfront-3344.webp') type('image/webp')) center / cover no-repeat,
       #070e1a;
   }
   .holo-section--dark {
@@ -1569,36 +1569,34 @@
     border-color: rgba(176, 138, 46, 0.55);
   }
 
-  /* Home hero: full-bleed photography at full strength. No white wash anywhere.
-     Frames dissolve over 2.8s while each drifts on its own slow axis, so the
-     change reads as light moving across the city rather than a slide change. */
+  /* Home hero: the photograph melts into the page background. No navy band, no dark
+     scrim: the image is masked to transparent towards the copy and the section foot,
+     so the Light Mint Cream page shows through and photo and background read as one. */
   .bwh {
-    background: #070e1a;
-    color: #ffffff;
+    background: transparent;
+    color: #070e1a;
   }
   .bwh-title {
-    color: #ffffff;
-    text-shadow: 0 1px 24px rgba(4, 9, 18, 0.35);
-  }
-  .bwh .bw-hero-chip {
-    border-color: rgba(255, 255, 255, 0.22);
-    background: rgba(7, 14, 26, 0.42);
-    color: rgba(255, 255, 255, 0.88);
-    box-shadow: none;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-  .bwh .bw-hero-chip--interactive:hover {
-    border-color: rgba(215, 177, 88, 0.7);
-    background: rgba(7, 14, 26, 0.6);
-  }
-  .bwh-logo {
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 4px 12px -4px rgba(0, 0, 0, 0.4);
+    color: #070e1a;
   }
   .bwh-photo {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    /* Horizontal fade clears the copy column; vertical fade dissolves the top under the
+       header and the foot into the next section. Intersected, so both apply. */
+    -webkit-mask-image: linear-gradient(90deg, transparent 26%, rgba(0, 0, 0, 0.55) 46%, #000 66%),
+      linear-gradient(180deg, transparent 0%, #000 16%, #000 64%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 26%, rgba(0, 0, 0, 0.55) 46%, #000 66%),
+      linear-gradient(180deg, transparent 0%, #000 16%, #000 64%, transparent 100%);
+    mask-composite: intersect;
+  }
+  html[dir='rtl'] .bwh-photo {
+    -webkit-mask-image: linear-gradient(270deg, transparent 26%, rgba(0, 0, 0, 0.55) 46%, #000 66%),
+      linear-gradient(180deg, transparent 0%, #000 16%, #000 64%, transparent 100%);
+    mask-image: linear-gradient(270deg, transparent 26%, rgba(0, 0, 0, 0.55) 46%, #000 66%),
+      linear-gradient(180deg, transparent 0%, #000 16%, #000 64%, transparent 100%);
   }
   .bwh-frame {
     position: absolute;
@@ -1629,28 +1627,8 @@
     from { transform: scale(1.1) translate3d(-1.2%, 0.6%, 0); }
     to { transform: scale(1.03) translate3d(0.8%, -0.4%, 0); }
   }
-  /* Scrim only where the copy sits; the right half of every frame stays untouched. */
   .bwh-scrim {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(90deg, rgba(5, 11, 22, 0.88) 0%, rgba(5, 11, 22, 0.74) 32%, rgba(5, 11, 22, 0.3) 54%, transparent 70%),
-      linear-gradient(180deg, rgba(5, 11, 22, 0.35) 0%, transparent 22%, transparent 82%, rgba(5, 11, 22, 0.45) 100%);
-  }
-  html[dir='rtl'] .bwh-scrim {
-    transform: scaleX(-1);
-  }
-  /* Inverted primary CTA: the navy default disappears into the photograph. */
-  .bwh .homy-btn {
-    --hbtn-bg: #ffffff;
-    --hbtn-fg: #070e1a;
-    --hbtn-disc-bg: #070e1a;
-    --hbtn-disc-fg: #ffffff;
-  }
-  .bwh .homy-btn:hover {
-    background: #f3ead4;
-    box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.6);
+    display: none;
   }
   /* Location plate, set like a photo credit at the foot of the copy column. */
   .bwh-plate {
@@ -1658,30 +1636,29 @@
     z-index: 11;
     left: max(var(--bw-rail-pad), calc((100% - var(--bw-rail-max)) / 2 + var(--bw-rail-pad)));
     bottom: 24px;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 11px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(7, 14, 26, 0.55);
   }
   .bwh-plate__rule {
     width: 28px;
     height: 1px;
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(7, 14, 26, 0.3);
   }
   html[dir='rtl'] .bwh-plate {
     left: auto;
     right: max(var(--bw-rail-pad), calc((100% - var(--bw-rail-max)) / 2 + var(--bw-rail-pad)));
   }
   @media (max-width: 1023px) {
-    .bwh-scrim {
-      background: linear-gradient(180deg, rgba(5, 11, 22, 0.82) 0%, rgba(5, 11, 22, 0.7) 55%, rgba(5, 11, 22, 0.3) 78%, rgba(5, 11, 22, 0.55) 100%);
-    }
-    html[dir='rtl'] .bwh-scrim {
-      transform: none;
+    /* Stacked layout: copy stays on clear background; the photo only rises behind the devices at the foot. */
+    .bwh-photo,
+    html[dir='rtl'] .bwh-photo {
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 70%, #000 80%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, transparent 70%, #000 80%, #000 90%, transparent 100%);
     }
     .bwh-plate {
       display: none;
