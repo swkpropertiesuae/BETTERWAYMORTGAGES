@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { GradientBackground } from '@/components/ui/dark-gradient-background';
+import { AuroraBackground } from '@/components/ui/aurora-background';
 import { HOME_COPY } from '@/data/home-copy';
 import { ArrowRight, FileDown, Globe, MessageCircle, ShieldCheck } from 'lucide-react';
 import { useBenchmark } from '@/components/StartupExperience';
@@ -20,7 +20,7 @@ export default function FlagshipCta() {
 
   return (
     <section className="bw-final-cta" aria-labelledby="flagship-cta-title">
-      <GradientBackground className="!min-h-0">
+      <div className="dark"><AuroraBackground className="!h-auto block w-full text-white"><div className="relative z-10 w-full">
         <div className="wrap pb-40 pt-20 lg:pb-48 lg:pt-24">
           <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.14fr_0.86fr]">
             <div className="space-y-6">
@@ -87,7 +87,7 @@ export default function FlagshipCta() {
             </div>
           </div>
         </div>
-      </GradientBackground>
+      </div></AuroraBackground></div>
     </section>
   );
 }

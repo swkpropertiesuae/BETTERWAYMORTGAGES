@@ -8,7 +8,7 @@ import HoloMortgageCalc from '@/components/ecosystem/HoloMortgageCalc';
 import LogoMarquee from '@/components/LogoMarquee';
 import { SwissReveal } from '@/components/ui/MotionPrimitives';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
-import { GradientBackground } from '@/components/ui/dark-gradient-background';
+import { AuroraBackground } from '@/components/ui/aurora-background';
 import { TextWordFlip } from '@/components/ui/text-word-flip';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
@@ -442,9 +442,9 @@ export default function HomeExperience() {
         </div>
       </section>
 
-      {/* Final CTA: 21st.dev dark gradient background, full-bleed, rotating hook */}
+      {/* Final CTA: Aurora background (dark), full-bleed, rotating hook */}
       <section aria-labelledby="final-cta-title" className="bw-final-cta">
-        <GradientBackground className="!min-h-0">
+        <div className="dark"><AuroraBackground className="!h-auto block w-full text-white"><div className="relative z-10 w-full">
           <div className="wrap pb-40 pt-24 text-center lg:pb-52 lg:pt-32">
             <img src="/brand/logo-horizontal-dark.png" alt="Betterway Mortgages" width={1400} height={459} className="mx-auto h-12 w-auto" />
             <h2 id="final-cta-title" className="mx-auto mt-9 max-w-3xl font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
@@ -481,7 +481,7 @@ export default function HomeExperience() {
               ))}
             </ul>
           </div>
-        </GradientBackground>
+        </div></AuroraBackground></div>
       </section>
     </div>
   );

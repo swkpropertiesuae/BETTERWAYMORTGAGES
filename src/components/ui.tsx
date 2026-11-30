@@ -6,7 +6,7 @@ import { SITE, DISCLOSURE_SHORT, DISCLOSURE_FULL, waLink } from '@/data/site';
 import MotionReveal from '@/components/MotionReveal';
 import FooterClient from '@/components/FooterClient';
 import type { Faq as FaqT } from '@/data/products';
-import { GradientBackground } from '@/components/ui/dark-gradient-background';
+import { AuroraBackground } from '@/components/ui/aurora-background';
 import { WordsStagger } from '@/components/ui/words-stagger';
 
 export const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
@@ -382,7 +382,7 @@ export function CtaBand({
       : L.ctaBody;
   return (
     <section className="bw-final-cta" aria-label="Talk to a Betterway mortgage expert">
-      <GradientBackground className="!min-h-0">
+      <div className="dark"><AuroraBackground className="!h-auto block w-full text-white"><div className="relative z-10 w-full">
         <div className="wrap pb-36 pt-20 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:pb-44 lg:pt-24">
           <div className="max-w-2xl">
             <img src="/brand/logo-horizontal-dark.png" alt="Betterway Mortgages" width={1400} height={459} className="h-10 w-auto" />
@@ -404,7 +404,7 @@ export function CtaBand({
             </a>
           </div>
         </div>
-      </GradientBackground>
+      </div></AuroraBackground></div>
     </section>
   );
 }
