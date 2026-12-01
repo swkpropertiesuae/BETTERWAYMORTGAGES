@@ -1,6 +1,6 @@
 import Link from 'next/link';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import type { ReactNode } from 'react';
-import { MessageCircle } from 'lucide-react';
 import { JsonLd } from './ui';
 import { SITE, waLink } from '@/data/site';
 import { AR_UI } from '@/data/ar';
@@ -72,7 +72,7 @@ export function ArHero({
             rel="noopener"
             className="btn btn-primary"
           >
-            <MessageCircle size={16} /> {AR_UI.cta}
+            <WhatsAppIcon size={16} /> {AR_UI.cta}
           </a>
           {en && (
             <Link href={en} lang="en" className="btn btn-ghost">

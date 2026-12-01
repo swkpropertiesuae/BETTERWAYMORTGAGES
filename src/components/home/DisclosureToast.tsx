@@ -56,7 +56,7 @@ export default function DisclosureToast() {
           aria-label="Regulatory notice"
         >
           <img
-            src="/brand/icon.png"
+            src="/brand/icon.svg"
             alt=""
             width={24}
             height={24}

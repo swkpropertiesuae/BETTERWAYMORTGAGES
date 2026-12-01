@@ -14,7 +14,7 @@ export function GradientBackground({ children, className = "" }: GradientBackgro
       <div
         className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-800 to-cyan-400"
         style={{
-          background: "linear-gradient(180deg, #000000 0%, #05080F 20%, #032F3A 40%, #0891b2 70%, #22d3ee 100%)",
+          background: "radial-gradient(900px 460px at 80% 0%, rgba(215,177,88,0.10), transparent 60%), radial-gradient(900px 520px at 10% 100%, rgba(14,105,84,0.32), transparent 62%), linear-gradient(180deg, #070e1a 0%, #0a1626 60%, #0b1d24 100%)",
         }}
       />
 
@@ -28,7 +28,7 @@ export function GradientBackground({ children, className = "" }: GradientBackgro
 
       {/* Geometric grid overlay */}
       <div
-        className="absolute inset-0 opacity-20"
+        className="absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage: `
             linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),

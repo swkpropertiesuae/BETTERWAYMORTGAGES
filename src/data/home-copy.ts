@@ -1,6 +1,8 @@
 import type { LocaleCode } from '@/data/i18n';
+import { HOME_LONGFORM, type HomeUi } from '@/data/home-longform';
 
-// Home page narrative: short, ad-style, outcome-led. Names the 24-bank panel but never ranks banks or quotes per-bank pricing.
+// Home page narrative. Long-form sections for non-English locales live in home-longform.ts and are merged below.
+// Original note: outcome-led. Names the 24-bank panel but never ranks banks or quotes per-bank pricing.
 
 type Item = { title: string; body: string };
 type Service = Item & { href: string };
@@ -17,6 +19,17 @@ export type HomeCopy = {
   talk: string;
   final: { title: string; sub: string; lead: string; words: string[] };
   reviews: { eyebrow: string; title: string; cta: string };
+  /* Long-form sections. Rendered only for locales that have them; others fall back to the short layout. */
+  intro?: { eyebrow: string; title: string; paragraphs: string[]; facts: [string, string][] };
+  profiles?: {
+    eyebrow: string;
+    title: string;
+    sub: string;
+    items: { id: string; title: string; summary: string; body: string; facts: [string, string][]; docs: string[]; href: string }[];
+  };
+  process?: { eyebrow: string; title: string; sub: string; items: { kicker: string; title: string; body: string; list: string[] }[] };
+  costs?: { eyebrow: string; title: string; sub: string; note: string };
+  ui: HomeUi;
 };
 
 const HREFS = [
@@ -29,60 +42,135 @@ const HREFS = [
 ] as const;
 const svc = (items: Item[]): Service[] => items.map((x, i) => ({ ...x, href: HREFS[i] }));
 
-const en: HomeCopy = {
+const en: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'Stop overpaying for your UAE mortgage.',
-    sub: 'We make 24 banks compete for your file, get you pre-approved fast and handle everything to the keys. You pay AED 0.',
+    sub: 'Betterway is an independent mortgage broker in Dubai. We put your application in front of the UAE banks most likely to approve it, compare the written offers line by line and stay with you until the title deed is in your name.',
     ctaPrimary: 'Get my best rate',
     ctaSecondary: 'Help me find a property',
     trust: 'licensed UAE banks on our panel, conventional and Islamic',
     metrics: [
-      ['AED 0', 'Fees for our advice. Ever.'],
-      ['1', 'Application. We do the legwork.'],
-      ['15+ yrs', 'Banking experience on your case'],
+      ['AED 0', 'Broker fee to you. The lender pays us on completion.'],
+      ['80%', 'Maximum loan for an expat’s first home under AED 5M'],
+      ['50%', 'Debt-burden cap we check before any bank does'],
     ],
   },
   banks: {
-    eyebrow: 'Panel partner with 24 UAE banks',
-    title: '24 banks. One conversation.',
-    sub: "Conventional and Islamic, Dubai to Abu Dhabi. We know which ones say yes to a profile like yours, before you apply.",
+    eyebrow: 'Our lender panel',
+    title: 'One application. The whole UAE market.',
+    sub: 'Emirates NBD, FAB, ADCB, Dubai Islamic Bank, Mashreq, HSBC and the rest of the panel each lend to a slightly different borrower. Some favour salaried staff at listed employers, some are comfortable with business owners, a few lend to buyers who live overseas. Knowing which is which is most of our job.',
+  },
+  intro: {
+    eyebrow: 'What a mortgage broker in Dubai does',
+    title: 'Your bank shows you its own products. We show you the market.',
+    paragraphs: [
+      'When you walk into a branch, you get that bank’s home loan, its rate and its view of your file. If its credit policy doesn’t like your employer, your length of service or the building you have chosen, the answer is no, and you start again somewhere else with a fresh enquiry on your AECB credit report.',
+      'A mortgage broker in Dubai sits on the other side of the table. We look at your salary or business income, your existing commitments and the property, work out what each lender will actually approve under Central Bank of the UAE rules, and then send one well-prepared application to the banks that fit. You see the offers side by side: the fixed rate, what it reverts to once the fixed period ends, the EIBOR margin, the floor rate, the processing fee and the early-settlement terms.',
+      'That comparison is free to you. Under our agreements with the lenders, the bank pays us when your loan completes, and the rate you are offered is the same as, or better than, the rate you would get by walking in yourself. We publish exactly how we are paid on the <a href="/how-we-get-paid">How we get paid</a> page.',
+    ],
+    facts: [
+      ['Licensed mortgage broker', 'Registered with Dubai’s Department of Economy and Tourism'],
+      ['Conventional and Islamic', 'Home loans, Ijara and Murabaha home finance'],
+      ['All seven emirates', 'Dubai, Abu Dhabi, Sharjah, Ajman, RAK, UAQ, Fujairah'],
+    ],
   },
   why: {
-    eyebrow: 'Why Betterway',
+    eyebrow: 'Why borrowers use us',
     title: 'The bank works for the bank. We work for you.',
     items: [
-      { title: 'Banks compete. You win.', body: 'Your file goes to the whole panel. You see real offers, not just the one your own bank wants to sell.' },
-      { title: 'AED 0. Seriously.', body: 'Our advice is free. The bank pays us when your mortgage completes. You never do.' },
-      { title: 'Ex-bankers in your corner', body: 'Our team spent 15+ years inside leading banks. We know how credit teams think and what gets a file to yes.' },
-      { title: 'First call to keys', body: "Documents, valuation, final offer, transfer day. We chase all of it, so you don't have to." },
+      { title: 'Offers you can actually compare', body: 'Rates in the UAE are quoted in different ways: fixed for one, three or five years, then EIBOR plus a margin with a floor. We line them up on a total-cost basis over the years you are likely to keep the loan, so the cheapest headline rate doesn’t hide the most expensive mortgage.' },
+      { title: 'Problems found before the bank finds them', body: 'A late card payment, a recent job change, a co-borrower on a visit visa, a villa with an unregistered extension. We spot these early, explain them in the application and send the file to lenders whose policy can accept them.' },
+      { title: 'People who have sat in credit', body: 'The advisers handling your file have worked inside UAE banks, so they know what an underwriter asks for and why. That shortens the back-and-forth and keeps your approval timeline realistic.' },
+      { title: 'Handled through to transfer day', body: 'After approval comes valuation, the final offer letter, the Key Facts Statement, manager’s cheques and the appointment at the DLD trustee office. We coordinate the bank, the seller, the agent and the trustee so the transfer happens on the agreed date.' },
     ],
   },
   vs: {
-    title: 'Betterway vs walking into a bank',
-    sub: 'Same banks. Very different outcome.',
+    title: 'Using a broker vs going to one bank',
+    sub: 'The lenders are the same. What changes is who is comparing them for you.',
     us: 'With Betterway',
     usItems: [
-      '24 banks compared for you',
-      'One application, not five',
-      'We negotiate on your behalf',
-      'Salaried, self-employed or non-resident: covered',
-      'One dedicated expert, offer to keys',
-      'AED 0 advisory fee',
+      'Your file is matched to the lenders whose credit policy fits it',
+      'One set of documents, collected once',
+      'Fixed, variable and Islamic offers compared on total cost',
+      'Salaried, self-employed and non-resident buyers all covered',
+      'The same adviser from first call to title deed',
+      'No broker fee charged to you',
     ],
-    direct: 'Going direct',
+    direct: 'Going to one bank',
     directItems: [
-      'One bank, one set of rates',
-      'Paperwork again at every branch',
-      'You negotiate alone',
-      'Standard criteria, standard answers',
-      'A new person every time you call',
-      "Nobody comparing on your side",
+      'One lender’s products and one lender’s policy',
+      'New paperwork, and a new credit enquiry, at every bank you try',
+      'You negotiate rate and fees on your own',
+      'A decline tells you little about why or where to go next',
+      'Different contacts for sales, credit and disbursement',
+      'Nobody checking the offer against the rest of the market',
+    ],
+  },
+  profiles: {
+    eyebrow: 'Who we help',
+    title: 'Mortgage advice for your situation, not a generic one',
+    sub: 'Eligibility in the UAE depends on who you are as much as what you earn. Choose the profile closest to yours to see the limits that apply and what the banks will ask for.',
+    items: [
+      {
+        id: 'expat',
+        title: 'Expat residents',
+        summary: 'Salaried residents buying a first or second home in Dubai or anywhere in the UAE.',
+        body: 'Most of our clients are salaried expatriates. Banks look closely at your employer, your length of service and whether you will transfer your salary to them. A minimum monthly income of AED 15,000 opens most of the market, and some lenders go lower for well-known employers.',
+        facts: [['Max loan, first home ≤ AED 5M', '80%'], ['Max loan, first home > AED 5M', '70%'], ['Max loan, second home', '60%'], ['Longest term', '25 years, to age 65']],
+        docs: ['Passport, visa and Emirates ID', 'Salary certificate', 'Six months’ bank statements', 'Three months’ payslips'],
+        href: '/mortgages/uae-residents',
+      },
+      {
+        id: 'nationals',
+        title: 'UAE Nationals',
+        summary: 'Higher loan-to-value limits and lenders that prioritise Emirati borrowers.',
+        body: 'UAE Nationals can borrow a larger share of the purchase price and often qualify for longer terms. We also help you plan around housing-programme support where it applies, so the mortgage and any grant work together rather than against each other.',
+        facts: [['Max loan, first home ≤ AED 5M', '85%'], ['Max loan, first home > AED 5M', '75%'], ['Max loan, second home', '65%'], ['Longest term', '25 years']],
+        docs: ['Emirates ID and family book', 'Salary certificate or pension letter', 'Six months’ bank statements'],
+        href: '/mortgages/uae-nationals',
+      },
+      {
+        id: 'nonres',
+        title: 'Non-residents',
+        summary: 'Buying in Dubai from London, Mumbai, Riyadh or anywhere else, without moving.',
+        body: 'Only some UAE banks lend to buyers who live abroad, and each has its own list of accepted countries and minimum income. Expect a larger deposit and a stricter document check. Most of the process runs remotely; you or a holder of power of attorney attend the transfer.',
+        facts: [['Typical max loan', '50–60%'], ['Income evidence', 'Six to twelve months'], ['Property types', 'Ready, freehold areas'], ['Process', 'Mostly remote']],
+        docs: ['Passport', 'Overseas credit report', 'Six months’ bank statements', 'Proof of income and address'],
+        href: '/mortgages/non-resident-dubai',
+      },
+      {
+        id: 'self',
+        title: 'Self-employed and business owners',
+        summary: 'Trade licence holders whose income does not fit a salary certificate.',
+        body: 'Banks assess business owners on the company as well as the person: how long the licence has been active, turnover through company accounts and how much of it you draw. Presented well, a business owner’s file is approved as often as a salaried one. Presented badly, it is the most common decline we see.',
+        facts: [['Trading history', 'Usually 2 years+'], ['Max loan, first home ≤ AED 5M', '80%'], ['Longest term', '25 years, to age 70'], ['Statements', 'Personal and company']],
+        docs: ['Trade licence and MOA', 'Twelve months’ company statements', 'Audited accounts where available', 'Six months’ personal statements'],
+        href: '/mortgages/self-employed',
+      },
+      {
+        id: 'switch',
+        title: 'Refinance and buyouts',
+        summary: 'Moving an existing UAE mortgage to a lower rate or better terms.',
+        body: 'When your fixed period ends, most loans move to EIBOR plus a margin, and that is when many owners overpay. We compare the cost of staying against the cost of switching, including the early-settlement fee, which the Central Bank caps at 1% of the outstanding balance or AED 10,000, whichever is lower.',
+        facts: [['Early-settlement cap', '1% or AED 10,000'], ['Liability letter', 'Arranged by us'], ['Typical timeline', '3–5 weeks'], ['Cash-out', 'Possible on equity']],
+        docs: ['Latest mortgage statement', 'Title deed', 'Income documents as for a purchase'],
+        href: '/mortgages/mortgage-buyout-refinance',
+      },
+      {
+        id: 'offplan',
+        title: 'Off-plan handover',
+        summary: 'Financing the final payment to the developer when your project completes.',
+        body: 'Banks lend against off-plan property at handover, usually on a fresh valuation. If the unit has gained value, the loan can cover more of the balance than you expect; if valuation comes in low, you need to know early. We start eight to twelve weeks before your completion notice.',
+        facts: [['Lending point', 'At or near handover'], ['Valuation', 'Fresh, at completion'], ['Start planning', '8–12 weeks ahead'], ['Developers', 'Emaar, DAMAC, Sobha and more']],
+        docs: ['SPA and Oqood', 'Statement of account from developer', 'Income documents'],
+        href: '/mortgages/under-construction-off-plan',
+      },
     ],
   },
   services: {
     eyebrow: 'What we do',
     title: "Whatever you're buying, we'll finance it.",
-    cta: 'Get started',
+    cta: 'Read more',
     items: svc([
       { title: 'First home', body: "Get approved before you fall in love with a property, not after." },
       { title: 'UAE Nationals', body: 'Up to 85% financing on your first home, with lenders that move fast for nationals.' },
@@ -94,45 +182,97 @@ const en: HomeCopy = {
   },
   steps: {
     eyebrow: 'How it works',
-    title: 'Four steps. Zero runaround.',
+    title: 'From first call to title deed',
     items: [
-      { title: 'Tell us about you', body: 'Two minutes. No credit check, no commitment.' },
-      { title: 'We shop 24 banks', body: 'Your expert takes your profile to the lenders most likely to say yes.' },
-      { title: 'Get pre-approved', body: 'Know exactly what you can borrow before you make an offer.' },
-      { title: 'Collect your keys', body: 'We run valuation, final offer and transfer day with you.' },
+      { title: 'A conversation about your numbers', body: 'Twenty minutes on the phone or WhatsApp. No credit check.' },
+      { title: 'Pre-approval', body: 'One application to the lenders that fit your profile.' },
+      { title: 'Property and valuation', body: 'The bank values the home you have chosen.' },
+      { title: 'Transfer day', body: 'Cheques, trustee office, title deed.' },
     ],
   },
-  faq: {
-    eyebrow: 'FAQ',
-    title: 'Quick answers',
+  process: {
+    eyebrow: 'How a UAE mortgage works',
+    title: 'From first call to title deed, in five stages',
+    sub: 'A typical purchase with a mortgage in Dubai takes four to eight weeks from pre-approval to transfer. Here is what happens at each stage and what you need ready.',
     items: [
-      { q: 'How much does Betterway cost?', a: "Nothing. Our advice is free. The bank pays us when your mortgage completes." },
-      { q: 'Which banks do you work with?', a: "24 licensed UAE banks, conventional and Islamic. Share your profile and we'll show you which ones fit and what they'll offer you." },
-      { q: 'Can non-residents get a UAE mortgage?', a: "Yes. Several banks on our panel lend to non-residents. We'll confirm your eligibility and exactly which documents you need." },
-      { q: 'How much deposit do I need?', a: "Usually from 20% for expat residents and 15% for UAE Nationals on a first home under AED 5M, plus purchase costs. We'll map your exact cash needed." },
-      { q: 'Will talking to you affect my credit score?', a: "No. Our first conversation and estimate involve no credit check. We only go to a bank when you're ready." },
-      { q: 'Can you help me refinance?', a: "Yes. If you're paying too much, we compare switching options and handle the buyout end to end." },
+      {
+        kicker: 'Day 1',
+        title: 'We work out your real budget',
+        body: 'We start with your income, existing loans and credit-card limits, because UAE banks count 5% of every card limit as a monthly debt whether you use it or not. From that we calculate the loan you can carry under the 50% debt-burden ratio, at each bank’s stress rate, and the cash you need on top of the deposit.',
+        list: ['No credit enquiry at this stage', 'A written budget you can show an agent'],
+      },
+      {
+        kicker: 'Days 2–7',
+        title: 'Pre-approval from the right lenders',
+        body: 'We prepare one complete application and submit it to the two or three banks most likely to approve it on the best terms. Pre-approval is usually valid for 60 to 90 days and tells sellers and agents that your offer is real.',
+        list: ['Documents collected once, reused for every bank', 'Offers compared on total cost, not headline rate'],
+      },
+      {
+        kicker: 'Weeks 1–3',
+        title: 'Property, offer and valuation',
+        body: 'Once you sign a Memorandum of Understanding (Form F) with the seller, the bank instructs an independent valuation. If it comes in below the agreed price, the loan is calculated on the lower figure, so we flag likely valuation gaps before you commit to a price.',
+        list: ['Valuation fee around AED 2,500–3,500', 'Developer and building checked against bank lists'],
+      },
+      {
+        kicker: 'Weeks 3–5',
+        title: 'Final offer and Key Facts Statement',
+        body: 'The bank issues a final offer letter and a Key Facts Statement setting out the rate, the revert rate, all fees and the early-settlement terms. We go through it with you line by line before you sign, and check it matches what was quoted at pre-approval.',
+        list: ['Life and property insurance arranged', 'Any change from the quoted terms challenged'],
+      },
+      {
+        kicker: 'Weeks 4–8',
+        title: 'Transfer at the trustee office',
+        body: 'We agree the date with the seller, the agent and, where the seller has a mortgage, their bank. You pay the 4% DLD transfer fee and the other closing costs, the bank releases its manager’s cheque, and you leave with the title deed in your name.',
+        list: ['Seller’s liability letter and clearance tracked', 'Keys and title deed on the same day'],
+      },
+    ],
+  },
+  costs: {
+    eyebrow: 'Buying costs in Dubai',
+    title: 'What it costs to buy a AED 2,000,000 apartment with a mortgage',
+    sub: 'The deposit is the largest cheque but not the only one. This is the cash an expat resident needs for a ready property at 80% loan-to-value, using the fees in force in Dubai today.',
+    note: 'Indicative. Bank processing fees vary from zero to 1% of the loan (the calculator below leaves this fee out), and agency commission is negotiable. Sharjah, Abu Dhabi and the other emirates have their own registration fees. Use the calculator below for your own figures.',
+  },
+  faq: {
+    eyebrow: 'Questions we are asked most',
+    title: 'UAE mortgage questions, answered properly',
+    items: [
+      { q: 'How much does a mortgage broker in Dubai cost?', a: 'Nothing for buyers who use Betterway. The lender pays our fee when your loan completes, and that does not change the rate you are offered. Some brokers in the market do charge clients a fee, often around 1% of the loan, so it is worth asking before you start.' },
+      { q: 'How much can I borrow on my salary?', a: 'Your total monthly debt repayments, including the new mortgage, cannot exceed 50% of your income under Central Bank rules. Banks also count 5% of every credit-card limit as a monthly debt. As a rough guide, a salary of AED 30,000 a month with no other loans supports a mortgage of around AED 2.2 million over 25 years, but the exact figure depends on the bank’s stress rate and your age.' },
+      { q: 'What is the minimum salary for a mortgage in the UAE?', a: 'Most banks start at AED 15,000 a month for expatriates. A handful accept AED 10,000 to 12,000 for employees of approved companies. Self-employed applicants are assessed on business income over at least two years rather than a monthly salary.' },
+      { q: 'How much deposit do I need to buy in Dubai?', a: 'At least 20% for an expatriate’s first home up to AED 5 million, 30% above that, and 15% for UAE Nationals. On top of the deposit, budget roughly 7% of the price for the 4% DLD fee, agency commission, mortgage registration, trustee and valuation fees.' },
+      { q: 'Can non-residents get a mortgage in Dubai?', a: 'Yes. Several banks on our panel lend to buyers who live abroad, usually up to 50–60% of the property value. Accepted countries, minimum income and document requirements differ by bank, which is exactly where a broker saves time.' },
+      { q: 'Fixed or variable: which is better in the UAE?', a: 'Fixed rates give you certainty for one to five years, after which the loan moves to EIBOR plus a margin. Variable loans track 3-month EIBOR from the start and are usually cheaper at first. The right choice depends on how long you plan to keep the property and how much payment movement you can absorb. We model both before you decide.' },
+      { q: 'Do you arrange Islamic home finance?', a: 'Yes. We compare Ijara and Murabaha home finance from the Islamic banks and Islamic windows on our panel alongside conventional loans, so you can see the profit rate and total cost on the same basis.' },
+      { q: 'Will speaking to you affect my credit score?', a: 'No. Our first conversation and your budget involve no credit check. Your AECB report is only pulled when you decide to apply, and we submit to a small number of well-matched banks rather than many, which keeps enquiries on your report to a minimum.' },
+      { q: 'How long does mortgage pre-approval take?', a: 'Usually three to seven working days once your documents are complete. Salaried applicants with a salary transfer to the lending bank are typically fastest; self-employed files take a little longer because the bank reviews company accounts.' },
+      { q: 'What happens to my rate after the fixed period?', a: 'Most UAE mortgages move to 3-month EIBOR plus a fixed margin, subject to a minimum floor rate written into your offer. We show you this revert rate before you sign, and we contact you before your fixed period ends to check whether switching would save you money.' },
     ],
   },
   checks: {
-    eyebrow: "Before you apply",
-    title: "Six checks before any bank sees your file",
-    sub: "Most mortgage rejections in the UAE are avoidable. We find the problem before the bank does, so your file only goes to banks that will say yes.",
+    eyebrow: 'Before you apply',
+    title: 'Six things we check before a bank sees your file',
+    sub: 'Most UAE mortgage declines are avoidable. They come from details the applicant did not know mattered. We look at all six before submitting anything.',
     items: [
-      { title: "Your real borrowing limit", body: "Debt burden worked out at each bank's stress rate, with every credit-card limit counted as a monthly debt, not just the balance." },
-      { title: "Your AECB credit report", body: "We read it with you first. A late payment explained upfront is a footnote; one the bank finds on its own is a decline." },
-      { title: "Your employer and salary", body: "Whether your company is on each bank's approved list, how long you have been there, and whether a salary transfer is required." },
-      { title: "The property itself", body: "Title type, developer, building age and a realistic valuation, so a low bank valuation doesn't shrink your loan at the last minute." },
-      { title: "Your cash on transfer day", body: "Down payment plus 4% DLD, registration, trustee, agency and bank fees. The full figure, not just the 20%." },
-      { title: "The loan after year three", body: "What the rate reverts to, the floor rate, early-settlement cost and when refinancing makes sense, before you sign." },
+      { title: 'Your real borrowing limit', body: 'Your debt-burden ratio at each bank’s stress rate, with 5% of every credit-card limit counted as a monthly payment, not just the balance you owe.' },
+      { title: 'Your AECB credit report', body: 'We read it with you first. A late payment explained upfront is a footnote. The same late payment discovered by the bank is often a decline.' },
+      { title: 'Your employer and length of service', body: 'Whether your company is on each bank’s approved list, whether you have passed probation and whether the bank needs your salary transferred.' },
+      { title: 'The property and the building', body: 'Title type, developer, building age and a realistic valuation, so a low bank valuation does not shrink your loan the week before transfer.' },
+      { title: 'Your cash on transfer day', body: 'Deposit plus the 4% DLD fee, registration, trustee, agency and bank fees: the full amount, so nothing is short on the day.' },
+      { title: 'The loan after the fixed period', body: 'The revert rate, the floor, early-settlement terms and when refinancing is likely to make sense, before you sign.' },
     ],
   },
-  talk: 'Talk to an expert',
-  final: { title: 'Ready to make the banks compete?', sub: 'Two minutes to start. AED 0 for our advice. An expert on your side until you have the keys.', lead: 'Ready to', words: ['lower your rate?', 'beat your bank’s offer?', 'get pre-approved fast?', 'stop overpaying?'] },
-  reviews: { eyebrow: 'Client stories', title: 'Don’t take our word for it.', cta: 'Read our reviews on Google' },
+  talk: 'Talk to an adviser',
+  final: {
+    title: 'Find out what the banks will offer you',
+    sub: 'Tell us about your income and the property you have in mind. We will come back with a realistic budget and the lenders worth applying to, usually the same day.',
+    lead: 'Ready to',
+    words: ['lower your rate?', 'get pre-approved?', 'compare every bank?', 'buy with confidence?'],
+  },
+  reviews: { eyebrow: 'Client reviews', title: 'What our clients say', cta: 'Read our reviews on Google' },
 };
 
-const ar: HomeCopy = {
+const ar: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'توقّف عن دفع أكثر مما يجب على تمويلك العقاري.',
     sub: 'نجعل 24 بنكاً تتنافس على ملفك، ونحصل لك على موافقة مبدئية بسرعة، ونتولى كل شيء حتى المفاتيح — وبتكلفة 0 درهم.',
@@ -221,7 +361,7 @@ const ar: HomeCopy = {
   reviews: { eyebrow: 'قصص عملائنا', title: 'لا تكتفِ بكلامنا.', cta: 'اقرأ تقييماتنا على Google' },
 };
 
-const ru: HomeCopy = {
+const ru: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'Хватит переплачивать за ипотеку в ОАЭ.',
     sub: '24 банка соревнуются за ваше досье, мы быстро получаем предодобрение и ведём сделку до ключей — за 0 AED.',
@@ -310,7 +450,7 @@ const ru: HomeCopy = {
   reviews: { eyebrow: 'Отзывы клиентов', title: 'Не верьте нам на слово.', cta: 'Читать отзывы в Google' },
 };
 
-const zh: HomeCopy = {
+const zh: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: '别再为阿联酋按揭多付钱。',
     sub: '我们让 24 家银行竞争您的申请，快速拿到预批，并全程办理至交钥匙 —— 您只需支付 0 迪拉姆。',
@@ -399,7 +539,7 @@ const zh: HomeCopy = {
   reviews: { eyebrow: '客户心声', title: '听听客户怎么说。', cta: '在 Google 上查看评价' },
 };
 
-const fr: HomeCopy = {
+const fr: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'Arrêtez de trop payer votre prêt immobilier aux EAU.',
     sub: 'Nous mettons 24 banques en concurrence sur votre dossier, obtenons vite votre pré-approbation et gérons tout jusqu’aux clés — pour 0 AED.',
@@ -488,7 +628,7 @@ const fr: HomeCopy = {
   reviews: { eyebrow: 'Avis clients', title: 'Ne nous croyez pas sur parole.', cta: 'Lire nos avis Google' },
 };
 
-const es: HomeCopy = {
+const es: Omit<HomeCopy, 'ui'> = {
   hero: {
     title: 'Deja de pagar de más por tu hipoteca en EAU.',
     sub: 'Ponemos a 24 bancos a competir por tu expediente, conseguimos tu preaprobación rápido y gestionamos todo hasta las llaves — por 0 AED.',
@@ -580,4 +720,16 @@ const es: HomeCopy = {
 // Arabic service cards link to the Arabic product pages.
 ar.services.items = ar.services.items.map((x) => ({ ...x, href: `/ar${x.href}` }));
 
-export const HOME_COPY: Record<LocaleCode, HomeCopy> = { en, ar, ru, zh, fr, es };
+function withLongform(locale: LocaleCode, base: Omit<HomeCopy, 'ui'>): HomeCopy {
+  const { hero, ...long } = HOME_LONGFORM[locale];
+  return { ...base, ...long, hero: hero ? { ...base.hero, ...hero } : base.hero };
+}
+
+export const HOME_COPY: Record<LocaleCode, HomeCopy> = {
+  en: withLongform('en', en),
+  ar: withLongform('ar', ar),
+  ru: withLongform('ru', ru),
+  zh: withLongform('zh', zh),
+  fr: withLongform('fr', fr),
+  es: withLongform('es', es),
+};

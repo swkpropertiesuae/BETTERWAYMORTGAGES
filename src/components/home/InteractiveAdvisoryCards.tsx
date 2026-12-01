@@ -108,7 +108,7 @@ export default function InteractiveAdvisoryCards() {
             <div className="bw-fintech-stage !rounded-none !border-0 !border-b !border-white/10 p-6">
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold text-white">
-                  <img src="/brand/icon.png" alt="" width={16} height={16} className="h-4 w-4 object-contain" />
+                  <img src="/brand/icon.svg" alt="" width={16} height={16} className="h-4 w-4 object-contain" />
                   {t.twoCards.card1Badge}
                 </span>
 

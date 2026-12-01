@@ -328,7 +328,7 @@ export default function HotOffersPopup() {
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:overflow-y-auto">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 pr-10">
-                    <img src="/brand/icon.png" alt="" width={22} height={22} className="h-5 w-5 shrink-0 object-contain" />
+                    <img src="/brand/icon.svg" alt="" width={22} height={22} className="h-5 w-5 shrink-0 object-contain" />
                     <span className="rounded-[7px] bg-[#070e1a] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7]">
                       Priority Bank Desk
                     </span>

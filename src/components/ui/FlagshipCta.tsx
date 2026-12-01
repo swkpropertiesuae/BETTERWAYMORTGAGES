@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { GradientBackground } from '@/components/ui/dark-gradient-background';
 import { HOME_COPY } from '@/data/home-copy';
-import { ArrowRight, FileDown, Globe, MessageCircle, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileDown, Globe, ShieldCheck } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { useBenchmark } from '@/components/StartupExperience';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { waLink } from '@/data/site';
@@ -26,10 +27,10 @@ export default function FlagshipCta() {
             <div className="space-y-6">
               <div className="flex flex-wrap items-center gap-4">
                 <img
-                  src="/brand/logo-horizontal-dark.png"
+                  src="/brand/logo-horizontal-dark.svg"
                   alt="Betterway Mortgages"
-                  width={1400}
-                  height={459}
+                  width={1120}
+                  height={330}
                   className="h-10 w-auto sm:h-11"
                 />
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#070e1a]/75 px-3 py-1 text-xs font-medium text-white">
@@ -62,7 +63,7 @@ export default function FlagshipCta() {
                   rel="noopener"
                   className="inline-flex h-12 items-center gap-2 rounded-[10px] border border-white/22 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-[#d7b158]/70 hover:bg-white/[0.12]"
                 >
-                  <MessageCircle size={15} className="text-[#34dfac]" />
+                  <WhatsAppIcon size={15} brand />
                   <span>{ext.flagshipCta.whatsappCta}</span>
                 </a>
               </div>

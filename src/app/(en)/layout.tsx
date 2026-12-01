@@ -7,7 +7,6 @@ import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import ResumeJourneyToast from '@/components/ecosystem/ResumeJourneyToast';
 import HotOffersPopup from '@/components/HotOffersPopup';
 import LiveAnnouncementBar from '@/components/LiveAnnouncementBar';
-import AmbientBackdrop from '@/components/ui/AmbientBackdrop';
 import Analytics from '@/components/Analytics';
 import MotionKit from '@/components/MotionKit';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
@@ -106,7 +105,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" dir="ltr">
       <body className="relative min-h-screen bg-transparent text-ink">
-        <AmbientBackdrop />
         <LocaleCurrencyProvider initialLocale="en">
           <a
             href="#main"

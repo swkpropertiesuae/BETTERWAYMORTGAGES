@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -15,8 +15,9 @@ export const SPRING_SNAPPY = SPRING_INSTITUTIONAL;
 export const EASE_HOMY = EASE_SWISS;
 
 /**
- * Section wrapper. Content is visible from the first paint: sections no longer fade in on scroll,
- * so nothing sits hidden while a reader scrolls fast or prints. `delay` is kept for callers.
+ * Section wrapper with a quiet rise-in. Content is in the server HTML and visible without JS;
+ * only sections that start below the fold are hidden on mount and revealed once, as they
+ * scroll in (14px, 0.7s, one easing site-wide). Print and reduced-motion always show content.
  */
 export function SwissReveal({
   children,
@@ -26,7 +27,30 @@ export function SwissReveal({
   className?: string;
   delay?: number;
 }) {
-  return <div className={className}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    el.dataset.in = 'false';
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.dataset.in = 'true';
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`bw-rise ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 /**
@@ -166,10 +190,10 @@ export function VideoBriefingModal({
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
               <div className="flex items-center gap-3.5">
                 <img
-                  src="/brand/logo-horizontal-dark.png"
+                  src="/brand/logo-horizontal-dark.svg"
                   alt="Betterway Mortgages"
-                  width={1400}
-                  height={459}
+                  width={1120}
+                  height={330}
                   className="h-8 w-auto sm:h-9"
                 />
                 <span className="hidden rounded-full border border-[#d7b158]/35 bg-white/[0.05] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7] sm:inline-flex">
@@ -283,7 +307,7 @@ export function VideoBriefingShowcase() {
             </div>
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#070e1a]/80 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
-                <img src="/brand/icon.png" alt="" width={16} height={16} className="h-4 w-4 object-contain" />
+                <img src="/brand/icon.svg" alt="" width={16} height={16} className="h-4 w-4 object-contain" />
                 Betterway Mortgages · Advisory Briefing
               </span>
               <span className="rounded-[8px] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#070e1a]">

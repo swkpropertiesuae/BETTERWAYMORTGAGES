@@ -30,6 +30,14 @@ export default function Header() {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
+  // Transparent over the page/hero at the top, frosted paper once the page scrolls.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 12);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   const ref = useRef<HTMLDivElement>(null);
   const path = usePathname() || '/';
   const reduce = useReducedMotion();
@@ -86,10 +94,10 @@ export default function Header() {
         <div className="wrap bw-header__bar">
           <Link href="/" aria-label="Betterway Mortgages home" className="bw-header__logo shrink-0">
             <img
-              src="/brand/logo-horizontal-light.png"
+              src="/brand/logo-horizontal-light.svg"
               alt="Betterway Mortgages"
-              width={1400}
-              height={459}
+              width={1120}
+              height={330}
               fetchPriority="high"
             />
           </Link>
@@ -120,7 +128,7 @@ export default function Header() {
       ref={ref}
       className={`bw-header ${mobile ? '!z-[52]' : ''}`}
       data-over-hero="false"
-      data-scrolled="true"
+      data-scrolled={scrolled || mobile ? 'true' : 'false'}
     >
       <div className="wrap bw-header__bar">
         {/* Left: Official 4K Transparent Betterway Mortgages Wordmark */}
@@ -131,18 +139,18 @@ export default function Header() {
           className="bw-header__logo shrink-0"
         >
           <img
-            src="/brand/logo-horizontal-dark.png"
+            src="/brand/logo-horizontal-dark.svg"
             alt="Betterway Mortgages"
-            width={1400}
-            height={459}
+            width={1120}
+            height={330}
             fetchPriority="high"
             className="bw-logo-over-hero"
           />
           <img
-            src="/brand/logo-horizontal-light.png"
+            src="/brand/logo-horizontal-light.svg"
             alt="Betterway Mortgages"
-            width={1400}
-            height={459}
+            width={1120}
+            height={330}
             fetchPriority="high"
             className="bw-logo-on-light"
           />

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
+import { SwissReveal } from '@/components/ui/MotionPrimitives';
 
-/** Static layout wrapper (zero scroll-reveal opacity/translate animations). */
+/** Shared section wrapper: the same quiet rise-in as the home page, on every inner page. */
 export default function MotionReveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={className}>{children}</div>;
+  return <SwissReveal className={className}>{children}</SwissReveal>;
 }

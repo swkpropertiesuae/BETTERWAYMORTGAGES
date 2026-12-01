@@ -5,9 +5,9 @@ import { HOME_COPY } from '@/data/home-copy';
 import { TRENDING_UAE_KEYWORDS, pdfCatalogSchema, speakablePageSchema } from '@/lib/seo-schema';
 
 export const metadata: Metadata = {
-  title: 'Stop Overpaying for Your UAE Mortgage | Betterway Mortgages',
+  title: { absolute: 'Mortgage Broker in Dubai & UAE | Compare 24 Banks | Betterway Mortgages' },
   description:
-    'Find your best UAE mortgage rate: 24 banks compete for your file, fast pre-approval and ex-bankers who handle everything to the keys. AED 0 advisory fee.',
+    'Independent mortgage broker in Dubai. Compare home loans and Islamic home finance from 24 UAE banks, get pre-approved and see every fee before you sign. No broker fee to you.',
   keywords: TRENDING_UAE_KEYWORDS,
   alternates: {
     canonical: '/',
@@ -30,7 +30,7 @@ export default function Home() {
       <JsonLd
         data={speakablePageSchema(
           '/',
-          'Stop Overpaying for Your UAE Mortgage | Betterway Mortgages',
+          'Mortgage Broker in Dubai & UAE | Compare 24 Banks | Betterway Mortgages',
           HOME_COPY.en.hero.sub,
         )}
       />

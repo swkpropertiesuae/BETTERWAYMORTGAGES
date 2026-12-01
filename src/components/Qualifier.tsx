@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { waLink } from '@/data/site';
 
 const STEPS = [
@@ -90,7 +91,7 @@ export default function Qualifier() {
             <p className="mt-3 text-sm text-slate">Switching costs include the statutory CBUAE early-settlement cap plus valuation, processing and mortgage registration fees.</p>
           )}
           <a href={waLink(`Hi Betterway — mortgage enquiry: ${ans.join(', ')}. Please share the required document checklist.`)} rel="noopener" className="btn btn-primary mt-5 w-full">
-            <MessageCircle size={16} /> Discuss my options
+            <WhatsAppIcon size={16} /> Discuss my options
           </a>
           <button
             type="button"
