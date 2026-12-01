@@ -67,7 +67,19 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
-    other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined,
+    other: {
+      ...(process.env.NEXT_PUBLIC_BING_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION } : {}),
+      ...(process.env.NEXT_PUBLIC_FACEBOOK_DOMAIN_VERIFICATION
+        ? { 'facebook-domain-verification': process.env.NEXT_PUBLIC_FACEBOOK_DOMAIN_VERIFICATION }
+        : {}),
+      ...(process.env.NEXT_PUBLIC_PINTEREST_VERIFICATION ? { 'p:domain_verify': process.env.NEXT_PUBLIC_PINTEREST_VERIFICATION } : {}),
+    },
+  },
+  // Local / GEO signals for Dubai.
+  other: {
+    'geo.region': 'AE-DU',
+    'geo.placename': 'Dubai',
+    'format-detection': 'telephone=yes',
   },
   openGraph: {
     type: 'website',

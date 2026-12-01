@@ -136,15 +136,35 @@ export function enhancedOrgSchema() {
       sameAs: [p.linkedin],
       worksFor: { '@id': `${SITE.url}/#org` },
     })),
-    contactPoint: [SITE.phone, ...SITE.altPhones.map((p) => p.display)].map((telephone, i) => ({
-      ...(i > 0 ? { name: SITE.altPhones[i - 1].name } : {}),
-      '@type': 'ContactPoint',
-      contactType: i === 0 ? 'customer service' : 'sales',
-      telephone: telephone.replace(/\s/g, ''),
-      email: i === 0 ? SITE.email : SITE.supportEmail,
-      areaServed: 'AE',
-      availableLanguage: ['English', 'Arabic', 'Russian', 'Chinese', 'French', 'Spanish'],
-    })),
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.legalName}, ${ADDRESS.oneLine}`)}`,
+    contactPoint: [
+      ...[SITE.phone, ...SITE.altPhones.map((p) => p.display)].map((telephone, i) => ({
+        ...(i > 0 ? { name: SITE.altPhones[i - 1].name } : {}),
+        '@type': 'ContactPoint',
+        contactType: i === 0 ? 'customer service' : 'sales',
+        telephone: telephone.replace(/\s/g, ''),
+        email: SITE.email,
+        areaServed: 'AE',
+        availableLanguage: ['English', 'Arabic', 'Russian', 'Chinese', 'French', 'Spanish'],
+      })),
+      { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.supportEmail, areaServed: 'AE', availableLanguage: ['English', 'Arabic'] },
+      { '@type': 'ContactPoint', contactType: 'general enquiries', email: SITE.infoEmail, areaServed: 'AE', availableLanguage: ['English', 'Arabic'] },
+    ],
+  };
+}
+
+/** ContactPage JSON-LD for /contact (entity link back to the Organization node). */
+export function contactPageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${SITE.url}/contact#webpage`,
+    url: `${SITE.url}/contact`,
+    name: `Contact ${SITE.name}`,
+    inLanguage: 'en-AE',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: { '@id': `${SITE.url}/#org` },
+    mainEntity: { '@id': `${SITE.url}/#org` },
   };
 }
 

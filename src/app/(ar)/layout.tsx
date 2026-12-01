@@ -117,7 +117,14 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                     {p.name && <span className="ms-1.5 text-xs text-white/55">{EXECUTIVE_LEADERSHIP.find((e) => e.name === p.name)?.nameAr ?? p.name}</span>}
                   </a>
                 ))}
-                <a href={`mailto:${SITE.email}`} className="ulink">{SITE.email}</a>
+                <a href={`mailto:${SITE.infoEmail}`} className="ulink">
+                  <span className="me-1.5 text-xs text-white/55">معلومات</span>
+                  <span dir="ltr">{SITE.infoEmail}</span>
+                </a>
+                <a href={`mailto:${SITE.supportEmail}`} className="ulink">
+                  <span className="me-1.5 text-xs text-white/55">الدعم</span>
+                  <span dir="ltr">{SITE.supportEmail}</span>
+                </a>
               </div>
               <p className="text-xs text-white/60">نرد خلال 30 دقيقة، من الاثنين إلى السبت 09:00–19:00 بتوقيت الخليج · {ADDRESS.oneLine}</p>
               <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/75" aria-label="تابعنا">

@@ -10,6 +10,15 @@ export const GET = () =>
         description:
           'Independent Dubai & UAE mortgage advisory comparing 24 licensed banks under Central Bank of the UAE (CBUAE) and Dubai Land Department (DLD) rules.',
         website: SITE.url,
+        contact: {
+          phone: SITE.phone,
+          whatsapp: `https://wa.me/${SITE.whatsapp}`,
+          infoEmail: SITE.infoEmail,
+          enquiriesEmail: SITE.email,
+          supportEmail: SITE.supportEmail,
+          hours: SITE.hours,
+          bookConsultation: `${SITE.url}/contact`,
+        },
         llmsTxt: `${SITE.url}/llms.txt`,
         llmsFullTxt: `${SITE.url}/llms-full.txt`,
         knowledgeGraphJson: `${SITE.url}/api/aeo-knowledge.json`,
