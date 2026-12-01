@@ -94,11 +94,17 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   const dock = readFileSync(repo('src/components/ExecutiveConciergeDock.tsx'), 'utf8');
   const devices = readFileSync(repo('src/components/home/FloatingDeviceMockups.tsx'), 'utf8');
 
+  const ambient = readFileSync(repo('src/components/ui/AmbientBackdrop.tsx'), 'utf8');
+  const gradientBg = readFileSync(repo('src/components/ui/gradient-backgrounds.tsx'), 'utf8');
+
   assert.doesNotMatch(enLayout, /<GlobalShaderBackdrop\b/);
   assert.doesNotMatch(arLayout, /<GlobalShaderBackdrop\b/);
-  // The aurora wash was retired for a calm paper canvas (Nov 2026): no ambient backdrop on either layout.
-  assert.doesNotMatch(enLayout, /<AmbientBackdrop \/>/);
-  assert.doesNotMatch(arLayout, /<AmbientBackdrop \/>/);
+  // Site-wide radial white-to-indigo gradient backdrop mounted on both layouts and visible across sections.
+  assert.match(enLayout, /<AmbientBackdrop \/>/);
+  assert.match(arLayout, /<AmbientBackdrop \/>/);
+  assert.match(ambient, /gradient-backgrounds/);
+  assert.match(gradientBg, /radial-gradient\(125% 125% at 50% 10%, #fff 40%, #6366f1 100%\)/);
+  assert.doesNotMatch(brandCss, /^\.bw-ambient\s*\{\s*display:\s*none;\s*\}$/m);
   assert.match(enLayout, /<ExecutiveConciergeDock\b/);
   assert.match(arLayout, /<ExecutiveConciergeDock\b/);
   assert.match(arLayout, /showHotOffersTrigger=\{false\}/);

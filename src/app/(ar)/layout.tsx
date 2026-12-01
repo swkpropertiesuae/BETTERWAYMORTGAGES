@@ -5,6 +5,7 @@ import '../brand.css';
 import { JsonLd } from '@/components/ui';
 import Analytics from '@/components/Analytics';
 import LiveAnnouncementBar from '@/components/LiveAnnouncementBar';
+import AmbientBackdrop from '@/components/ui/AmbientBackdrop';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
@@ -51,6 +52,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
       <body className="relative min-h-screen bg-transparent text-ink">
+        <AmbientBackdrop />
         <LocaleCurrencyProvider initialLocale="ar">
           <LiveAnnouncementBar />
           <header className="bw-header" data-scrolled="true">

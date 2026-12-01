@@ -108,7 +108,7 @@ export default function HomeExperience() {
               speed={64}
             />
           </div>
-          <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#dedad0] bg-[#dedad0] lg:grid-cols-4">
+          <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#e2e6f0] bg-[#e2e6f0] lg:grid-cols-4">
             {(
               [
                 [BANKS.length, 0],
@@ -119,7 +119,7 @@ export default function HomeExperience() {
             ).map(([v, from], i) => {
               const [k, note] = c.ui.stats[i];
               return (
-              <div key={k} className="bg-[#fbfaf7] px-5 py-6 text-center">
+              <div key={k} className="bg-white/88 px-5 py-6 text-center backdrop-blur-sm">
                 <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5260]">{k}</dt>
                 <dd className="mt-1.5 font-display text-[28px] font-bold text-[#070e1a]">
                   <NumberTicker target={v} from={from} />
@@ -295,9 +295,9 @@ export default function HomeExperience() {
                         {it.title}
                       </h3>
                       <p className="mt-3 text-[15.5px] leading-[1.7] text-[#3d4654]">{it.body}</p>
-                      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-[#dedad0] bg-[#dedad0]">
+                      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-[#e2e6f0] bg-[#e2e6f0]">
                         {it.facts.map(([k, v]) => (
-                          <div key={k} className="bg-[#f1efe9] px-4 py-3">
+                          <div key={k} className="bg-white/95 px-4 py-3">
                             <dt className="text-[11.5px] leading-snug text-[#5b6472]">{k}</dt>
                             <dd className="num mt-1 font-display text-[16px] font-bold text-[#070e1a]">{v}</dd>
                           </div>
@@ -306,7 +306,7 @@ export default function HomeExperience() {
                       <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6518]">{c.ui.docs}</p>
                       <ul className="mt-2.5 flex flex-wrap gap-2">
                         {it.docs.map((d) => (
-                          <li key={d} className="rounded-full border border-[#dedad0] px-3 py-1 text-[12.5px] text-[#3d4654]">
+                          <li key={d} className="rounded-full border border-[#e2e6f0] bg-white/70 px-3 py-1 text-[12.5px] text-[#3d4654]">
                             {d}
                           </li>
                         ))}
@@ -371,7 +371,7 @@ export default function HomeExperience() {
                       <ul className="mt-5 space-y-2.5">
                         {it.list.map((x) => (
                           <li key={x} className="flex items-start gap-3 text-[14.5px] text-[#0b1320]">
-                            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#e4e0d6] text-[#0e6954]">
+                            <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#edf7f4] text-[#0e6954]">
                               <Check size={12} strokeWidth={3} />
                             </span>
                             {x}
@@ -421,18 +421,18 @@ export default function HomeExperience() {
                 <Head id="costs-title" eyebrow={c.costs.eyebrow} title={c.costs.title} sub={c.costs.sub} />
                 <p className="mt-6 max-w-md text-[13px] leading-relaxed text-[#5b6472]">{c.costs.note}</p>
               </div>
-              <div className="overflow-hidden rounded-[18px] border border-[#dedad0] bg-[#fbfaf7]">
+              <div className="overflow-hidden rounded-[18px] border border-[#e2e6f0] bg-white/90 backdrop-blur-sm">
                 <table className="w-full text-start text-[14.5px]">
                   <caption className="sr-only">{c.costs.title}</caption>
                   <thead>
-                    <tr className="border-b border-[#dedad0] text-[11px] uppercase tracking-[0.12em] text-[#5b6472]">
+                    <tr className="border-b border-[#e2e6f0] text-[11px] uppercase tracking-[0.12em] text-[#5b6472]">
                       <th scope="col" className="px-5 py-3.5 text-start font-semibold sm:px-7">{c.ui.costItem}</th>
                       <th scope="col" className="px-5 py-3.5 text-end font-semibold sm:px-7">{c.ui.costAmount}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {costRows.map(([label, basis, amount]) => (
-                      <tr key={label} className="border-b border-[#e7e3da] transition-colors hover:bg-[#f1efe9]">
+                      <tr key={label} className="border-b border-[#eef1f8] transition-colors hover:bg-[#f7f8fc]">
                         <th scope="row" className="px-5 py-4 text-start font-normal sm:px-7">
                           <span className="block font-semibold text-[#070e1a]">{label}</span>
                           <span className="mt-0.5 block text-[12.5px] text-[#5b6472]">{basis}</span>

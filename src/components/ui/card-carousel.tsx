@@ -56,7 +56,7 @@ export function CardCarousel({
   };
 
   const btn =
-    'grid size-11 cursor-pointer place-items-center rounded-full border border-[#dedad0] bg-[#fbfaf7] text-[#070e1a] transition duration-300 hover:-translate-y-0.5 hover:border-[#070e1a] hover:bg-[#070e1a] hover:text-white disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[#0e6954]';
+    'grid size-11 cursor-pointer place-items-center rounded-full border border-[#e2e6f0] bg-white/88 text-[#070e1a] backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#070e1a] hover:bg-[#070e1a] hover:text-white disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[#0e6954]';
 
   return (
     <div className={cn('w-full', className)}>
