@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { SITE } from '@/data/site';
 import { clientIp, createRateLimiter, isAllowedOrigin, tooLarge } from '@/lib/api-guard';
 import { createLocalEnquiryReference } from '@/lib/os-interconnect';
+import { forwardToFallback, sendMetaLeadEvent } from '@/lib/lead-forwarding';
 
 const MAX_BODY_BYTES = 16_384;
 const RATE_WINDOW_MS = 60_000;
@@ -22,6 +23,40 @@ function cleanNum(val: unknown, min: number, max: number): number | undefined {
   const n = Number(val);
   if (!Number.isFinite(n)) return undefined;
   return Math.min(max, Math.max(min, n));
+}
+
+const ATTR_KEYS = [
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
+  'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'ttclid', 'li_fat_id', 'sccid', 'agent', 'ref',
+] as const;
+
+function cleanTouch(val: unknown) {
+  if (!val || typeof val !== 'object') return undefined;
+  const t = val as Record<string, unknown>;
+  const rawParams = (t.params && typeof t.params === 'object' ? t.params : {}) as Record<string, unknown>;
+  const params: Record<string, string> = {};
+  for (const k of ATTR_KEYS) {
+    const v = cleanStr(rawParams[k], 200);
+    if (v) params[k] = v;
+  }
+  return {
+    params,
+    landingPage: cleanStr(t.landingPage, 300) || undefined,
+    referrer: cleanStr(t.referrer, 300) || undefined,
+    at: cleanStr(t.at, 40) || undefined,
+  };
+}
+
+/** Marketing attribution (UTM + ad click IDs) captured by src/lib/attribution.ts. */
+function cleanAttribution(val: unknown) {
+  if (!val || typeof val !== 'object') return undefined;
+  const a = val as Record<string, unknown>;
+  return {
+    firstTouch: cleanTouch(a.firstTouch),
+    lastTouch: cleanTouch(a.lastTouch),
+    fbp: cleanStr(a.fbp, 120) || undefined,
+    fbc: cleanStr(a.fbc, 200) || undefined,
+  };
 }
 
 export async function POST(req: Request) {
@@ -82,17 +117,30 @@ export async function POST(req: Request) {
       contactPhone,
       contactEmail: contactEmail || undefined,
       source: cleanStr(body.source, 64) || 'betterway-web',
+      formId: cleanStr(body.formId, 64) || undefined,
+      eventId: cleanStr(body.eventId, 64) || undefined,
       topic: cleanStr(body.topic ?? body.goal, 120) || undefined,
+      goal: cleanStr(body.goal, 120) || undefined,
       advisor: cleanStr(body.advisor, 120) || undefined,
       residency: cleanStr(body.residency, 64) || undefined,
       community: cleanStr(body.community, 120) || undefined,
       agencyName: cleanStr(body.agencyName, 140) || undefined,
+      reraOrn: cleanStr(body.reraOrn, 48) || undefined,
       reraBrn: cleanStr(body.reraBrn, 48) || undefined,
-      slot: cleanStr(body.slot, 64) || undefined,
+      partnerRef: cleanStr(body.partnerRef, 80) || undefined,
+      slot: cleanStr(body.slot ?? body.preferredSlot, 64) || undefined,
       notes: cleanStr(body.notes, 1000) || undefined,
-      propertyPriceAed: cleanNum(body.propertyPriceAed ?? body.price, 100_000, 500_000_000),
+      propertyPriceAed: cleanNum(body.propertyPriceAed ?? body.propertyValue ?? body.price, 100_000, 500_000_000),
       monthlyIncomeAed: cleanNum(body.monthlyIncomeAed ?? body.income, 1_000, 50_000_000),
       downPaymentPct: cleanNum(body.downPaymentPct, 5, 95),
+      sourcePage: cleanStr(body.sourcePage, 300) || undefined,
+      pageUrl: cleanStr(body.pageUrl, 500) || undefined,
+      pageTitle: cleanStr(body.pageTitle, 200) || undefined,
+      locale: cleanStr(body.locale, 12) || undefined,
+      consent: body.consent === true,
+      attribution: cleanAttribution(body.attribution),
+      userAgent: cleanStr(req.headers.get('user-agent'), 300) || undefined,
+      country: cleanStr(req.headers.get('x-vercel-ip-country') ?? req.headers.get('cf-ipcountry'), 4) || undefined,
       receivedAt: new Date().toISOString(),
     };
 
@@ -118,7 +166,8 @@ export async function POST(req: Request) {
           signal: AbortSignal.timeout(4500),
         });
         if (res.ok) {
-          const data = await res.json();
+          const data = await res.json().catch(() => ({}));
+          await sendMetaLeadEvent(sanitized, ip);
           return NextResponse.json({
             ok: true,
             syncedToOs: true,
@@ -137,11 +186,16 @@ export async function POST(req: Request) {
       }
     }
 
+    // Betterway OS unreachable: hand the lead to the backup webhook (Zapier/Make/email relay) so it is never lost.
+    const backedUp = await forwardToFallback(rawBody, headers);
+    await sendMetaLeadEvent(sanitized, ip);
+
     // Honest 202 response: never misrepresent an unsynced submission as persisted in Betterway OS
     return NextResponse.json(
       {
         ok: true,
         syncedToOs: false,
+        backedUp,
         referenceCode: createLocalEnquiryReference(contactName, contactPhone),
         assignedAdvisor: {
           name: 'Betterway Advisory Desk',

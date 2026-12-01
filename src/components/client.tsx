@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { AlertCircle, ArrowRight, CalendarClock, CheckCircle2, Mail } from 'lucide-react';
 import { waLink, SITE } from '@/data/site';
-import { submitWebsiteLeadToOs } from '@/lib/os-interconnect';
+import { submitWebsiteLeadToOs } from '@/lib/lead-client';
 
 type GstSlot = { label: string; iso: string };
 
@@ -111,7 +111,7 @@ export function SlotPicker() {
             topic: 'Consultation Slot Booking',
             preferredSlot: chosen,
             sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/contact',
-          });
+          }, 'consultation-slot');
           setBooked({ syncedToOs: res.syncedToOs, referenceCode: res.referenceCode, slot: chosen });
         } finally {
           setBusy(false);
@@ -290,7 +290,7 @@ export function LeadForm({
             topic: effectiveTopic,
             partnerRef,
             sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/contact',
-          });
+          }, 'lead-form');
           setSynced(res);
         } finally {
           setBusy(false);

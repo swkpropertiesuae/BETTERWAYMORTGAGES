@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Phone, Mail, Clock, ShieldCheck } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
-import { PageHero } from '@/components/ui';
+import { JsonLd, PageHero } from '@/components/ui';
+import { contactPageSchema } from '@/lib/seo-schema';
 import { SlotPicker, LeadForm } from '@/components/client';
 import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP } from '@/data/team';
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div>
+      <JsonLd data={contactPageSchema()} />
       <PageHero
         crumbs={[{ name: 'Contact', href: '/contact' }]}
         title="Structure your UAE mortgage with clarity."
@@ -61,18 +63,19 @@ export default function Page() {
                         <span className="text-xs text-[#5b6675]">{i === 0 ? 'Main line · WhatsApp' : p.name}</span>
                       </p>
                     ))}
-                    <p className="flex gap-2.5">
-                      <Mail className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
-                      <a href={`mailto:${SITE.email}`} className="ulink">
-                        {SITE.email}
-                      </a>
-                    </p>
-                    <p className="flex gap-2.5">
-                      <Mail className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
-                      <a href={`mailto:${SITE.supportEmail}`} className="ulink">
-                        {SITE.supportEmail}
-                      </a>
-                    </p>
+                    {[
+                      { addr: SITE.infoEmail, note: 'General enquiries' },
+                      { addr: SITE.email, note: 'New mortgage cases' },
+                      { addr: SITE.supportEmail, note: 'Existing clients & documents' },
+                    ].map((e) => (
+                      <p key={e.addr} className="flex gap-2.5">
+                        <Mail className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
+                        <a href={`mailto:${e.addr}`} className="ulink">
+                          {e.addr}
+                        </a>
+                        <span className="text-xs text-[#5b6675]">{e.note}</span>
+                      </p>
+                    ))}
                     <p className="flex gap-2.5">
                       <Clock className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
                       <span>{SITE.responsePromise}</span>

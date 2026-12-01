@@ -8,6 +8,15 @@ import { FOOTER_LINKS_I18N } from '@/data/i18n-extended';
 import { TRUST_LABELS, TRUST_LOCALES, trustPath, type TrustLocale } from '@/data/trust-pages';
 import { ADDRESS, DISCLOSURE_FULL, SITE, SOCIALS, waLink } from '@/data/site';
 
+/** Footer e-mail labels per locale (info = general enquiries, support = existing clients). */
+const EMAIL_LABELS: Record<TrustLocale, { info: string; support: string }> = {
+  en: { info: 'Info', support: 'Support' },
+  ru: { info: 'Информация', support: 'Поддержка' },
+  zh: { info: '咨询', support: '客户支持' },
+  fr: { info: 'Informations', support: 'Assistance' },
+  es: { info: 'Información', support: 'Soporte' },
+};
+
 const COL_KEYS: ('colBuyers' | 'colTools' | 'colSuite')[] = ['colBuyers', 'colTools', 'colSuite'];
 
 /**
@@ -95,14 +104,18 @@ export default function FooterClient() {
                   {p.name && <span className="text-xs text-white/50">{p.name}</span>}
                 </a>
               ))}
-              <a href={`mailto:${SITE.email}`} className="flex items-start gap-2.5 transition hover:text-white">
-                <Mail size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
-                <span className="truncate">{SITE.email}</span>
-              </a>
-              <a href={`mailto:${SITE.supportEmail}`} className="flex items-start gap-2.5 transition hover:text-white">
-                <Mail size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
-                <span className="truncate">{SITE.supportEmail}</span>
-              </a>
+              {[
+                { label: EMAIL_LABELS[tl].info, addr: SITE.infoEmail },
+                { label: EMAIL_LABELS[tl].support, addr: SITE.supportEmail },
+              ].map((e) => (
+                <a key={e.addr} href={`mailto:${e.addr}`} className="flex items-start gap-2.5 transition hover:text-white">
+                  <Mail size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
+                  <span className="min-w-0">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">{e.label}</span>
+                    <span className="block truncate" dir="ltr">{e.addr}</span>
+                  </span>
+                </a>
+              ))}
               <div className="flex items-start gap-2.5">
                 <Clock size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
                 <span className="text-xs text-white/70">{TRUST_LABELS[tl].reply}</span>

@@ -36,6 +36,7 @@ import {
 } from '@/lib/journey';
 import { WordsStagger } from '@/components/ui/words-stagger';
 import { EASE_HOMY } from '@/components/ui/MotionPrimitives';
+import { sendLeadToOs } from '@/lib/lead-client';
 
 const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
 
@@ -125,20 +126,21 @@ export default function PreApprovalWizard() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await fetch('/api/os/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      await sendLeadToOs(
+        {
           name,
           email,
           phone,
           topic: `Pre-Approval Dossier (${state.goal ?? 'new-mortgage'})`,
           residency: state.residency,
           propertyValue: state.propertyValue,
+          monthlyIncomeAed: state.monthlyIncome,
+          downPaymentPct: dossier.effectiveDownPct,
           notes: `Down ${dossier.effectiveDownPct}%, Loan ${aed(dossier.loan)}, Income ${aed(state.monthlyIncome)}, Stressed DBR ${dossier.dbrPct.toFixed(1)}%, Pref ${state.financePreference}`,
           source: 'betterway-6step-wizard',
-        }),
-      });
+        },
+        'pre-approval-wizard',
+      );
     } catch {}
     setSubmitting(false);
     setSubmitted(true);

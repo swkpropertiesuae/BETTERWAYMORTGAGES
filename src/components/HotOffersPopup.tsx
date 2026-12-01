@@ -20,6 +20,7 @@ import { BANKS } from '@/data/banks';
 import { SITE, waLink } from '@/data/site';
 import { buildHeroDossier } from '@/lib/hero-showcase';
 import { trackEvent } from '@/lib/analytics';
+import { sendLeadToOs } from '@/lib/lead-client';
 
 const HOT_OFFERS = [
   {
@@ -205,18 +206,17 @@ export default function HotOffersPopup() {
     if (!name.trim() || !phone.trim()) return;
     setSending(true);
     try {
-      await fetch('/api/os/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      await sendLeadToOs(
+        {
           name: name.trim(),
           phone: phone.trim(),
           topic: `Priority Offers Desk — ${offer.tab}`,
           advisor: advisor.name,
           notes: `Requested via Priority Offers Desk Modal (${offer.title})`,
           source: 'hot-offers-popup',
-        }),
-      });
+        },
+        'hot-offers-desk',
+      );
     } catch {}
     trackEvent('hot_offers_lead_submit', { offer: offer.id, advisor: advisor.slug });
     setSending(false);
@@ -463,7 +463,7 @@ export default function HotOffersPopup() {
                     <a
                       href={waLink(`Hi ${advisor.name}, I saw the ${offer.tab} track on Betterway Mortgages.`)}
                       rel="noopener"
-                      onClick={() => trackEvent('whatsapp_click', { source: 'hot_offers_popup', offer: offer.id })}
+                      onClick={() => trackEvent('hot_offers_whatsapp', { offer: offer.id })}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4a5568] underline-offset-2 hover:text-[#070e1a] hover:underline"
                     >
                       WhatsApp Desk →

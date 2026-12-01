@@ -1,5 +1,3 @@
-import { SITE } from '@/data/site';
-
 export interface WebsiteEnquiryInput {
   name: string;
   phone: string;
@@ -72,37 +70,4 @@ export function createLocalEnquiryReference(name: string, phone: string): string
   return `BW-ENQ-${code}`;
 }
 
-export async function submitWebsiteLeadToOs(input: WebsiteEnquiryInput): Promise<{
-  ok: boolean;
-  syncedToOs: boolean;
-  referenceCode: string;
-  assignedAdvisor?: { name: string; designation: string; email: string };
-  osPortalUrl: string;
-}> {
-  const payload = buildOsLeadPayload(input);
-  try {
-    const res = await fetch('/api/os/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok) {
-      return {
-        ok: true,
-        syncedToOs: Boolean(data.syncedToOs),
-        referenceCode: data.referenceCode || createLocalEnquiryReference(payload.contactName, payload.contactPhone),
-        assignedAdvisor: data.assignedAdvisor,
-        osPortalUrl: SITE.osPortalUrl,
-      };
-    }
-  } catch {
-    /* explicit unsynced fallback below */
-  }
-  return {
-    ok: false,
-    syncedToOs: false,
-    referenceCode: createLocalEnquiryReference(payload.contactName, payload.contactPhone),
-    osPortalUrl: SITE.osPortalUrl,
-  };
-}
+// The browser-side sender lives in src/lib/lead-client.ts (sendLeadToOs / submitWebsiteLeadToOs).

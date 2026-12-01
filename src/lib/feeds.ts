@@ -29,7 +29,7 @@ export function llms() {
 - Office: ${ADDRESS.oneLine}
 - Leadership: ${EXECUTIVE_LEADERSHIP.map((p) => `${p.name} (${p.role}, ${p.linkedin})`).join('; ')}
 - Phone & WhatsApp (main): ${SITE.phone} · ${SITE.altPhones.map((p) => `${p.name} ${p.display}`).join(' · ')}
-- Email: ${SITE.email} · support ${SITE.supportEmail} · ${SITE.hours}
+- Email: info ${SITE.infoEmail} (general) · ${SITE.email} (new mortgage cases) · support ${SITE.supportEmail} (existing clients) · ${SITE.hours}
 - How we are paid: the lending bank pays our commission once your mortgage completes; clients pay no advisory fee (${SITE.url}/how-we-get-paid)
 - Data handling under UAE PDPL: ${SITE.url}/data-security
 - Social: ${SOCIALS.map((s) => s.href).join(' · ')}

@@ -9,6 +9,7 @@ import { COMMUNITIES } from '@/data/communities';
 import { cashToClose, emi } from '@/lib/math';
 import { minDownPaymentPct, type ResidencyKey } from '@/lib/journey';
 import { SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
+import { sendLeadToOs } from '@/lib/lead-client';
 
 const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
 
@@ -69,10 +70,8 @@ export default function PropertyMatchmakerModal({
     e.preventDefault();
     setSubmitting(true);
     try {
-      await fetch('/api/os/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      await sendLeadToOs(
+        {
           name,
           email,
           phone,
@@ -81,8 +80,9 @@ export default function PropertyMatchmakerModal({
           propertyValue: budget,
           notes: `Preferred stock: ${stock}. Matched areas: ${matchedAreas.map((a) => a.name).join(', ')}`,
           source: 'swiss-matchmaker-modal',
-        }),
-      });
+        },
+        'property-matchmaker',
+      );
     } catch {}
     setSubmitting(false);
     setStep('done');

@@ -21,7 +21,11 @@ export const SITE = {
   altPhones: [
     { display: '+971 58 585 7900', href: 'tel:+971585857900', name: 'Warda Kapadia' },
   ],
+  /** General enquiries — shown in the footer with support. */
+  infoEmail: 'info@betterwaymortgages.com',
+  /** New mortgage cases and advisor contact (lead replies, schema customer-service point). */
   email: 'contact@betterwaymortgages.com',
+  /** Existing clients: documents, application status, portal access. */
   supportEmail: 'support@betterwaymortgages.com',
   licence: '1193921',
   /** Response promise shown beside every WhatsApp and email contact point. */
