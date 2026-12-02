@@ -13,7 +13,7 @@ import { TextWordFlip } from '@/components/ui/text-word-flip';
 import { WordsStagger } from '@/components/ui/words-stagger';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
-import DubaiSkylineArt from '@/components/home/DubaiSkylineArt';
+import HeroPanel from '@/components/home/HeroPanel';
 
 const TRUST_LOGOS = ['emirates-nbd', 'fab', 'adcb', 'dib', 'hsbc']
   .map((k) => BANKS.find((b) => b.key === k))
@@ -21,7 +21,7 @@ const TRUST_LOGOS = ['emirates-nbd', 'fab', 'adcb', 'dib', 'hsbc']
 
 /**
  * Band 1: copy on a light brand-glow canvas; product mockups in front of an illustrated
- * emerald panel (fine-line Dubai skyline, vector).
+ * interactive emerald panel (vector Dubai skyline, pointer spotlight, cell trail, border beam).
  */
 export default function HomeHero() {
   const { locale, t, swiss } = useLocaleCurrency();
@@ -114,9 +114,7 @@ export default function HomeHero() {
 
             {/* Illustrated brand panel behind the product mockups. */}
             <div className="bwh-visual min-w-0 w-full">
-              <div className="bwh-panel" aria-hidden="true">
-                <DubaiSkylineArt className="bwh-panel__skyline" />
-              </div>
+              <HeroPanel />
               <FloatingDeviceMockups />
             </div>
           </div>
