@@ -7,6 +7,8 @@ import HomeHero from '@/components/home/HomeHero';
 import EcosystemShowcase from '@/components/home/EcosystemShowcase';
 import QuickEstimatorBand from '@/components/home/QuickEstimatorBand';
 import { ComparisonMatrixBand, PartnerEcosystemBand } from '@/components/home/PartnerEcosystemBand';
+import InteractiveProcessEnquiry, { TrustPillarsStrip } from '@/components/home/InteractiveProcessEnquiry';
+import HomeFaqBand from '@/components/home/HomeFaqBand';
 import LatestInsightsBand from '@/components/home/LatestInsightsBand';
 import LogoMarquee from '@/components/LogoMarquee';
 import ReviewsMarquee from '@/components/ReviewsMarquee';
@@ -19,10 +21,8 @@ import { waLink } from '@/data/site';
 import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
 
 /**
- * Home: editorial, ecosystem-led architecture.
- * Hero -> 24-bank panel -> Find it / Finance it (video + communities) -> Quick estimator ->
- * What we arrange -> Betterway vs direct -> Experience & film -> B2B ecosystem ->
- * How it works -> Reviews -> Latest insights -> Closing CTA.
+ * Home: editorial, ecosystem-led architecture blending Holo & Huspy clarity in Betterway's
+ * Harbour Navy & Brass design system.
  */
 export default function HomeExperience() {
   const { locale, t } = useLocaleCurrency();
@@ -34,7 +34,7 @@ export default function HomeExperience() {
     <div className="holo-canvas pm-home">
       <HomeHero />
 
-      {/* Lender panel */}
+      {/* Lender panel + 3 institutional trust pillars */}
       <section aria-labelledby="banks-title" className="pm-panel">
         <div className="wrap">
           <h2 id="banks-title" className="pm-panel__title">
@@ -47,13 +47,16 @@ export default function HomeExperience() {
               speed={64}
             />
           </div>
+          <div className="mt-10">
+            <TrustPillarsStrip />
+          </div>
         </div>
       </section>
 
       {/* Find it. Finance it. Close it. — Ambient Dubai video + Interactive 4K communities */}
       <EcosystemShowcase />
 
-      {/* Inline instant mortgage & DLD estimator */}
+      {/* Inline 3-mode financial workbench (Monthly & DLD, 50% DBR Affordability, Buyout) */}
       <QuickEstimatorBand />
 
       {/* What we arrange */}
@@ -163,31 +166,8 @@ export default function HomeExperience() {
       {/* Dual B2B Ecosystem: BetterHub & BetterCore */}
       <PartnerEcosystemBand />
 
-      {/* How it works */}
-      <section className="pm-section pm-section--tint" aria-labelledby="steps-title">
-        <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="steps-title" className="pm-h2">
-              {c.steps.title}
-            </h2>
-            <Link href="/get-started" className="pm-btn pm-btn--primary">
-              {c.hero.ctaPrimary}
-              <ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
-            </Link>
-          </div>
-          <ol className="pm-steps">
-            {c.steps.items.map((it, i) => (
-              <li key={it.title}>
-                <span className="pm-steps__n num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3>{it.title}</h3>
-                <p>{it.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {/* Interactive 1-2-3-4 mortgage process + inline pre-approval callback form */}
+      <InteractiveProcessEnquiry id="steps" sourcePage="/" tinted />
 
       {/* Client reviews */}
       <section className="pm-section" aria-labelledby="reviews-title">
@@ -207,6 +187,9 @@ export default function HomeExperience() {
 
       {/* Latest Dubai mortgage insights & guides */}
       <LatestInsightsBand />
+
+      {/* Calm collapsible FAQ */}
+      <HomeFaqBand tinted />
 
       {/* Closing call to action */}
       <section aria-labelledby="final-cta-title" className="pm-close">

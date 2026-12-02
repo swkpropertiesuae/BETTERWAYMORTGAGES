@@ -658,6 +658,267 @@
   }
   .pm-insight-card:hover { border-color: rgba(14, 34, 56, 0.42); }
 
+  /* 3-Mode Financial Workbench Switcher */
+  .pm-mode-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid var(--pm-line);
+    background: rgba(255, 255, 255, 0.94);
+  }
+  @media (min-width: 640px) {
+    .pm-mode-bar {
+      display: inline-grid;
+      grid-template-columns: repeat(3, auto);
+    }
+  }
+  .pm-mode-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 11px;
+    color: var(--pm-slate);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+  .pm-mode-tab:hover { color: var(--pm-navy); background: var(--pm-tint); }
+  .pm-mode-tab.is-on {
+    background: var(--pm-navy);
+    color: #ffffff;
+  }
+
+  /* 3-Column Institutional Trust Pillars Strip */
+  .pm-pillars {
+    display: grid;
+    gap: 20px;
+    margin-top: 28px;
+    padding-top: 26px;
+    border-top: 1px solid var(--pm-line);
+  }
+  @media (min-width: 768px) {
+    .pm-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  }
+  .pm-pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .pm-pillar__ic {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid var(--pm-line);
+    background: #ffffff;
+    color: var(--pm-navy);
+  }
+  .pm-pillar h3 {
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--pm-navy);
+  }
+  .pm-pillar p {
+    margin-top: 5px;
+    font-size: 13.8px;
+    line-height: 1.56;
+    color: var(--pm-slate);
+  }
+
+  /* Interactive 1-4 Process Stepper + Inline Pre-Approval Callback Form */
+  .pm-proc-grid {
+    display: grid;
+    gap: clamp(28px, 4vw, 52px);
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .pm-proc-grid { grid-template-columns: 1.06fr 0.94fr; }
+  }
+  .pm-step-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .pm-step-pill {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--pm-line);
+    background: #ffffff;
+    color: var(--pm-slate);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .pm-step-pill:hover { border-color: var(--pm-navy); color: var(--pm-navy); }
+  .pm-step-pill.is-on {
+    border-color: var(--pm-navy);
+    background: var(--pm-navy);
+    color: #ffffff;
+    box-shadow: 0 8px 18px -6px rgba(14, 34, 56, 0.35);
+  }
+  .pm-step-detail {
+    padding: clamp(22px, 2.8vw, 30px);
+    border-radius: 18px;
+    border: 1px solid var(--pm-line);
+    background: #ffffff;
+  }
+  .pm-step-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--pm-line);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--pm-slate);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+  .pm-step-mini:hover { border-color: rgba(14, 34, 56, 0.45); color: var(--pm-navy); }
+  .pm-step-mini.is-on {
+    border-color: var(--pm-navy);
+    background: #ffffff;
+    color: var(--pm-navy);
+    font-weight: 600;
+  }
+  .pm-step-mini__n {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--pm-tint);
+    color: var(--pm-slate);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .pm-step-mini.is-on .pm-step-mini__n {
+    background: var(--pm-navy);
+    color: #e3cb9c;
+  }
+
+  .pm-enquiry-card {
+    padding: clamp(24px, 3vw, 34px);
+    border-radius: 22px;
+    border: 1px solid var(--pm-line);
+    background: #ffffff;
+    box-shadow: 0 20px 48px -28px rgba(14, 34, 56, 0.16);
+  }
+  .pm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pm-field > span,
+  .pm-field__label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pm-ink);
+  }
+  .pm-field input,
+  .pm-field select {
+    height: 44px;
+    width: 100%;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid var(--pm-line);
+    background: #f8f9fb;
+    color: var(--pm-ink);
+    font-size: 14.5px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+  .pm-field input:focus,
+  .pm-field select:focus {
+    outline: none;
+    border-color: var(--pm-navy);
+    background: #ffffff;
+  }
+  .pm-seg-btn {
+    height: 36px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pm-slate);
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+  .pm-seg-btn:hover { color: var(--pm-navy); }
+  .pm-seg-btn.is-on {
+    background: var(--pm-navy);
+    color: #ffffff;
+  }
+
+  /* Clean Collapsible FAQ Accordion */
+  .pm-faq {
+    border-top: 1px solid var(--pm-line);
+  }
+  .pm-faq__item {
+    border-bottom: 1px solid var(--pm-line);
+  }
+  .pm-faq__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    padding: 22px 0;
+    text-align: start;
+    font-family: var(--font-display);
+    font-size: clamp(1.02rem, 1.35vw, 1.16rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: var(--pm-navy);
+    cursor: pointer;
+  }
+  .pm-faq__ic {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--pm-line);
+    background: #ffffff;
+    color: var(--pm-navy);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .pm-faq__ic.is-open {
+    transform: rotate(45deg);
+    border-color: var(--pm-navy);
+    background: var(--pm-navy);
+    color: #ffffff;
+  }
+  .pm-faq__body {
+    padding: 0 0 22px;
+    max-width: 66ch;
+    font-size: 15.5px;
+    line-height: 1.66;
+    color: var(--pm-slate);
+  }
+
   /* Arabic: no negative tracking, no narrow width. */
   html[lang='ar'] :is(.pm-hero__title, .pm-h2, .pm-close__title, .pm-story__h) { letter-spacing: 0; font-stretch: 100%; line-height: 1.25; }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
 import LogoMarquee from '@/components/LogoMarquee';
+import { ComparisonMatrixBand } from '@/components/home/PartnerEcosystemBand';
 import { BANKS } from '@/data/banks';
 import { COMPARISONS } from '@/data/compare';
 
@@ -56,6 +57,7 @@ export default function Page() {
           }))}
         />
       </Section>
+      <ComparisonMatrixBand />
       <Section id="compare" title="15 side-by-side comparisons">
         <LinkGrid links={COMPARISONS.map((c) => ({ title: c.title, href: `/rates/compare/${c.slug}` }))} />
       </Section>
