@@ -289,47 +289,83 @@
   }
 }
 
-/* ---------- Brand glow ----------
-   Two very faint washes in the logo's own colours (emerald and gold), drifting slowly behind
-   every page. Meant to be sensed rather than seen: peak alpha stays at or below 0.07. */
-body::before,
-body::after {
-  content: '';
+/* ---------- Floating brand glow (BrandBackdrop) ----------
+   Adapted from 21st.dev "Floating Gradient": three large blurred gradient blobs drifting and
+   breathing behind every page. Logo colours, slow loops, light enough to read as atmosphere. */
+.pm-backdrop {
   position: fixed;
+  inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
-  width: 62vmax;
-  height: 62vmax;
+  contain: strict;
+}
+.pm-backdrop__blob {
+  position: absolute;
+  width: min(70vmax, 980px);
+  aspect-ratio: 1;
   border-radius: 50%;
-  filter: blur(40px);
+  filter: blur(72px);
+  opacity: 0.2;
   will-change: transform;
+  animation: pm-float-a 30s ease-in-out infinite;
 }
-body::before {
-  top: -24vmax;
-  inset-inline-end: -18vmax;
-  background: radial-gradient(closest-side, rgba(14, 158, 119, 0.07), rgba(14, 158, 119, 0) 72%);
-  animation: pm-glow-a 46s ease-in-out infinite alternate;
+.pm-backdrop__blob--emerald {
+  top: -22%;
+  inset-inline-end: -18%;
+  background: linear-gradient(120deg, #1df0b6 0%, #0e9e77 55%, rgba(14, 158, 119, 0) 100%);
+  opacity: 0.13;
 }
-body::after {
-  bottom: -30vmax;
-  inset-inline-start: -20vmax;
-  background: radial-gradient(closest-side, rgba(217, 161, 36, 0.065), rgba(217, 161, 36, 0) 72%);
-  animation: pm-glow-b 58s ease-in-out infinite alternate;
+.pm-backdrop__blob--gold {
+  bottom: -28%;
+  inset-inline-start: -20%;
+  background: linear-gradient(300deg, #ffe999 0%, #d9a124 50%, rgba(217, 161, 36, 0) 100%);
+  opacity: 0.16;
+  animation-name: pm-float-b;
+  animation-duration: 38s;
 }
-@keyframes pm-glow-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-8vmax, 6vmax, 0) scale(1.08); }
+.pm-backdrop__blob--navy {
+  top: 30%;
+  inset-inline-start: 34%;
+  width: min(52vmax, 720px);
+  background: linear-gradient(200deg, #9fb6d4 0%, #2f557d 70%, rgba(47, 85, 125, 0) 100%);
+  opacity: 0.12;
+  animation-name: pm-float-c;
+  animation-duration: 26s;
 }
-@keyframes pm-glow-b {
-  from { transform: translate3d(0, 0, 0) scale(1.05); }
-  to { transform: translate3d(9vmax, -7vmax, 0) scale(0.96); }
+@keyframes pm-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-9vmax, 5vmax, 0) scale(1.16); }
+}
+@keyframes pm-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(10vmax, -6vmax, 0) scale(1.22); }
+}
+@keyframes pm-float-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-5vmax, -9vmax, 0) scale(1.1); }
+}
+@media (max-width: 639px) {
+  .pm-backdrop__blob { filter: blur(56px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after { animation: none; }
+  .pm-backdrop__blob { animation: none; }
 }
 @media print {
-  body::before, body::after { display: none; }
+  .pm-backdrop { display: none; }
 }
+
+/* Light surfaces let the glow through, so every page shares the same atmosphere.
+   Cards stay near-solid white for legibility. */
+.holo-section--mint,
+.bw-section--mist { background: rgba(247, 249, 252, 0.5) !important; }
+.holo-section--sand { background: rgba(248, 250, 252, 0.5) !important; }
+.pm-section--tint { background: rgba(243, 244, 246, 0.5); }
+.card,
+.bw-surface,
+.bw-tile,
+.bw-spot:not(.bw-spot--dark),
+.bw-review-card { background-color: rgba(255, 255, 255, 0.92); }
 
 /* ==========================================================================
    Company standard (unlayered, loads last): one look for every page.

@@ -38,8 +38,10 @@ test('global theme defines the premium navy palette (#0E2238 Harbour Navy, #0A1A
   assert.equal(parsed.color?.brand?.midnightNavy?.$value?.toUpperCase(), '#0E2238');
   assert.equal(parsed.color?.brand?.emeraldAccessible?.$value?.toUpperCase(), '#1D3B5C');
   // Emerald and mint were retired from the UI (Dec 2026); only the fixed logo artwork carries green.
+  // The floating brand glow (BrandBackdrop) is the one place the logo's own emerald may appear.
+  const withoutGlow = (css: string) => css.replace(/\/\* -{10} Floating brand glow[\s\S]*?\/\* Light surfaces let the glow/, '');
   for (const f of ['src/app/globals.css', 'src/app/brand.css', 'src/app/premium.css']) {
-    assert.doesNotMatch(read(f), /#(0e6954|179373|34dfac|1df0b6|0e9e77)\b/i, `${f} still uses a retired emerald`);
+    assert.doesNotMatch(withoutGlow(read(f)), /#(0e6954|179373|34dfac|1df0b6|0e9e77)\b/i, `${f} still uses a retired emerald`);
   }
   assert.match(read('src/app/globals.css'), /Instrument Sans Variable/);
 });
