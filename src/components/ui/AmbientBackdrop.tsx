@@ -1,12 +1,12 @@
-import { Component as GradientBackdrop } from '@/components/ui/gradient-backgrounds';
+import { AuroraBackground } from '@/components/ui/aurora-background';
 
 /**
- * Site-wide page and section background: radial white-to-indigo gradient, fixed behind every page.
+ * Site-wide page background: Aurora Background, fixed behind every page.
  */
 export default function AmbientBackdrop() {
   return (
     <div className="bw-ambient" aria-hidden="true">
-      <GradientBackdrop className="h-full min-h-0 w-full" />
+      <AuroraBackground className="absolute inset-0 h-full w-full">{null}</AuroraBackground>
     </div>
   );
 }

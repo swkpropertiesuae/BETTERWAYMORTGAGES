@@ -142,7 +142,7 @@ export function FeatureSection({
                   onKeyDown={(e) => onKeyDown(e, i)}
                   className={cn(
                     'relative cursor-pointer overflow-hidden rounded-[14px] py-3.5 ps-6 pe-4 text-start outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#0e6954]',
-                    isActive ? 'bg-white/88 shadow-[0_14px_34px_-26px_rgba(7,14,26,0.35)] backdrop-blur-sm' : 'hover:bg-white/60',
+                    isActive ? 'bg-[#fbfaf7] shadow-[0_14px_34px_-26px_rgba(7,14,26,0.35)]' : 'hover:bg-[#fbfaf7]/60',
                   )}
                 >
                   <span
@@ -161,7 +161,7 @@ export function FeatureSection({
                       <span
                         className={cn(
                           'grid size-8 shrink-0 place-items-center rounded-[9px] transition-colors duration-300 [&_svg]:size-4',
-                          isActive ? 'bg-[#070e1a] text-[#f3d27a]' : 'bg-[#eef1f8] text-[#4a5260]',
+                          isActive ? 'bg-[#070e1a] text-[#f3d27a]' : 'bg-[#e4e0d6] text-[#4a5260]',
                         )}
                       >
                         {feature.icon}
@@ -201,7 +201,7 @@ export function FeatureSection({
               type="button"
               onClick={() => setStopped(!stopped)}
               aria-label={stopped ? playLabel : pauseLabel}
-              className="mt-3 inline-flex h-8 cursor-pointer items-center gap-1.5 self-start rounded-full px-3 text-[12px] text-[#4a5260] outline-none hover:bg-white/80 hover:text-[#070e1a] focus-visible:ring-2 focus-visible:ring-[#0e6954]"
+              className="mt-3 inline-flex h-8 cursor-pointer items-center gap-1.5 self-start rounded-full px-3 text-[12px] text-[#4a5260] outline-none hover:bg-[#fbfaf7] hover:text-[#070e1a] focus-visible:ring-2 focus-visible:ring-[#0e6954]"
             >
               {stopped ? <Play aria-hidden className="size-3" /> : <Pause aria-hidden className="size-3" />}
               {stopped ? playLabel : pauseLabel}
@@ -214,7 +214,7 @@ export function FeatureSection({
           role="tabpanel"
           aria-labelledby={current ? `${baseId}-tab-${current.id}` : undefined}
           className={cn(
-            'relative overflow-hidden rounded-[20px] border border-[#e2e6f0] bg-white/88 backdrop-blur-sm',
+            'relative overflow-hidden rounded-[20px] border border-[#dedad0] bg-[#fbfaf7]',
             visualClassName ?? 'min-h-[420px]',
           )}
         >

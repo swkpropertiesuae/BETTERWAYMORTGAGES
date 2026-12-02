@@ -36,7 +36,7 @@ export function Timeline({ data }: { data: TimelineEntry[] }) {
         {data.map((item, index) => (
           <div key={item.title} className="flex justify-start pt-10 first:pt-2 md:gap-10 md:pt-24 md:first:pt-4">
             <div className="sticky top-32 z-20 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
-              <div className="absolute start-1 grid h-10 w-10 place-items-center rounded-full border border-[#e2e6f0] bg-white/90 backdrop-blur-sm">
+              <div className="absolute start-1 grid h-10 w-10 place-items-center rounded-full border border-[#dedad0] bg-[#f1efe9]">
                 <span className="num text-[12px] font-bold text-[#0e6954]">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <div className="hidden md:block md:ps-20">
@@ -62,7 +62,7 @@ export function Timeline({ data }: { data: TimelineEntry[] }) {
         ))}
         <div
           style={{ height: `${height}px` }}
-          className="absolute start-[23px] top-0 w-[2px] overflow-hidden bg-[linear-gradient(to_bottom,transparent_0%,#e2e6f0_10%,#e2e6f0_90%,transparent_100%)]"
+          className="absolute start-[23px] top-0 w-[2px] overflow-hidden bg-[linear-gradient(to_bottom,transparent_0%,#dedad0_10%,#dedad0_90%,transparent_100%)]"
         >
           <motion.div
             style={{ height: heightTransform, opacity: opacityTransform }}
