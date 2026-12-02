@@ -34,41 +34,41 @@ export default async function HotOffersPage() {
           title: o.title,
           points: o.highlights.length > 0 ? o.highlights : [o.summary],
           href: o.ctaHref || '/get-started',
-          cta: o.ctaLabel || 'Check Eligibility',
+          cta: o.ctaLabel || 'Check eligibility',
         }))
       : [
           {
             badge: 'Up to 80% / 85% LTV',
-            title: 'First-Home Resident Priority Desk',
+            title: 'First-home resident priority desk',
             points: [
               'Compare 24 UAE conventional & Islamic lenders',
               'Itemised 4% DLD, 0.25% mortgage reg & trustee sheet',
               '50% CBUAE DBR & credit-card limit stress test',
             ],
             href: '/get-started?goal=new-mortgage',
-            cta: 'Check First-Home Eligibility',
+            cta: 'Check first-home eligibility',
           },
           {
-            badge: '1% / AED 10k Exit Cap',
-            title: 'Mortgage Buyout & Revert Audit',
+            badge: '1% / AED 10k exit cap',
+            title: 'Mortgage buyout & revert audit',
             points: [
-              'Full Year 4+ EIBOR revert margin & floor inspection',
+              'Full year 4+ EIBOR revert margin & floor inspection',
               'Exact break-even month refinance calculation',
               'Liability letter & dual-bank settlement planning',
             ],
             href: '/calculators/buyout-refinance-savings',
-            cta: 'Run Buyout Calculator',
+            cta: 'Run buyout calculator',
           },
           {
             badge: 'AED 2M+ Golden Visa',
-            title: 'Non-Resident & Golden Visa Desk',
+            title: 'Non-resident & Golden Visa desk',
             points: [
               '25 overseas buyer country playbooks supported',
               'Title Deed / Oqood & lender NOC coordination',
-              'Remote Power of Attorney & FX timing checklist',
+              'Remote power of attorney & FX timing checklist',
             ],
             href: '/mortgages/non-resident-dubai',
-            cta: 'Explore Overseas Finance',
+            cta: 'Explore overseas finance',
           },
         ];
 
@@ -77,7 +77,7 @@ export default async function HotOffersPage() {
       <section className="holo-section holo-section--dark bw-pagehero">
         <div className="bw-ph-main wrap space-y-6">
           <div className="[&_a]:text-white/70 [&_nav]:text-white/60 [&_span[aria-current]]:text-white">
-            <Crumbs items={[{ name: 'Priority Offers Desk', href: '/hot-offers' }]} />
+            <Crumbs items={[{ name: 'Priority offers desk', href: '/hot-offers' }]} />
           </div>
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="space-y-5">
@@ -120,7 +120,7 @@ export default async function HotOffersPage() {
 
       <section className="holo-section">
         <div className="wrap">
-          <SectionTag>Three CBUAE-Compliant Priority Tracks</SectionTag>
+          <SectionTag>Three CBUAE-compliant priority tracks</SectionTag>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             {displayTracks.map((card) => (
               <div

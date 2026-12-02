@@ -49,10 +49,10 @@ const GOALS: { key: GoalKey; title: string; desc: string; icon: typeof Home }[] 
 ];
 
 const RESIDENCIES: { key: ResidencyKey; title: string; desc: string; cap: string }[] = [
-  { key: 'resident', title: 'UAE Expat Resident', desc: 'Salaried or self-employed living in the UAE', cap: 'Up to 80% LTV' },
-  { key: 'national', title: 'UAE National', desc: 'Emirati citizen first or next home finance', cap: 'Up to 85% LTV' },
-  { key: 'gcc', title: 'GCC National', desc: 'Citizen of Saudi Arabia, Kuwait, Qatar, Bahrain, or Oman', cap: 'Up to 75% LTV' },
-  { key: 'non-resident', title: 'Non-Resident / Overseas Buyer', desc: 'Salaried or business income earned outside the UAE', cap: 'Typical 60% LTV' },
+  { key: 'resident', title: 'UAE expat resident', desc: 'Salaried or self-employed living in the UAE', cap: 'Up to 80% LTV' },
+  { key: 'national', title: 'UAE national', desc: 'Emirati citizen first or next home finance', cap: 'Up to 85% LTV' },
+  { key: 'gcc', title: 'GCC national', desc: 'Citizen of Saudi Arabia, Kuwait, Qatar, Bahrain, or Oman', cap: 'Up to 75% LTV' },
+  { key: 'non-resident', title: 'Non-resident / overseas buyer', desc: 'Salaried or business income earned outside the UAE', cap: 'Typical 60% LTV' },
 ];
 
 const STAGES: { key: PropertyStageKey; title: string; desc: string }[] = [
@@ -451,7 +451,7 @@ export default function PreApprovalWizard() {
                     onClick={() => update({ step: 4 })}
                     className="homy-btn w-full justify-between !h-14 !rounded-[14px]"
                   >
-                    <span>Continue to 50% DBR Income Check</span>
+                    <span>Continue to 50% DBR income check</span>
                     <span className="homy-btn__disc" aria-hidden="true">
                       <span className="homy-btn__arrow-track">
                         <ArrowRight size={14} strokeWidth={2.2} />
@@ -547,7 +547,7 @@ export default function PreApprovalWizard() {
                   {/* Live CBUAE Stressed DBR Status Meter */}
                   <div className="rounded-[18px] bg-[#0b1117] p-5 text-white">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="uppercase tracking-wider text-white/65">Stressed CBUAE DBR Utilization</span>
+                      <span className="uppercase tracking-wider text-white/65">Stressed CBUAE DBR utilization</span>
                       <span
                         className={`rounded-full px-2.5 py-0.5 font-bold ${
                           dossier.dbrStatus === 'strong'
@@ -558,10 +558,10 @@ export default function PreApprovalWizard() {
                         }`}
                       >
                         {dossier.dbrStatus === 'strong'
-                          ? 'Strong Eligibility'
+                          ? 'Strong eligibility'
                           : dossier.dbrStatus === 'tight'
                             ? 'Within 50% Cap (Tight)'
-                            : 'Above 50% CBUAE Cap'}
+                            : 'Above 50% CBUAE cap'}
                       </span>
                     </div>
                     <div className="mt-3 flex items-baseline justify-between">
@@ -589,7 +589,7 @@ export default function PreApprovalWizard() {
                     onClick={() => update({ step: 5 })}
                     className="homy-btn w-full justify-between !h-14 !rounded-[14px]"
                   >
-                    <span>Generate My Personalised Betterway Dossier</span>
+                    <span>Generate my personalised Betterway dossier</span>
                     <span className="homy-btn__disc" aria-hidden="true">
                       <span className="homy-btn__arrow-track">
                         <ArrowRight size={14} strokeWidth={2.2} />
@@ -658,13 +658,13 @@ export default function PreApprovalWizard() {
                   {/* Left: Itemised Closing Costs + Eligible UAE Lenders */}
                   <div className="space-y-6">
                     <div className="rounded-[22px] border border-[#e5e7eb] bg-white p-6">
-                      <h2 className="font-display text-lg font-bold text-[#121217]">Itemised Dubai Closing Sheet</h2>
+                      <h2 className="font-display text-lg font-bold text-[#121217]">Itemised Dubai closing sheet</h2>
                       <dl className="mt-4 divide-y divide-[#eef0f3] text-sm">
                         {[
                           [`Down payment (${dossier.effectiveDownPct}%)`, dossier.downPayment],
                           ['DLD transfer (4%) + Title Deed', dossier.dldFee],
                           ['DLD mortgage registration (0.25% + 290)', dossier.mortgageReg],
-                          ['Trustee office + Bank valuation allowance', dossier.trusteeFee + dossier.valuationFee],
+                          ['Trustee office + bank valuation allowance', dossier.trusteeFee + dossier.valuationFee],
                           ['Agency commission (2% + 5% VAT)', dossier.agencyFee],
                         ].map(([lbl, val]) => (
                           <div key={lbl as string} className="flex justify-between py-2.5">
@@ -673,7 +673,7 @@ export default function PreApprovalWizard() {
                           </div>
                         ))}
                         <div className="flex justify-between pt-3 text-base font-extrabold text-[#1d3b5c]">
-                          <dt>Total Estimated Cash to Close</dt>
+                          <dt>Total estimated cash to close</dt>
                           <dd className="num">{aed(dossier.totalCashToClose)}</dd>
                         </div>
                       </dl>
@@ -755,7 +755,7 @@ export default function PreApprovalWizard() {
                           />
                         </label>
                         <button type="submit" disabled={submitting} className="homy-btn w-full justify-between !h-13">
-                          <span>{submitting ? 'Sending dossier…' : 'Send Dossier to Specialist'}</span>
+                          <span>{submitting ? 'Sending dossier…' : 'Send dossier to specialist'}</span>
                           <span className="homy-btn__disc" aria-hidden="true">
                             <span className="homy-btn__arrow-track">
                               <Send size={13} />
@@ -783,7 +783,7 @@ export default function PreApprovalWizard() {
                         </p>
                         <div className="mt-6 flex flex-col gap-2.5">
                           <Link href="/tools/form-f-clause-generator" className="homy-btn w-full justify-between">
-                            <span>Prepare Form F Mortgage Clauses</span>
+                            <span>Prepare Form F mortgage clauses</span>
                             <span className="homy-btn__disc" aria-hidden="true">
                               <span className="homy-btn__arrow-track">
                                 <ArrowRight size={14} />

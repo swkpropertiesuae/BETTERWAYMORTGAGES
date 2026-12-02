@@ -108,7 +108,7 @@ export function SlotPicker() {
           const res = await submitWebsiteLeadToOs({
             name,
             phone,
-            topic: 'Consultation Slot Booking',
+            topic: 'Consultation slot booking',
             preferredSlot: chosen,
             sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/contact',
           }, 'consultation-slot');
@@ -345,7 +345,7 @@ export function LeadForm({
             <label className="text-sm font-medium text-navy">
               Residency
               <select className={field} value={f.residency} onChange={(e) => setF({ ...f, residency: e.target.value })}>
-                {['Expat resident', 'UAE National', 'GCC National', 'Non-resident'].map((o) => (
+                {['Expat resident', 'UAE national', 'GCC national', 'Non-resident'].map((o) => (
                   <option key={o}>{o}</option>
                 ))}
               </select>
@@ -367,7 +367,7 @@ export function LeadForm({
       )}
 
       <button type="submit" disabled={busy} className="btn btn-primary cursor-pointer">
-        {busy ? 'Syncing with Betterway OS…' : partnerMode ? 'Submit Partner Application to Betterway OS' : 'Submit to Betterway OS'}
+        {busy ? 'Syncing with Betterway OS…' : partnerMode ? 'Submit partner application to Betterway OS' : 'Submit to Betterway OS'}
       </button>
       <p className="text-xs text-slate">
         Routes directly to Betterway OS CRM under UAE PDPL consent, or{' '}

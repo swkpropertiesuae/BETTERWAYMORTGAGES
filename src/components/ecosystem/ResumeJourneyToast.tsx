@@ -76,7 +76,7 @@ export default function ResumeJourneyToast() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-xs font-bold text-[#0e2238]">Resume Mortgage Dossier</p>
+          <p className="truncate font-display text-xs font-bold text-[#0e2238]">Resume mortgage dossier</p>
           <p className="truncate text-[11px] text-[#4a5568]">Step {saved.step + 1} of 6 saved</p>
         </div>
 

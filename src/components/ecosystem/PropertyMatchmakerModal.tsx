@@ -76,7 +76,7 @@ export default function PropertyMatchmakerModal({
           name,
           email,
           phone,
-          topic: 'Property & Mortgage Budget Matchmaker',
+          topic: 'Property & mortgage budget matchmaker',
           residency,
           propertyValue: budget,
           notes: `Preferred stock: ${stock}. Matched areas: ${matchedAreas.map((a) => a.name).join(', ')}`,
@@ -169,8 +169,8 @@ export default function PropertyMatchmakerModal({
                     <div className="flex flex-wrap gap-1.5">
                       {(
                         [
-                          ['resident', 'UAE Resident'],
-                          ['national', 'UAE National'],
+                          ['resident', 'UAE resident'],
+                          ['national', 'UAE national'],
                           ['non-resident', 'Non-Resident'],
                         ] as const
                       ).map(([k, lbl]) => (
@@ -200,7 +200,7 @@ export default function PropertyMatchmakerModal({
                           ['all', 'All'],
                           ['Villas & townhouses', 'Villas'],
                           ['Apartments', 'Apartments'],
-                          ['Mixed', 'Master Communities'],
+                          ['Mixed', 'Master communities'],
                         ] as const
                       ).map(([k, lbl]) => (
                         <button
@@ -269,7 +269,7 @@ export default function PropertyMatchmakerModal({
                     <Building2 size={15} /> Check 50% DBR Eligibility
                   </Link>
                   <button type="button" onClick={() => setStep('contact')} className="homy-btn">
-                    <span>Speak to a Property &amp; Mortgage Advisor</span>
+                    <span>Speak to a property &amp; mortgage advisor</span>
                     <span className="homy-btn__disc" aria-hidden="true">
                       <span className="homy-btn__arrow-track">
                         <ArrowRight size={14} strokeWidth={2.2} />
@@ -327,7 +327,7 @@ export default function PropertyMatchmakerModal({
                   </button>
                   <button type="submit" disabled={submitting} className="homy-btn">
                     <Send size={14} />
-                    <span>{submitting ? 'Sending brief…' : 'Send to Betterway Desk'}</span>
+                    <span>{submitting ? 'Sending brief…' : 'Send to Betterway desk'}</span>
                   </button>
                 </div>
                 <p className="flex items-center gap-1.5 text-[11.5px] text-[#4a5568]">
@@ -351,7 +351,7 @@ export default function PropertyMatchmakerModal({
                     onClick={onClose}
                     className="homy-btn"
                   >
-                    <span>Open Full 60s Dossier</span>
+                    <span>Open full 60s dossier</span>
                     <span className="homy-btn__disc" aria-hidden="true">
                       <ArrowRight size={14} strokeWidth={2.2} />
                     </span>

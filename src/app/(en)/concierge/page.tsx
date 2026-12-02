@@ -18,22 +18,22 @@ export const metadata: Metadata = {
 const PILLARS = [
   {
     icon: ShieldCheck,
-    title: 'Budget-First Clarity Before Viewing',
+    title: 'Budget-first clarity before viewing',
     body: 'Know your exact CBUAE 50% DBR borrowing power and itemised 4% DLD closing cash before making an offer — eliminating financing fall-through risk.',
   },
   {
     icon: FileCheck2,
-    title: 'Form F Valuation Protection Clauses',
+    title: 'Form F valuation protection clauses',
     body: 'We help structure mortgage-contingent addenda on RERA Form F contracts so your deposit stays protected if an independent bank valuation comes in short.',
   },
   {
     icon: Building2,
-    title: '60 UAE Freehold Communities Mapped',
+    title: '60 UAE freehold communities mapped',
     body: 'From Dubai Hills Estate and Palm Jumeirah to Saadiyat Island and Al Hamra Village, understand lender LTV rules and developer handover nuances upfront.',
   },
   {
     icon: CheckCircle2,
-    title: 'Conveyancing to DLD Trustee Keys',
+    title: 'Conveyancing to DLD trustee keys',
     body: 'Coordinated liability letters, developer NOCs, bank Final Offer Letters, and manager’s cheque splits managed cleanly through DLD transfer day.',
   },
 ] as const;
@@ -47,7 +47,7 @@ export default function ConciergePage() {
       <section className="holo-section bw-pagehero">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div className="bw-ph-main space-y-6">
-            <SectionTag>BetterClose · Buying &amp; Transfer Desk</SectionTag>
+            <SectionTag>BetterClose · Buying &amp; transfer desk</SectionTag>
             <h1 className="holo-display-h2">
               Confirm your financing before you sign Form F.
             </h1>
@@ -57,7 +57,7 @@ export default function ConciergePage() {
               trustee execution before funds move.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Cta href="/get-started">Build My 60s Dossier</Cta>
+              <Cta href="/get-started">Build my 60s dossier</Cta>
               <Cta href="/tools/form-f-clause-generator" tone="ghost">
                 Form F Clause Generator
               </Cta>
@@ -81,7 +81,7 @@ export default function ConciergePage() {
       {/* 4 Property Closing Pillars */}
       <section className="holo-section">
         <div className="mb-10 max-w-2xl space-y-3">
-          <SectionTag>Why Buyers Start With Betterway</SectionTag>
+          <SectionTag>Why buyers start with Betterway</SectionTag>
           <h2 className="holo-display-h3">Every friction point between viewing and Title Deed — solved.</h2>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
@@ -115,7 +115,7 @@ export default function ConciergePage() {
       <section className="holo-section holo-section--mint">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
-            <SectionTag>60 UAE Freehold Communities</SectionTag>
+            <SectionTag>60 UAE freehold communities</SectionTag>
             <h2 className="holo-display-h3">Explore financing guides by community</h2>
           </div>
           <Cta href="/areas" size="sm">

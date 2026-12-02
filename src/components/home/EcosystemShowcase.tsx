@@ -124,6 +124,8 @@ const COPY: Record<
     propCta: string;
     propLink: string;
     videoBadge: string;
+    videoKicker: string;
+    videoCaption: string;
   }
 > = {
   en: {
@@ -146,6 +148,8 @@ const COPY: Record<
     propCta: 'Explore concierge desk',
     propLink: 'Browse 60 UAE communities',
     videoBadge: 'Betterway Dubai desk · Live reel',
+    videoKicker: '24 UAE lenders · Conventional & Islamic',
+    videoCaption: 'Written KFS & EIBOR revert audit',
   },
   ar: {
     heading: 'اختر العقار. موّله. أتمّ الصفقة.',
@@ -167,6 +171,8 @@ const COPY: Record<
     propCta: 'خدمة بيتركلوز للمشترين',
     propLink: 'تصفح 60 منطقة في الإمارات',
     videoBadge: 'مكتب بيترواي دبي · عرض مرئي',
+    videoKicker: '24 بنكاً في الإمارات · تقليدي وإسلامي',
+    videoCaption: 'بيان الحقائق الرئيسية وتدقيق هامش EIBOR كتابياً',
   },
   ru: {
     heading: 'Найдите. Профинансируйте. Закройте сделку.',
@@ -188,6 +194,8 @@ const COPY: Record<
     propCta: 'Открыть консьерж-сервис',
     propLink: 'Все 60 районов ОАЭ',
     videoBadge: 'Betterway Дубай · Видеообзор',
+    videoKicker: '24 банка ОАЭ · классические и исламские',
+    videoCaption: 'Письменный KFS и проверка маржи EIBOR',
   },
   zh: {
     heading: '选房、融资、过户，一站完成。',
@@ -209,6 +217,8 @@ const COPY: Record<
     propCta: '了解买方礼宾服务',
     propLink: '浏览60个阿联酋社区',
     videoBadge: 'Betterway 迪拜实景短片',
+    videoKicker: '24家阿联酋银行 · 传统与伊斯兰',
+    videoCaption: '书面KFS及EIBOR浮动利率审核',
   },
   fr: {
     heading: 'Trouvez. Financez. Concluez.',
@@ -230,6 +240,8 @@ const COPY: Record<
     propCta: 'Découvrir la conciergerie',
     propLink: 'Parcourir 60 quartiers',
     videoBadge: 'Betterway Dubaï · Aperçu vidéo',
+    videoKicker: '24 banques des EAU · conventionnelles et islamiques',
+    videoCaption: 'KFS écrit et audit de la marge EIBOR',
   },
   es: {
     heading: 'Encuéntrala. Finánciala. Cierra la compra.',
@@ -251,6 +263,8 @@ const COPY: Record<
     propCta: 'Explorar servicio concierge',
     propLink: 'Ver 60 comunidades de EAU',
     videoBadge: 'Betterway Dubái · Vídeo',
+    videoKicker: '24 bancos de EAU · convencionales e islámicos',
+    videoCaption: 'KFS por escrito y auditoría del margen EIBOR',
   },
 };
 
@@ -364,8 +378,8 @@ export default function EcosystemShowcase() {
                     <div className="pm-cinema__glass">
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="text-[12px] font-medium text-white/75">24 UAE lenders · Conventional &amp; Islamic</p>
-                          <p className="mt-0.5 text-[15px] font-semibold text-white">Written KFS &amp; EIBOR revert audit</p>
+                          <p className="text-[12px] font-medium text-white/75">{c.videoKicker}</p>
+                          <p className="mt-0.5 text-[15px] font-semibold text-white">{c.videoCaption}</p>
                         </div>
                         <button
                           type="button"

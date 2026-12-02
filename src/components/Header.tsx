@@ -271,7 +271,7 @@ export default function Header() {
                 >
                   <div>
                     <p className="mb-2 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#4a5568]">
-                      <span>Language · 6 Editions</span>
+                      <span>Language · 6 editions</span>
                       <span className="text-[#1d3b5c]">{activeLocaleMeta.nativeLabel}</span>
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -305,7 +305,7 @@ export default function Header() {
 
                   <div className="mt-4 border-t border-[#e2e5ea] pt-3.5">
                     <p className="mb-2 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#4a5568]">
-                      <span>Live Display Currency</span>
+                      <span>Live display currency</span>
                       <span className="num text-[#1d3b5c]">
                         1 AED ≈ {(fxRates[currency] ?? 1).toFixed(currency === 'AED' ? 0 : 2)} {currency}
                       </span>

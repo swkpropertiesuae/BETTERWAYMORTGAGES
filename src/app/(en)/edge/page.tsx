@@ -16,23 +16,23 @@ export const metadata: Metadata = {
 
 const TIERS = [
   {
-    badge: 'For Independent Advisors',
-    name: 'Betterway Solo Desk',
+    badge: 'For independent advisors',
+    name: 'Betterway solo desk',
     desc: 'Structured operating stack for experienced Dubai mortgage advisors who want institutional lender tools and compliance documentation ready from day one.',
     points: [
       'Direct access to Betterway OS client pipeline & document vault',
-      'Deterministic CBUAE 50% DBR, DLD Closing & Fixed-vs-Revert tools',
+      'Deterministic CBUAE 50% DBR, DLD closing & fixed-vs-revert tools',
       'Bilingual English & Arabic client-facing readiness links',
       'Conveyancing & DLD transfer coordination desk support',
     ],
   },
   {
-    badge: 'For Brokerages & Teams',
-    name: 'Betterway Enterprise Desk',
+    badge: 'For brokerages & teams',
+    name: 'Betterway enterprise desk',
     desc: 'Multi-advisor infrastructure for growing UAE mortgage brokerages and real estate groups building an in-house home finance division.',
     points: [
       'Multi-seat Betterway OS workspace with role-based permissions',
-      'Co-branded RERA Partner Portal for external real estate agencies',
+      'Co-branded RERA partner portal for external real estate agencies',
       'Standardised CBUAE Key Facts Statement (KFS) & compliance audit trails',
       'Dedicated onboarding from our leadership team',
     ],
@@ -46,7 +46,7 @@ export default function EdgePage() {
       <section className="holo-section bw-fintech-stage bw-pagehero bw-bleed !min-h-0">
         <div className="relative z-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div className="bw-ph-main space-y-6">
-            <SectionTag light>BetterCore · Proprietary Operating Core</SectionTag>
+            <SectionTag light>BetterCore · Proprietary operating core</SectionTag>
             <h1 className="font-display text-[clamp(36px,4.8vw,68px)] font-extrabold leading-[1.03] tracking-[-0.03em] text-white">
               Run your UAE mortgage practice on BetterCore.
             </h1>
@@ -66,9 +66,9 @@ export default function EdgePage() {
 
           <div className="grid grid-cols-2 gap-4">
             {[
-              [Cpu, 'Deterministic Math Engine', 'Instant CBUAE LTV, 50% DBR, and itemised DLD calculations'],
-              [Layers, '24-Lender Directory', 'Conventional & Islamic UAE lender matrices in one desk'],
-              [ShieldCheck, 'CBUAE Compliance Ready', 'Transparent written-offer workflows and KFS checklists'],
+              [Cpu, 'Deterministic math engine', 'Instant CBUAE LTV, 50% DBR, and itemised DLD calculations'],
+              [Layers, '24-lender directory', 'Conventional & Islamic UAE lender matrices in one desk'],
+              [ShieldCheck, 'CBUAE compliance ready', 'Transparent written-offer workflows and KFS checklists'],
               [Globe2, 'Bilingual EN & العربية', 'Native right-to-left Arabic client journeys out of the box'],
             ].map(([Icon, title, body]) => {
               const Comp = Icon as typeof Cpu;
@@ -90,7 +90,7 @@ export default function EdgePage() {
 
       <section className="holo-section">
         <div className="mb-10 max-w-2xl space-y-3">
-          <SectionTag>Two Ways To Run On BetterCore</SectionTag>
+          <SectionTag>Two ways to run on BetterCore</SectionTag>
           <h2 className="holo-display-h3">Choose the structure that fits your practice</h2>
         </div>
         <div className="grid gap-6 md:grid-cols-2">

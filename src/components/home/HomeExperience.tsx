@@ -1,15 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Play, X } from 'lucide-react';
 import HomeHero from '@/components/home/HomeHero';
 import EcosystemShowcase from '@/components/home/EcosystemShowcase';
 import QuickEstimatorBand from '@/components/home/QuickEstimatorBand';
-import { ComparisonMatrixBand, PartnerEcosystemBand } from '@/components/home/PartnerEcosystemBand';
+import { ComparisonMatrixBand } from '@/components/home/PartnerEcosystemBand';
 import InteractiveProcessEnquiry, { TrustPillarsStrip } from '@/components/home/InteractiveProcessEnquiry';
 import HomeFaqBand from '@/components/home/HomeFaqBand';
-import LatestInsightsBand from '@/components/home/LatestInsightsBand';
 import LogoMarquee from '@/components/LogoMarquee';
 import ReviewsMarquee from '@/components/ReviewsMarquee';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
@@ -24,7 +23,7 @@ import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
  * Home: editorial, ecosystem-led architecture blending Holo & Huspy clarity in Betterway's
  * Harbour Navy & Brass design system.
  */
-export default function HomeExperience() {
+export default function HomeExperience({ beforeClose }: { beforeClose?: ReactNode } = {}) {
   const { locale, t } = useLocaleCurrency();
   const c = HOME_COPY[locale];
   const exp = c.experience;
@@ -110,14 +109,12 @@ export default function HomeExperience() {
                   {exp.cta}
                   <ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => setInlineFilm((v) => !v)}
-                  className="pm-btn pm-btn--outline-light"
-                >
-                  {inlineFilm ? <X size={15} aria-hidden="true" /> : <Play size={15} fill="currentColor" aria-hidden="true" />}
-                  {inlineFilm ? (locale === 'ar' ? 'إغلاق الفيديو' : 'Back to photo') : t.hero.watchBriefing}
-                </button>
+                {inlineFilm && (
+                  <button type="button" onClick={() => setInlineFilm(false)} className="pm-btn pm-btn--outline-light">
+                    <X size={15} aria-hidden="true" />
+                    {locale === 'ar' ? 'إغلاق الفيديو' : 'Back to photo'}
+                  </button>
+                )}
               </div>
             </div>
 
@@ -163,9 +160,6 @@ export default function HomeExperience() {
         </section>
       )}
 
-      {/* Dual B2B Ecosystem: BetterHub & BetterCore */}
-      <PartnerEcosystemBand />
-
       {/* Interactive 1-2-3-4 mortgage process + inline pre-approval callback form */}
       <InteractiveProcessEnquiry id="steps" sourcePage="/" tinted />
 
@@ -185,11 +179,10 @@ export default function HomeExperience() {
         </div>
       </section>
 
-      {/* Latest Dubai mortgage insights & guides */}
-      <LatestInsightsBand />
-
       {/* Calm collapsible FAQ */}
       <HomeFaqBand tinted />
+
+      {beforeClose}
 
       {/* Closing call to action */}
       <section aria-labelledby="final-cta-title" className="pm-close">

@@ -113,7 +113,7 @@ export default async function InsightTopicPage({
         <div className="mx-auto max-w-[960px] space-y-6">
           {/* Key Statutory Facts */}
           <div className="rounded-[22px] border border-[#e5e7eb] bg-[#f8f9fa] p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Key UAE Rules &amp; Planning Points</h2>
+            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Key UAE rules &amp; planning points</h2>
             <ul className="mt-4 space-y-3">
               {topic.keyFacts.map((fact) => (
                 <li key={fact} className="flex items-start gap-3 text-[15px] leading-relaxed text-[#1f2429]">
@@ -126,7 +126,7 @@ export default async function InsightTopicPage({
 
           {/* Structured Step-by-Step HowTo */}
           <div className="space-y-4 pt-2">
-            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Step-by-Step Borrower Action Plan</h2>
+            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Step-by-step borrower action plan</h2>
             <div className="grid gap-4 md:grid-cols-3">
               {topic.steps.map((step) => (
                 <div key={step.h} className="rounded-[18px] border border-[#e5e7eb] bg-white p-5">
@@ -139,7 +139,7 @@ export default async function InsightTopicPage({
 
           {/* FAQs */}
           <div className="space-y-4 pt-2">
-            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Frequently Asked Questions</h2>
+            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Frequently asked questions</h2>
             <div className="space-y-3">
               {topic.faqs.map((faq) => (
                 <div key={faq.q} className="rounded-[18px] border border-[#e5e7eb] bg-[#f8f9fa] p-5">
@@ -195,7 +195,7 @@ export default async function InsightTopicPage({
           {/* Related Guides Mesh */}
           {related.length > 0 && (
             <div className="border-t border-[#e5e7eb] pt-8">
-              <h2 className="font-display text-xl font-bold text-[#0e2238]">Related UAE Mortgage Guides</h2>
+              <h2 className="font-display text-xl font-bold text-[#0e2238]">Related UAE mortgage guides</h2>
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 {related.map((rel) => (
                   <Link

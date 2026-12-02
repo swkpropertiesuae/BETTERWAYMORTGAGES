@@ -24,9 +24,9 @@ import { sendLeadToOs } from '@/lib/lead-client';
 const HOT_OFFERS = [
   {
     id: 'first-home',
-    tab: 'First-Home Desk',
+    tab: 'First-home desk',
     badge: 'Up to 80% / 85% CBUAE LTV',
-    title: 'Compare 24 UAE Banks Before Signing Form F',
+    title: 'Compare 24 UAE banks before signing Form F',
     summary:
       'Expat residents (up to 80% LTV) and UAE Nationals (up to 85% LTV) on first properties up to AED 5M — with full 4% DLD fee clarity and stressed 50% DBR verification upfront.',
     highlights: [
@@ -35,13 +35,13 @@ const HOT_OFFERS = [
       'Zero upfront advisory consultation fee from our Dubai desk',
     ],
     ctaHref: '/get-started?goal=new-mortgage',
-    ctaLabel: 'Review 24-Bank Eligibility',
+    ctaLabel: 'Review 24-bank eligibility',
   },
   {
     id: 'buyout',
-    tab: 'Buyout & Refinance',
-    badge: '1% / AED 10k Statutory Cap',
-    title: 'Audit Your Post-Fixed EIBOR Revert Rate',
+    tab: 'Buyout & refinance',
+    badge: '1% / AED 10k statutory cap',
+    title: 'Audit your post-fixed EIBOR revert rate',
     summary:
       'Finished your introductory fixed term? Under CBUAE rules, early settlement exit fees are capped at 1% of remaining balance or AED 10,000 (+5% VAT), whichever is lower.',
     highlights: [
@@ -50,22 +50,22 @@ const HOT_OFFERS = [
       'Equity release planning for UAE villas and apartments',
     ],
     ctaHref: '/calculators/buyout-refinance-savings',
-    ctaLabel: 'Calculate Your Buyout Break-Even',
+    ctaLabel: 'Calculate your buyout break-even',
   },
   {
     id: 'golden-visa',
-    tab: 'Non-Resident & Visa',
-    badge: 'AED 2M+ Golden Visa Desk',
-    title: 'Overseas Buyers & 10-Year UAE Golden Visa Finance',
+    tab: 'Non-resident & Visa',
+    badge: 'AED 2M+ Golden Visa desk',
+    title: 'Overseas buyers & 10-year UAE Golden Visa finance',
     summary:
       'Dedicated international underwriting across 25 countries plus AED 2,000,000+ Title Deed & Oqood Golden Visa eligibility structuring with bank NOC coordination.',
     highlights: [
       'UK, India, USA, Canada, EU, GCC & Asia documentation desk',
-      'Remote Power of Attorney & FX remittance milestone guidance',
-      'Includes free 2026 UAE Mortgage & DLD PDF Buyer Pack',
+      'Remote power of attorney & FX remittance milestone guidance',
+      'Includes free 2026 UAE mortgage & DLD PDF buyer pack',
     ],
     ctaHref: '/mortgages/non-resident-dubai',
-    ctaLabel: 'Explore Non-Resident Financing',
+    ctaLabel: 'Explore non-resident financing',
   },
 ] as const;
 
@@ -75,7 +75,7 @@ const FEMALE_ADVISORS = TEAM_SPECIALISTS.filter(
 
 /** Manual trigger button that dispatches the global open event for the Priority Offers Desk modal. */
 export function HotOffersTrigger({
-  label = 'Priority Offers Desk',
+  label = 'Priority offers desk',
   variant = 'hero',
 }: {
   label?: string;
@@ -153,8 +153,8 @@ export default function HotOffersPopup() {
           setLiveOffers(
             rows.slice(0, 3).map((o: Record<string, unknown>, idx: number) => ({
               id: String(o.id || `live-${idx}`),
-              tab: String(o.tab || 'Priority Desk'),
-              badge: String(o.badge || 'Live UAE Offer'),
+              tab: String(o.tab || 'Priority desk'),
+              badge: String(o.badge || 'Live UAE offer'),
               title: String(o.title || HOT_OFFERS[0].title),
               summary: String(o.summary || ''),
               highlights:
@@ -162,7 +162,7 @@ export default function HotOffersPopup() {
                   ? (o.highlights as string[])
                   : HOT_OFFERS[0].highlights,
               ctaHref: String(o.ctaHref || '/get-started'),
-              ctaLabel: String(o.ctaLabel || 'Check Eligibility'),
+              ctaLabel: String(o.ctaLabel || 'Check eligibility'),
             })),
           );
         }
@@ -455,7 +455,7 @@ export default function HotOffersPopup() {
                       className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d6dce6] bg-white px-3 py-2 text-xs font-semibold text-[#0e2238] transition hover:border-[#0e2238]"
                     >
                       <FileDown size={13} className="text-[#1d3b5c]" />
-                      <span>Free 2026 PDF Guide</span>
+                      <span>Free 2026 PDF guide</span>
                     </a>
                     <a
                       href={waLink(`Hi ${advisor.name}, I saw the ${offer.tab} track on Betterway Mortgages.`)}

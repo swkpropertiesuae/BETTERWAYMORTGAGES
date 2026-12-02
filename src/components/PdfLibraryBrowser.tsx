@@ -115,7 +115,7 @@ export default function PdfLibraryBrowser() {
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-1.5">
-                  <span>{cat === 'All' ? 'All Categories' : cat}</span>
+                  <span>{cat === 'All' ? 'All categories' : cat}</span>
                   <span
                     className={`num rounded-full px-1.5 py-0.5 text-[10px] ${
                       active ? 'bg-white/15 text-[#e3cb9c]' : 'bg-white text-[#64748b]'
@@ -145,7 +145,7 @@ export default function PdfLibraryBrowser() {
             }}
             className="homy-btn bw-btn--sm mt-6 cursor-pointer"
           >
-            <span>Reset Library Filters</span>
+            <span>Reset library filters</span>
             <span className="homy-btn__disc" aria-hidden="true">
               <ArrowRight size={14} />
             </span>

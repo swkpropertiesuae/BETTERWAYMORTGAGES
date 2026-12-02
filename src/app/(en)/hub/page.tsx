@@ -5,6 +5,7 @@ import { Cta, SectionTag } from '@/components/ui';
 import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import LogoMarquee from '@/components/LogoMarquee';
 import FlagshipCta from '@/components/ui/FlagshipCta';
+import { PartnerEcosystemBand } from '@/components/home/PartnerEcosystemBand';
 import { BANKS } from '@/data/banks';
 import { SITE } from '@/data/site';
 
@@ -18,22 +19,22 @@ export const metadata: Metadata = {
 const AGENT_BENEFITS = [
   {
     icon: CheckCircle2,
-    title: 'Verify Buyer Readiness Before Viewings',
+    title: 'Verify buyer readiness before viewings',
     body: 'Send your buyer a co-branded 60-second DBR & DLD cash-to-close link so you know their real financing headroom before negotiating Form F.',
   },
   {
     icon: FileCheck2,
-    title: 'Live Deal Progression Visibility',
+    title: 'Live deal progression visibility',
     body: 'Follow every referred client cleanly through Pre-Approval, Bank Valuation, Final Offer Letter, and DLD Trustee Transfer inside Betterway OS.',
   },
   {
     icon: Handshake,
-    title: 'Transparent Written Partner Agreements',
+    title: 'Transparent written partner agreements',
     body: 'Formal brokerage referral agreements with clear documentation, bank-neutral execution across 24 UAE lenders, and dedicated case managers.',
   },
   {
     icon: TrendingUp,
-    title: 'Protect Your Commission From Deal Collapse',
+    title: 'Protect your commission from deal collapse',
     body: 'Our underwriters catch credit card DBR traps, off-plan valuation gaps, and liability-letter bottlenecks early — keeping deals moving to transfer.',
   },
 ] as const;
@@ -44,7 +45,7 @@ export default function HubPage() {
       <section className="holo-section bw-pagehero">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div className="bw-ph-main space-y-6">
-            <SectionTag>BetterHub · For RERA Agencies</SectionTag>
+            <SectionTag>BetterHub · For RERA agencies</SectionTag>
             <h1 className="holo-display-h2">
               Bring financing-ready buyers to every viewing and transfer.
             </h1>
@@ -65,15 +66,15 @@ export default function HubPage() {
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold">
                 <Smartphone size={14} className="text-[#d3b27a]" /> BetterHub · Agent Workspace
               </span>
-              <span className="num text-xs text-[#e3cb9c]">24 UAE Banks</span>
+              <span className="num text-xs text-[#e3cb9c]">24 UAE banks</span>
             </div>
 
             <div className="my-6 space-y-3">
               {[
-                ['Step 01 · Buyer DBR Verified', '50% CBUAE cap & upfront 4% DLD confirmed', 'Ready'],
-                ['Step 02 · 24-Lender Comparison', 'Written fixed, revert margin & floor sheet', 'Active'],
+                ['Step 01 · Buyer DBR verified', '50% CBUAE cap & upfront 4% DLD confirmed', 'Ready'],
+                ['Step 02 · 24-lender comparison', 'Written fixed, revert margin & floor sheet', 'Active'],
                 ['Step 03 · Valuation & Form F', 'Independent bank valuation & NOC tracked', 'Protected'],
-                ['Step 04 · Trustee Transfer Day', 'Cheque split & handover coordinated', 'Clear'],
+                ['Step 04 · Trustee transfer day', 'Cheque split & handover coordinated', 'Clear'],
               ].map(([title, sub, badge]) => (
                 <div
                   key={title}
@@ -99,7 +100,7 @@ export default function HubPage() {
 
       <section className="holo-section">
         <div className="mb-10 max-w-2xl space-y-3">
-          <SectionTag>Built For High-Performing Brokerages</SectionTag>
+          <SectionTag>Built for high-performing brokerages</SectionTag>
           <h2 className="holo-display-h3">Everything your sales floor needs from first viewing to transfer.</h2>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
@@ -129,6 +130,7 @@ export default function HubPage() {
         </div>
       </section>
 
+      <PartnerEcosystemBand />
       <FlagshipCta />
     </div>
   );
