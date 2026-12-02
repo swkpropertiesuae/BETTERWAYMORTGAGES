@@ -7,21 +7,20 @@ import { ArrowRight, Building2, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
-import FloatingDeviceMockups from '@/components/home/FloatingDeviceMockups';
+import MortgageJourney from '@/components/home/MortgageJourney';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import { TextWordFlip } from '@/components/ui/text-word-flip';
 import { WordsStagger } from '@/components/ui/words-stagger';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
-import HeroPanel from '@/components/home/HeroPanel';
 
 const TRUST_LOGOS = ['emirates-nbd', 'fab', 'adcb', 'dib', 'hsbc']
   .map((k) => BANKS.find((b) => b.key === k))
   .filter((b): b is (typeof BANKS)[number] => Boolean(b));
 
 /**
- * Band 1: copy on a light brand-glow canvas; product mockups in front of an illustrated
- * interactive emerald panel (vector Dubai skyline, pointer spotlight, cell trail, border beam).
+ * Band 1: copy on a light brand-glow canvas; beside it, the client's mortgage journey in the
+ * UAE (find a home through to disbursal) as an auto-playing stepper with an animated stage.
  */
 export default function HomeHero() {
   const { locale, t, swiss } = useLocaleCurrency();
@@ -112,10 +111,9 @@ export default function HomeHero() {
               <p className="mt-5 max-w-xl text-[11.5px] leading-relaxed text-[#5b6675]">{swiss.regulatoryMicro}</p>
             </motion.div>
 
-            {/* Illustrated brand panel behind the product mockups. */}
-            <div className="bwh-visual min-w-0 w-full">
-              <HeroPanel />
-              <FloatingDeviceMockups />
+            {/* The client's journey, step by step, through to disbursal. */}
+            <div className="min-w-0 w-full">
+              <MortgageJourney />
             </div>
           </div>
         </div>
