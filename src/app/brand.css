@@ -2357,9 +2357,99 @@ html {
   width: 92%;
   height: auto;
   opacity: 0.34;
+  /* Gentle parallax against the pointer. */
+  transform: translate3d(calc(var(--tilt-x, 0) * -14px), calc(var(--tilt-y, 0) * -8px), 0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
 }
 html[dir='rtl'] .bwh-panel__skyline {
-  transform: scaleX(-1);
+  transform: translate3d(calc(var(--tilt-x, 0) * -14px), calc(var(--tilt-y, 0) * -8px), 0) scaleX(-1);
+}
+.bwh-panel[data-hover] .bwh-panel__skyline {
+  opacity: 0.44;
+}
+
+/* Interactive grid (21st.dev, balick): cells light under the pointer and fade behind it. */
+.bwh-panel__grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 40%), #000, transparent 75%);
+  mask-image: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 40%), #000, transparent 75%);
+}
+.bwh-panel__grid rect {
+  fill: #ffffff;
+  fill-opacity: 0;
+  stroke: #ffffff;
+  stroke-opacity: 0.11;
+  transition: fill-opacity 1.1s ease-out;
+}
+.bwh-panel__grid rect[data-on] {
+  fill-opacity: 0.2;
+  transition-duration: 0s;
+}
+
+/* Spotlight (21st.dev, kevingirelli): soft light plus the lit edge nearest the pointer. */
+.bwh-panel__spot,
+.bwh-panel__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.bwh-panel__spot {
+  background: radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(29, 240, 182, 0.34), rgba(255, 255, 255, 0.07) 42%, transparent 70%);
+}
+.bwh-panel__ring {
+  padding: 1px;
+  background: radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 255, 255, 0.95), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.bwh-panel[data-hover] .bwh-panel__spot,
+.bwh-panel[data-hover] .bwh-panel__ring {
+  opacity: 1;
+}
+
+/* Border beam (21st.dev, Motiq): a mint and a gold comet orbiting the edge. */
+.bwh-panel__beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 2px;
+  filter: drop-shadow(0 0 5px rgba(52, 223, 172, 0.55));
+  background: conic-gradient(
+    from var(--beam-a, 330deg),
+    transparent 0deg,
+    rgba(52, 223, 172, 0.06) 6deg,
+    rgba(52, 223, 172, 0.6) 44deg,
+    #34dfac 56deg,
+    #d9fff2 60deg,
+    transparent 63deg,
+    transparent 198deg,
+    rgba(215, 177, 88, 0.06) 204deg,
+    rgba(215, 177, 88, 0.6) 242deg,
+    #d7b158 254deg,
+    #fcf1b7 258deg,
+    transparent 261deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bwh-panel__skyline { transition: none; }
+}
+@media (forced-colors: active) {
+  .bwh-panel__beam, .bwh-panel__ring, .bwh-panel__spot, .bwh-panel__grid { display: none; }
 }
 .bwh-visual .bwd-stage {
   position: relative;
