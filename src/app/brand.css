@@ -1611,11 +1611,6 @@
   .bwh-frame[data-active='true'] {
     opacity: 1;
   }
-  /* Photo mirrored left-to-right so the skyline's landmark sits on the open right side,
-     away from the copy. RTL keeps the original orientation (its copy column is on the right). */
-  html:not([dir='rtl']) .bwh-frame {
-    transform: scaleX(-1);
-  }
   .bwh-frame img {
     width: 100%;
     height: 100%;
@@ -2222,4 +2217,75 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   .bw-tile:hover, .bw-tile:focus-visible { transform: none; }
   .homy-btn::after { display: none; }
+}
+
+
+/* ==========================================================================
+   Premium glossy white (Dec 2026)
+   One bright white canvas with a faint cool pearl sheen, glossy white surfaces
+   with a light top highlight, silver hairlines. Supersedes the warm paper tone.
+   ========================================================================== */
+:root {
+  --bw-paper: #ffffff;
+  --bw-paper-2: #f7f9fc;
+  --bw-surface: #ffffff;
+  --bw-line: #e6e9f0;
+  --bw-gloss-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 2px rgba(7, 14, 26, 0.04),
+    0 18px 40px -28px rgba(7, 14, 26, 0.22);
+}
+html {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(1200px 620px at 50% -12%, #ffffff 0%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(900px 560px at 100% 0%, rgba(226, 233, 243, 0.55), rgba(255, 255, 255, 0) 64%),
+    radial-gradient(800px 520px at 0% 100%, rgba(232, 238, 246, 0.5), rgba(255, 255, 255, 0) 66%),
+    linear-gradient(180deg, #ffffff 0%, #fcfdfe 45%, #f8fafc 100%);
+  background-attachment: fixed;
+}
+.bw-header,
+.bw-header[data-scrolled='true'] {
+  border-bottom-color: var(--bw-line);
+}
+.bw-header[data-scrolled='true'] {
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 30px -24px rgba(7, 14, 26, 0.2);
+}
+.holo-section { border-top-color: var(--bw-line); }
+.holo-section--mint,
+.bw-section--mist {
+  background: linear-gradient(180deg, rgba(247, 249, 252, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+}
+.holo-section--sand {
+  background:
+    radial-gradient(900px 420px at 0% 0%, rgba(215, 177, 88, 0.06), transparent 62%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+.table-bw th { background: var(--bw-paper-2); }
+.card,
+.bw-surface,
+.bw-tile,
+.bw-spot:not(.bw-spot--dark),
+.bw-swiss-card {
+  background-color: #ffffff;
+  border-color: var(--bw-line);
+  box-shadow: var(--bw-gloss-shadow);
+}
+.card:hover,
+.bw-spot:not(.bw-spot--dark):hover,
+.bw-spot:not(.bw-spot--dark):focus-within,
+.bw-beam-box:hover,
+.bw-swiss-card:hover {
+  background: #ffffff !important;
+  border-color: #dbe0e9 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 4px rgba(7, 14, 26, 0.04), 0 24px 48px -28px rgba(7, 14, 26, 0.28);
+}
+.bw-wa-btn:hover { background: #ffffff; }
+
+/* Home hero: the original photograph at native sharpness. No zoom drift (scaling softens
+   the 4K frames), no tint; it melts into the white canvas towards the copy column. */
+.bwh-frame img,
+.bwh-frame[data-i] img {
+  animation: none;
+  transform: none;
+  will-change: auto;
 }

@@ -138,7 +138,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ['Expat 1st-home LTV cap', `${ltv}%`],
               ['UAE National 1st-home LTV', p > 5_000_000 ? '75%' : '85%'],
               ['Maximum loan amount', aed(c.loan)],
-              ['Illustrative payment (4.25% / 25y)', `${aed(e)}/mo`],
+              ['Illustrative payment (25-year estimate)', `${aed(e)}/mo`],
               ['Indicative gross salary (50% DBR)*', `${aed(salaryNeeded)}/mo`],
               ['AED 2M Golden Visa threshold', meetsGvThreshold ? 'Meets AED 2M threshold' : `Short by ${aed(2_000_000 - p)}`],
             ]}

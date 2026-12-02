@@ -13,12 +13,10 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useBenchmark } from '@/components/StartupExperience';
 import { SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
 import { TEAM_SPECIALISTS } from '@/data/team';
 import { BANKS } from '@/data/banks';
 import { SITE, waLink } from '@/data/site';
-import { buildHeroDossier } from '@/lib/hero-showcase';
 import { trackEvent } from '@/lib/analytics';
 import { sendLeadToOs } from '@/lib/lead-client';
 
@@ -119,8 +117,6 @@ export function HotOffersTrigger({
  */
 export default function HotOffersPopup() {
   const reduce = useReducedMotion();
-  const { data } = useBenchmark();
-  const dossier = buildHeroDossier(data.latest.threeMonth);
 
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
@@ -304,7 +300,7 @@ export default function HotOffersPopup() {
                 <div className="relative z-10 mt-36 space-y-3 lg:mt-auto">
                   <div className="inline-flex items-center gap-2 rounded-full border border-[#d7b158]/35 bg-[#070e1a]/78 px-3 py-1 text-[11px] font-semibold text-[#fcf1b7] backdrop-blur-md">
                     <Sparkles size={12} />
-                    Live CBUAE 3M EIBOR · <span className="num">{dossier.eiborFormatted}</span>
+                    Written offers from 24 licensed UAE banks
                   </div>
                   <div className="rounded-[16px] border border-white/14 bg-[#070e1a]/82 p-4 backdrop-blur-md">
                     <p className="text-[13.5px] leading-relaxed text-white/90">

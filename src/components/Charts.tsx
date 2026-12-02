@@ -6,11 +6,11 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const aedK = (n: number) => `AED ${Math.round(n / 1000).toLocaleString('en-US')}k`;
 
 const MARGIN_STRUCTURES = [
-  { label: '+1.00% margin (2Y fixed)', intro: 4.0, fixedYrs: 2, margin: 1.0, floor: 3.0 },
-  { label: '+1.25% margin (2Y fixed)', intro: 4.0, fixedYrs: 2, margin: 1.25, floor: 3.0 },
-  { label: '+1.50% margin (2Y fixed)', intro: 4.0, fixedYrs: 2, margin: 1.5, floor: 3.0 },
-  { label: '+1.75% margin (1Y fixed)', intro: 3.9, fixedYrs: 1, margin: 1.75, floor: 3.0 },
-  { label: '+2.00% margin (1Y fixed)', intro: 3.9, fixedYrs: 1, margin: 2.0, floor: 3.0 },
+  { label: 'Lowest margin · 2Y fixed', intro: 4.0, fixedYrs: 2, margin: 1.0, floor: 3.0 },
+  { label: 'Lower margin · 2Y fixed', intro: 4.0, fixedYrs: 2, margin: 1.25, floor: 3.0 },
+  { label: 'Mid margin · 2Y fixed', intro: 4.0, fixedYrs: 2, margin: 1.5, floor: 3.0 },
+  { label: 'Higher margin · 1Y fixed', intro: 3.9, fixedYrs: 1, margin: 1.75, floor: 3.0 },
+  { label: 'Highest margin · 1Y fixed', intro: 3.9, fixedYrs: 1, margin: 2.0, floor: 3.0 },
 ];
 
 export function costRanking(loan = 1_500_000, eibor = 4.21) {

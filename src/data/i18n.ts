@@ -213,7 +213,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       startCheck: 'Check Borrowing Power',
     },
     hero: {
-      eiborLabel: '24 UAE Banks · Live CBUAE 3M EIBOR',
+      eiborLabel: '24 UAE banks · Conventional & Islamic',
       watchBriefing: 'Watch Briefing',
       priorityDesk: 'BetterDesk',
       title: 'Structured UAE home finance, across 24 licensed banks.',
@@ -368,7 +368,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       startCheck: 'افحص قدرتك التمويلية',
     },
     hero: {
-      eiborLabel: '24 بنكاً إماراتياً · إيبور المركزي 3 أشهر',
+      eiborLabel: '24 بنكاً إماراتياً · تقليدي وإسلامي',
       watchBriefing: 'شاهد الملخص',
       priorityDesk: 'BetterDesk',
       title: 'تمويل عقاري مُهيكل في الإمارات عبر 24 بنكاً مرخصاً.',
@@ -523,7 +523,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       startCheck: 'Проверить лимит',
     },
     hero: {
-      eiborLabel: '24 банка ОАЭ · CBUAE 3M EIBOR',
+      eiborLabel: '24 банка ОАЭ · классические и исламские',
       watchBriefing: 'Смотреть брифинг',
       priorityDesk: 'BetterDesk',
       title: 'Структурированная ипотека в ОАЭ через 24 лицензированных банка.',
@@ -678,7 +678,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       startCheck: '评估贷款额度',
     },
     hero: {
-      eiborLabel: '24家阿联酋持牌银行 · 央行3个月EIBOR',
+      eiborLabel: '24家阿联酋持牌银行 · 传统与伊斯兰',
       watchBriefing: '观看简介',
       priorityDesk: 'BetterDesk',
       title: '对接24家阿联酋持牌银行，清晰规划迪拜房贷。',
@@ -831,7 +831,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       startCheck: 'Évaluer ma capacité',
     },
     hero: {
-      eiborLabel: '24 banques EAU · EIBOR 3M CBUAE',
+      eiborLabel: '24 banques EAU · classiques et islamiques',
       watchBriefing: 'Voir la présentation',
       priorityDesk: 'BetterDesk',
       title: 'Financement immobilier structuré aux Émirats, auprès de 24 banques.',
@@ -986,7 +986,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       startCheck: 'Ver capacidad',
     },
     hero: {
-      eiborLabel: '24 bancos EAU · CBUAE 3M EIBOR',
+      eiborLabel: '24 bancos EAU · convencionales e islámicos',
       watchBriefing: 'Ver resumen',
       priorityDesk: 'BetterDesk',
       title: 'Hipotecas estructuradas en EAU en 24 bancos con licencia.',

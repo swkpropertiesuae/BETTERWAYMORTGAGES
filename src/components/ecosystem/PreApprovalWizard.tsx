@@ -632,7 +632,7 @@ export default function PreApprovalWizard() {
                   <div className="rounded-[20px] bg-[#0b1117] p-5 text-white">
                     <p className="text-xs text-white/65">Est. Monthly Payment</p>
                     <p className="num mt-1.5 text-2xl font-extrabold">{aed(dossier.monthlyPayment)}</p>
-                    <p className="mt-1 text-[11px] text-[#34dfac]">{state.ratePct.toFixed(2)}% p.a. · {state.years} yrs</p>
+                    <p className="mt-1 text-[11px] text-[#34dfac]">Illustrative estimate · {state.years} yrs</p>
                   </div>
                   <div className="rounded-[20px] border border-[#e5e7eb] bg-[#f8f9fa] p-5">
                     <p className="text-xs text-[#6c6c89]">Mortgage Loan ({100 - dossier.effectiveDownPct}% LTV)</p>

@@ -51,6 +51,6 @@ export const ROUTES: Route[] = [
 ];
 
 /** Navigational hub pages & multilingual landing editions added on top of the 360 blueprint. */
-export const HUBS = ['/mortgages', '/mortgage-map', '/calculators', '/rates', '/handover', '/areas', '/areas/dubai', '/areas/abu-dhabi', '/areas/northern', '/affordability', '/advisory', '/guides', '/sitemap', '/ru', '/zh', '/fr', '/es'];
+export const HUBS = ['/mortgages', '/calculators', '/rates', '/handover', '/areas', '/areas/dubai', '/areas/abu-dhabi', '/areas/northern', '/affordability', '/advisory', '/guides', '/sitemap', '/ru', '/zh', '/fr', '/es'];
 
 export const indexable = (x: Route) => x.silo !== 11 && !x.path.endsWith('.txt');

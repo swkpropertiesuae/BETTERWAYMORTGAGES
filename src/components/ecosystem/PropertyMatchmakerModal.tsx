@@ -221,7 +221,7 @@ export default function PropertyMatchmakerModal({
 
                 <div className="grid grid-cols-3 gap-3 rounded-[16px] bg-[#070e1a] p-4 text-white">
                   <div>
-                    <p className="text-[11px] text-white/60">Est. monthly (4.19% · 25y)</p>
+                    <p className="text-[11px] text-white/60">Est. monthly · 25-year estimate</p>
                     <p className="num mt-0.5 text-base font-bold sm:text-lg">{aed(monthly)}</p>
                   </div>
                   <div>
