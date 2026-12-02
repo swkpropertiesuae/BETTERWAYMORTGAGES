@@ -4,6 +4,7 @@ import '../startup.css';
 import '../brand.css';
 import '../premium.css';
 import Header from '@/components/Header';
+import BrandBackdrop from '@/components/ui/BrandBackdrop';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import ResumeJourneyToast from '@/components/ecosystem/ResumeJourneyToast';
 import HotOffersPopup from '@/components/HotOffersPopup';
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" dir="ltr">
       <body className="relative min-h-screen bg-transparent text-ink">
+        <BrandBackdrop />
         <LocaleCurrencyProvider initialLocale="en">
           <a
             href="#main"

@@ -38,7 +38,7 @@ Styles for the home page and header live in `src/app/premium.css` (`pm-` prefix)
 ## Second pass (2 Dec 2026)
 
 - **Hero headline:** "Make UAE banks" with a rolling second line (`HeadlineRotator`). Phrases rise through a clipped line, with no blur or scaling. The first phrase stays static under reduced motion, and the heading's `aria-label` reads the full first sentence.
-- **Brand glow:** two very faint washes in the logo's emerald and gold (peak alpha ≤ 0.07) drift behind every page (`body::before/::after` in `premium.css`). They are paused under reduced motion and hidden in print.
+- **Brand glow:** `BrandBackdrop` (adapted from 21st.dev "Floating Gradient") is mounted once in each layout. Three large blurred gradient blobs (emerald 0.13, gold 0.16, navy 0.12 opacity) drift and breathe on 26–38s CSS loops behind every page. Light section surfaces are translucent so the glow reads the same everywhere, while cards stay near-solid white. The blobs are static under reduced motion and hidden in print.
 - **Company standard block** at the end of `premium.css`: sentence case everywhere (no tracked ALL-CAPS), one button shape, one card surface, one focus ring, and a shared heading weight and width.
 - **Closing CTAs:** `CtaBand` and `FlagshipCta` use the same navy `pm-close` as the home page. The animated green mesh is retired.
 - **Localisation:** the experience band and hero facts exist in all six languages. The journey card's step text, notifications and frame labels have Arabic versions.

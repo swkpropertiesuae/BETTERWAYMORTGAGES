@@ -3,6 +3,7 @@ import Link from 'next/link';
 import '../globals.css';
 import '../brand.css';
 import '../premium.css';
+import BrandBackdrop from '@/components/ui/BrandBackdrop';
 import { JsonLd } from '@/components/ui';
 import Analytics from '@/components/Analytics';
 import LiveAnnouncementBar from '@/components/LiveAnnouncementBar';
@@ -52,6 +53,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
       <body className="relative min-h-screen bg-transparent text-ink">
+        <BrandBackdrop />
         <LocaleCurrencyProvider initialLocale="ar">
           <LiveAnnouncementBar />
           <header className="bw-header" data-scrolled="true">
