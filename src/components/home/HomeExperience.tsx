@@ -42,6 +42,7 @@ import { LICENCE, waLink } from '@/data/site';
 import { DEVELOPERS } from '@/data/developers';
 import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
 import ReviewsMarquee from '@/components/ReviewsMarquee';
+import ChecksBento from '@/components/home/ChecksBento';
 
 function Head({ eyebrow, title, sub, id, light }: { eyebrow: string; title: string; sub?: string; id: string; light?: boolean }) {
   return (
@@ -621,14 +622,7 @@ export default function HomeExperience() {
       <section className="holo-section holo-section--sand" aria-labelledby="checks-title">
         <SwissReveal className="wrap">
           <Head id="checks-title" eyebrow={c.checks.eyebrow} title={c.checks.title} sub={c.checks.sub} />
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-[18px] border border-[#e8e1d1] bg-[#e8e1d1] sm:grid-cols-2 lg:grid-cols-3">
-            {c.checks.items.map((it) => (
-              <li key={it.title} className="bg-white/95 p-7">
-                <h3 className="font-display text-lg font-bold leading-snug text-[#070e1a]">{it.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[#4a5568]">{it.body}</p>
-              </li>
-            ))}
-          </ol>
+          <ChecksBento items={c.checks.items} />
         </SwissReveal>
       </section>
 
