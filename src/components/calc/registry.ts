@@ -2,15 +2,43 @@
 import * as M from '@/lib/math';
 
 export type L = { en: string; ar: string };
-export type Input = { k: string; label: L; def: number; min: number; max: number; step: number; unit: 'AED' | '%' | 'yrs' | ''; options?: { v: number; label: L }[] };
+export type Input = { k: string; label: L; def: number; min: number; max: number; step: number; unit: 'AED' | '%' | 'yrs' | 'mo' | ''; options?: { v: number; label: L }[] };
 export type Row = { label: L; v: number | string; f?: 'aed' | 'pct' | 'mo' | 'raw' | 'yrs'; strong?: boolean };
-export type Out = { hero: Row; rows: Row[]; bars?: { label: string; v: number; hl?: boolean }[]; text?: string; note?: L };
+export type ChartSeries = { label: L; tone: 'mint' | 'gold'; points: number[]; switchAt?: number };
+export type Chart = { title: L; yLabel: L; xLabel: L; series: ChartSeries[] };
+export type Step = { label: L; when: L; detail: L; tone?: 'now' | 'due' | 'done' };
+export type Out = {
+  hero: Row;
+  rows: Row[];
+  bars?: { label: string; v: number; hl?: boolean }[];
+  /** Year-by-year monthly payment lines (fixed → revert), rendered as a step chart. */
+  chart?: Chart;
+  /** Ordered milestones, rendered as a vertical timeline. */
+  timeline?: Step[];
+  text?: string;
+  note?: L;
+};
 export type CalcDef = { inputs: Input[]; compute: (v: Record<string, number>) => Out };
 
 const l = (en: string, ar: string): L => ({ en, ar });
 const price = (def = 2_000_000): Input => ({ k: 'price', label: l('Property price', 'سعر العقار'), def, min: 300_000, max: 30_000_000, step: 50_000, unit: 'AED' });
 const rate = (def = 4.25): Input => ({ k: 'rate', label: l('Annual rate (from offer)', 'المعدل السنوي (حسب العرض)'), def, min: 2, max: 9, step: 0.05, unit: '%' });
 const years = (def = 25): Input => ({ k: 'years', label: l('Tenure', 'المدة'), def, min: 5, max: 25, step: 1, unit: 'yrs' });
+const fixedPeriod = (k: string, label: L, def: number): Input => ({
+  k,
+  label,
+  def,
+  min: 1,
+  max: 5,
+  step: 1,
+  unit: '',
+  options: [
+    { v: 1, label: l('1 yr', 'سنة') },
+    { v: 2, label: l('2 yrs', 'سنتان') },
+    { v: 3, label: l('3 yrs', '3 سنوات') },
+    { v: 5, label: l('5 yrs', '5 سنوات') },
+  ],
+});
 const yesNo = (k: string, label: L, def: number): Input => ({ k, label, def, min: 0, max: 1, step: 1, unit: '', options: [{ v: 1, label: l('Yes', 'نعم') }, { v: 0, label: l('No', 'لا') }] });
 
 export const CALCS: Record<string, CalcDef> = {
@@ -21,24 +49,52 @@ export const CALCS: Record<string, CalcDef> = {
       rate(),
       years(),
       yesNo('agency', l('Agency commission (2%)', 'عمولة الوسيط (2%)'), 1),
+      {
+        k: 'valGap',
+        label: l('Bank valuation vs agreed price', 'تقييم البنك مقارنة بالسعر المتفق عليه'),
+        def: 0,
+        min: 0,
+        max: 10,
+        step: 5,
+        unit: '',
+        options: [
+          { v: 0, label: l('At price', 'مطابق للسعر') },
+          { v: 5, label: l('5% below', 'أقل بـ 5%') },
+          { v: 10, label: l('10% below', 'أقل بـ 10%') },
+        ],
+      },
     ],
     compute: (v) => {
       const c = M.cashToClose({ price: v.price, downPct: v.down, agency: !!v.agency });
-      const e = M.emi(c.loan, v.rate, v.years);
+      // Banks lend against the lower of price and valuation; any gap is paid in cash on top of the deposit.
+      const gap = M.valuationShortfall(v.price, v.down, v.valGap ?? 0);
+      const loan = c.loan - gap.shortfall;
+      const mortgageReg = loan > 0 ? loan * 0.0025 + 290 : 0; // registered on the actual loan
+      const regSaving = c.mortgageReg - mortgageReg;
+      const e = M.emi(loan, v.rate, v.years);
+      const gapRows: Row[] = gap.shortfall > 0
+        ? [
+            { label: l('Bank valuation', 'تقييم البنك'), v: gap.valuation, f: 'aed' },
+            { label: l('Extra cash for valuation gap', 'نقد إضافي لفرق التقييم'), v: gap.shortfall, f: 'aed' },
+          ]
+        : [];
       return {
         hero: { label: l('Estimated monthly payment', 'القسط الشهري التقديري'), v: e, f: 'mo' },
         rows: [
-          { label: l('Loan amount', 'مبلغ التمويل'), v: c.loan, f: 'aed' },
+          { label: l('Loan amount', 'مبلغ التمويل'), v: loan, f: 'aed' },
           { label: l('Down payment', 'الدفعة الأولى'), v: c.down, f: 'aed' },
           { label: l('DLD 4% + AED 580 title deed', 'رسوم دائرة الأراضي 4% + 580'), v: c.dld, f: 'aed' },
-          { label: l('Mortgage registration 0.25% + AED 290', 'تسجيل الرهن 0.25% + 290'), v: c.mortgageReg, f: 'aed' },
+          { label: l('Mortgage registration 0.25% + AED 290', 'تسجيل الرهن 0.25% + 290'), v: mortgageReg, f: 'aed' },
           { label: l('Trustee fee (incl. VAT)', 'رسوم أمين التسجيل'), v: c.trustee, f: 'aed' },
           { label: l('Valuation allowance (incl. VAT)', 'مخصص التقييم'), v: c.valuation, f: 'aed' },
           { label: l('Agency 2% + VAT', 'عمولة الوسيط'), v: c.agencyFee, f: 'aed' },
-          { label: l('Total cash to close', 'إجمالي النقد المطلوب'), v: c.total, f: 'aed', strong: true },
-          { label: l('Total interest over term', 'إجمالي الفائدة'), v: e * v.years * 12 - c.loan, f: 'aed' },
+          ...gapRows,
+          { label: l('Total cash to close', 'إجمالي النقد المطلوب'), v: c.total + gap.shortfall - regSaving, f: 'aed', strong: true },
+          { label: l('Total interest over term', 'إجمالي الفائدة'), v: e * v.years * 12 - loan, f: 'aed' },
         ],
-        note: l('Adjust the rate slider to match a written bank offer.', 'عدّل شريط المعدل ليطابق العرض المكتوب من البنك.'),
+        note: gap.shortfall > 0
+          ? l('If the bank’s surveyor values the home below the agreed price, the loan is sized on the valuation and the difference is paid in cash. DLD and agency fees stay on the agreed price.', 'إذا قيّم مثمّن البنك العقار بأقل من السعر المتفق عليه، يُحتسب التمويل على التقييم ويُدفع الفرق نقداً. تبقى رسوم الدائرة والوساطة على السعر المتفق عليه.')
+          : l('Adjust the rate slider to match a written bank offer.', 'عدّل شريط المعدل ليطابق العرض المكتوب من البنك.'),
       };
     },
   },
@@ -82,37 +138,63 @@ export const CALCS: Record<string, CalcDef> = {
     inputs: [
       { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 1_500_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED' },
       years(),
-      { k: 'intro', label: l('Introductory fixed rate', 'المعدل الثابت الأولي'), def: 4.0, min: 2, max: 8, step: 0.05, unit: '%' },
+      { k: 'eibor', label: l('3M EIBOR assumption (after fixed period)', 'افتراض إيبور 3 أشهر بعد التثبيت'), def: 4.2, min: 1.5, max: 7, step: 0.05, unit: '%' },
+      { k: 'floor', label: l('Minimum floor rate (both offers)', 'الحد الأدنى للمعدل (للعرضين)'), def: 3.0, min: 0, max: 6, step: 0.25, unit: '%' },
       {
-        k: 'fixedYrs',
-        label: l('Fixed period', 'فترة التثبيت'),
-        def: 2,
-        min: 1,
-        max: 5,
+        k: 'horizon',
+        label: l('Compare over', 'المقارنة على مدى'),
+        def: 7,
+        min: 5,
+        max: 10,
         step: 1,
         unit: '',
         options: [
-          { v: 1, label: l('1 yr', 'سنة') },
-          { v: 2, label: l('2 yrs', 'سنتان') },
-          { v: 3, label: l('3 yrs', '3 سنوات') },
           { v: 5, label: l('5 yrs', '5 سنوات') },
+          { v: 7, label: l('7 yrs', '7 سنوات') },
+          { v: 10, label: l('10 yrs', '10 سنوات') },
         ],
       },
-      { k: 'eibor', label: l('3M EIBOR assumption', 'افتراض إيبور 3 أشهر'), def: 4.21, min: 1.5, max: 7, step: 0.05, unit: '%' },
-      { k: 'margin', label: l('Bank revert margin', 'هامش البنك بعد التثبيت'), def: 1.5, min: 0.5, max: 3.5, step: 0.05, unit: '%' },
-      { k: 'floor', label: l('Minimum floor rate', 'الحد الأدنى للمعدل'), def: 3.0, min: 0, max: 6, step: 0.25, unit: '%' },
+      { k: 'intro', label: l('Offer A · fixed rate', 'العرض أ · المعدل الثابت'), def: 4.0, min: 2, max: 8, step: 0.05, unit: '%' },
+      fixedPeriod('fixedYrs', l('Offer A · fixed period', 'العرض أ · فترة التثبيت'), 1),
+      { k: 'margin', label: l('Offer A · margin over EIBOR', 'العرض أ · الهامش فوق إيبور'), def: 1.75, min: 0.5, max: 3.5, step: 0.05, unit: '%' },
+      { k: 'introB', label: l('Offer B · fixed rate', 'العرض ب · المعدل الثابت'), def: 4.2, min: 2, max: 8, step: 0.05, unit: '%' },
+      fixedPeriod('fixedYrsB', l('Offer B · fixed period', 'العرض ب · فترة التثبيت'), 3),
+      { k: 'marginB', label: l('Offer B · margin over EIBOR', 'العرض ب · الهامش فوق إيبور'), def: 1.25, min: 0.5, max: 3.5, step: 0.05, unit: '%' },
     ],
     compute: (v) => {
-      const r = M.fixedThenRevert(v.loan, v.years, v.intro, v.fixedYrs, v.eibor, v.margin, v.floor, 5);
+      const h = v.horizon;
+      const a = M.fixedThenRevert(v.loan, v.years, v.intro, v.fixedYrs, v.eibor, v.margin, v.floor, h);
+      const b = M.fixedThenRevert(v.loan, v.years, v.introB, v.fixedYrsB, v.eibor, v.marginB, v.floor, h);
+      const yearly = (r: typeof a, fixed: number) => Array.from({ length: h }, (_, i) => (i < fixed ? r.introEmi : r.revertEmi));
+      const diff = Math.abs(a.cost - b.cost);
+      const cheaper = a.cost <= b.cost ? 'A' : 'B';
       return {
-        hero: { label: l('Post-revert monthly payment', 'القسط الشهري بعد انتهاء التثبيت'), v: r.revertEmi, f: 'mo' },
+        hero: {
+          label: l(`Interest saved with Offer ${cheaper} over ${h} years`, `الفائدة الموفرة مع العرض ${cheaper === 'A' ? 'أ' : 'ب'} خلال ${h} سنوات`),
+          v: diff,
+          f: 'aed',
+        },
         rows: [
-          { label: l('Introductory monthly payment', 'القسط الشهري خلال فترة التثبيت'), v: r.introEmi, f: 'mo' },
-          { label: l('Monthly payment change at revert', 'التغير الشهري عند العودة لإيبور'), v: r.revertEmi - r.introEmi, f: 'mo', strong: true },
-          { label: l('Effective revert rate', 'معدل المتغير الفعلي'), v: r.revertRate, f: 'pct' },
-          { label: l('5-year cumulative interest', 'إجمالي الفائدة خلال 5 سنوات'), v: r.cost, f: 'aed' },
+          { label: l('Offer A · monthly in fixed period', 'العرض أ · القسط خلال التثبيت'), v: a.introEmi, f: 'mo' },
+          { label: l('Offer A · monthly after revert', 'العرض أ · القسط بعد التثبيت'), v: a.revertEmi, f: 'mo' },
+          { label: l(`Offer A · interest over ${h} years`, `العرض أ · الفائدة خلال ${h} سنوات`), v: a.cost, f: 'aed', strong: cheaper === 'A' },
+          { label: l('Offer B · monthly in fixed period', 'العرض ب · القسط خلال التثبيت'), v: b.introEmi, f: 'mo' },
+          { label: l('Offer B · monthly after revert', 'العرض ب · القسط بعد التثبيت'), v: b.revertEmi, f: 'mo' },
+          { label: l(`Offer B · interest over ${h} years`, `العرض ب · الفائدة خلال ${h} سنوات`), v: b.cost, f: 'aed', strong: cheaper === 'B' },
         ],
-        note: l('Enter the exact fixed rate, revert margin and floor clause stated in your bank’s written offer.', 'أدخل المعدل الثابت وهامش إيبور والحد الأدنى الوارد في عرض البنك المكتوب.'),
+        chart: {
+          title: l('Monthly payment, year by year', 'القسط الشهري سنة بسنة'),
+          yLabel: l('AED / month', 'درهم / شهرياً'),
+          xLabel: l('Year', 'السنة'),
+          series: [
+            { label: l('Offer A', 'العرض أ'), tone: 'gold', points: yearly(a, v.fixedYrs), switchAt: v.fixedYrs },
+            { label: l('Offer B', 'العرض ب'), tone: 'mint', points: yearly(b, v.fixedYrsB), switchAt: v.fixedYrsB },
+          ],
+        },
+        note: l(
+          'Enter the fixed rate, fixed period and EIBOR margin from each written bank offer. A cheaper fixed rate can cost more over time if its margin after the fixed period is higher. EIBOR is an assumption you set; it moves.',
+          'أدخل المعدل الثابت وفترة التثبيت وهامش إيبور من كل عرض بنكي مكتوب. قد يكلّف المعدل الثابت الأقل أكثر على المدى الطويل إذا كان هامشه بعد التثبيت أعلى. إيبور افتراض تحدده أنت وهو متغير.',
+        ),
       };
     },
   },
@@ -158,9 +240,67 @@ export const CALCS: Record<string, CalcDef> = {
       },
       { k: 'val', label: l('Assumed bank valuation at handover', 'تقييم البنك المفترض عند التسليم'), def: 2_200_000, min: 400_000, max: 40_000_000, step: 50_000, unit: 'AED' },
       { k: 'ltv', label: l('Eligible LTV cap', 'سقف نسبة التمويل'), def: 80, min: 50, max: 85, step: 5, unit: '%' },
+      { k: 'months', label: l('Time until handover', 'المدة المتبقية حتى التسليم'), def: 9, min: 1, max: 36, step: 1, unit: 'mo' },
+      {
+        k: 'validity',
+        label: l('Pre-approval validity', 'مدة صلاحية الموافقة المبدئية'),
+        def: 60,
+        min: 60,
+        max: 90,
+        step: 30,
+        unit: '',
+        options: [
+          { v: 60, label: l('60 days', '60 يوماً') },
+          { v: 90, label: l('90 days', '90 يوماً') },
+        ],
+      },
     ],
     compute: (v) => {
       const r = M.handoverRelease(v.purchase, v.bal, v.val, v.ltv);
+      const t = M.handoverPlan(v.months, v.validity);
+      const when = (m: number): L => {
+        if (m <= 0.01) return l('Now', 'الآن');
+        if (m < 1.5) {
+          const w = Math.max(1, Math.round(m * 4.345));
+          return l(`In ${w} week${w > 1 ? 's' : ''}`, `خلال ${w} ${w > 2 ? 'أسابيع' : w === 2 ? 'أسبوعين' : 'أسبوع'}`);
+        }
+        const n = Math.round(m);
+        return l(`In ${n} months`, `خلال ${n} ${n <= 10 ? 'أشهر' : 'شهراً'}`);
+      };
+      const at = [t.docsAt, t.applyAt, t.offerAt, t.expiresAt, v.months];
+      const steps: Step[] = [
+        {
+          label: l('Prepare income and ID documents', 'تجهيز مستندات الدخل والهوية'),
+          when: t.docsAt <= 0.01 ? when(0) : l('2 weeks before applying', 'قبل التقديم بأسبوعين'),
+          detail: l('Salary certificate, 6 months of bank statements, passport, visa and Emirates ID, plus the SPA and payment receipts.', 'شهادة راتب، كشوف حساب 6 أشهر، جواز السفر والإقامة والهوية، مع عقد البيع وإيصالات الدفعات.'),
+          tone: t.docsAt <= 0.01 ? 'now' : undefined,
+        },
+        {
+          label: l('Apply for pre-approval', 'التقديم على الموافقة المبدئية'),
+          when: when(t.applyAt),
+          detail: t.applyAt <= 0.01
+            ? l(`Handover is inside the ${v.validity}-day window, so apply now.`, `التسليم يقع ضمن نافذة ${v.validity} يوماً، لذا قدّم الآن.`)
+            : l(`Applying earlier lets a ${v.validity}-day approval lapse before handover.`, `التقديم المبكر يعرّض موافقة ${v.validity} يوماً للانتهاء قبل التسليم.`),
+          tone: t.applyAt <= 0.01 ? 'now' : undefined,
+        },
+        {
+          label: l('Bank valuation and final offer letter', 'تقييم البنك وخطاب العرض النهائي'),
+          when: when(t.offerAt),
+          detail: l('Request valuation once the developer issues the completion notice. The final offer must be issued while the pre-approval is valid.', 'اطلب التقييم بعد صدور إشعار الإنجاز من المطور. يجب إصدار العرض النهائي خلال صلاحية الموافقة المبدئية.'),
+        },
+        {
+          label: l('Pre-approval expires', 'انتهاء صلاحية الموافقة المبدئية'),
+          when: when(t.expiresAt),
+          detail: l('Covers the final offer at this timing. If the developer delays handover, ask the bank to extend or re-issue it.', 'تغطي العرض النهائي بهذا التوقيت. إذا أخّر المطور التسليم، اطلب من البنك تمديدها أو إعادة إصدارها.'),
+        },
+        {
+          label: l('Handover and final developer payment', 'التسليم والدفعة النهائية للمطور'),
+          when: when(v.months),
+          detail: l(`${'AED ' + Math.round(r.owed).toLocaleString('en-US')} paid to the developer escrow from the loan and your own funds.`, `دفع ${Math.round(r.owed).toLocaleString('en-US')} درهم إلى حساب ضمان المطور من التمويل ومواردك الخاصة.`),
+          tone: 'due',
+        },
+      ];
+      const timeline = steps.map((st, i) => ({ st, i, t: at[i] })).sort((a, b) => a.t - b.t || a.i - b.i).map((x) => x.st);
       return {
         hero: { label: l('Potential surplus above developer balance', 'الفائض المحتمل فوق مستحقات المطور'), v: r.cashOut, f: 'aed' },
         rows: [
@@ -170,6 +310,7 @@ export const CALCS: Record<string, CalcDef> = {
           { label: l('Mortgage registration & valuation allowance', 'مخصص تسجيل الرهن والتقييم'), v: r.fees, f: 'aed' },
         ],
         note: l('Whether a lender bases LTV on SPA price or current valuation—and whether surplus funds are released—depends on individual bank policy and 50% DBR.', 'يعتمد احتساب التمويل على سعر العقد أو التقييم الحالي وصرف أي فائض على سياسة البنك وسقف عبء الدين 50%.'),
+        timeline,
       };
     },
   },
