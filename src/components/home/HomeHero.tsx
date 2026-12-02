@@ -2,23 +2,25 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
+import { VideoBriefingModal } from '@/components/ui/MotionPrimitives';
 import MortgageJourney from '@/components/home/MortgageJourney';
 import { HOME_COPY } from '@/data/home-copy';
 import { HeadlineRotator } from '@/components/ui/headline-rotator';
 
 /**
- * Home hero: "Make UAE banks" with a rolling second line, one supporting line, two actions and three facts.
- * Beside it, the client's mortgage journey (find a home through to disbursal) as a product demo.
+ * Home hero: "Make UAE banks" with a rolling second line, one supporting line, two actions,
+ * briefing film trigger and three facts. Beside it, the client's mortgage journey as a live product demo.
  */
 export default function HomeHero() {
-  const { locale, swiss } = useLocaleCurrency();
+  const { locale, t, swiss } = useLocaleCurrency();
   const copy = HOME_COPY[locale];
   const c = copy.hero;
   const facts = copy.experience?.facts ?? c.metrics;
   const [matchmakerOpen, setMatchmakerOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   return (
     <>
@@ -40,6 +42,12 @@ export default function HomeHero() {
                 </Link>
                 <button type="button" onClick={() => setMatchmakerOpen(true)} className="pm-btn pm-btn--quiet">
                   {c.ctaSecondary}
+                </button>
+                <button type="button" onClick={() => setVideoOpen(true)} className="pm-film-trigger">
+                  <span className="pm-film-trigger__dot" aria-hidden="true">
+                    <Play size={11} fill="currentColor" />
+                  </span>
+                  <span>{t.hero.watchBriefing}</span>
                 </button>
               </div>
 
@@ -63,6 +71,7 @@ export default function HomeHero() {
       </section>
 
       <PropertyMatchmakerModal open={matchmakerOpen} onClose={() => setMatchmakerOpen(false)} />
+      <VideoBriefingModal open={videoOpen} onClose={() => setVideoOpen(false)} />
     </>
   );
 }
