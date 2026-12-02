@@ -71,21 +71,21 @@ export default function ExecutiveConciergeDock({
             transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
             role="dialog"
             aria-label={swiss.concierge.launcher}
-            className="mb-3 flex h-[min(560px,80dvh)] w-[min(410px,calc(100vw-24px))] flex-col overflow-hidden rounded-[20px] border border-[#e3e7ee] bg-white shadow-[0_32px_90px_-24px_rgba(7,14,26,0.45)]"
+            className="mb-3 flex h-[min(560px,80dvh)] w-[min(410px,calc(100vw-24px))] flex-col overflow-hidden rounded-[20px] border border-[#e2e5ea] bg-white shadow-[0_32px_90px_-24px_rgba(14,34,56,0.45)]"
           >
             {/* Midnight Navy Executive Header */}
-            <div className="bg-[#070e1a] px-4 pb-3 pt-4 text-white">
+            <div className="bg-[#0e2238] px-4 pb-3 pt-4 text-white">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-[#d7b158]/35 bg-[#0c1524]">
+                  <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-[#b8914f]/35 bg-[#0a1a2c]">
                     <img src="/brand/icon.svg" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
-                    <span className="absolute -bottom-0.5 -end-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#070e1a] bg-[#34dfac]" />
+                    <span className="absolute -bottom-0.5 -end-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0e2238] bg-[#d3b27a]" />
                   </span>
                   <div>
                     <p className="font-display text-sm font-semibold leading-tight text-white">
                       {swiss.concierge.launcher}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#fcf1b7]">{swiss.concierge.deskSubtitle}</p>
+                    <p className="mt-0.5 text-[11px] text-[#efe2c6]">{swiss.concierge.deskSubtitle}</p>
                   </div>
                 </div>
                 <button
@@ -102,7 +102,7 @@ export default function ExecutiveConciergeDock({
               <div
                 role="tablist"
                 aria-label="Advisory concierge modes"
-                className="mt-3 grid grid-cols-2 gap-1 rounded-[11px] border border-white/12 bg-[#0c1524] p-1"
+                className="mt-3 grid grid-cols-2 gap-1 rounded-[11px] border border-white/12 bg-[#0a1a2c] p-1"
               >
                 {(
                   [
@@ -120,7 +120,7 @@ export default function ExecutiveConciergeDock({
                       onClick={() => setTab(key)}
                       className={`inline-flex items-center justify-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 cursor-pointer ${
                         active
-                          ? 'bg-white text-[#070e1a] shadow-sm'
+                          ? 'bg-white text-[#0e2238] shadow-sm'
                           : 'text-white/75 hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
@@ -141,12 +141,12 @@ export default function ExecutiveConciergeDock({
             </div>
 
             {/* Locale-Aware Footer Strip */}
-            <div className="flex items-center justify-between gap-2 border-t border-[#e3e7ee] bg-[#f7f8fa] px-4 py-2 text-[11px] font-semibold">
+            <div className="flex items-center justify-between gap-2 border-t border-[#e2e5ea] bg-[#f3f4f6] px-4 py-2 text-[11px] font-semibold">
               {showHotOffersTrigger ? (
                 <button
                   type="button"
                   onClick={openOffers}
-                  className="inline-flex items-center gap-1.5 text-[#070e1a] transition hover:text-[#0e6954] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-[#0e2238] transition hover:text-[#1d3b5c] cursor-pointer"
                 >
                   <Sparkles size={12} className="text-[#8a6518]" />
                   <span>{swiss.concierge.priorityOffersBtn}</span>
@@ -155,7 +155,7 @@ export default function ExecutiveConciergeDock({
                 <Link
                   href="/ar#rates"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center gap-1.5 text-[#070e1a] transition hover:text-[#0e6954]"
+                  className="inline-flex items-center gap-1.5 text-[#0e2238] transition hover:text-[#1d3b5c]"
                 >
                   <Sparkles size={12} className="text-[#8a6518]" />
                   <span>{swiss.concierge.ratesDirectoryLink}</span>
@@ -168,7 +168,7 @@ export default function ExecutiveConciergeDock({
                     : 'Hi Betterway Mortgages, continuing from the Advisory Desk.',
                 )}
                 rel="noopener"
-                className="text-[#0e6954] hover:underline"
+                className="text-[#1d3b5c] hover:underline"
               >
                 WhatsApp ↗
               </a>
@@ -187,7 +187,7 @@ export default function ExecutiveConciergeDock({
         }}
         aria-expanded={open}
         aria-label={swiss.concierge.launcher}
-        className="relative inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border border-[#d7b158]/50 bg-[#070e1a] text-xs font-semibold sm:w-auto sm:justify-start text-white shadow-[0_18px_40px_-14px_rgba(7,14,26,0.55)] transition duration-200 hover:-translate-y-0.5 hover:border-[#d7b158] sm:h-12 sm:px-5 sm:text-[13px] cursor-pointer"
+        className="relative inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border border-[#b8914f]/50 bg-[#0e2238] text-xs font-semibold sm:w-auto sm:justify-start text-white shadow-[0_18px_40px_-14px_rgba(14,34,56,0.55)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b8914f] sm:h-12 sm:px-5 sm:text-[13px] cursor-pointer"
       >
         <span className="bw-live-dot max-sm:absolute max-sm:end-0.5 max-sm:top-0.5" aria-hidden="true" />
         <img src="/brand/icon.svg" alt="" width={20} height={20} className="h-5 w-5 object-contain" />

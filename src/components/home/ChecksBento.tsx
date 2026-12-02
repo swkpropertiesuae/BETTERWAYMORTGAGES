@@ -36,11 +36,11 @@ function Dbr() {
       <svg viewBox="0 0 128 72">
         <path d="M12 66a52 52 0 0 1 104 0" fill="none" stroke="#e8ecef" strokeWidth="10" strokeLinecap="round" />
         <path d="M12 66a52 52 0 0 1 104 0" fill="none" stroke="url(#bwv-dbr-g)" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${c * 0.31} ${c}`} />
-        <line x1="64" y1="8" x2="64" y2="20" stroke="#d7b158" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="64" y1="8" x2="64" y2="20" stroke="#b8914f" strokeWidth="2.5" strokeLinecap="round" />
         <defs>
           <linearGradient id="bwv-dbr-g" x1="0" x2="1">
-            <stop offset="0" stopColor="#0e6954" />
-            <stop offset="1" stopColor="#34dfac" />
+            <stop offset="0" stopColor="#1d3b5c" />
+            <stop offset="1" stopColor="#d3b27a" />
           </linearGradient>
         </defs>
       </svg>
@@ -115,8 +115,8 @@ function Revert() {
   return (
     <svg className="bwv-revert" viewBox="0 0 600 90" preserveAspectRatio="none">
       <line x1="0" y1="80" x2="600" y2="80" stroke="#e8ecef" />
-      <path d="M0 58H200" stroke="#0e6954" strokeWidth="3" fill="none" vectorEffect="non-scaling-stroke" />
-      <path d="M200 58V30H600" stroke="#d7b158" strokeWidth="3" strokeDasharray="7 6" fill="none" vectorEffect="non-scaling-stroke" />
+      <path d="M0 58H200" stroke="#1d3b5c" strokeWidth="3" fill="none" vectorEffect="non-scaling-stroke" />
+      <path d="M200 58V30H600" stroke="#b8914f" strokeWidth="3" strokeDasharray="7 6" fill="none" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

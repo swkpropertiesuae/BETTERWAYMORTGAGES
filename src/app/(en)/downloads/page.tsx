@@ -73,9 +73,9 @@ export default function DownloadsPage() {
           </div>
 
           {/* Need Unit-Specific AED Calculation Callout */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-[#cce5dc] bg-white/90 p-6 backdrop-blur-md">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-[#e2e5ea] bg-white/90 p-6 backdrop-blur-md">
             <div className="flex items-start gap-3">
-              <ShieldCheck size={22} className="mt-0.5 shrink-0 text-[#0e6954]" />
+              <ShieldCheck size={22} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
               <div>
                 <p className="font-display text-base font-bold text-[#080b0f]">
                   Want an exact AED cash-to-close sheet for your specific unit?

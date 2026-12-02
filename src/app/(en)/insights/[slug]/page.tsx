@@ -96,7 +96,7 @@ export default async function InsightTopicPage({
               ]}
             />
             <h1 className="holo-display-h2">{topic.h1}</h1>
-            <p data-aeo-answer="true" className="max-w-3xl text-[16.5px] leading-relaxed text-[#070e1a]">
+            <p data-aeo-answer="true" className="max-w-3xl text-[16.5px] leading-relaxed text-[#0e2238]">
               {topic.answerCapsule}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -113,11 +113,11 @@ export default async function InsightTopicPage({
         <div className="mx-auto max-w-[960px] space-y-6">
           {/* Key Statutory Facts */}
           <div className="rounded-[22px] border border-[#e5e7eb] bg-[#f8f9fa] p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-bold text-[#070e1a]">Key UAE Rules &amp; Planning Points</h2>
+            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Key UAE Rules &amp; Planning Points</h2>
             <ul className="mt-4 space-y-3">
               {topic.keyFacts.map((fact) => (
                 <li key={fact} className="flex items-start gap-3 text-[15px] leading-relaxed text-[#1f2429]">
-                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#179373]" />
+                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#2f557d]" />
                   <span>{fact}</span>
                 </li>
               ))}
@@ -126,11 +126,11 @@ export default async function InsightTopicPage({
 
           {/* Structured Step-by-Step HowTo */}
           <div className="space-y-4 pt-2">
-            <h2 className="font-display text-2xl font-bold text-[#070e1a]">Step-by-Step Borrower Action Plan</h2>
+            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Step-by-Step Borrower Action Plan</h2>
             <div className="grid gap-4 md:grid-cols-3">
               {topic.steps.map((step) => (
                 <div key={step.h} className="rounded-[18px] border border-[#e5e7eb] bg-white p-5">
-                  <h3 className="font-display text-base font-bold text-[#070e1a]">{step.h}</h3>
+                  <h3 className="font-display text-base font-bold text-[#0e2238]">{step.h}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#464c5c]">{step.p}</p>
                 </div>
               ))}
@@ -139,11 +139,11 @@ export default async function InsightTopicPage({
 
           {/* FAQs */}
           <div className="space-y-4 pt-2">
-            <h2 className="font-display text-2xl font-bold text-[#070e1a]">Frequently Asked Questions</h2>
+            <h2 className="font-display text-2xl font-bold text-[#0e2238]">Frequently Asked Questions</h2>
             <div className="space-y-3">
               {topic.faqs.map((faq) => (
                 <div key={faq.q} className="rounded-[18px] border border-[#e5e7eb] bg-[#f8f9fa] p-5">
-                  <h3 className="font-display text-base font-bold text-[#070e1a]">{faq.q}</h3>
+                  <h3 className="font-display text-base font-bold text-[#0e2238]">{faq.q}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#464c5c]">{faq.a}</p>
                 </div>
               ))}
@@ -155,26 +155,26 @@ export default async function InsightTopicPage({
             <a
               href={featuredPdf.file}
               download
-              className="flex flex-col justify-between rounded-[20px] border border-[#d5e7e0] bg-[#eef7f4] p-6 transition-colors hover:border-[#179373]"
+              className="flex flex-col justify-between rounded-[20px] border border-[#e2e5ea] bg-[#f3f4f6] p-6 transition-colors hover:border-[#2f557d]"
             >
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0e6954]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#1d3b5c]">
                   <FileDown size={14} /> Free Printable PDF Dossier
                 </span>
-                <h3 className="mt-2 font-display text-lg font-bold text-[#070e1a]">{featuredPdf.title}</h3>
+                <h3 className="mt-2 font-display text-lg font-bold text-[#0e2238]">{featuredPdf.title}</h3>
                 <p className="mt-1 text-sm text-[#464c5c]">{featuredPdf.subtitle}</p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#070e1a]">
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0e2238]">
                 Download PDF now <ArrowRight size={13} />
               </span>
             </a>
 
-            <div className="bw-callout flex flex-col justify-between py-2 text-[#070e1a]">
+            <div className="bw-callout flex flex-col justify-between py-2 text-[#0e2238]">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#7a5a14]">
                   <ShieldCheck size={14} /> BetterClose · Dubai Closing Desk
                 </span>
-                <h3 className="mt-2 font-display text-lg font-bold text-[#070e1a]">
+                <h3 className="mt-2 font-display text-lg font-bold text-[#0e2238]">
                   Align 24-bank pre-approval before signing Form F
                 </h3>
                 <p className="mt-1 text-sm text-[#4a5568]">
@@ -182,7 +182,7 @@ export default async function InsightTopicPage({
                 </p>
               </div>
               <div className="mt-4 flex flex-wrap gap-4 text-xs font-bold">
-                <Link href="/areas" className="text-[#0e6954] hover:underline">
+                <Link href="/areas" className="text-[#1d3b5c] hover:underline">
                   60 UAE Communities →
                 </Link>
                 <Link href="/concierge" className="text-[#7a5a14] hover:underline">
@@ -195,16 +195,16 @@ export default async function InsightTopicPage({
           {/* Related Guides Mesh */}
           {related.length > 0 && (
             <div className="border-t border-[#e5e7eb] pt-8">
-              <h2 className="font-display text-xl font-bold text-[#070e1a]">Related UAE Mortgage Guides</h2>
+              <h2 className="font-display text-xl font-bold text-[#0e2238]">Related UAE Mortgage Guides</h2>
               <div className="mt-4 grid gap-4 md:grid-cols-3">
                 {related.map((rel) => (
                   <Link
                     key={rel.slug}
                     href={`/insights/${rel.slug}`}
-                    className="rounded-[16px] border border-[#e5e7eb] bg-white p-4 transition-colors hover:border-[#179373]"
+                    className="rounded-[16px] border border-[#e5e7eb] bg-white p-4 transition-colors hover:border-[#2f557d]"
                   >
-                    <p className="font-display text-sm font-bold text-[#070e1a]">{rel.h1}</p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#0e6954]">
+                    <p className="font-display text-sm font-bold text-[#0e2238]">{rel.h1}</p>
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#1d3b5c]">
                       Read guide <ArrowRight size={12} />
                     </span>
                   </Link>

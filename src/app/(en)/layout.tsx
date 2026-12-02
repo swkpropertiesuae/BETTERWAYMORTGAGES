@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import '../startup.css';
 import '../brand.css';
+import '../premium.css';
 import Header from '@/components/Header';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import ResumeJourneyToast from '@/components/ecosystem/ResumeJourneyToast';
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     ],
     shortcut: [{ url: '/favicon.ico' }],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
-    other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#0E6954' }],
+    other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#1d3b5c' }],
   },
   manifest: '/site.webmanifest',
   // Search Console / Bing Webmaster / Yandex ownership tokens, set per environment in Vercel.
@@ -111,7 +112,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#070E1A', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0e2238', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

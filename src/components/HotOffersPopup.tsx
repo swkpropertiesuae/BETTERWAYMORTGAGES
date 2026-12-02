@@ -90,9 +90,9 @@ export function HotOffersTrigger({
       <button
         type="button"
         onClick={open}
-        className="inline-flex items-center gap-2 rounded-[10px] border border-[#d7b158]/45 bg-[#070e1a] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#d7b158] cursor-pointer"
+        className="inline-flex items-center gap-2 rounded-[10px] border border-[#b8914f]/45 bg-[#0e2238] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#b8914f] cursor-pointer"
       >
-        <Sparkles size={13} className="text-[#fcf1b7]" />
+        <Sparkles size={13} className="text-[#efe2c6]" />
         <span>{label}</span>
       </button>
     );
@@ -102,9 +102,9 @@ export function HotOffersTrigger({
     <button
       type="button"
       onClick={open}
-      className="bw-hero-chip bw-hero-chip--interactive !border-[#d7b158]/45"
+      className="bw-hero-chip bw-hero-chip--interactive !border-[#b8914f]/45"
     >
-      <Sparkles size={12} className="text-[#fcf1b7]" />
+      <Sparkles size={12} className="text-[#efe2c6]" />
       <span>{label}</span>
     </button>
   );
@@ -234,7 +234,7 @@ export default function HotOffersPopup() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="bw-hot-offers-title"
-          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#070e1a]/80 p-3 backdrop-blur-lg sm:p-6"
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#0e2238]/80 p-3 backdrop-blur-lg sm:p-6"
         >
           {/* Refined 1px Champagne Gold / Midnight Navy Hairline Frame */}
           <motion.div
@@ -243,20 +243,20 @@ export default function HotOffersPopup() {
             exit={reduce ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
             transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
             onClick={(e) => e.stopPropagation()}
-            className="bw-hot-beam-shell relative max-h-[92dvh] w-full max-w-[960px] overflow-hidden p-[1px] shadow-[0_44px_110px_-24px_rgba(7,14,26,0.8)]"
+            className="bw-hot-beam-shell relative max-h-[92dvh] w-full max-w-[960px] overflow-hidden p-[1px] shadow-[0_44px_110px_-24px_rgba(14,34,56,0.8)]"
           >
             <div className="relative grid max-h-[calc(92dvh-2px)] w-full overflow-y-auto rounded-[21px] bg-white lg:grid-cols-[0.86fr_1.14fr] lg:overflow-hidden">
               <button
                 type="button"
                 onClick={close}
                 aria-label="Close Priority Offers desk"
-                className="absolute end-4 top-4 z-30 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e3e7ee] bg-white/95 text-[#070e1a] shadow-sm transition hover:border-[#070e1a] cursor-pointer"
+                className="absolute end-4 top-4 z-30 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e2e5ea] bg-white/95 text-[#0e2238] shadow-sm transition hover:border-[#0e2238] cursor-pointer"
               >
                 <X size={17} />
               </button>
 
               {/* LEFT: Official Female Advisors Studio Showcase */}
-              <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-[#070e1a] p-6 text-white lg:min-h-[560px]">
+              <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-[#0e2238] p-6 text-white lg:min-h-[560px]">
                 <img
                   src={advisor.portrait}
                   alt={`${advisor.name} — ${advisor.designation} at Betterway Mortgages Dubai`}
@@ -265,23 +265,23 @@ export default function HotOffersPopup() {
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#070e1a] via-[#070e1a]/45 to-[#070e1a]/55"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0e2238] via-[#0e2238]/45 to-[#0e2238]/55"
                   aria-hidden="true"
                 />
 
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pr-12 lg:pr-0">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#34dfac]/35 bg-[#070e1a]/80 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#34dfac] backdrop-blur-md">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#34dfac]" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#d3b27a]/35 bg-[#0e2238]/80 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#d3b27a] backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#d3b27a]" />
                     Dubai Priority Desk
                   </span>
-                  <div className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#070e1a]/75 p-1 backdrop-blur-md">
+                  <div className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-[#0e2238]/75 p-1 backdrop-blur-md">
                     {FEMALE_ADVISORS.map((m, i) => (
                       <button
                         key={m.slug}
                         type="button"
                         onClick={() => setAdvisorIdx(i)}
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                          i === advisorIdx ? 'bg-white text-[#070e1a]' : 'text-white/80 hover:text-white'
+                          i === advisorIdx ? 'bg-white text-[#0e2238]' : 'text-white/80 hover:text-white'
                         }`}
                       >
                         <img
@@ -298,11 +298,11 @@ export default function HotOffersPopup() {
                 </div>
 
                 <div className="relative z-10 mt-36 space-y-3 lg:mt-auto">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#d7b158]/35 bg-[#070e1a]/78 px-3 py-1 text-[11px] font-semibold text-[#fcf1b7] backdrop-blur-md">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#b8914f]/35 bg-[#0e2238]/78 px-3 py-1 text-[11px] font-semibold text-[#efe2c6] backdrop-blur-md">
                     <Sparkles size={12} />
                     Written offers from 24 licensed UAE banks
                   </div>
-                  <div className="rounded-[16px] border border-white/14 bg-[#070e1a]/82 p-4 backdrop-blur-md">
+                  <div className="rounded-[16px] border border-white/14 bg-[#0e2238]/82 p-4 backdrop-blur-md">
                     <p className="text-[13.5px] leading-relaxed text-white/90">
                       “Share your target budget and community — our desk prepares written comparisons across{' '}
                       {BANKS.length} licensed UAE banks, 4% DLD closing fees, and 50% DBR limits before you sign.”
@@ -310,7 +310,7 @@ export default function HotOffersPopup() {
                     <div className="mt-3 flex items-center justify-between border-t border-white/12 pt-3">
                       <div>
                         <p className="font-display text-sm font-semibold text-white">{advisor.name}</p>
-                        <p className="text-[11.5px] text-[#34dfac]">{advisor.designation}</p>
+                        <p className="text-[11.5px] text-[#d3b27a]">{advisor.designation}</p>
                       </div>
                       <span className="rounded-[8px] bg-white/10 px-2.5 py-1 text-[10.5px] font-medium text-white/80">
                         {SITE.hours}
@@ -325,17 +325,17 @@ export default function HotOffersPopup() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2 pr-10">
                     <img src="/brand/icon.svg" alt="" width={22} height={22} className="h-5 w-5 shrink-0 object-contain" />
-                    <span className="rounded-[7px] bg-[#070e1a] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7]">
+                    <span className="rounded-[7px] bg-[#0e2238] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#efe2c6]">
                       Priority Bank Desk
                     </span>
-                    <span className="rounded-[7px] bg-[#edf7f4] px-2.5 py-1 text-[11px] font-semibold text-[#0e6954]">
+                    <span className="rounded-[7px] bg-[#f3f4f6] px-2.5 py-1 text-[11px] font-semibold text-[#1d3b5c]">
                       {offer.badge}
                     </span>
                   </div>
 
                   <h2
                     id="bw-hot-offers-title"
-                    className="mt-4 font-display text-[clamp(22px,2.4vw,30px)] font-bold leading-[1.12] tracking-[-0.025em] text-[#070e1a]"
+                    className="mt-4 font-display text-[clamp(22px,2.4vw,30px)] font-bold leading-[1.12] tracking-[-0.025em] text-[#0e2238]"
                   >
                     {offer.title}
                   </h2>
@@ -343,7 +343,7 @@ export default function HotOffersPopup() {
                   <div
                     role="tablist"
                     aria-label="Priority UAE mortgage offer tracks"
-                    className="mt-5 grid grid-cols-3 gap-1 rounded-[12px] border border-[#e3e7ee] bg-[#f7f8fa] p-1"
+                    className="mt-5 grid grid-cols-3 gap-1 rounded-[12px] border border-[#e2e5ea] bg-[#f3f4f6] p-1"
                   >
                     {liveOffers.map((item, i) => {
                       const active = i === offerIdx;
@@ -358,14 +358,14 @@ export default function HotOffersPopup() {
                             trackEvent('hot_offers_tab_select', { offer: item.id });
                           }}
                           className={`relative rounded-[9px] px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                            active ? 'text-white' : 'text-[#4a5568] hover:text-[#070e1a]'
+                            active ? 'text-white' : 'text-[#4a5568] hover:text-[#0e2238]'
                           }`}
                         >
                           {active && (
                             <motion.span
                               layoutId="bw-hot-offer-pill"
                               transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
-                              className="absolute inset-0 rounded-[9px] bg-[#070e1a]"
+                              className="absolute inset-0 rounded-[9px] bg-[#0e2238]"
                               aria-hidden="true"
                             />
                           )}
@@ -379,15 +379,15 @@ export default function HotOffersPopup() {
 
                   <ul className="mt-4 space-y-2 bw-callout p-4">
                     {offer.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5 text-[13px] font-medium text-[#0b1320]">
-                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#0e6954]" />
+                      <li key={h} className="flex items-start gap-2.5 text-[13px] font-medium text-[#14202e]">
+                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
                         <span>{h}</span>
                       </li>
                     ))}
                   </ul>
 
                   {sent ? (
-                    <div className="mt-5 rounded-[14px] border border-[#0e6954]/30 bg-[#edf7f4] p-4 text-sm text-[#0a4a3e]">
+                    <div className="mt-5 rounded-[14px] border border-[#1d3b5c]/30 bg-[#f3f4f6] p-4 text-sm text-[#0e2238]">
                       <p className="font-semibold">Priority callback booked with {advisor.name}.</p>
                       <p className="mt-1 text-xs text-[#4a5568]">
                         Your enquiry has been routed into Betterway OS. Download our free 2026 UAE Mortgage Buyer Guide
@@ -407,7 +407,7 @@ export default function HotOffersPopup() {
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Your full name"
                           aria-label="Your full name"
-                          className="h-11 w-full rounded-[10px] border border-[#d6dce6] bg-white px-3.5 text-sm text-[#070e1a] outline-none focus:border-[#070e1a]"
+                          className="h-11 w-full rounded-[10px] border border-[#d6dce6] bg-white px-3.5 text-sm text-[#0e2238] outline-none focus:border-[#0e2238]"
                         />
                         <input
                           type="tel"
@@ -416,12 +416,12 @@ export default function HotOffersPopup() {
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+971 50 000 0000"
                           aria-label="WhatsApp or phone number"
-                          className="h-11 w-full rounded-[10px] border border-[#d6dce6] bg-white px-3.5 text-sm text-[#070e1a] outline-none focus:border-[#070e1a]"
+                          className="h-11 w-full rounded-[10px] border border-[#d6dce6] bg-white px-3.5 text-sm text-[#0e2238] outline-none focus:border-[#0e2238]"
                         />
                       </div>
                       <button type="submit" disabled={sending} className="homy-btn w-full justify-between">
                         <span className="inline-flex items-center gap-2">
-                          <PhoneCall size={14} className="text-[#34dfac]" />
+                          <PhoneCall size={14} className="text-[#d3b27a]" />
                           {sending ? 'Routing to Betterway OS…' : `Request ${offer.tab} Dossier`}
                         </span>
                         <span className="homy-btn__disc" aria-hidden="true">
@@ -432,12 +432,12 @@ export default function HotOffersPopup() {
                   )}
                 </div>
 
-                <div className="mt-5 space-y-3 border-t border-[#e3e7ee] pt-4">
+                <div className="mt-5 space-y-3 border-t border-[#e2e5ea] pt-4">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
                       href={offer.ctaHref}
                       onClick={close}
-                      className="inline-flex items-center gap-1.5 rounded-[9px] bg-[#edf7f4] px-3 py-2 text-xs font-semibold text-[#0e6954] transition hover:bg-[#0e6954] hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-[9px] bg-[#f3f4f6] px-3 py-2 text-xs font-semibold text-[#1d3b5c] transition hover:bg-[#1d3b5c] hover:text-white"
                     >
                       <span>{offer.ctaLabel}</span>
                       <ArrowRight size={13} />
@@ -451,22 +451,22 @@ export default function HotOffersPopup() {
                           source: 'hot_offers_popup',
                         })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d6dce6] bg-white px-3 py-2 text-xs font-semibold text-[#070e1a] transition hover:border-[#070e1a]"
+                      className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d6dce6] bg-white px-3 py-2 text-xs font-semibold text-[#0e2238] transition hover:border-[#0e2238]"
                     >
-                      <FileDown size={13} className="text-[#0e6954]" />
+                      <FileDown size={13} className="text-[#1d3b5c]" />
                       <span>Free 2026 PDF Guide</span>
                     </a>
                     <a
                       href={waLink(`Hi ${advisor.name}, I saw the ${offer.tab} track on Betterway Mortgages.`)}
                       rel="noopener"
                       onClick={() => trackEvent('hot_offers_whatsapp', { offer: offer.id })}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4a5568] underline-offset-2 hover:text-[#070e1a] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4a5568] underline-offset-2 hover:text-[#0e2238] hover:underline"
                     >
                       WhatsApp Desk →
                     </a>
                   </div>
                   <p className="flex items-start gap-1.5 text-[11px] leading-snug text-[#4a5568]">
-                    <ShieldCheck size={13} className="mt-0.5 shrink-0 text-[#0e6954]" />
+                    <ShieldCheck size={13} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
                     <span>
                       Betterway Mortgage Broker L.L.C is an independent mortgage adviser, not a bank. All rates, LTV limits, and
                       Final Offer Letters are issued in writing by licensed UAE lenders under CBUAE rules.

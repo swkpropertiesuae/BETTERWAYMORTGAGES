@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import '../globals.css';
 import '../brand.css';
+import '../premium.css';
 import { JsonLd } from '@/components/ui';
 import Analytics from '@/components/Analytics';
 import LiveAnnouncementBar from '@/components/LiveAnnouncementBar';
@@ -32,13 +33,13 @@ export const metadata: Metadata = {
     ],
     shortcut: [{ url: '/favicon.ico' }],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
-    other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#0E6954' }],
+    other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#1d3b5c' }],
   },
   manifest: '/site.webmanifest',
   openGraph: { locale: 'ar_AE', images: [{ url: '/og.png', width: 1200, height: 630 }] },
 };
 
-export const viewport: Viewport = { themeColor: '#070E1A' };
+export const viewport: Viewport = { themeColor: '#0e2238' };
 
 const NAV: [string, string][] = [
   [AR_UI.mortgages, '/ar#mortgages'],
@@ -63,24 +64,24 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                   <Link
                     key={h}
                     href={h}
-                    className="whitespace-nowrap px-2.5 py-2 text-[14px] font-medium text-[#4a5568] transition hover:text-[#070e1a]"
+                    className="whitespace-nowrap px-2.5 py-2 text-[14px] font-medium text-[#4a5568] transition hover:text-[#0e2238]"
                   >
                     {l}
                   </Link>
                 ))}
               </nav>
               <div className="flex items-center gap-2">
-                <div className="hidden items-center gap-1 rounded-[10px] border border-[#e3e7ee] bg-[#f7f8fa] px-2.5 py-1.5 text-[11px] font-semibold text-[#070e1a] sm:inline-flex">
-                  <Link href="/" lang="en" className="px-1.5 py-0.5 hover:text-[#0e6954]">EN</Link>
-                  <Link href="/ru" lang="ru" className="px-1.5 py-0.5 hover:text-[#0e6954]">RU</Link>
-                  <Link href="/zh" lang="zh" className="px-1.5 py-0.5 hover:text-[#0e6954]">中文</Link>
-                  <Link href="/fr" lang="fr" className="px-1.5 py-0.5 hover:text-[#0e6954]">FR</Link>
-                  <Link href="/es" lang="es" className="px-1.5 py-0.5 hover:text-[#0e6954]">ES</Link>
+                <div className="hidden items-center gap-1 rounded-[10px] border border-[#e2e5ea] bg-[#f3f4f6] px-2.5 py-1.5 text-[11px] font-semibold text-[#0e2238] sm:inline-flex">
+                  <Link href="/" lang="en" className="px-1.5 py-0.5 hover:text-[#1d3b5c]">EN</Link>
+                  <Link href="/ru" lang="ru" className="px-1.5 py-0.5 hover:text-[#1d3b5c]">RU</Link>
+                  <Link href="/zh" lang="zh" className="px-1.5 py-0.5 hover:text-[#1d3b5c]">中文</Link>
+                  <Link href="/fr" lang="fr" className="px-1.5 py-0.5 hover:text-[#1d3b5c]">FR</Link>
+                  <Link href="/es" lang="es" className="px-1.5 py-0.5 hover:text-[#1d3b5c]">ES</Link>
                 </div>
                 <Link
                   href="/"
                   lang="en"
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[#e3e7ee] px-3 text-xs font-semibold text-[#070e1a] transition hover:border-[#070e1a] sm:hidden"
+                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[#e2e5ea] px-3 text-xs font-semibold text-[#0e2238] transition hover:border-[#0e2238] sm:hidden"
                 >
                   {AR_UI.english}
                 </Link>
@@ -98,7 +99,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
           <footer className="bw-footer">
             <div
               aria-hidden="true"
-              className="h-px w-full bg-gradient-to-r from-transparent via-[#d7b158]/50 to-transparent"
+              className="h-px w-full bg-gradient-to-r from-transparent via-[#b8914f]/50 to-transparent"
             />
             <div className="wrap space-y-5 py-14 text-sm">
               <img

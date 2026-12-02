@@ -35,17 +35,6 @@ export default function Home() {
         )}
       />
       <JsonLd data={pdfCatalogSchema()} />
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: HOME_COPY.en.faq.items.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        }}
-      />
     </>
   );
 }

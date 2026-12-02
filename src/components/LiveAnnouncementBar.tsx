@@ -34,17 +34,17 @@ export default function LiveAnnouncementBar() {
     <div
       role="region"
       aria-label="Betterway Live Update"
-      className="relative z-[55] border-b border-[#d7b158]/30 bg-[#070e1a] text-white"
+      className="relative z-[55] border-b border-[#b8914f]/30 bg-[#0e2238] text-white"
     >
       <div className="wrap flex min-h-[36px] items-center justify-between gap-3 py-1.5 text-xs">
         <div className="flex min-w-0 flex-1 items-center justify-center gap-2.5">
-          <span className="shrink-0 rounded-[6px] border border-[#d7b158]/40 bg-[#d7b158]/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7]">
+          <span className="shrink-0 rounded-[6px] border border-[#b8914f]/40 bg-[#b8914f]/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#efe2c6]">
             {banner.badge}
           </span>
           <p className="truncate text-white/88">{banner.message}</p>
           <Link
             href={banner.ctaHref || '/hot-offers'}
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#34dfac] hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#d3b27a] hover:underline"
           >
             <span>{banner.ctaLabel || 'View'}</span>
             <ArrowRight size={11} />

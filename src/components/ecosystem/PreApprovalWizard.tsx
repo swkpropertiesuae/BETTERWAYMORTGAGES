@@ -150,9 +150,9 @@ export default function PreApprovalWizard() {
   return (
     <div className="min-h-screen">
       {/* Swiss Institutional Top Progress Rail aligned cleanly beneath 80px/68px sticky header */}
-      <div className="sticky top-[80px] z-30 h-1 w-full bg-[#e3e7ee] max-sm:top-[68px]">
+      <div className="sticky top-[80px] z-30 h-1 w-full bg-[#e2e5ea] max-sm:top-[68px]">
         <motion.div
-          className="h-full bg-gradient-to-r from-[#070e1a] via-[#0e6954] to-[#d7b158]"
+          className="h-full bg-gradient-to-r from-[#0e2238] via-[#1d3b5c] to-[#b8914f]"
           initial={false}
           animate={{ width: `${progressPct}%` }}
           transition={{ duration: reduce ? 0 : 0.32, ease: EASE_HOMY }}
@@ -178,7 +178,7 @@ export default function PreApprovalWizard() {
               <button
                 type="button"
                 onClick={() => update({ step: Math.max(0, state.step - 1) })}
-                className="inline-flex items-center gap-1.5 text-[#121217] transition hover:text-[#0e6954] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#121217] transition hover:text-[#1d3b5c] cursor-pointer"
               >
                 <ArrowLeft size={14} /> Back
               </button>
@@ -217,7 +217,7 @@ export default function PreApprovalWizard() {
                         onClick={() => update({ goal: g.key, step: 1 })}
                         className={`group flex w-full items-center justify-between gap-4 rounded-[18px] border p-5 text-left transition cursor-pointer ${
                           selected
-                            ? 'border-[#179373] bg-[#eef7f4] shadow-sm'
+                            ? 'border-[#2f557d] bg-[#f3f4f6] shadow-sm'
                             : 'border-[#e5e7eb] bg-white hover:border-[#121217] hover:bg-[#fafafa]'
                         }`}
                       >
@@ -232,7 +232,7 @@ export default function PreApprovalWizard() {
                         </div>
                         <span
                           className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${
-                            selected ? 'border-[#179373] bg-[#179373] text-white' : 'border-[#d1d5db]'
+                            selected ? 'border-[#2f557d] bg-[#2f557d] text-white' : 'border-[#d1d5db]'
                           }`}
                         >
                           {selected && <span className="h-2 w-2 rounded-full bg-white" />}
@@ -277,14 +277,14 @@ export default function PreApprovalWizard() {
                         }
                         className={`group flex w-full items-center justify-between gap-4 rounded-[18px] border p-5 text-left transition cursor-pointer ${
                           selected
-                            ? 'border-[#179373] bg-[#eef7f4]'
+                            ? 'border-[#2f557d] bg-[#f3f4f6]'
                             : 'border-[#e5e7eb] bg-white hover:border-[#121217] hover:bg-[#fafafa]'
                         }`}
                       >
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
                             <p className="font-display text-base font-bold text-[#121217]">{r.title}</p>
-                            <span className="rounded-full bg-[#eef7f4] px-2.5 py-0.5 text-[11px] font-bold text-[#0e6954]">
+                            <span className="rounded-full bg-[#f3f4f6] px-2.5 py-0.5 text-[11px] font-bold text-[#1d3b5c]">
                               {r.cap}
                             </span>
                           </div>
@@ -323,7 +323,7 @@ export default function PreApprovalWizard() {
                       onClick={() => update({ stage: s.key, step: 3 })}
                       className={`group flex w-full items-center justify-between gap-4 rounded-[18px] border p-5 text-left transition cursor-pointer ${
                         state.stage === s.key
-                          ? 'border-[#179373] bg-[#eef7f4]'
+                          ? 'border-[#2f557d] bg-[#f3f4f6]'
                           : 'border-[#e5e7eb] bg-white hover:border-[#121217] hover:bg-[#fafafa]'
                       }`}
                     >
@@ -415,7 +415,7 @@ export default function PreApprovalWizard() {
                     </div>
                     <div>
                       <p className="text-xs text-[#6c6c89]">Upfront cash incl. DLD</p>
-                      <p className="num mt-0.5 text-lg font-extrabold text-[#0e6954]">{aed(dossier.totalCashToClose)}</p>
+                      <p className="num mt-0.5 text-lg font-extrabold text-[#1d3b5c]">{aed(dossier.totalCashToClose)}</p>
                     </div>
                   </div>
 
@@ -523,7 +523,7 @@ export default function PreApprovalWizard() {
                   <div>
                     <div className="flex items-baseline justify-between">
                       <label htmlFor="wiz-cards" className="flex items-center gap-1.5 text-sm font-semibold text-[#121217]">
-                        <CreditCard size={15} className="text-[#179373]" />
+                        <CreditCard size={15} className="text-[#2f557d]" />
                         Total combined credit card limits
                       </label>
                       <span className="num text-base font-bold text-[#121217]">{aed(state.cardLimits)}</span>
@@ -550,9 +550,9 @@ export default function PreApprovalWizard() {
                       <span
                         className={`rounded-full px-2.5 py-0.5 font-bold ${
                           dossier.dbrStatus === 'strong'
-                            ? 'bg-[#179373]/25 text-[#34dfac]'
+                            ? 'bg-[#2f557d]/25 text-[#d3b27a]'
                             : dossier.dbrStatus === 'tight'
-                              ? 'bg-[#d7b158]/25 text-[#f1d57e]'
+                              ? 'bg-[#b8914f]/25 text-[#e3cb9c]'
                               : 'bg-red-500/25 text-red-300'
                         }`}
                       >
@@ -573,9 +573,9 @@ export default function PreApprovalWizard() {
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           dossier.dbrStatus === 'strong'
-                            ? 'bg-[#34dfac]'
+                            ? 'bg-[#d3b27a]'
                             : dossier.dbrStatus === 'tight'
-                              ? 'bg-[#d7b158]'
+                              ? 'bg-[#b8914f]'
                               : 'bg-red-400'
                         }`}
                         style={{ width: `${Math.min(100, dossier.dbrPct)}%` }}
@@ -611,7 +611,7 @@ export default function PreApprovalWizard() {
               >
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#eef0f3] pb-6">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef7f4] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0e6954]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f4f6] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1d3b5c]">
                       <CheckCircle2 size={13} /> Personalised Betterway Readiness Dossier
                     </span>
                     <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#121217] sm:text-4xl">
@@ -632,7 +632,7 @@ export default function PreApprovalWizard() {
                   <div className="rounded-[20px] bg-[#0b1117] p-5 text-white">
                     <p className="text-xs text-white/65">Est. Monthly Payment</p>
                     <p className="num mt-1.5 text-2xl font-extrabold">{aed(dossier.monthlyPayment)}</p>
-                    <p className="mt-1 text-[11px] text-[#34dfac]">Illustrative estimate · {state.years} yrs</p>
+                    <p className="mt-1 text-[11px] text-[#d3b27a]">Illustrative estimate · {state.years} yrs</p>
                   </div>
                   <div className="rounded-[20px] border border-[#e5e7eb] bg-[#f8f9fa] p-5">
                     <p className="text-xs text-[#6c6c89]">Mortgage Loan ({100 - dossier.effectiveDownPct}% LTV)</p>
@@ -641,13 +641,13 @@ export default function PreApprovalWizard() {
                   </div>
                   <div className="rounded-[20px] border border-[#e5e7eb] bg-[#f8f9fa] p-5">
                     <p className="text-xs text-[#6c6c89]">Total Upfront Cash (incl. DLD)</p>
-                    <p className="num mt-1.5 text-2xl font-extrabold text-[#0e6954]">{aed(dossier.totalCashToClose)}</p>
+                    <p className="num mt-1.5 text-2xl font-extrabold text-[#1d3b5c]">{aed(dossier.totalCashToClose)}</p>
                     <p className="mt-1 text-[11px] text-[#4b5b63]">Down + {aed(dossier.totalFees)} fees</p>
                   </div>
                   <div className="rounded-[20px] border border-[#e5e7eb] bg-[#f8f9fa] p-5">
                     <p className="text-xs text-[#6c6c89]">Stressed CBUAE DBR</p>
                     <p className="num mt-1.5 text-2xl font-extrabold text-[#121217]">{dossier.dbrPct.toFixed(1)}%</p>
-                    <p className="mt-1 text-[11px] text-[#0e6954]">
+                    <p className="mt-1 text-[11px] text-[#1d3b5c]">
                       {dossier.goldenVisaEligible ? '✓ Meets AED 2M Golden Visa' : `AED ${(dossier.goldenVisaGap / 1000).toFixed(0)}k below Golden Visa`}
                     </p>
                   </div>
@@ -671,7 +671,7 @@ export default function PreApprovalWizard() {
                             <dd className="num font-semibold text-[#121217]">{aed(val as number)}</dd>
                           </div>
                         ))}
-                        <div className="flex justify-between pt-3 text-base font-extrabold text-[#0e6954]">
+                        <div className="flex justify-between pt-3 text-base font-extrabold text-[#1d3b5c]">
                           <dt>Total Estimated Cash to Close</dt>
                           <dd className="num">{aed(dossier.totalCashToClose)}</dd>
                         </div>
@@ -681,10 +681,10 @@ export default function PreApprovalWizard() {
                     <div className="rounded-[22px] border border-[#e5e7eb] bg-white p-6">
                       <div className="flex items-center justify-between gap-2">
                         <h2 className="font-display text-lg font-bold text-[#121217]">
-                          <Landmark size={18} className="mr-1.5 inline -translate-y-0.5 text-[#179373]" />
+                          <Landmark size={18} className="mr-1.5 inline -translate-y-0.5 text-[#2f557d]" />
                           UAE Lenders in Panel ({matchedBanks.length} previewed of {BANKS.length})
                         </h2>
-                        <Link href="/rates" className="text-xs font-semibold text-[#0e6954] hover:underline">
+                        <Link href="/rates" className="text-xs font-semibold text-[#1d3b5c] hover:underline">
                           See all 24 →
                         </Link>
                       </div>
@@ -693,7 +693,7 @@ export default function PreApprovalWizard() {
                           <Link
                             key={b.key}
                             href={`/rates/${b.slug}`}
-                            className="flex items-center gap-3 rounded-[14px] border border-[#eef0f3] bg-[#f8f9fa] p-3 transition hover:border-[#179373] hover:bg-white"
+                            className="flex items-center gap-3 rounded-[14px] border border-[#eef0f3] bg-[#f8f9fa] p-3 transition hover:border-[#2f557d] hover:bg-white"
                           >
                             <span className="grid h-10 w-16 shrink-0 place-items-center rounded-[10px] bg-white p-1.5 border border-[#eef0f3]">
                               <img src={b.logo} alt={b.name} className="max-h-7 max-w-full object-contain" />
@@ -709,10 +709,10 @@ export default function PreApprovalWizard() {
                   </div>
 
                   {/* Right: Send Dossier to Underwriting Desk */}
-                  <div className="rounded-[24px] bg-[#eef7f4] p-6 sm:p-7">
+                  <div className="rounded-[24px] bg-[#f3f4f6] p-6 sm:p-7">
                     {!submitted ? (
                       <form onSubmit={submitDossier} className="space-y-4">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0e6954]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1d3b5c]">
                           <Building2 size={13} /> Betterway OS Underwriting Desk
                         </span>
                         <h2 className="font-display text-2xl font-bold text-[#121217]">
@@ -775,7 +775,7 @@ export default function PreApprovalWizard() {
                       </form>
                     ) : (
                       <div className="py-6 text-center">
-                        <CheckCircle2 size={46} className="mx-auto text-[#0e6954]" />
+                        <CheckCircle2 size={46} className="mx-auto text-[#1d3b5c]" />
                         <h3 className="mt-4 font-display text-2xl font-bold text-[#121217]">Dossier sent</h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#4b5b63]">
                           Your personalised UAE mortgage blueprint has been routed to the Betterway Mortgages advisory desk.

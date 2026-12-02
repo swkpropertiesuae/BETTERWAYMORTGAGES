@@ -31,7 +31,7 @@ export default function LogoMarquee({
               aria-hidden={isClone || undefined}
               tabIndex={isClone ? -1 : undefined}
               title={it.label}
-              className="flex h-14 w-[158px] shrink-0 items-center justify-center rounded-[12px] border border-[#e3e7ee] bg-white px-4 text-sm font-medium text-[#070e1a] transition duration-200 hover:-translate-y-0.5 hover:border-[#070e1a]/45 hover:shadow-[0_12px_26px_-18px_rgba(7,14,26,0.28)]"
+              className="flex h-14 w-[158px] shrink-0 items-center justify-center rounded-[12px] border border-[#e2e5ea] bg-white px-4 text-sm font-medium text-[#0e2238] transition duration-200 hover:-translate-y-0.5 hover:border-[#0e2238]/45 hover:shadow-[0_12px_26px_-18px_rgba(14,34,56,0.28)]"
             >
               {it.logo ? (
                 <img

@@ -19,6 +19,8 @@ export type HomeCopy = {
   talk: string;
   final: { title: string; sub: string; lead: string; words: string[] };
   reviews: { eyebrow: string; title: string; cta: string };
+  /* Brand proof for the home hero strip and the experience band. Locales without it use hero.metrics. */
+  experience?: { title: string; body: string; facts: [string, string][]; reach: [string, string][]; cta: string };
   /* Long-form sections. Rendered only for locales that have them; others fall back to the short layout. */
   intro?: { eyebrow: string; title: string; paragraphs: string[]; facts: [string, string][] };
   profiles?: {
@@ -272,6 +274,21 @@ const en: Omit<HomeCopy, 'ui'> = {
     words: ['lower your rate?', 'get pre-approved?', 'compare every bank?', 'buy with confidence?'],
   },
   reviews: { eyebrow: 'Client reviews', title: 'What our clients say', cta: 'Read our reviews on Google' },
+  experience: {
+    title: 'Fifteen years on the ground in UAE lending',
+    body: 'Our advisers have spent more than fifteen years structuring mortgages in the UAE, many of them inside the banks we now compare. We know how each credit team reads a file, and we prepare yours before any of them sees it.',
+    facts: [
+      ['15+ years', 'of UAE mortgage experience in the team'],
+      ['24 lenders', 'conventional and Islamic, on one application'],
+      ['AED 0', 'broker fee to you. The lender pays us.'],
+    ],
+    reach: [
+      ['7 emirates', 'covered, from Dubai to Fujairah'],
+      ['6 languages', 'English, Arabic, Russian, Chinese, French, Spanish'],
+      ['Same day', 'budget and lender shortlist, in most cases'],
+    ],
+    cta: 'Meet the team',
+  },
 };
 
 const ar: Omit<HomeCopy, 'ui'> = {

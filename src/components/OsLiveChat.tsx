@@ -134,12 +134,12 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
   const chatBody = (
     <div className="flex flex-1 flex-col overflow-hidden">
       {/* Live OS Sync Telemetry Bar */}
-      <div className="flex items-center justify-between gap-2 border-b border-[#e3e7ee] bg-[#f7f8fa] px-4 py-2 text-[11px] font-medium text-[#4a5568]">
+      <div className="flex items-center justify-between gap-2 border-b border-[#e2e5ea] bg-[#f3f4f6] px-4 py-2 text-[11px] font-medium text-[#4a5568]">
         <span className="inline-flex items-center gap-1.5">
-          <Headphones size={12} className="text-[#0e6954]" />
+          <Headphones size={12} className="text-[#1d3b5c]" />
           {swiss.concierge.deskSubtitle}
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#edf7f4] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0e6954]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#f3f4f6] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1d3b5c]">
           <CheckCircle2 size={10} />
           {refCode || c.syncedBadge}
         </span>
@@ -147,7 +147,7 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
 
       {/* Messages Thread */}
       <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-white p-4 text-[13px]">
-        <div className="max-w-[88%] rounded-[14px] rounded-ss-sm border border-[#e3e7ee] bg-[#f7f8fa] px-3.5 py-2.5 leading-relaxed text-[#0b1320]">
+        <div className="max-w-[88%] rounded-[14px] rounded-ss-sm border border-[#e2e5ea] bg-[#f3f4f6] px-3.5 py-2.5 leading-relaxed text-[#14202e]">
           {c.greeting}
         </div>
 
@@ -158,7 +158,7 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
                 key={q}
                 type="button"
                 onClick={() => sendLiveMessage(q)}
-                className="rounded-full border border-[#d6dce6] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#070e1a] transition hover:border-[#070e1a] hover:bg-[#070e1a] hover:text-white cursor-pointer"
+                className="rounded-full border border-[#d6dce6] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#0e2238] transition hover:border-[#0e2238] hover:bg-[#0e2238] hover:text-white cursor-pointer"
               >
                 {q}
               </button>
@@ -174,8 +174,8 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
             <div
               className={`max-w-[88%] rounded-[14px] px-3.5 py-2.5 leading-relaxed ${
                 m.sender === 'visitor'
-                  ? 'rounded-se-sm bg-[#070e1a] text-white'
-                  : 'rounded-ss-sm border border-[#e3e7ee] bg-[#f7f8fa] text-[#0b1320]'
+                  ? 'rounded-se-sm bg-[#0e2238] text-white'
+                  : 'rounded-ss-sm border border-[#e2e5ea] bg-[#f3f4f6] text-[#14202e]'
               }`}
             >
               {m.text}
@@ -188,38 +188,38 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
         ))}
 
         {sending && (
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#f7f8fa] px-3 py-1.5 text-[11px] font-semibold text-[#4a5568]">
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#070e1a]" />
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#070e1a] [animation-delay:120ms]" />
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#070e1a] [animation-delay:240ms]" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f4f6] px-3 py-1.5 text-[11px] font-semibold text-[#4a5568]">
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0e2238]" />
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0e2238] [animation-delay:120ms]" />
+            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0e2238] [animation-delay:240ms]" />
           </div>
         )}
       </div>
 
       {/* Optional Direct OS Advisor Handoff Strip */}
       {messages.length > 0 && !handoffSent && (
-        <div className="border-t border-[#e3e7ee] bg-[#f7f8fa] px-4 py-2.5">
+        <div className="border-t border-[#e2e5ea] bg-[#f3f4f6] px-4 py-2.5">
           <div className="grid grid-cols-2 gap-2">
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={c.namePlaceholder}
-              className="h-8 rounded-[8px] border border-[#d6dce6] bg-white px-2.5 text-[11.5px] text-[#070e1a] outline-none focus:border-[#070e1a]"
+              className="h-8 rounded-[8px] border border-[#d6dce6] bg-white px-2.5 text-[11.5px] text-[#0e2238] outline-none focus:border-[#0e2238]"
             />
             <input
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder={c.phonePlaceholder}
-              className="h-8 rounded-[8px] border border-[#d6dce6] bg-white px-2.5 text-[11.5px] text-[#070e1a] outline-none focus:border-[#070e1a]"
+              className="h-8 rounded-[8px] border border-[#d6dce6] bg-white px-2.5 text-[11.5px] text-[#0e2238] outline-none focus:border-[#0e2238]"
             />
           </div>
           <button
             type="button"
             disabled={!phone.trim() || sending}
             onClick={() => sendLiveMessage(`Advisor callback requested: ${name || 'Client'} (${phone})`, true)}
-            className="mt-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[8px] bg-[#0e6954] px-3 text-[11.5px] font-semibold text-white transition hover:bg-[#0a4a3e] disabled:opacity-45 cursor-pointer"
+            className="mt-2 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[8px] bg-[#1d3b5c] px-3 text-[11.5px] font-semibold text-white transition hover:bg-[#0e2238] disabled:opacity-45 cursor-pointer"
           >
             <UserCheck size={13} />
             {c.connectDesk}
@@ -233,7 +233,7 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
           e.preventDefault();
           sendLiveMessage(input);
         }}
-        className="flex items-center gap-2 border-t border-[#e3e7ee] bg-white p-3"
+        className="flex items-center gap-2 border-t border-[#e2e5ea] bg-white p-3"
       >
         <input
           type="text"
@@ -241,13 +241,13 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
           onChange={(e) => setInput(e.target.value)}
           placeholder={c.placeholder}
           aria-label={c.placeholder}
-          className="h-10 flex-1 rounded-[10px] border border-[#d6dce6] bg-[#f7f8fa] px-3.5 text-xs font-medium text-[#070e1a] outline-none focus:border-[#070e1a] focus:bg-white"
+          className="h-10 flex-1 rounded-[10px] border border-[#d6dce6] bg-[#f3f4f6] px-3.5 text-xs font-medium text-[#0e2238] outline-none focus:border-[#0e2238] focus:bg-white"
         />
         <button
           type="submit"
           disabled={!input.trim() || sending}
           aria-label={c.send}
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-[#070e1a] text-white transition hover:bg-[#101c31] disabled:opacity-40 cursor-pointer"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-[#0e2238] text-white transition hover:bg-[#101c31] disabled:opacity-40 cursor-pointer"
         >
           <Send size={14} />
         </button>
@@ -267,7 +267,7 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
             trackEvent('os_live_chat_open', { locale, page: pathname });
           }}
           aria-label={c.title}
-          className="fixed bottom-5 start-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#d7b158]/45 bg-[#070e1a] px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 cursor-pointer"
+          className="fixed bottom-5 start-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#b8914f]/45 bg-[#0e2238] px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 cursor-pointer"
         >
           <span className="bw-live-dot" />
           <MessageSquareText size={15} />
@@ -282,14 +282,14 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             aria-label={c.title}
-            className="fixed bottom-5 start-5 z-50 flex h-[min(520px,78dvh)] w-[min(392px,calc(100vw-24px))] flex-col overflow-hidden rounded-[20px] border border-[#e3e7ee] bg-white shadow-[0_32px_80px_-24px_rgba(7,14,26,0.42)]"
+            className="fixed bottom-5 start-5 z-50 flex h-[min(520px,78dvh)] w-[min(392px,calc(100vw-24px))] flex-col overflow-hidden rounded-[20px] border border-[#e2e5ea] bg-white shadow-[0_32px_80px_-24px_rgba(14,34,56,0.42)]"
           >
-            <div className="flex items-center justify-between gap-3 bg-[#070e1a] px-5 py-4 text-white">
+            <div className="flex items-center justify-between gap-3 bg-[#0e2238] px-5 py-4 text-white">
               <div className="flex items-center gap-3">
                 <img src="/brand/icon.svg" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
                 <div>
                   <p className="font-display text-sm font-semibold leading-tight text-white">{c.title}</p>
-                  <p className="mt-0.5 text-[11px] text-[#fcf1b7]">{c.status}</p>
+                  <p className="mt-0.5 text-[11px] text-[#efe2c6]">{c.status}</p>
                 </div>
               </div>
               <button
@@ -302,11 +302,11 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
               </button>
             </div>
             {chatBody}
-            <div className="flex items-center justify-between border-t border-[#e3e7ee] bg-[#f7f8fa] px-4 py-1.5 text-[10.5px] font-medium text-[#4a5568]">
-              <a href={SITE.osPortalUrl} rel="noopener" className="hover:text-[#070e1a] hover:underline">
+            <div className="flex items-center justify-between border-t border-[#e2e5ea] bg-[#f3f4f6] px-4 py-1.5 text-[10.5px] font-medium text-[#4a5568]">
+              <a href={SITE.osPortalUrl} rel="noopener" className="hover:text-[#0e2238] hover:underline">
                 Betterway OS ↗
               </a>
-              <a href={waLink('Hi Betterway Mortgages, continuing from Website Live Chat.')} rel="noopener" className="font-semibold text-[#0e6954] hover:underline">
+              <a href={waLink('Hi Betterway Mortgages, continuing from Website Live Chat.')} rel="noopener" className="font-semibold text-[#1d3b5c] hover:underline">
                 WhatsApp ↗
               </a>
             </div>

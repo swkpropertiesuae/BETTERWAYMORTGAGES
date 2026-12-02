@@ -293,10 +293,10 @@ function SceneHome() {
     <div className="bwx-glass w-[min(80%,300px)] p-2.5">
       <div className="bwx-photo">
         <svg viewBox="0 0 240 120" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <circle cx="180" cy="40" r="18" fill="#f3d58a" opacity="0.9" />
+          <circle cx="180" cy="40" r="18" fill="#e3cb9c" opacity="0.9" />
           <motion.path
             d="M0 120 V86 H18 V58 H30 V86 H46 V40 H58 L66 14 L74 40 H86 V86 H104 V64 H122 V86 H138 V48 H154 V86 H172 V70 H190 V86 H208 V56 H222 V86 H240 V120 Z"
-            fill="rgba(3, 26, 21, 0.55)"
+            fill="rgba(6, 14, 23, 0.55)"
             initial={{ y: 40 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.8, ease: EASE }}
@@ -337,7 +337,7 @@ function SceneBroker() {
         {[0, 1, 2].map((d) => (
           <motion.i
             key={d}
-            className="block h-1.5 w-1.5 rounded-full bg-[#1df0b6]"
+            className="block h-1.5 w-1.5 rounded-full bg-[#e2c89a]"
             animate={{ y: [0, -3, 0], opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15 }}
           />
@@ -357,12 +357,12 @@ function SceneEligibility() {
           <motion.circle
             cx="66" cy="66" r="54" fill="none" stroke="url(#bwx-ring)" strokeWidth="10" strokeLinecap="round"
             initial={{ pathLength: 0 }} animate={{ pathLength: 0.64 }} transition={{ duration: 1.2, ease: EASE }}
-            style={{ filter: 'drop-shadow(0 0 8px rgba(29,240,182,0.55))' }}
+            style={{ filter: 'drop-shadow(0 0 8px rgba(211, 178, 122,0.55))' }}
           />
           <defs>
             <linearGradient id="bwx-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#1df0b6" />
-              <stop offset="1" stopColor="#0ea47f" />
+              <stop offset="0" stopColor="#e2c89a" />
+              <stop offset="1" stopColor="#2f557d" />
             </linearGradient>
           </defs>
         </svg>
@@ -405,7 +405,7 @@ function SceneCompare() {
           <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
             <motion.span
               className="absolute inset-y-0 left-0 rounded-full"
-              style={{ background: i === best ? 'linear-gradient(90deg,#0ea47f,#1df0b6)' : 'rgba(255,255,255,0.28)' }}
+              style={{ background: i === best ? 'linear-gradient(90deg,#2f557d,#e2c89a)' : 'rgba(255,255,255,0.28)' }}
               initial={{ width: 0 }}
               animate={{ width: `${widths[i] * 100}%` }}
               transition={{ delay: 0.4 + 0.12 * i, duration: 0.9, ease: EASE }}
@@ -432,7 +432,7 @@ function ScenePreApproval() {
             <motion.span
               className="grid h-5 w-5 place-items-center rounded-full"
               initial={{ backgroundColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0)' }}
-              animate={{ backgroundColor: '#1df0b6', color: '#03241c' }}
+              animate={{ backgroundColor: '#e2c89a', color: '#08131f' }}
               transition={{ delay: 0.3 + i * 0.3, duration: 0.25 }}
             >
               <Check size={11} strokeWidth={3.2} />
@@ -457,7 +457,7 @@ function SceneMou() {
   return (
     <div className="bwx-glass w-[min(78%,300px)] p-4">
       <div className="flex items-center gap-2 text-[13px] font-semibold text-white">
-        <FileSignature size={15} className="text-[#1df0b6]" /> Memorandum of Understanding
+        <FileSignature size={15} className="text-[#e2c89a]" /> Memorandum of Understanding
       </div>
       <div className="mt-3 flex flex-col gap-1.5">
         <Line w="100%" /><Line w="92%" /><Line w="80%" /><Line w="64%" />
@@ -468,7 +468,7 @@ function SceneMou() {
             <svg viewBox="0 0 120 34" className="h-8 w-full" aria-hidden="true">
               <motion.path
                 d={i === 0 ? 'M4 24 C 16 4, 24 30, 36 16 S 56 4, 62 22 S 86 30, 96 12 L 116 18' : 'M4 20 C 14 30, 26 6, 40 20 S 60 30, 72 10 S 98 24, 116 14'}
-                fill="none" stroke="#1df0b6" strokeWidth="2" strokeLinecap="round"
+                fill="none" stroke="#e2c89a" strokeWidth="2" strokeLinecap="round"
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
                 transition={{ delay: 0.4 + i * 0.9, duration: 0.9, ease: 'easeInOut' }}
               />
@@ -487,11 +487,11 @@ function SceneValuation() {
       <div className="bwx-glass relative grid h-[128px] w-[164px] place-items-center overflow-hidden">
         <Building2 size={60} strokeWidth={1.2} className="text-white/85" />
         <motion.span
-          className="absolute inset-x-0 h-10 bg-gradient-to-b from-transparent via-[#1df0b6]/35 to-transparent"
+          className="absolute inset-x-0 h-10 bg-gradient-to-b from-transparent via-[#e2c89a]/35 to-transparent"
           initial={{ top: '-30%' }} animate={{ top: ['-30%', '100%', '-30%'] }} transition={{ duration: 2, ease: 'easeInOut' }}
         />
         {['left-2 top-2 border-l-2 border-t-2', 'right-2 top-2 border-r-2 border-t-2', 'left-2 bottom-2 border-l-2 border-b-2', 'right-2 bottom-2 border-r-2 border-b-2'].map((c) => (
-          <span key={c} className={`absolute h-4 w-4 rounded-[3px] border-[#1df0b6] ${c}`} />
+          <span key={c} className={`absolute h-4 w-4 rounded-[3px] border-[#e2c89a] ${c}`} />
         ))}
       </div>
       <motion.span className="bwx-chip mt-4" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2 }}>
@@ -506,7 +506,7 @@ function SceneOfferLetter() {
     <div className="relative w-[min(74%,280px)]">
       <motion.div className="bwx-glass p-4" initial={{ y: 26, rotate: 2 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.55, ease: EASE }}>
         <div className="flex items-center gap-2">
-          <span className="grid h-7 w-7 place-items-center rounded-[9px] bg-[#1df0b6]/15 text-[#1df0b6]"><Landmark size={15} /></span>
+          <span className="grid h-7 w-7 place-items-center rounded-[9px] bg-[#e2c89a]/15 text-[#e2c89a]"><Landmark size={15} /></span>
           <span className="text-[13px] font-semibold text-white">Final offer letter</span>
         </div>
         <div className="mt-3 flex flex-col gap-1.5">
@@ -531,13 +531,13 @@ function SceneDisbursal() {
   return (
     <div className="flex w-[min(86%,320px)] flex-col items-center">
       <motion.div className="bwx-glass flex w-full items-center gap-3 px-3.5 py-3" initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.5, ease: EASE }}>
-        <span className="grid h-8 w-8 place-items-center rounded-[9px] bg-[#d7b158]/15 text-[#f3d58a]"><Landmark size={15} /></span>
+        <span className="grid h-8 w-8 place-items-center rounded-[9px] bg-[#b8914f]/15 text-[#e3cb9c]"><Landmark size={15} /></span>
         <span className="flex-1">
           <span className="block text-[12.5px] font-semibold text-white">Loan released to seller</span>
           <Line w="60%" className="mt-1.5" />
         </span>
         <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...POP, delay: 0.7 }}>
-          <BadgeCheck size={18} className="text-[#1df0b6]" />
+          <BadgeCheck size={18} className="text-[#e2c89a]" />
         </motion.span>
       </motion.div>
       <div className="relative mt-5 grid h-[76px] w-[76px] place-items-center">
@@ -547,7 +547,7 @@ function SceneDisbursal() {
             <motion.i
               key={i}
               className="absolute block h-1.5 w-1.5 rounded-full"
-              style={{ background: i % 2 ? '#f3d58a' : '#1df0b6' }}
+              style={{ background: i % 2 ? '#e3cb9c' : '#e2c89a' }}
               initial={{ x: 0, y: 0, opacity: 0 }}
               animate={{ x: Math.cos(a) * 54, y: Math.sin(a) * 54, opacity: [0, 1, 0] }}
               transition={{ delay: 1.3, duration: 1, ease: 'easeOut' }}
@@ -555,7 +555,7 @@ function SceneDisbursal() {
           );
         })}
         <motion.span
-          className="grid h-[76px] w-[76px] place-items-center rounded-full bg-gradient-to-br from-[#f3d58a] to-[#b08a2e] text-[#2b2108] shadow-[0_0_40px_rgba(243,213,138,0.45)]"
+          className="grid h-[76px] w-[76px] place-items-center rounded-full bg-gradient-to-br from-[#e3cb9c] to-[#a97c35] text-[#2b2108] shadow-[0_0_40px_rgba(243,213,138,0.45)]"
           initial={{ scale: 0, rotate: -40 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ ...POP, delay: 1.0 }}
