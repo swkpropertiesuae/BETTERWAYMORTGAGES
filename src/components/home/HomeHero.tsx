@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Building2, Play } from 'lucide-react';
@@ -13,18 +13,15 @@ import { TextWordFlip } from '@/components/ui/text-word-flip';
 import { WordsStagger } from '@/components/ui/words-stagger';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
-import { buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase';
-
-// Long hold + long overlapping dissolve: the eye registers a change of light, never a cut.
-const SCENE_HOLD_MS = 8000;
+import DubaiSkylineArt from '@/components/home/DubaiSkylineArt';
 
 const TRUST_LOGOS = ['emirates-nbd', 'fab', 'adcb', 'dib', 'hsbc']
   .map((k) => BANKS.find((b) => b.key === k))
   .filter((b): b is (typeof BANKS)[number] => Boolean(b));
 
 /**
- * Band 1: photographic hero. Four native 4K–5K Dubai frames dissolve into each other
- * while drifting, masked so they melt into the page background behind the copy.
+ * Band 1: copy on a light brand-glow canvas; product mockups in front of an illustrated
+ * emerald panel (fine-line Dubai skyline, vector).
  */
 export default function HomeHero() {
   const { locale, t, swiss } = useLocaleCurrency();
@@ -32,21 +29,6 @@ export default function HomeHero() {
   const reduce = useReducedMotion();
   const [videoOpen, setVideoOpen] = useState(false);
   const [matchmakerOpen, setMatchmakerOpen] = useState(false);
-  const [scene, setScene] = useState(0);
-  const [mounted, setMounted] = useState(1);
-
-  useEffect(() => {
-    if (reduce) return;
-    // Mount the other frames well before the first dissolve so it never waits on the network.
-    const warm = window.setTimeout(() => setMounted(MORNING_SCENES.length), 2500);
-    const id = window.setInterval(() => setScene((cur) => nextSceneIndex(cur, MORNING_SCENES.length)), SCENE_HOLD_MS);
-    return () => {
-      window.clearInterval(id);
-      window.clearTimeout(warm);
-    };
-  }, [reduce]);
-
-  const current = MORNING_SCENES[scene];
 
   return (
     <>
@@ -106,7 +88,7 @@ export default function HomeHero() {
               {/* Trust row: lender logos + statutory proof points */}
               <div className="mt-10 border-t border-[#d6dce5] pt-7">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <div className="flex -space-x-2 rtl:space-x-reverse">
+                  <div className="flex flex-wrap items-center gap-2">
                     {TRUST_LOGOS.map((b) => (
                       <span key={b.key} className="bwh-logo" title={b.name}>
                         <img src={b.logo} alt={b.name} />
@@ -130,30 +112,11 @@ export default function HomeHero() {
               <p className="mt-5 max-w-xl text-[11.5px] leading-relaxed text-[#5b6675]">{swiss.regulatoryMicro}</p>
             </motion.div>
 
-            {/* Framed photography card behind the product mockups (Huspy / Holo style), not a full-bleed photo. */}
+            {/* Illustrated brand panel behind the product mockups. */}
             <div className="bwh-visual min-w-0 w-full">
-              <div className="bwh-photo" aria-hidden="true">
-                {MORNING_SCENES.slice(0, mounted).map((s, i) => (
-                  <picture key={s.id} className="bwh-frame" data-active={i === scene} data-i={i}>
-                    <source type="image/avif" srcSet={buildSrcSet(s, 'avif')} sizes="(min-width: 1024px) 56vw, 100vw" />
-                    <source type="image/webp" srcSet={buildSrcSet(s, 'webp')} sizes="(min-width: 1024px) 56vw, 100vw" />
-                    <img
-                      src={`${s.base}-2048.webp`}
-                      alt=""
-                      width={s.maxW}
-                      height={s.maxH}
-                      fetchPriority={i === 0 ? 'high' : 'low'}
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  </picture>
-                ))}
+              <div className="bwh-panel" aria-hidden="true">
+                <DubaiSkylineArt className="bwh-panel__skyline" />
               </div>
-              <p className="bwh-plate" aria-live="off">
-                <span className="num">{current.code}</span>
-                <span className="bwh-plate__rule" aria-hidden="true" />
-                <span>{locale === 'ar' ? current.labelAr : current.label}</span>
-              </p>
               <FloatingDeviceMockups />
             </div>
           </div>
