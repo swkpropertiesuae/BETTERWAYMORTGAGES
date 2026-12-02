@@ -92,7 +92,7 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   const homeExp = readFileSync(repo('src/components/home/HomeExperience.tsx'), 'utf8');
   const aboutPage = readFileSync(repo('src/app/(en)/about-us/page.tsx'), 'utf8');
   const dock = readFileSync(repo('src/components/ExecutiveConciergeDock.tsx'), 'utf8');
-  const devices = readFileSync(repo('src/components/home/FloatingDeviceMockups.tsx'), 'utf8');
+  const journey = readFileSync(repo('src/components/home/MortgageJourney.tsx'), 'utf8');
 
   assert.doesNotMatch(enLayout, /<GlobalShaderBackdrop\b/);
   assert.doesNotMatch(arLayout, /<GlobalShaderBackdrop\b/);
@@ -105,12 +105,14 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.match(dock, /OsLiveChat/);
   assert.match(dock, /CoPilot/);
 
-  assert.match(homeHero, /FloatingDeviceMockups/);
-  // Hero devices tell the document story: uploads on the laptop, bank review results on the phone.
-  assert.match(devices, /Document upload/);
-  assert.match(devices, /Document review/);
-  assert.match(devices, /'Accepted'/);
-  assert.match(devices, /'Rejected'/);
+  // Hero shows the client's mortgage journey (find a home through to disbursal), not device mockups.
+  assert.match(homeHero, /<MortgageJourney \/>/);
+  assert.doesNotMatch(homeHero, /FloatingDeviceMockups|HeroPanel/);
+  assert.ok(!existsSync(repo('src/components/home/FloatingDeviceMockups.tsx')), 'Hero device mockups must stay removed');
+  assert.match(journey, /Speak to a broker/);
+  assert.match(journey, /DBR/);
+  assert.match(journey, /Pre-approval/);
+  assert.match(journey, /Transfer & disbursal/);
   assert.doesNotMatch(homeHero, /PhoneMockupBasic/);
   assert.doesNotMatch(homeHero, /MorningHeroCarousel/);
 
