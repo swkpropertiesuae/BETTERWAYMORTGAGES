@@ -106,7 +106,11 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.match(dock, /CoPilot/);
 
   assert.match(homeHero, /FloatingDeviceMockups/);
-  assert.match(devices, /4\.19/);
+  // Hero devices tell the document story: uploads on the laptop, bank review results on the phone.
+  assert.match(devices, /Document upload/);
+  assert.match(devices, /Document review/);
+  assert.match(devices, /'Accepted'/);
+  assert.match(devices, /'Rejected'/);
   assert.doesNotMatch(homeHero, /PhoneMockupBasic/);
   assert.doesNotMatch(homeHero, /MorningHeroCarousel/);
 

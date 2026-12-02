@@ -1,49 +1,94 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { BadgeCheck, Bell, CalendarCheck, FileCheck2, Lock, ShieldCheck, Wifi } from 'lucide-react';
-import { useBenchmark } from '@/components/StartupExperience';
+import { ArrowUp, BadgeCheck, Bell, Check, FileText, Lock, RotateCcw, ShieldCheck, Wifi, X } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
-import { BANKS } from '@/data/banks';
-import { emi } from '@/lib/math';
 
-// Illustrative case shown on the device screens. No rate is displayed anywhere on them.
-const PRICE = 2_500_000;
-const LOAN = 2_000_000;
-const RATE = 4.19;
-const YEARS = 25;
+/**
+ * Laptop + phone product mockups for the home hero, telling one story on a loop:
+ * documents upload in the client portal (laptop) and the bank review result for each one,
+ * accepted or rejected, lands on the phone.
+ *
+ * Laptop screen adapted from two 21st.dev components, restyled to the brand:
+ * - Gradient File Upload (adrielzimbril): drop zone with an orbiting glow border, file tile,
+ *   "Uploading 64% · 1.2 MB of 1.9 MB" and a progress bar.
+ * - File Upload Progress List (sean0205): one row per file with a thin progress bar and
+ *   time left or completion status.
+ * Screen content scales with container query units.
+ */
 
-const STATUS = ['Written offer', 'Under review', 'Shortlisted', 'Shortlisted'] as const;
-const SHORTLIST = ['emirates-nbd', 'fab', 'dib', 'hsbc']
-  .map((k) => BANKS.find((b) => b.key === k))
-  .filter((b): b is (typeof BANKS)[number] => Boolean(b));
-
+type Doc = { name: string; short?: string; file: string; mb: number; ok: boolean; reason?: string };
+const DOCS: Doc[] = [
+  { name: 'Emirates ID', file: 'emirates-id.pdf', mb: 0.8, ok: true },
+  { name: 'Passport & visa', file: 'passport-visa.pdf', mb: 1.4, ok: true },
+  { name: 'Salary certificate', file: 'salary-certificate.pdf', mb: 0.3, ok: false, reason: 'Older than 30 days' },
+  { name: 'Bank statements · 6 months', short: 'Bank statements', file: 'bank-statements-6m.pdf', mb: 2.6, ok: true },
+  { name: 'MOU · Form F', file: 'form-f-mou.pdf', mb: 1.1, ok: true },
+];
 const NAV = ['Overview', 'Lenders', 'Documents', 'Valuation', 'Transfer'];
+
+// Timeline (seconds): file i starts at i * GAP, uploads for DUR, its review lands REVIEW later.
+const GAP = 1.1;
+const DUR = 2.4;
+const REVIEW = 0.9;
+const HOLD = 4.5;
+const CYCLE = (DOCS.length - 1) * GAP + DUR + REVIEW + HOLD;
+
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+/** Seconds into the loop; paused off-screen or in a hidden tab, parked at the end under reduced motion. */
+function useLoopClock(reduce: boolean | null) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [t, setT] = useState(reduce ? CYCLE - HOLD : 0);
+  useEffect(() => {
+    if (reduce) { setT(CYCLE - HOLD); return; }
+    const el = ref.current;
+    let visible = true;
+    let last = performance.now();
+    let acc = 0;
+    const io = el ? new IntersectionObserver(([e]) => { visible = e.isIntersecting; }) : null;
+    if (el && io) io.observe(el);
+    const id = window.setInterval(() => {
+      const now = performance.now();
+      const dt = Math.min((now - last) / 1000, 0.25);
+      last = now;
+      if (!visible || document.hidden) return;
+      acc = (acc + dt) % CYCLE;
+      setT(acc);
+    }, 100);
+    return () => { window.clearInterval(id); io?.disconnect(); };
+  }, [reduce]);
+  return { ref, t };
+}
+
+const mb = (n: number) => `${n.toFixed(1)} MB`;
 
 /** Laptop + phone product mockups for the home hero. Screen content scales with container query units. */
 export default function FloatingDeviceMockups() {
-  const { data } = useBenchmark();
-  const { formatMoney, locale } = useLocaleCurrency();
+  const { locale } = useLocaleCurrency();
   const ar = locale === 'ar';
   const reduce = useReducedMotion();
+  const { ref, t } = useLoopClock(reduce);
 
-  const monthly = emi(LOAN, RATE, YEARS);
-
-  // 30-day EIBOR sparkline from published fixings
-  const pts = data.history.slice(-30).map((r) => r.threeMonth);
-  // pad the y-range so daily noise reads as a calm trend line
-  const mid = (Math.min(...pts) + Math.max(...pts)) / 2;
-  const span = Math.max(Math.max(...pts) - Math.min(...pts), 1.5);
-  const lo = mid - span / 2;
-  const line = pts
-    .map((v, i) => `${i ? 'L' : 'M'}${((i / Math.max(pts.length - 1, 1)) * 100).toFixed(2)},${(34 - ((v - lo) / span) * 28).toFixed(2)}`)
-    .join(' ');
+  const files = DOCS.map((d, i) => {
+    const start = i * GAP;
+    const p = clamp01((t - start) / DUR);
+    const reviewed = t >= start + DUR + REVIEW;
+    return { ...d, p, started: t >= start, done: p >= 1, reviewed, left: Math.max(1, Math.ceil((1 - p) * DUR)) };
+  });
+  const current = [...files].reverse().find((f) => f.started && !f.done);
+  const doneCount = files.filter((f) => f.done).length;
+  const allDone = doneCount === files.length;
+  const accepted = files.filter((f) => f.reviewed && f.ok).length;
+  const rejected = files.filter((f) => f.reviewed && !f.ok).length;
+  const rejectedDoc = files.find((f) => f.reviewed && !f.ok);
 
   const float = (delay: number) =>
     reduce ? {} : { animate: { y: [0, -8, 0] }, transition: { duration: 6, delay, repeat: Infinity, ease: 'easeInOut' as const } };
 
   return (
-    <div className="bwd-stage" role="img" aria-label="Betterway Mortgages client dashboard on laptop and mobile">
+    <div ref={ref} className="bwd-stage" role="img" aria-label="Betterway Mortgages client portal: documents uploading on a laptop and bank review results on a phone">
       <div className="bwd-glow" aria-hidden="true" />
 
       {/* LAPTOP */}
@@ -66,7 +111,7 @@ export default function FloatingDeviceMockups() {
                 <aside className="bwd-side">
                   <img src="/brand/icon-white.svg" alt="" className="bwd-side-logo" />
                   {NAV.map((n, i) => (
-                    <span key={n} className={`bwd-side-item ${i === 1 ? 'is-on' : ''}`}>
+                    <span key={n} className={`bwd-side-item ${i === 2 ? 'is-on' : ''}`}>
                       <i />
                       {n}
                     </span>
@@ -80,65 +125,53 @@ export default function FloatingDeviceMockups() {
                   <div className="bwd-top">
                     <div>
                       <p className="bwd-kicker">Case BW-24817 · 3BR Villa</p>
-                      <p className="bwd-h">Lender comparison</p>
+                      <p className="bwd-h">Document upload</p>
                     </div>
                     <span className="bwd-live">
-                      <i /> Secure portal
+                      <i /> Encrypted upload
                     </span>
                   </div>
 
-                  <div className="bwd-kpis">
-                    <div className="bwd-kpi">
-                      <p>Property value</p>
-                      <b>{formatMoney(PRICE)}</b>
-                    </div>
-                    <div className="bwd-kpi">
-                      <p>Loan · 80% LTV</p>
-                      <b>{formatMoney(LOAN)}</b>
-                    </div>
-                    <div className="bwd-kpi bwd-kpi--accent">
-                      <p>Est. monthly</p>
-                      <b>{formatMoney(monthly)}</b>
-                    </div>
+                  {/* Drop zone (21st.dev Gradient File Upload, restyled) */}
+                  <div className={`bwd-drop ${allDone ? 'is-done' : ''}`}>
+                    <span className="bwd-drop-tile">
+                      <FileText />
+                      <em>PDF</em>
+                    </span>
+                    <span className="bwd-drop-text">
+                      <b>{allDone ? 'All documents uploaded' : current ? current.file : 'Drop files to upload'}</b>
+                      <span>
+                        {allDone
+                          ? `${files.length} files · sent to the bank for review`
+                          : current
+                            ? `Uploading ${Math.round(current.p * 100)}% · ${mb(current.mb * current.p)} of ${mb(current.mb)}`
+                            : 'PDF, JPG or PNG · up to 10 MB each'}
+                      </span>
+                    </span>
+                    <span className="bwd-drop-btn">{allDone ? <Check /> : <ArrowUp />}</span>
+                    <span className="bwd-drop-bar">
+                      <i style={{ width: `${allDone ? 100 : current ? Math.round(current.p * 100) : 0}%` }} />
+                    </span>
                   </div>
 
-                  <div className="bwd-split">
-                    <div className="bwd-card">
-                      <p className="bwd-card-h">
-                        Shortlist <span>24 banks screened</span>
-                      </p>
-                      {SHORTLIST.map((b, i) => (
-                        <div key={b.key} className="bwd-row">
-                          <span className="bwd-logo bwd-logo--mono">{b.short}</span>
-                          <span className="bwd-row-name">
-                            {b.name}
-                            <em>{b.type}</em>
-                          </span>
-                          <span className={`bwd-chip ${i === 0 ? 'is-ok' : i === 1 ? 'is-wait' : ''}`}>{STATUS[i]}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="bwd-card">
-                      <p className="bwd-card-h">
-                        EIBOR trend <span>30 days</span>
-                      </p>
-                      <p className="bwd-big">Tracked daily</p>
-                      <svg viewBox="0 0 100 38" preserveAspectRatio="none" className="bwd-spark" aria-hidden="true">
-                        <defs>
-                          <linearGradient id="bwd-area" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stopColor="#0e6954" stopOpacity=".22" />
-                            <stop offset="1" stopColor="#0e6954" stopOpacity="0" />
-                          </linearGradient>
-                        </defs>
-                        {pts.length > 1 && (
-                          <>
-                            <path d={`${line} L100,38 L0,38 Z`} fill="url(#bwd-area)" />
-                            <path d={line} fill="none" stroke="#0e6954" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-                          </>
-                        )}
-                      </svg>
-                      <p className="bwd-note">Published CBUAE fixing</p>
-                    </div>
+                  {/* Upload queue (21st.dev File Upload Progress List, restyled) */}
+                  <div className="bwd-card bwd-queue">
+                    <p className="bwd-card-h">
+                      Upload queue <span>{doneCount} of {files.length} complete</span>
+                    </p>
+                    {files.map((f) => (
+                      <div key={f.file} className={`bwd-qrow ${f.done ? 'is-done' : ''}`}>
+                        <span className="bwd-qicon"><FileText /></span>
+                        <span className="bwd-qname">
+                          {f.file}
+                          <em>{f.name}</em>
+                        </span>
+                        <span className="bwd-qbar"><i style={{ width: `${Math.round(f.p * 100)}%` }} /></span>
+                        <span className="bwd-qstat">
+                          {f.done ? (<><Check /> Uploaded</>) : f.started ? `${f.left}s left` : 'Queued'}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -165,35 +198,34 @@ export default function FloatingDeviceMockups() {
               <Wifi />
             </div>
             <div className="bwd-p-head">
-              <p>Pre-approval</p>
+              <p>Document review</p>
               <Bell />
             </div>
-            <div className="bwd-ring">
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <circle cx="50" cy="50" r="42" className="bwd-ring-bg" />
-                <circle cx="50" cy="50" r="42" className="bwd-ring-fg" pathLength="100" strokeDasharray="86 100" />
-              </svg>
-              <span>
-                <b>86%</b>
-                Ready to apply
-              </span>
+            <div className="bwd-p-sum">
+              <span className="is-ok"><b>{accepted}</b> Accepted</span>
+              <span className="is-no"><b>{rejected}</b> Rejected</span>
             </div>
-            <div className="bwd-p-row">
-              <p>
-                Debt burden <b>31%</b>
-              </p>
-              <span className="bwd-bar">
-                <i style={{ width: '62%' }} />
-              </span>
-              <em>CBUAE cap 50%</em>
+            <div className="bwd-p-docs">
+              {files.map((f) => {
+                const state = !f.started ? 'queued' : !f.done ? 'uploading' : !f.reviewed ? 'review' : f.ok ? 'ok' : 'no';
+                return (
+                  <div key={f.file} className={`bwd-pdoc is-${state}`}>
+                    <span className="bwd-pdoc-ic">
+                      {state === 'ok' ? <Check /> : state === 'no' ? <X /> : <FileText />}
+                    </span>
+                    <span className="bwd-pdoc-name">
+                      {f.short ?? f.name}
+                      {state === 'no' && f.reason && <em>{f.reason}</em>}
+                    </span>
+                    <span className="bwd-pdoc-pill">
+                      {state === 'ok' ? 'Accepted' : state === 'no' ? 'Rejected' : state === 'review' ? 'In review' : state === 'uploading' ? 'Uploading' : 'Waiting'}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
-            <div className="bwd-p-list">
-              <span><FileCheck2 /> Salary certificate</span>
-              <span><FileCheck2 /> 6m bank statements</span>
-              <span className="is-pending"><FileCheck2 /> Passport &amp; visa</span>
-            </div>
-            <span className="bwd-p-cta">
-              <CalendarCheck /> Book specialist call
+            <span className={`bwd-p-cta ${rejectedDoc ? '' : 'is-muted'}`}>
+              <RotateCcw /> {rejectedDoc ? `Re-upload ${rejectedDoc.name.toLowerCase()}` : 'Waiting for bank review'}
             </span>
           </div>
         </motion.div>

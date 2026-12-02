@@ -2503,3 +2503,188 @@ html[dir='rtl'] .bwh-panel__skyline {
 .bwd-side-foot {
   display: none;
 }
+
+/* ---------------------------------------------------------------------------------------
+   Hero laptop: document upload (21st.dev Gradient File Upload + File Upload Progress List,
+   restyled). Phone: bank review results. Units are em of the screen's cqw font size.
+   --------------------------------------------------------------------------------------- */
+@property --bwd-orbit {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.bwd-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.85em 1em 1.5em;
+  border-radius: 0.9em;
+  background: #ffffff;
+  isolation: isolate;
+  box-shadow: 0 0 0 1px #e6e9ef;
+}
+/* Orbiting glow border while uploading. */
+.bwd-drop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--bwd-orbit), transparent 0 55%, rgba(52, 223, 172, 0.35) 62%, #34dfac 68%, #d7b158 72%, rgba(215, 177, 88, 0.3) 78%, transparent 84%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: bwd-orbit 1.8s linear infinite;
+}
+.bwd-drop.is-done::before { animation: none; background: #34dfac; opacity: 0.55; }
+@keyframes bwd-orbit { to { --bwd-orbit: 360deg; } }
+.bwd-drop-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  width: 3em;
+  height: 3em;
+  flex-shrink: 0;
+  border-radius: 0.7em;
+  background: #f1f6f4;
+  color: #0e6954;
+}
+.bwd-drop-tile svg { width: 1.2em; height: 1.2em; }
+.bwd-drop-tile em { font-size: 0.62em; font-style: normal; font-weight: 800; letter-spacing: 0.08em; color: #5b6675; }
+.bwd-drop-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 0.2em; }
+.bwd-drop-text b { overflow: hidden; color: #070e1a; font-size: 0.95em; text-overflow: ellipsis; white-space: nowrap; }
+.bwd-drop-text span { color: #6b7686; font-size: 0.78em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bwd-drop-btn {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  flex-shrink: 0;
+  border-radius: 0.6em;
+  background: #070e1a;
+  color: #ffffff;
+}
+.bwd-drop.is-done .bwd-drop-btn { background: #0e6954; }
+.bwd-drop-btn svg { width: 1em; height: 1em; }
+.bwd-drop-bar {
+  position: absolute;
+  inset-inline: 1em;
+  bottom: 0.7em;
+  height: 0.32em;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf0f4;
+}
+.bwd-drop-bar i,
+.bwd-qbar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0e6954, #34dfac);
+  transition: width 0.12s linear;
+}
+.bwd-queue { flex: 1; min-height: 0; gap: 0; }
+.bwd-qrow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 28% 6.2em;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.5em 0;
+  border-top: 1px solid #f0f2f5;
+}
+.bwd-qicon {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border: 1px solid #e6e9ef;
+  border-radius: 0.5em;
+  color: #6b7686;
+}
+.bwd-qicon svg { width: 1em; height: 1em; }
+.bwd-qrow.is-done .bwd-qicon { border-color: #cfe9de; background: #e6f5ef; color: #0e6954; }
+.bwd-qname { overflow: hidden; color: #0b1320; font-size: 0.85em; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.bwd-qname em { display: block; color: #8a94a3; font-size: 0.85em; font-style: normal; font-weight: 500; }
+.bwd-qbar { display: block; height: 0.28em; overflow: hidden; border-radius: 999px; background: #edf0f4; }
+.bwd-qstat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3em;
+  color: #6b7686;
+  font-size: 0.76em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bwd-qstat svg { width: 1.05em; height: 1.05em; }
+.bwd-qrow.is-done .bwd-qstat { color: #0e6954; font-weight: 600; }
+
+/* Phone: review results */
+.bwd-p-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+.bwd-p-sum span {
+  padding: 0.7em 0.8em;
+  border-radius: 0.8em;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+.bwd-p-sum b { display: block; font-size: 1.9em; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.bwd-p-sum .is-ok { background: #e6f5ef; color: #0e6954; }
+.bwd-p-sum .is-no { background: #fdecec; color: #b42318; }
+.bwd-p-docs { display: flex; flex-direction: column; gap: 0.45em; }
+.bwd-pdoc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.6em 0.65em;
+  border: 1px solid #e6e9ef;
+  border-radius: 0.75em;
+  background: #ffffff;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.bwd-pdoc-ic {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 999px;
+  background: #f1f3f6;
+  color: #8a94a3;
+}
+.bwd-pdoc-ic svg { width: 0.95em; height: 0.95em; stroke-width: 2.6; }
+.bwd-pdoc-name { overflow: hidden; color: #0b1320; font-size: 0.8em; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.bwd-pdoc-name em { display: block; color: #b42318; font-size: 0.85em; font-style: normal; font-weight: 500; }
+.bwd-pdoc-pill {
+  padding: 0.28em 0.6em;
+  border-radius: 999px;
+  background: #f1f3f6;
+  color: #6b7686;
+  font-size: 0.66em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.bwd-pdoc.is-review .bwd-pdoc-pill { background: #fbf3df; color: #8a6516; }
+.bwd-pdoc.is-ok .bwd-pdoc-ic { background: #0e6954; color: #ffffff; }
+.bwd-pdoc.is-ok .bwd-pdoc-pill { background: #e6f5ef; color: #0e6954; }
+.bwd-pdoc.is-no { border-color: #f5c2c0; background: #fffafa; }
+.bwd-pdoc.is-no .bwd-pdoc-ic { background: #d92d20; color: #ffffff; }
+.bwd-pdoc.is-no .bwd-pdoc-pill { background: #fdecec; color: #b42318; }
+.bwd-pdoc.is-ok .bwd-pdoc-ic,
+.bwd-pdoc.is-no .bwd-pdoc-ic { animation: bwd-pop 0.35s cubic-bezier(0.22, 1.6, 0.36, 1); }
+@keyframes bwd-pop { from { transform: scale(0.4); } to { transform: scale(1); } }
+.bwd-p-cta.is-muted { background: #e9edf2; color: #6b7686; }
+.bwd-p-cta.is-muted svg { color: #8a94a3; }
+@media (prefers-reduced-motion: reduce) {
+  .bwd-drop::before, .bwd-pdoc-ic { animation: none !important; }
+}
+/* The phone overlaps the laptop's right edge in the hero: keep the upload content clear of it. */
+.bwh-visual .bwd-main { padding-inline-end: 12.5cqw; }
+@media (max-width: 639px) {
+  .bwh-visual .bwd-main { padding-inline-end: 13.5cqw; }
+}
+.bwd-pdoc.is-uploading .bwd-pdoc-pill { background: #eef6f3; color: #0e6954; }
