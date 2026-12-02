@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     title: 'Betterway Mortgages — Dubai Home Mortgages & 24 UAE Banks Compared',
     description:
       'Compare 24 licensed UAE conventional & Islamic lenders, live CBUAE EIBOR fixings, 50% DBR headroom, and 4% DLD upfront fees across 6 languages & live currencies.',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages — Dubai Home Mortgages & UAE Advisory' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages: make UAE banks compete for you' }],
     locale: 'en_AE',
     alternateLocale: ['ar_AE', 'ru_RU', 'zh_CN', 'fr_FR', 'es_ES'],
   },

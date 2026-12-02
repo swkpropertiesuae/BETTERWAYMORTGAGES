@@ -275,8 +275,8 @@ const en: Omit<HomeCopy, 'ui'> = {
   },
   reviews: { eyebrow: 'Client reviews', title: 'What our clients say', cta: 'Read our reviews on Google' },
   experience: {
-    title: 'Fifteen years on the ground in UAE lending',
-    body: 'Our advisers have spent more than fifteen years structuring mortgages in the UAE, many of them inside the banks we now compare. We know how each credit team reads a file, and we prepare yours before any of them sees it.',
+    title: 'Fifteen years of UAE mortgage experience',
+    body: 'Our team brings more than fifteen years of hands-on experience in UAE home finance. We know what each lender looks for, and we prepare your file carefully before any bank sees it.',
     facts: [
       ['15+ years', 'of UAE mortgage experience in the team'],
       ['24 lenders', 'conventional and Islamic, on one application'],
@@ -380,6 +380,21 @@ const ar: Omit<HomeCopy, 'ui'> = {
   talk: 'تحدث إلى خبير',
   final: { title: 'هل أنت مستعد لجعل البنوك تتنافس؟', sub: 'دقيقتان للبدء. 0 درهم لاستشارتنا. خبير إلى جانبك حتى تستلم المفاتيح.', lead: 'هل أنت مستعد', words: ['لخفض سعرك؟', 'للتفوق على عرض بنكك؟', 'لموافقة مبدئية سريعة؟', 'للتوقف عن الدفع الزائد؟'] },
   reviews: { eyebrow: 'قصص عملائنا', title: 'لا تكتفِ بكلامنا.', cta: 'اقرأ تقييماتنا على Google' },
+  experience: {
+    title: 'أكثر من خمسة عشر عاماً من الخبرة في التمويل العقاري بالإمارات',
+    body: 'يتمتع فريقنا بخبرة عملية تتجاوز خمسة عشر عاماً في التمويل العقاري داخل الإمارات. نعرف ما يبحث عنه كل بنك، ونجهّز ملفك بعناية قبل أن يراه أي بنك.',
+    facts: [
+      ['+15 عاماً', 'من خبرة الفريق في التمويل العقاري بالإمارات'],
+      ['24 بنكاً', 'تقليدية وإسلامية، بطلب واحد'],
+      ['0 درهم', 'رسوم وساطة عليك. البنك يدفع لنا.'],
+    ],
+    reach: [
+      ['7 إمارات', 'من دبي إلى الفجيرة'],
+      ['6 لغات', 'العربية والإنجليزية والروسية والصينية والفرنسية والإسبانية'],
+      ['في اليوم نفسه', 'ميزانية واقعية وقائمة بالبنوك المناسبة، في معظم الحالات'],
+    ],
+    cta: 'تعرّف على الفريق',
+  },
 };
 
 const ru: Omit<HomeCopy, 'ui'> = {
@@ -471,6 +486,21 @@ const ru: Omit<HomeCopy, 'ui'> = {
   talk: 'Поговорить с экспертом',
   final: { title: 'Готовы заставить банки соревноваться?', sub: 'Две минуты на старт. 0 AED за консультацию. Эксперт рядом с вами до получения ключей.', lead: 'Готовы', words: ['снизить ставку?', 'обойти предложение банка?', 'быстро получить предодобрение?', 'перестать переплачивать?'] },
   reviews: { eyebrow: 'Отзывы клиентов', title: 'Не верьте нам на слово.', cta: 'Читать отзывы в Google' },
+  experience: {
+    title: 'Более 15 лет опыта в ипотеке ОАЭ',
+    body: 'У нашей команды более пятнадцати лет практического опыта в ипотечном кредитовании ОАЭ. Мы знаем, что важно каждому банку, и тщательно готовим ваше досье до того, как его увидит банк.',
+    facts: [
+      ['15+ лет', 'опыта команды в ипотеке ОАЭ'],
+      ['24 банка', 'традиционные и исламские, одна заявка'],
+      ['0 AED', 'комиссия брокера для вас. Платит банк.'],
+    ],
+    reach: [
+      ['7 эмиратов', 'от Дубая до Фуджейры'],
+      ['6 языков', 'английский, арабский, русский, китайский, французский, испанский'],
+      ['В тот же день', 'реалистичный бюджет и список подходящих банков, в большинстве случаев'],
+    ],
+    cta: 'Познакомиться с командой',
+  },
 };
 
 const zh: Omit<HomeCopy, 'ui'> = {
@@ -562,6 +592,21 @@ const zh: Omit<HomeCopy, 'ui'> = {
   talk: '咨询专家',
   final: { title: '准备好让银行为您竞争了吗？', sub: '两分钟开始。咨询 0 迪拉姆。专家全程陪伴，直到您拿到钥匙。', lead: '准备好', words: ['降低您的利率了吗？', '超越银行报价了吗？', '快速拿到预批了吗？', '不再多付钱了吗？'] },
   reviews: { eyebrow: '客户心声', title: '听听客户怎么说。', cta: '在 Google 上查看评价' },
+  experience: {
+    title: '十五年以上的阿联酋房贷经验',
+    body: '我们的团队在阿联酋住房贷款领域拥有十五年以上的实战经验。我们了解每家银行的审核重点，并在任何银行看到您的资料之前就将其准备妥当。',
+    facts: [
+      ['15+ 年', '团队阿联酋房贷经验'],
+      ['24 家银行', '传统与伊斯兰银行，一次申请'],
+      ['0 迪拉姆', '您无需支付经纪费，由银行支付。'],
+    ],
+    reach: [
+      ['7 个酋长国', '从迪拜到富查伊拉'],
+      ['6 种语言', '英语、阿拉伯语、俄语、中文、法语、西班牙语'],
+      ['当天', '大多数情况下当天给出可行预算和合适银行名单'],
+    ],
+    cta: '认识我们的团队',
+  },
 };
 
 const fr: Omit<HomeCopy, 'ui'> = {
@@ -653,6 +698,21 @@ const fr: Omit<HomeCopy, 'ui'> = {
   talk: 'Parler à un expert',
   final: { title: 'Prêt à mettre les banques en concurrence ?', sub: 'Deux minutes pour commencer. 0 AED de conseil. Un expert à vos côtés jusqu’aux clés.', lead: 'Prêt à', words: ['baisser votre taux ?', 'battre l’offre de votre banque ?', 'être pré-approuvé vite ?', 'arrêter de trop payer ?'] },
   reviews: { eyebrow: 'Avis clients', title: 'Ne nous croyez pas sur parole.', cta: 'Lire nos avis Google' },
+  experience: {
+    title: 'Plus de quinze ans d’expérience du crédit immobilier aux EAU',
+    body: 'Notre équipe cumule plus de quinze ans d’expérience pratique du financement immobilier aux Émirats. Nous savons ce que chaque banque attend et préparons votre dossier avec soin avant qu’une banque ne le voie.',
+    facts: [
+      ['15+ ans', 'd’expérience de l’équipe aux EAU'],
+      ['24 banques', 'conventionnelles et islamiques, une seule demande'],
+      ['0 AED', 'de frais de courtage pour vous. La banque nous rémunère.'],
+    ],
+    reach: [
+      ['7 émirats', 'de Dubaï à Fujaïrah'],
+      ['6 langues', 'anglais, arabe, russe, chinois, français, espagnol'],
+      ['Le jour même', 'budget réaliste et banques adaptées, dans la plupart des cas'],
+    ],
+    cta: 'Rencontrer l’équipe',
+  },
 };
 
 const es: Omit<HomeCopy, 'ui'> = {
@@ -744,6 +804,21 @@ const es: Omit<HomeCopy, 'ui'> = {
   talk: 'Hablar con un experto',
   final: { title: '¿Listo para que los bancos compitan?', sub: 'Dos minutos para empezar. 0 AED por nuestro asesoramiento. Un experto a tu lado hasta las llaves.', lead: '¿Listo para', words: ['bajar tu tasa?', 'superar la oferta de tu banco?', 'preaprobarte rápido?', 'dejar de pagar de más?'] },
   reviews: { eyebrow: 'Opiniones de clientes', title: 'No nos creas solo a nosotros.', cta: 'Leer nuestras reseñas en Google' },
+  experience: {
+    title: 'Más de quince años de experiencia hipotecaria en EAU',
+    body: 'Nuestro equipo suma más de quince años de experiencia práctica en financiación de vivienda en los Emiratos. Sabemos qué busca cada banco y preparamos tu expediente con cuidado antes de que lo vea ningún banco.',
+    facts: [
+      ['15+ años', 'de experiencia del equipo en EAU'],
+      ['24 bancos', 'convencionales e islámicos, una sola solicitud'],
+      ['0 AED', 'de comisión de intermediación para ti. Paga el banco.'],
+    ],
+    reach: [
+      ['7 emiratos', 'de Dubái a Fujairah'],
+      ['6 idiomas', 'inglés, árabe, ruso, chino, francés, español'],
+      ['El mismo día', 'presupuesto realista y bancos adecuados, en la mayoría de casos'],
+    ],
+    cta: 'Conoce al equipo',
+  },
 };
 
 // Arabic service cards link to the Arabic product pages.

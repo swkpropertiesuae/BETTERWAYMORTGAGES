@@ -1,26 +1,19 @@
 {
   "name": "Betterway Mortgages",
   "short_name": "Betterway",
-  "description": "Betterway Mortgage Broker Est. \u2014 Bespoke UAE Mortgage Advisory",
+  "description": "Independent mortgage broker in Dubai. Compare 24 licensed UAE banks, conventional and Islamic.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "en-AE",
+  "dir": "ltr",
+  "categories": ["finance", "business"],
   "icons": [
-    {
-      "src": "/android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/maskable-icon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "theme_color": "#0E9E77",
+  "theme_color": "#0E2238",
   "background_color": "#FFFFFF",
   "display": "standalone"
 }

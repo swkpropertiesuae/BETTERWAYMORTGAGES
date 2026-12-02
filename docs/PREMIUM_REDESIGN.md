@@ -35,8 +35,18 @@ The home page no longer emits FAQPage JSON-LD, because no FAQ is visible on it.
 
 Styles for the home page and header live in `src/app/premium.css` (`pm-` prefix).
 
+## Second pass (2 Dec 2026)
+
+- **Hero headline:** "Make UAE banks" with a rolling second line (`HeadlineRotator`). Phrases rise through a clipped line, with no blur or scaling. The first phrase stays static under reduced motion, and the heading's `aria-label` reads the full first sentence.
+- **Brand glow:** two very faint washes in the logo's emerald and gold (peak alpha ≤ 0.07) drift behind every page (`body::before/::after` in `premium.css`). They are paused under reduced motion and hidden in print.
+- **Company standard block** at the end of `premium.css`: sentence case everywhere (no tracked ALL-CAPS), one button shape, one card surface, one focus ring, and a shared heading weight and width.
+- **Closing CTAs:** `CtaBand` and `FlagshipCta` use the same navy `pm-close` as the home page. The animated green mesh is retired.
+- **Localisation:** the experience band and hero facts exist in all six languages. The journey card's step text, notifications and frame labels have Arabic versions.
+- **SEO and sharing:** new on-brand `og.png` / `og-hero.png`, home-specific Open Graph and Twitter tags, a slogan and languages in the Organization schema, and team experience in `llms.txt`.
+- **Security:** `/.well-known/security.txt` (RFC 9116), extra hardening headers, and a CSP that adds each marketing pixel's hosts only when its ID env var is set (`src/lib/csp.test.ts`). The PostCSS inside Next.js is pinned to the patched release, so `npm audit` reports 0 vulnerabilities.
+
 ## Rules for new work
 
-- No tracked-uppercase eyebrow tags above headings, no gradient blobs, no rotating words in headlines.
+- No tracked-uppercase eyebrow tags above headings, and no gradient blobs beyond the site-wide brand glow.
 - Use brass once per view at most.
 - Numbered markers only for real sequences (the four steps).
