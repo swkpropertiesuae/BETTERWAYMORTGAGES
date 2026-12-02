@@ -92,7 +92,7 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   const homeExp = readFileSync(repo('src/components/home/HomeExperience.tsx'), 'utf8');
   const aboutPage = readFileSync(repo('src/app/(en)/about-us/page.tsx'), 'utf8');
   const dock = readFileSync(repo('src/components/ExecutiveConciergeDock.tsx'), 'utf8');
-  const journey = readFileSync(repo('src/components/home/MortgageJourney.tsx'), 'utf8');
+  const phoneFeed = readFileSync(repo('src/components/home/HeroPhoneFeed.tsx'), 'utf8');
 
   assert.doesNotMatch(enLayout, /<GlobalShaderBackdrop\b/);
   assert.doesNotMatch(arLayout, /<GlobalShaderBackdrop\b/);
@@ -107,14 +107,16 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.match(dock, /OsLiveChat/);
   assert.match(dock, /CoPilot/);
 
-  // Hero shows the client's mortgage journey (find a home through to disbursal), not device mockups.
-  assert.match(homeHero, /<MortgageJourney \/>/);
-  assert.doesNotMatch(homeHero, /FloatingDeviceMockups|HeroPanel/);
-  assert.ok(!existsSync(repo('src/components/home/FloatingDeviceMockups.tsx')), 'Hero device mockups must stay removed');
-  assert.match(journey, /Speak to a broker/);
-  assert.match(journey, /DBR/);
-  assert.match(journey, /Pre-approval/);
-  assert.match(journey, /Transfer & disbursal/);
+  // Hero shows a phone lock screen receiving a notification for each UAE mortgage stage (Dec 2026).
+  assert.match(homeHero, /<HeroPhoneFeed \/>/);
+  assert.doesNotMatch(homeHero, /FloatingDeviceMockups|HeroPanel|MortgageJourney/);
+  assert.ok(!existsSync(repo('src/components/home/FloatingDeviceMockups.tsx')), 'Old hero device mockups must stay removed');
+  for (const stage of ['Pre-approval issued', 'DBR check', 'MOU signed', 'Valuation confirmed', 'Final offer letter', 'NOC received', 'Title deed issued']) {
+    assert.match(phoneFeed, new RegExp(stage));
+  }
+  // Auto-advancing content must be pausable and must stop under reduced motion.
+  assert.match(phoneFeed, /aria-pressed=\{userPaused\}/);
+  assert.match(phoneFeed, /useReducedMotion/);
   assert.doesNotMatch(homeHero, /PhoneMockupBasic/);
   assert.doesNotMatch(homeHero, /MorningHeroCarousel/);
 

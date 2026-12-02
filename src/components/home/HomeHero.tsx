@@ -6,13 +6,13 @@ import { ArrowRight, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
 import { VideoBriefingModal } from '@/components/ui/MotionPrimitives';
-import MortgageJourney from '@/components/home/MortgageJourney';
+import HeroPhoneFeed from '@/components/home/HeroPhoneFeed';
 import { HOME_COPY } from '@/data/home-copy';
 import { HeadlineRotator } from '@/components/ui/headline-rotator';
 
 /**
  * Home hero: "Make UAE banks" with a rolling second line, one supporting line, two actions,
- * briefing film trigger and three facts. Beside it, the client's mortgage journey as a live product demo.
+ * briefing film trigger and three facts. Beside it, a phone receiving notifications for each UAE mortgage stage.
  */
 export default function HomeHero() {
   const { locale, t, swiss } = useLocaleCurrency();
@@ -64,7 +64,7 @@ export default function HomeHero() {
             </div>
 
             <div className="min-w-0 w-full">
-              <MortgageJourney />
+              <HeroPhoneFeed />
             </div>
           </div>
         </div>
