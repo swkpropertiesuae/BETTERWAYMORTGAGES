@@ -31,6 +31,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { BANKS } from '@/data/banks';
+import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 
 /**
  * Home hero: the client's mortgage journey in the UAE, from finding a home to disbursal.
@@ -91,8 +92,29 @@ const STEPS: Step[] = [
   },
 ];
 
+/** Arabic text for the visible step copy and frame labels (scene micro-labels stay as drawn). */
+const AR_STEPS: Record<string, { title: string; desc: string; toast: [string, string] }> = {
+  home: { title: 'اعثر على منزلك', desc: 'شاهد العقارات وقارن بينها واختر المنزل الذي تحبه.', toast: ['تم حجز المعاينة', 'صباح السبت'] },
+  broker: { title: 'تحدث إلى وسيط', desc: 'محادثة واحدة حول أهدافك ودخلك وميزانيتك.', toast: ['تم تعيين مستشارك', 'يرد خلال دقائق'] },
+  eligibility: { title: 'الأهلية ونسبة عبء الدين', desc: 'نتحقق من الراتب والتقرير الائتماني وعبء الدين مسبقاً.', toast: ['التقرير الائتماني سليم', 'نسبة عبء الدين جيدة'] },
+  compare: { title: 'قارن بين البنوك', desc: 'الأسعار والرسوم والشروط جنباً إلى جنب، مع أفضل الخيارات.', toast: ['وجدنا الأنسب لك', 'من بين بنوك السوق كلها'] },
+  preapproval: { title: 'الموافقة المبدئية', desc: 'تقدّم مستنداتك وتحصل على موافقة مبدئية لتشتري بثقة.', toast: ['وصلت الموافقة المبدئية', 'جاهز لتقديم عرض'] },
+  mou: { title: 'العرض ومذكرة التفاهم', desc: 'اتفق على السعر ووقّع مذكرة التفاهم مع البائع.', toast: ['تم توقيع مذكرة التفاهم', 'المشتري والبائع'] },
+  valuation: { title: 'التقييم', desc: 'يعاين مقيّم البنك العقار ويؤكد قيمته.', toast: ['تم تأكيد التقييم', 'مطابق للسعر المتفق عليه'] },
+  offer: { title: 'خطاب العرض النهائي', desc: 'راجع العرض النهائي من البنك ثم وقّعه.', toast: ['صدر العرض النهائي', 'جاهز لتوقيعك'] },
+  disbursal: { title: 'نقل الملكية والصرف', desc: 'يُصرف التمويل عند نقل الملكية، والمفاتيح لك.', toast: ['تم صرف التمويل', 'مرحباً بك في منزلك'] },
+};
+const CHROME = {
+  en: { app: 'Your home loan', live: 'In progress', now: 'Now', next: 'Next', advisor: 'Your Betterway advisor', online: 'Online · with you to the keys', toastNow: 'now' },
+  ar: { app: 'تمويلك العقاري', live: 'قيد التنفيذ', now: 'الآن', next: 'التالي', advisor: 'مستشارك في بيترواي', online: 'متصل · معك حتى المفاتيح', toastNow: 'الآن' },
+} as const;
+
 export default function MortgageJourney() {
   const reduce = useReducedMotion();
+  const { locale } = useLocaleCurrency();
+  const isAr = locale === 'ar';
+  const L = isAr ? CHROME.ar : CHROME.en;
+  const tr = (st: Step) => (isAr ? { title: AR_STEPS[st.key].title, desc: AR_STEPS[st.key].desc, toast: { title: AR_STEPS[st.key].toast[0], sub: AR_STEPS[st.key].toast[1] } } : { title: st.title, desc: st.desc, toast: st.toast });
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
@@ -129,6 +151,8 @@ export default function MortgageJourney() {
 
   const step = STEPS[active];
   const next = STEPS[(active + 1) % STEPS.length];
+  const stepT = tr(step);
+  const nextT = tr(next);
   const Scene = step.Scene;
   const ToastIcon = step.toast.icon;
   const StepIcon = step.icon;
@@ -151,11 +175,11 @@ export default function MortgageJourney() {
         <div className="bwx-bar">
           <span className="bwx-brand">
             <span className="bwx-brand__mark" aria-hidden="true"><Home size={13} strokeWidth={2.4} /></span>
-            Your home loan
+            {L.app}
           </span>
           <span className="bwx-live">
             <span className="bwx-live__dot" aria-hidden="true" />
-            In progress
+            {L.live}
           </span>
         </div>
 
@@ -170,10 +194,10 @@ export default function MortgageJourney() {
               transition={{ duration: 0.35, ease: EASE }}
             >
               <span className="bwx-title__eyebrow">
-                <StepIcon size={13} strokeWidth={2.4} aria-hidden="true" /> Now
+                <StepIcon size={13} strokeWidth={2.4} aria-hidden="true" /> {L.now}
               </span>
-              <p className="bwx-title__h font-display">{step.title}</p>
-              <p className="bwx-title__p">{step.desc}</p>
+              <p className="bwx-title__h font-display">{stepT.title}</p>
+              <p className="bwx-title__p">{stepT.desc}</p>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -205,7 +229,7 @@ export default function MortgageJourney() {
                   type="button"
                   role="tab"
                   aria-selected={i === active}
-                  aria-label={s.title}
+                  aria-label={tr(s).title}
                   title={s.title}
                   className="bwx-seg"
                   data-state={state}
@@ -228,7 +252,7 @@ export default function MortgageJourney() {
           </div>
           <div className="bwx-progress__meta">
             <span className="bwx-next">
-              Next <b>{next.title}</b>
+              {L.next} <b>{nextT.title}</b>
             </span>
             {!reduce && (
               <button
@@ -257,10 +281,10 @@ export default function MortgageJourney() {
           >
             <span className="bwx-toast__ic"><ToastIcon size={16} strokeWidth={2.2} /></span>
             <span className="min-w-0">
-              <span className="bwx-toast__t">{step.toast.title}</span>
-              <span className="bwx-toast__s">{step.toast.sub}</span>
+              <span className="bwx-toast__t">{stepT.toast.title}</span>
+              <span className="bwx-toast__s">{stepT.toast.sub}</span>
             </span>
-            <span className="bwx-toast__now">now</span>
+            <span className="bwx-toast__now">{L.toastNow}</span>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -272,8 +296,8 @@ export default function MortgageJourney() {
           <i />
         </span>
         <span>
-          <span className="bwx-advisor__t">Your Betterway advisor</span>
-          <span className="bwx-advisor__s">Online · with you to the keys</span>
+          <span className="bwx-advisor__t">{L.advisor}</span>
+          <span className="bwx-advisor__s">{L.online}</span>
         </span>
       </div>
     </div>

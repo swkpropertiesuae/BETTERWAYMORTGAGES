@@ -2,21 +2,41 @@
 // The OS origin follows the same env var the site uses for its OS links (src/data/site.ts).
 const OS_ORIGIN = new URL(process.env.NEXT_PUBLIC_OS_URL || 'https://betterwayos.vercel.app').origin;
 
+// Marketing pixels: each one's hosts join the policy only when its ID is configured, so the
+// CSP never allows a third party the site is not actually using.
+const env = process.env;
+const PIXELS = [
+  [env.NEXT_PUBLIC_GOOGLE_ADS_ID, ['https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com'], ['https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com', 'https://www.google.ae']],
+  [env.NEXT_PUBLIC_META_PIXEL_ID, ['https://connect.facebook.net'], ['https://www.facebook.com']],
+  [env.NEXT_PUBLIC_TIKTOK_PIXEL_ID, ['https://analytics.tiktok.com'], ['https://analytics.tiktok.com']],
+  [env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID, ['https://snap.licdn.com'], ['https://px.ads.linkedin.com']],
+  [env.NEXT_PUBLIC_SNAP_PIXEL_ID, ['https://sc-static.net'], ['https://tr.snapchat.com']],
+  [env.NEXT_PUBLIC_BING_UET_ID, ['https://bat.bing.com'], ['https://bat.bing.com']],
+  [env.NEXT_PUBLIC_CLARITY_ID, ['https://www.clarity.ms', 'https://*.clarity.ms'], ['https://*.clarity.ms', 'https://c.bing.com']],
+].filter(([id]) => Boolean(id));
+const uniq = (list) => [...new Set(list)].join(' ');
+const PIXEL_SCRIPTS = uniq(PIXELS.flatMap(([, scripts]) => scripts));
+const PIXEL_BEACONS = uniq(PIXELS.flatMap(([, , beacons]) => beacons));
+
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com ${PIXEL_SCRIPTS}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.google-analytics.com https://www.googletagmanager.com",
+  `img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://www.google-analytics.com https://www.googletagmanager.com ${PIXEL_BEACONS}`,
   "font-src 'self' data:",
-  `connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com ${OS_ORIGIN}`,
+  `connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com ${OS_ORIGIN} ${PIXEL_BEACONS}`,
   "media-src 'self'",
-  "frame-src 'self' https://www.openstreetmap.org https://www.google.com https://maps.google.com",
+  "frame-src 'self' https://www.openstreetmap.org https://www.google.com https://maps.google.com https://www.googletagmanager.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "object-src 'none'",
+  "manifest-src 'self'",
+  "worker-src 'self' blob:",
   'upgrade-insecure-requests',
   `form-action 'self' ${OS_ORIGIN}`,
-].join('; ');
+]
+  .map((d) => d.replace(/\s+/g, ' ').trim())
+  .join('; ');
 
 export default {
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
@@ -41,6 +61,8 @@ export default {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+          { key: 'Cross-Origin-Resource-Policy', value: 'same-site' },
+          { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
           ...prodHeaders,
         ],
       },

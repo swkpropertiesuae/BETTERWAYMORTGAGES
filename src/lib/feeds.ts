@@ -28,6 +28,8 @@ export function llms() {
 - Licence: ${LICENCE.activity}, ${LICENCE.authority}, licence no. ${LICENCE.number} (DUL ${LICENCE.dul}), issued ${LICENCE.issued}
 - Office: ${ADDRESS.oneLine}
 - Leadership: ${EXECUTIVE_LEADERSHIP.map((p) => `${p.name} (${p.role}, ${p.linkedin})`).join('; ')}
+- Team experience: more than 15 years of hands-on UAE home-finance experience across the advisory team
+- Lender panel: 24 licensed UAE banks, conventional and Islamic, on one application
 - Phone & WhatsApp (main): ${SITE.phone} · ${SITE.altPhones.map((p) => `${p.name} ${p.display}`).join(' · ')}
 - Email: info ${SITE.infoEmail} (general) · ${SITE.email} (new mortgage cases) · support ${SITE.supportEmail} (existing clients) · ${SITE.hours}
 - How we are paid: the lending bank pays our commission once your mortgage completes; clients pay no advisory fee (${SITE.url}/how-we-get-paid)

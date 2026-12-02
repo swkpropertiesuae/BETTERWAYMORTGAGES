@@ -94,6 +94,8 @@ export function enhancedOrgSchema() {
       validUntil: LICENCE.expires,
     },
     foundingDate: LICENCE.issued,
+    slogan: 'Make UAE banks compete for you.',
+    knowsLanguage: ['en', 'ar', 'ru', 'zh', 'fr', 'es'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'UAE Mortgage Advisory & Digital Tools',

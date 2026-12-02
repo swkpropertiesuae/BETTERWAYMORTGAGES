@@ -7,9 +7,10 @@ import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
 import MortgageJourney from '@/components/home/MortgageJourney';
 import { HOME_COPY } from '@/data/home-copy';
+import { HeadlineRotator } from '@/components/ui/headline-rotator';
 
 /**
- * Home hero: one static statement, one supporting line, two actions and three facts.
+ * Home hero: "Make UAE banks" with a rolling second line, one supporting line, two actions and three facts.
  * Beside it, the client's mortgage journey (find a home through to disbursal) as a product demo.
  */
 export default function HomeHero() {
@@ -25,8 +26,9 @@ export default function HomeHero() {
         <div className="holo-hero__inner">
           <div className="grid min-w-0 items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-10 xl:gap-16">
             <div className="min-w-0 max-w-[620px]">
-              <h1 id="hero-title" className="pm-hero__title">
-                {c.title}
+              <h1 id="hero-title" className="pm-hero__title" aria-label={`${c.lead} ${c.words[0]}`}>
+                <span className="block">{c.lead}</span>
+                <HeadlineRotator words={c.words} className="pm-hero__flip" />
               </h1>
 
               <p className="pm-hero__sub">{c.sub}</p>

@@ -6,7 +6,6 @@ import { SITE, DISCLOSURE_SHORT, DISCLOSURE_FULL, waLink } from '@/data/site';
 import MotionReveal from '@/components/MotionReveal';
 import FooterClient from '@/components/FooterClient';
 import type { Faq as FaqT } from '@/data/products';
-import { GradientBackground } from '@/components/ui/dark-gradient-background';
 import { WordsStagger } from '@/components/ui/words-stagger';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 
@@ -378,31 +377,23 @@ export function CtaBand({
       ? 'Share your income and the property you have in mind. We will come back with a realistic budget and the lenders worth applying to, usually the same day.'
       : L.ctaBody;
   return (
-    <section className="bw-final-cta" aria-label="Talk to a Betterway mortgage expert">
-      <GradientBackground className="!min-h-0">
-        <div className="wrap pb-36 pt-20 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:pb-44 lg:pt-24">
-          <div className="max-w-2xl">
-            <img src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1120} height={330} className="h-10 w-auto" />
-            <h2 className="homy-h2 mt-6 !text-white">
-              <Rich text={title} />
-            </h2>
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/85">{body}</p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-            <Cta href="/get-started" tone="light">
-              {L.ctaBook}
-            </Cta>
-            <a
-              href={waLink()}
-              rel="noopener"
-              className="bw-wa-btn bw-wa-btn--dark"
-            >
-              <WhatsAppIcon size={17} brand />
-              {L.ctaWhatsApp}
-            </a>
-          </div>
+    <section className="pm-close" aria-label="Talk to a Betterway mortgage expert">
+      <div className="wrap pm-close__inner">
+        <h2 className="pm-close__title">
+          <Rich text={title} />
+        </h2>
+        <p className="pm-close__sub">{body}</p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/get-started" className="pm-btn pm-btn--light">
+            {L.ctaBook}
+            <ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
+          </Link>
+          <a href={waLink()} rel="noopener" className="pm-btn pm-btn--outline-light">
+            <WhatsAppIcon size={17} brand />
+            {L.ctaWhatsApp}
+          </a>
         </div>
-      </GradientBackground>
+      </div>
     </section>
   );
 }
