@@ -21,7 +21,7 @@ const TRUST_LOGOS = ['emirates-nbd', 'fab', 'adcb', 'dib', 'hsbc']
 
 /**
  * Band 1: copy on a light brand-glow canvas; product mockups in front of an illustrated
- * interactive emerald panel (vector Dubai skyline, pointer spotlight, cell trail, border beam).
+ * emerald panel holding the interactive mortgage card holder (documents, bank checks, cards).
  */
 export default function HomeHero() {
   const { locale, t, swiss } = useLocaleCurrency();
@@ -114,7 +114,7 @@ export default function HomeHero() {
 
             {/* Illustrated brand panel behind the product mockups. */}
             <div className="bwh-visual min-w-0 w-full">
-              <HeroPanel />
+              <HeroPanel lang={locale === 'ar' ? 'ar' : 'en'} />
               <FloatingDeviceMockups />
             </div>
           </div>
