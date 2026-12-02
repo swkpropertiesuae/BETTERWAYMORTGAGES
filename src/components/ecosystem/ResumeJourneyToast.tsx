@@ -58,31 +58,31 @@ export default function ResumeJourneyToast() {
       >
         <div className="relative grid h-10 w-10 shrink-0 place-items-center">
           <svg className="-rotate-90 h-10 w-10" viewBox="0 0 42 42" aria-hidden="true">
-            <circle cx="21" cy="21" r={r} fill="none" stroke="#e3e7ee" strokeWidth="3" />
+            <circle cx="21" cy="21" r={r} fill="none" stroke="#e2e5ea" strokeWidth="3" />
             <circle
               cx="21"
               cy="21"
               r={r}
               fill="none"
-              stroke="#0e6954"
+              stroke="#1d3b5c"
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={circ}
               strokeDashoffset={offset}
             />
           </svg>
-          <span className="num absolute text-[9.5px] font-bold text-[#070e1a]">{pct}%</span>
+          <span className="num absolute text-[9.5px] font-bold text-[#0e2238]">{pct}%</span>
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-xs font-bold text-[#070e1a]">Resume Mortgage Dossier</p>
+          <p className="truncate font-display text-xs font-bold text-[#0e2238]">Resume Mortgage Dossier</p>
           <p className="truncate text-[11px] text-[#4a5568]">Step {saved.step + 1} of 6 saved</p>
         </div>
 
         <Link
           href={`/get-started?q=${saved.step}`}
           aria-label="Continue mortgage readiness wizard"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[#070e1a] text-white transition hover:bg-[#0e6954]"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[#0e2238] text-white transition hover:bg-[#1d3b5c]"
         >
           <ArrowRight size={15} />
         </Link>
@@ -94,7 +94,7 @@ export default function ResumeJourneyToast() {
             setDismissed(true);
             clearSavedJourney();
           }}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#4a5568] transition hover:bg-[#f7f8fa] hover:text-[#070e1a] cursor-pointer"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#4a5568] transition hover:bg-[#f3f4f6] hover:text-[#0e2238] cursor-pointer"
         >
           <X size={14} />
         </button>

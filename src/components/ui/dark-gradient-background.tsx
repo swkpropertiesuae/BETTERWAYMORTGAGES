@@ -18,14 +18,14 @@ interface GradientBackgroundProps {
  * Pauses off-screen and in hidden tabs; static under prefers-reduced-motion.
  */
 
-const BACKDROP = '#070e1a'; // logo wordmark navy
+const BACKDROP = '#0e2238'; // logo wordmark navy
 
 // Logo palette: emerald gradient of the "b", its mint highlight, the gold coin.
 const BLOBS = [
-  { rgb: [6, 94, 73], alpha: 0.95, x: 67.04, y: 45.93, r: 76.1 }, // deep emerald #065E49
-  { rgb: [29, 240, 182], alpha: 0.26, x: 35.47, y: 65.92, r: 48.1 }, // mint #1DF0B6
-  { rgb: [14, 158, 119], alpha: 0.6, x: 48.33, y: 20.11, r: 67 }, // emerald #0E9E77
-  { rgb: [215, 177, 88], alpha: 0.42, x: 80.81, y: 88.03, r: 41.1 }, // coin gold #D7B158
+  { rgb: [6, 94, 73], alpha: 0.95, x: 67.04, y: 45.93, r: 76.1 }, // deep emerald #1d3b5c
+  { rgb: [29, 240, 182], alpha: 0.26, x: 35.47, y: 65.92, r: 48.1 }, // mint #e2c89a
+  { rgb: [14, 158, 119], alpha: 0.6, x: 48.33, y: 20.11, r: 67 }, // emerald #2f557d
+  { rgb: [215, 177, 88], alpha: 0.42, x: 80.81, y: 88.03, r: 41.1 }, // coin gold #b8914f
 ] as const;
 
 const SEED = 174074637;

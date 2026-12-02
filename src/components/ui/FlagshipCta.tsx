@@ -9,7 +9,7 @@ import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { waLink } from '@/data/site';
 
 /**
- * Band 8: Authoritative Framed Midnight Navy (#070E1A) Swiss Executive CTA Panel.
+ * Band 8: Authoritative Framed Midnight Navy (#0e2238) Swiss Executive CTA Panel.
  * 100% localized across EN, AR, RU, ZH, FR, ES with 4K dark transparent brand wordmark.
  */
 export default function FlagshipCta() {
@@ -31,7 +31,7 @@ export default function FlagshipCta() {
                   height={330}
                   className="h-10 w-auto sm:h-11"
                 />
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#070e1a]/75 px-3 py-1 text-xs font-medium text-white">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0e2238]/75 px-3 py-1 text-xs font-medium text-white">
                   <span className="bw-live-dot" aria-hidden="true" />
                   <span>24 UAE banks · CBUAE-regulated</span>
                 </span>
@@ -58,7 +58,7 @@ export default function FlagshipCta() {
                 <a
                   href={waLink('Hi Betterway Mortgages, I would like a 1-on-1 UAE mortgage comparison.')}
                   rel="noopener"
-                  className="inline-flex h-12 items-center gap-2 rounded-[10px] border border-white/22 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-[#d7b158]/70 hover:bg-white/[0.12]"
+                  className="inline-flex h-12 items-center gap-2 rounded-[10px] border border-white/22 bg-white/[0.06] px-5 text-sm font-semibold text-white transition hover:border-[#b8914f]/70 hover:bg-white/[0.12]"
                 >
                   <WhatsAppIcon size={15} brand />
                   <span>{ext.flagshipCta.whatsappCta}</span>
@@ -74,7 +74,7 @@ export default function FlagshipCta() {
                     key={metric}
                     className="bw-spot bw-spot--dark border-t !border-t-white/15 p-5"
                   >
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/12 bg-white/[0.05] text-[#d7b158]">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/12 bg-white/[0.05] text-[#b8914f]">
                       <Icon size={16} />
                     </span>
                     <p className="mt-3 font-display text-lg font-bold text-white">{metric}</p>

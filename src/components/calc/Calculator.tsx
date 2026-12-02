@@ -128,7 +128,7 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
   );
 }
 
-const TONE = { gold: '#a8812a', mint: '#0e6954' } as const;
+const TONE = { gold: '#a8812a', mint: '#1d3b5c' } as const;
 const kAed = (n: number) => (n >= 10_000 ? `${Math.round(n / 1000)}k` : `${(n / 1000).toFixed(1)}k`);
 
 /** Year-by-year monthly payment as step lines; the vertical jump marks each offer's revert year. */
@@ -195,14 +195,14 @@ function Timeline({ steps, lang }: { steps: Step[]; lang: Lang }) {
             {i < steps.length - 1 && <span className="absolute start-[7px] top-5 bottom-0 w-px bg-ink/10" aria-hidden="true" />}
             <span
               className={`relative mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-2 ${
-                st.tone === 'due' ? 'border-brass bg-brass' : st.tone === 'now' ? 'border-[#0e6954] bg-[#0e6954]' : 'border-ink/25 bg-white'
+                st.tone === 'due' ? 'border-brass bg-brass' : st.tone === 'now' ? 'border-[#1d3b5c] bg-[#1d3b5c]' : 'border-ink/25 bg-white'
               }`}
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <p className="text-sm font-semibold text-ink">{st.label[lang]}</p>
-                <p className={`num text-xs font-semibold ${st.tone === 'now' ? 'text-[#0e6954]' : 'text-navy'}`}>{st.when[lang]}</p>
+                <p className={`num text-xs font-semibold ${st.tone === 'now' ? 'text-[#1d3b5c]' : 'text-navy'}`}>{st.when[lang]}</p>
               </div>
               <p className="mt-1 text-[13px] leading-relaxed text-ink/70">{st.detail[lang]}</p>
             </div>

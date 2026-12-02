@@ -20,7 +20,7 @@ const EMAIL_LABELS: Record<TrustLocale, { info: string; support: string }> = {
 const COL_KEYS: ('colBuyers' | 'colTools' | 'colSuite')[] = ['colBuyers', 'colTools', 'colSuite'];
 
 /**
- * Full-bleed Midnight Navy (#070E1A) Swiss / DIFC Institutional Footer.
+ * Full-bleed Midnight Navy (#0e2238) Swiss / DIFC Institutional Footer.
  * 100% localized across EN, AR, RU, ZH, FR, ES with 4K dark transparent logo & CBUAE disclosures.
  */
 export default function FooterClient() {
@@ -35,7 +35,7 @@ export default function FooterClient() {
       {/* Subtle 1px Champagne Gold Top Hairline */}
       <div
         aria-hidden="true"
-        className="h-px w-full bg-gradient-to-r from-transparent via-[#d7b158]/50 to-transparent"
+        className="h-px w-full bg-gradient-to-r from-transparent via-[#b8914f]/50 to-transparent"
       />
 
       <div className="wrap py-16 lg:py-20">
@@ -67,7 +67,7 @@ export default function FooterClient() {
               <a
                 href={waLink('Hi Betterway Mortgages, I would like a UAE mortgage consultation.')}
                 rel="noopener"
-                className="inline-flex items-center gap-2 rounded-[10px] border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#d7b158]/60 hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-white transition hover:border-[#b8914f]/60 hover:bg-white/[0.08]"
               >
                 <WhatsAppIcon size={14} brand />
                 <span>{swiss.concierge.whatsappDesk}</span>
@@ -97,7 +97,7 @@ export default function FooterClient() {
             <div className="grid gap-3.5 text-sm text-white/75">
               {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p, i) => (
                 <a key={p.href} href={p.href} className="flex items-start gap-2.5 transition hover:text-white">
-                  <Phone size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
+                  <Phone size={15} className="mt-0.5 shrink-0 text-[#b8914f]" />
                   <span className={`num ${i === 0 ? 'font-semibold text-white' : ''}`} dir="ltr">
                     {p.display}
                   </span>
@@ -109,7 +109,7 @@ export default function FooterClient() {
                 { label: EMAIL_LABELS[tl].support, addr: SITE.supportEmail },
               ].map((e) => (
                 <a key={e.addr} href={`mailto:${e.addr}`} className="flex items-start gap-2.5 transition hover:text-white">
-                  <Mail size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
+                  <Mail size={15} className="mt-0.5 shrink-0 text-[#b8914f]" />
                   <span className="min-w-0">
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">{e.label}</span>
                     <span className="block truncate" dir="ltr">{e.addr}</span>
@@ -117,7 +117,7 @@ export default function FooterClient() {
                 </a>
               ))}
               <div className="flex items-start gap-2.5">
-                <Clock size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
+                <Clock size={15} className="mt-0.5 shrink-0 text-[#b8914f]" />
                 <span className="text-xs text-white/70">{TRUST_LABELS[tl].reply}</span>
               </div>
               <address className="text-xs not-italic leading-relaxed text-white/60">{ADDRESS.oneLine}</address>

@@ -63,9 +63,9 @@ export default function HubPage() {
           <div className="bw-fintech-stage">
             <div className="relative z-10 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold">
-                <Smartphone size={14} className="text-[#34dfac]" /> BetterHub · Agent Workspace
+                <Smartphone size={14} className="text-[#d3b27a]" /> BetterHub · Agent Workspace
               </span>
-              <span className="num text-xs text-[#f1d57e]">24 UAE Banks</span>
+              <span className="num text-xs text-[#e3cb9c]">24 UAE Banks</span>
             </div>
 
             <div className="my-6 space-y-3">
@@ -83,14 +83,14 @@ export default function HubPage() {
                     <p className="font-display text-sm font-bold text-white">{title}</p>
                     <p className="text-xs text-white/65">{sub}</p>
                   </div>
-                  <span className="rounded-full bg-[#179373]/25 px-2.5 py-1 text-[11px] font-bold text-[#34dfac]">
+                  <span className="rounded-full bg-[#2f557d]/25 px-2.5 py-1 text-[11px] font-bold text-[#d3b27a]">
                     {badge}
                   </span>
                 </div>
               ))}
             </div>
 
-            <Link href="/partners/co-branded-tools" className="inline-flex items-center gap-2 text-xs font-semibold text-[#f1d57e] hover:underline">
+            <Link href="/partners/co-branded-tools" className="inline-flex items-center gap-2 text-xs font-semibold text-[#e3cb9c] hover:underline">
               Try Co-Branded Agent Calculators <ArrowRight size={14} />
             </Link>
           </div>
@@ -106,7 +106,7 @@ export default function HubPage() {
           {AGENT_BENEFITS.map((item) => {
             const Icon = item.icon;
             return (
-            <SpotlightCard key={item.title} className="rounded-[22px] border border-[#dce7e2] bg-white/92 p-7 backdrop-blur-md">
+            <SpotlightCard key={item.title} className="rounded-[22px] border border-[#e2e5ea] bg-white/92 p-7 backdrop-blur-md">
               <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-[#080b0f] text-[#ffe074]">
                 <Icon size={22} />
               </span>

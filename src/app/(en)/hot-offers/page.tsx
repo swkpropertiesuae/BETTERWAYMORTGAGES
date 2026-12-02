@@ -99,7 +99,7 @@ export default async function HotOffersPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               {ADVISORS.map((m) => (
-                <div key={m.slug} className="overflow-hidden rounded-[18px] border border-white/14 bg-[#0c1524]">
+                <div key={m.slug} className="overflow-hidden rounded-[18px] border border-white/14 bg-[#0a1a2c]">
                   <img
                     src={m.portrait}
                     alt={`${m.name} — ${m.designation}`}
@@ -109,7 +109,7 @@ export default async function HotOffersPage() {
                   />
                   <div className="p-4">
                     <p className="font-display text-base font-bold text-white">{m.name}</p>
-                    <p className="text-xs font-medium text-[#34dfac]">{m.designation}</p>
+                    <p className="text-xs font-medium text-[#d3b27a]">{m.designation}</p>
                   </div>
                 </div>
               ))}
@@ -125,17 +125,17 @@ export default async function HotOffersPage() {
             {displayTracks.map((card) => (
               <div
                 key={card.title}
-                className="flex flex-col justify-between rounded-[18px] border border-[#e3e7ee] bg-white p-6"
+                className="flex flex-col justify-between rounded-[18px] border border-[#e2e5ea] bg-white p-6"
               >
                 <div>
-                  <span className="rounded-[7px] bg-[#edf7f4] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0e6954]">
+                  <span className="rounded-[7px] bg-[#f3f4f6] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#1d3b5c]">
                     {card.badge}
                   </span>
-                  <h2 className="mt-4 font-display text-xl font-bold text-[#070e1a]">{card.title}</h2>
+                  <h2 className="mt-4 font-display text-xl font-bold text-[#0e2238]">{card.title}</h2>
                   <ul className="mt-4 space-y-2.5 text-sm text-[#4a5568]">
                     {card.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2">
-                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#0e6954]" />
+                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -151,16 +151,16 @@ export default async function HotOffersPage() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#e3e7ee] bg-white p-5 text-xs text-[#4a5568]">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#e2e5ea] bg-white p-5 text-xs text-[#4a5568]">
             <span className="flex items-center gap-2">
-              <ShieldCheck size={16} className="shrink-0 text-[#0e6954]" />
+              <ShieldCheck size={16} className="shrink-0 text-[#1d3b5c]" />
               Betterway Mortgage Broker L.L.C is an independent mortgage adviser, not a bank. Final pricing and approval rest
               solely with the licensed UAE lender.
             </span>
             <a
               href="/docs/Betterway-UAE-Mortgage-Buyer-Guide-2026.pdf"
               download
-              className="inline-flex items-center gap-1.5 font-semibold text-[#0e6954] hover:underline"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#1d3b5c] hover:underline"
             >
               <FileDown size={14} /> Download Free 2026 PDF Guide
             </a>

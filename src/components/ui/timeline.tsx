@@ -36,14 +36,14 @@ export function Timeline({ data }: { data: TimelineEntry[] }) {
         {data.map((item, index) => (
           <div key={item.title} className="flex justify-start pt-10 first:pt-2 md:gap-10 md:pt-24 md:first:pt-4">
             <div className="sticky top-32 z-20 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
-              <div className="absolute start-1 grid h-10 w-10 place-items-center rounded-full border border-[#e6e9f0] bg-[#f7f9fc]">
-                <span className="num text-[12px] font-bold text-[#0e6954]">{String(index + 1).padStart(2, '0')}</span>
+              <div className="absolute start-1 grid h-10 w-10 place-items-center rounded-full border border-[#e2e5ea] bg-[#f7f9fc]">
+                <span className="num text-[12px] font-bold text-[#1d3b5c]">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <div className="hidden md:block md:ps-20">
                 {item.kicker && (
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a6518]">{item.kicker}</p>
                 )}
-                <h3 className="mt-1 font-display text-[clamp(1.5rem,2.4vw,2.1rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#070e1a]">
+                <h3 className="mt-1 font-display text-[clamp(1.5rem,2.4vw,2.1rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[#0e2238]">
                   {item.title}
                 </h3>
               </div>
@@ -54,7 +54,7 @@ export function Timeline({ data }: { data: TimelineEntry[] }) {
                 {item.kicker && (
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8a6518]">{item.kicker}</p>
                 )}
-                <h3 className="mb-4 mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-[#070e1a]">{item.title}</h3>
+                <h3 className="mb-4 mt-1 font-display text-2xl font-bold tracking-[-0.02em] text-[#0e2238]">{item.title}</h3>
               </div>
               {item.content}
             </div>
@@ -62,11 +62,11 @@ export function Timeline({ data }: { data: TimelineEntry[] }) {
         ))}
         <div
           style={{ height: `${height}px` }}
-          className="absolute start-[23px] top-0 w-[2px] overflow-hidden bg-[linear-gradient(to_bottom,transparent_0%,#e6e9f0_10%,#e6e9f0_90%,transparent_100%)]"
+          className="absolute start-[23px] top-0 w-[2px] overflow-hidden bg-[linear-gradient(to_bottom,transparent_0%,#e2e5ea_10%,#e2e5ea_90%,transparent_100%)]"
         >
           <motion.div
             style={{ height: heightTransform, opacity: opacityTransform }}
-            className="absolute inset-x-0 top-0 w-[2px] rounded-full bg-gradient-to-t from-[#d7b158] via-[#0e6954] to-transparent"
+            className="absolute inset-x-0 top-0 w-[2px] rounded-full bg-gradient-to-t from-[#b8914f] via-[#1d3b5c] to-transparent"
           />
         </div>
       </div>

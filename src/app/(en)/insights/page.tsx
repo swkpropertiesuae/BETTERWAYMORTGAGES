@@ -63,7 +63,7 @@ export default function InsightsHubPage() {
             <div className="mx-auto max-w-[1220px]">
               <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="holo-display-h3">{cat}</h2>
-                <span className="num rounded-full bg-[#eef7f4] px-3 py-1 text-xs font-bold text-[#0e6954]">
+                <span className="num rounded-full bg-[#f3f4f6] px-3 py-1 text-xs font-bold text-[#1d3b5c]">
                   {items.length} Guides
                 </span>
               </div>
@@ -75,15 +75,15 @@ export default function InsightsHubPage() {
                     className="card flex flex-col justify-between"
                   >
                     <div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0e6954] border border-[#e5e7eb]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#1d3b5c] border border-[#e5e7eb]">
                         <Sparkles size={11} /> {topic.category}
                       </span>
-                      <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#070e1a]">
+                      <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#0e2238]">
                         {topic.h1}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-[#464c5c]">{topic.description}</p>
                     </div>
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#0e6954]">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#1d3b5c]">
                       Read full guide <ArrowRight size={13} />
                     </span>
                   </Link>
@@ -103,10 +103,10 @@ export default function InsightsHubPage() {
               <h2 className="holo-display-h3">Download printable UAE mortgage dossiers</h2>
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <Link href="/downloads" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#080b0f] hover:text-[#0e6954] hover:underline">
+              <Link href="/downloads" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#080b0f] hover:text-[#1d3b5c] hover:underline">
                 Browse All {PDF_RESOURCES.length} Free PDFs →
               </Link>
-              <Link href="/hot-offers" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0e6954] hover:underline">
+              <Link href="/hot-offers" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1d3b5c] hover:underline">
                 <Flame size={15} /> View BetterDesk Offers →
               </Link>
             </div>
@@ -120,13 +120,13 @@ export default function InsightsHubPage() {
                 className="card flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef7f4] px-3 py-1 text-[11px] font-bold text-[#0e6954]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f4f6] px-3 py-1 text-[11px] font-bold text-[#1d3b5c]">
                     <FileDown size={12} /> {pdf.category} · {pdf.pages}p PDF
                   </span>
-                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#070e1a]">{pdf.title}</h3>
+                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-[#0e2238]">{pdf.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#464c5c]">{pdf.subtitle}</p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#070e1a]">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#0e2238]">
                   Download Free PDF <ArrowRight size={13} />
                 </span>
               </a>

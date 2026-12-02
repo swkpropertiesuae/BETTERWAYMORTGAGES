@@ -71,7 +71,7 @@ export const PHOTOS = P({
     width: 4000,
     height: 2856,
     alt: 'Modern conference room with a long timber table and a view of the city',
-    usedIn: 'Home, “Why Betterway” section (src/components/home/HomeExperience.tsx)',
+    usedIn: 'Home, experience band (src/components/home/HomeExperience.tsx)',
     source: 'Pexels photo 34823908 (Pexels licence)',
   },
   conciergeInterior: {

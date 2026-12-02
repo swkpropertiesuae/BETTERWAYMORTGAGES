@@ -117,7 +117,7 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.doesNotMatch(homeHero, /MorningHeroCarousel/);
 
   assert.match(brandCss, /\.holo-canvas--page/);
-  assert.doesNotMatch(readFileSync(repo('public/favicon.svg'), 'utf8'), /fill="#070E1A"/);
+  assert.doesNotMatch(readFileSync(repo('public/favicon.svg'), 'utf8'), /fill="#0e2238"/);
   assert.match(homeExp, /HOME_COPY/);
   assert.doesNotMatch(homeExp, /InteractiveReadinessStudio|FEATURED_PDFS/);
   assert.match(homeExp, /final-cta-title/);

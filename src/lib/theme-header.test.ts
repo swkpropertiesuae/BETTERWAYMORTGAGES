@@ -20,13 +20,13 @@ function contrastRatio(hexA: string, hexB: string): number {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-test('global theme defines Swiss / DIFC Institutional tokens (#070E1A Midnight Navy, #0C1524 surface, #F7F8FA stone, #D7B158 gold, #0E6954 accessible emerald)', () => {
+test('global theme defines the premium navy palette (#0E2238 Harbour Navy, #0A1A2C deep navy, #F3F4F6 tint, #B8914F brass, #1D3B5C navy accent) with no emerald outside the logo', () => {
   const css = read('src/app/globals.css');
-  assert.match(css, /--color-navy:\s*#070e1a/i);
-  assert.match(css, /--color-obsidian:\s*#0c1524/i);
-  assert.match(css, /--color-mist:\s*#f7f8fa/i);
-  assert.match(css, /--color-brass:\s*#d7b158/i);
-  assert.match(css, /--color-teal:\s*#0e6954/i);
+  assert.match(css, /--color-navy:\s*#0e2238/i);
+  assert.match(css, /--color-obsidian:\s*#0a1a2c/i);
+  assert.match(css, /--color-mist:\s*#f3f4f6/i);
+  assert.match(css, /--color-brass:\s*#b8914f/i);
+  assert.match(css, /--color-teal:\s*#1d3b5c/i);
   assert.match(css, /@fontsource-variable\/inter/);
   assert.doesNotMatch(css, /plus-jakarta-sans|jetbrains-mono/);
   assert.match(css, /\.serif\s*\{[^}]*var\(--font-serif\)/);
@@ -35,8 +35,13 @@ test('global theme defines Swiss / DIFC Institutional tokens (#070E1A Midnight N
   const tokenFile = path.resolve(process.cwd(), 'docs/design-system/betterway-swiss-difc-tokens.json');
   assert.equal(existsSync(tokenFile), true, 'Missing Figma-ready W3C design tokens JSON');
   const parsed = JSON.parse(readFileSync(tokenFile, 'utf8'));
-  assert.equal(parsed.color?.brand?.midnightNavy?.$value?.toUpperCase(), '#070E1A');
-  assert.equal(parsed.color?.brand?.emeraldAccessible?.$value?.toUpperCase(), '#0E6954');
+  assert.equal(parsed.color?.brand?.midnightNavy?.$value?.toUpperCase(), '#0E2238');
+  assert.equal(parsed.color?.brand?.emeraldAccessible?.$value?.toUpperCase(), '#1D3B5C');
+  // Emerald and mint were retired from the UI (Dec 2026); only the fixed logo artwork carries green.
+  for (const f of ['src/app/globals.css', 'src/app/brand.css', 'src/app/premium.css']) {
+    assert.doesNotMatch(read(f), /#(0e6954|179373|34dfac|1df0b6|0e9e77)\b/i, `${f} still uses a retired emerald`);
+  }
+  assert.match(read('src/app/globals.css'), /Instrument Sans Variable/);
 });
 
 test('uploaded Betterway 4K transparent PNG brand assets and complete favicon suite exist on disk', () => {
@@ -86,7 +91,7 @@ test('buttons, discs, CoPilot user bubbles, and MiniPhone maintain crisp accessi
   const ui = read('src/components/ui.tsx');
 
   assert.doesNotMatch(globals, /\.btn-primary\s*\{[^}]*bg-brass\s+text-white/);
-  assert.match(brand, /\.homy-btn[\s\S]*--hbtn-bg:\s*#070e1a;\s*--hbtn-fg:\s*#ffffff/i);
+  assert.match(brand, /\.homy-btn[\s\S]*--hbtn-bg:\s*#0e2238;\s*--hbtn-fg:\s*#ffffff/i);
   assert.doesNotMatch(copilot, /bg-brass\s+text-white/);
   assert.doesNotMatch(ui, /bg-brass[^"]*text-white/);
 });
@@ -140,13 +145,13 @@ test('Arabic header defers inline nav to lg breakpoint with nowrap links and mob
   assert.match(brand, /@media\s*\(max-width:\s*639px\)\s*\{(?:[^{}]|\{[^{}]*\})*\.bw-header__logo\s+img\s*\{\s*height:\s*clamp\(/);
 });
 
-test('light-surface --color-teal accent meets WCAG 2.1 AA 4.5:1 contrast against white, #f7f8fa, and #edf7f4', () => {
+test('light-surface --color-teal accent meets WCAG 2.1 AA 4.5:1 contrast against white, #f3f4f6, and #f3f4f6', () => {
   const globals = read('src/app/globals.css');
   const tealMatch = globals.match(/--color-teal:\s*(#[0-9a-f]{6})/i);
   assert.ok(tealMatch, 'Expected --color-teal hex token');
   const tealHex = tealMatch[1];
 
-  for (const bg of ['#ffffff', '#f7f8fa', '#edf7f4']) {
+  for (const bg of ['#ffffff', '#f3f4f6', '#f3f4f6']) {
     const ratio = contrastRatio(tealHex, bg);
     assert.ok(ratio >= 4.5, `Expected ${tealHex} on ${bg} >= 4.5:1, got ${ratio.toFixed(2)}:1`);
   }

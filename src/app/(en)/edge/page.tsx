@@ -77,7 +77,7 @@ export default function EdgePage() {
                   key={title as string}
                   className="rounded-[20px] border border-white/12 bg-white/[0.05] p-5 backdrop-blur-md"
                 >
-                  <Comp size={22} className="text-[#34dfac]" />
+                  <Comp size={22} className="text-[#d3b27a]" />
                   <h3 className="mt-4 font-display text-base font-bold text-white">{title as string}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-white/65">{body as string}</p>
                 </div>
@@ -95,9 +95,9 @@ export default function EdgePage() {
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {TIERS.map((t) => (
-            <SpotlightCard key={t.name} className="flex flex-col justify-between rounded-[24px] border border-[#dce7e2] bg-white/92 p-8 backdrop-blur-md">
+            <SpotlightCard key={t.name} className="flex flex-col justify-between rounded-[24px] border border-[#e2e5ea] bg-white/92 p-8 backdrop-blur-md">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef7f4] px-3 py-1 text-xs font-bold text-[#0e6954] border border-[#cce5dc]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f4f6] px-3 py-1 text-xs font-bold text-[#1d3b5c] border border-[#e2e5ea]">
                   <Building2 size={13} /> {t.badge}
                 </span>
                 <h3 className="mt-4 font-display text-3xl font-extrabold text-[#080b0f]">{t.name}</h3>
@@ -105,13 +105,13 @@ export default function EdgePage() {
                 <ul className="mt-6 space-y-3 text-sm text-[#080b0f]">
                   {t.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
-                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#0e6954]" />
+                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="mt-8 border-t border-[#ebf0ee] pt-5">
+              <div className="mt-8 border-t border-[#ebedf0] pt-5">
                 <Cta href="/contact">{`Discuss ${t.name}`}</Cta>
               </div>
             </SpotlightCard>

@@ -70,7 +70,7 @@ export function PhoneCarousel({
         {/* Ambient Soft Light Behind Active Phone */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-b from-white/24 via-[#f1d57e]/14 to-transparent blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-b from-white/24 via-[#e3cb9c]/14 to-transparent blur-3xl"
         />
 
         {images.map((item, idx) => {

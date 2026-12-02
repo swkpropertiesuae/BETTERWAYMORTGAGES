@@ -81,14 +81,14 @@ export function Cta({
 
 export function UtilityBar() {
   return (
-    <div className="bg-[#070e1a] text-xs text-white/75">
+    <div className="bg-[#0e2238] text-xs text-white/75">
       <div className="wrap flex min-h-[36px] items-center justify-center gap-3 py-1.5 text-center">
         <p className="truncate">
-          <ShieldCheck size={13} className="me-1.5 inline -translate-y-px text-[#d7b158]" />
+          <ShieldCheck size={13} className="me-1.5 inline -translate-y-px text-[#b8914f]" />
           <b className="font-medium text-white">CBUAE EIBOR fixings</b>
           <span className="hidden sm:inline"> are published every business day. Compare your offer against the benchmark.</span>
         </p>
-        <Link href="/rates/eibor-live-tracker" className="whitespace-nowrap font-semibold text-[#fcf1b7] hover:underline">
+        <Link href="/rates/eibor-live-tracker" className="whitespace-nowrap font-semibold text-[#efe2c6] hover:underline">
           EIBOR tracker →
         </Link>
       </div>
@@ -103,7 +103,7 @@ export function Disclosure({ dark = false }: { dark?: boolean }) {
         {DISCLOSURE_SHORT}{' '}
         <span
           className={`inline-flex items-center gap-1 font-semibold underline-offset-2 hover:underline ${
-            dark ? 'text-[#fcf1b7]' : 'text-[#0e6954]'
+            dark ? 'text-[#efe2c6]' : 'text-[#1d3b5c]'
           }`}
         >
           <Info size={12} /> Rate assumptions &amp; fees
@@ -134,11 +134,11 @@ export function Crumbs({
                 </span>
               )}
               {i < all.length - 1 ? (
-                <Link href={c.href} className="transition hover:text-[#070e1a]">
+                <Link href={c.href} className="transition hover:text-[#0e2238]">
                   {c.name}
                 </Link>
               ) : (
-                <span aria-current="page" className="font-semibold text-[#070e1a]">
+                <span aria-current="page" className="font-semibold text-[#0e2238]">
                   {c.name}
                 </span>
               )}
@@ -207,7 +207,7 @@ export function PageHero({
             </h1>
             {capsule && (
               <div className="bw-capsule mt-6 max-w-2xl" data-capsule>
-                <p className="text-[15.5px] leading-relaxed text-[#0b1320]">{capsule}</p>
+                <p className="text-[15.5px] leading-relaxed text-[#14202e]">{capsule}</p>
                 {updated && <p className="mt-2 text-xs text-[#4a5568]">{SITE.asOf}</p>}
               </div>
             )}
@@ -238,7 +238,7 @@ export function Section({
   action?: { label: string; href: string };
 }) {
   // Light tones blend into the page background; only navy keeps its own surface.
-  const bg = tone === 'navy' ? 'bw-section--navy bg-[#070e1a] text-white' : tone === 'mist' ? 'bw-section--mist' : '';
+  const bg = tone === 'navy' ? 'bw-section--navy bg-[#0e2238] text-white' : tone === 'mist' ? 'bw-section--mist' : '';
   const dark = tone === 'navy';
   return (
     <section id={id} className={`bw-section ${bg} py-[72px] lg:py-[92px]`}>
@@ -277,7 +277,7 @@ export function Facts({ facts }: { facts: [string, string][] }) {
         >
           <dt className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]">{k}</dt>
           <dd
-            className={`mt-1.5 text-lg font-bold text-[#070e1a] ${
+            className={`mt-1.5 text-lg font-bold text-[#0e2238] ${
               /^[\d+−-]|^AED|^3M/.test(v) ? 'num' : 'font-display'
             }`}
           >
@@ -298,7 +298,7 @@ export function FaqList({ faqs }: { faqs: FaqT[] }) {
           <details key={f.q} open={i === 0} className="homy-faq-item group">
             <summary className="homy-faq-btn list-none">
               <span>{f.q}</span>
-              <span className="homy-faq-icon bg-[#f7f8fa] transition group-open:rotate-45" aria-hidden="true">
+              <span className="homy-faq-icon bg-[#f3f4f6] transition group-open:rotate-45" aria-hidden="true">
                 +
               </span>
             </summary>
@@ -335,7 +335,7 @@ export function LinkGrid({
         <Link key={l.href} href={l.href} className="bw-tile group">
           <div>
             {l.logo && (
-              <span className="mb-4 inline-flex h-11 w-[132px] items-center justify-start rounded-[10px] border border-[#e6e9f0] bg-white px-3 py-1.5">
+              <span className="mb-4 inline-flex h-11 w-[132px] items-center justify-start rounded-[10px] border border-[#e2e5ea] bg-white px-3 py-1.5">
                 <img
                   src={l.logo}
                   alt=""
@@ -348,7 +348,7 @@ export function LinkGrid({
               </span>
             )}
             {l.tag && <span className="tag mb-3 self-start">{l.tag}</span>}
-            <span className="block font-display text-[18px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">
+            <span className="block font-display text-[18px] font-bold leading-snug tracking-[-0.015em] text-[#0e2238]">
               {l.title}
             </span>
             {l.body && <span className="mt-2.5 block text-[14.5px] leading-relaxed text-[#4a5260]">{l.body}</span>}

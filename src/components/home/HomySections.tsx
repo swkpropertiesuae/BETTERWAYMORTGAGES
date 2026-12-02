@@ -41,15 +41,15 @@ export function HomyServicesAccordion({ items }: { items: readonly HomyServiceIt
             }}
             className={`relative overflow-hidden rounded-[16px] border p-6 transition cursor-pointer ${
               active
-                ? 'border-[#070e1a] bg-[#070e1a] text-white'
-                : 'border-[#e3e7ee] bg-white text-[#070e1a] hover:border-[#070e1a]/35'
+                ? 'border-[#0e2238] bg-[#0e2238] text-white'
+                : 'border-[#e2e5ea] bg-white text-[#0e2238] hover:border-[#0e2238]/35'
             }`}
           >
             <span className="num text-xs font-semibold opacity-60">{item.index}</span>
-            <p className={`mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] ${active ? 'text-[#d7b158]' : 'text-[#0e6954]'}`}>
+            <p className={`mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] ${active ? 'text-[#b8914f]' : 'text-[#1d3b5c]'}`}>
               {item.kicker}
             </p>
-            <h3 className={`mt-2 font-display text-xl font-bold ${active ? 'text-white' : 'text-[#070e1a]'}`}>
+            <h3 className={`mt-2 font-display text-xl font-bold ${active ? 'text-white' : 'text-[#0e2238]'}`}>
               {item.title}
             </h3>
             <p className={`mt-2.5 text-sm leading-relaxed ${active ? 'text-white/75' : 'text-[#4a5568]'}`}>
@@ -59,7 +59,7 @@ export function HomyServicesAccordion({ items }: { items: readonly HomyServiceIt
               <Link
                 href={item.href}
                 onClick={(e) => e.stopPropagation()}
-                className={`inline-flex items-center gap-1.5 text-xs font-semibold ${active ? 'text-[#34dfac]' : 'text-[#070e1a]'}`}
+                className={`inline-flex items-center gap-1.5 text-xs font-semibold ${active ? 'text-[#d3b27a]' : 'text-[#0e2238]'}`}
               >
                 Explore <ArrowRight size={13} />
               </Link>
@@ -91,7 +91,7 @@ export function HomyFaqAccordion({ faqs }: { faqs: readonly { q: string; a: stri
               <span>{f.q}</span>
               <span
                 className={`homy-faq-icon ${
-                  isOpen ? 'border-[#070e1a] bg-[#070e1a] text-white' : 'bg-[#f7f8fa] text-[#070e1a]'
+                  isOpen ? 'border-[#0e2238] bg-[#0e2238] text-white' : 'bg-[#f3f4f6] text-[#0e2238]'
                 }`}
                 aria-hidden="true"
               >
@@ -161,7 +161,7 @@ export function HomyAdvisorsCarousel() {
               type="button"
               onClick={() => openProfile(member)}
               aria-label={`Inspect ${member.name} — ${member.designation}`}
-              className="group relative aspect-[3/4] w-full overflow-hidden rounded-[16px] border border-[#e3e7ee] bg-[#070e1a] text-left transition duration-300 hover:-translate-y-1 hover:border-[#d7b158] cursor-pointer"
+              className="group relative aspect-[3/4] w-full overflow-hidden rounded-[16px] border border-[#e2e5ea] bg-[#0e2238] text-left transition duration-300 hover:-translate-y-1 hover:border-[#b8914f] cursor-pointer"
             >
               <img
                 src={member.portrait}
@@ -176,14 +176,14 @@ export function HomyAdvisorsCarousel() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#070e1a]/95 via-[#070e1a]/45 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0e2238]/95 via-[#0e2238]/45 to-transparent"
               />
-              <span className="absolute end-3.5 top-3.5 z-[2] grid h-8 w-8 place-items-center rounded-[9px] border border-white/25 bg-[#070e1a]/70 text-white backdrop-blur-md transition group-hover:border-[#d7b158] group-hover:text-[#fcf1b7]">
+              <span className="absolute end-3.5 top-3.5 z-[2] grid h-8 w-8 place-items-center rounded-[9px] border border-white/25 bg-[#0e2238]/70 text-white backdrop-blur-md transition group-hover:border-[#b8914f] group-hover:text-[#efe2c6]">
                 <Expand size={13} />
               </span>
               <div className="absolute inset-x-4 bottom-4 z-[2] text-white">
                 <h4 className="font-display text-lg font-semibold leading-tight text-white">{member.name}</h4>
-                <p className="mt-0.5 text-xs font-medium text-[#fcf1b7]">{member.designation}</p>
+                <p className="mt-0.5 text-xs font-medium text-[#efe2c6]">{member.designation}</p>
               </div>
             </button>
           ))}
@@ -198,14 +198,14 @@ export function HomyAdvisorsCarousel() {
               setSelected(null);
               setView8k(false);
             }}
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-[#070e1a]/82 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0e2238]/82 p-4 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             aria-label={`${selected.name} specialist profile`}
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative grid max-h-[90dvh] w-full max-w-4xl overflow-hidden rounded-[22px] border border-[#e3e7ee] bg-white shadow-2xl md:grid-cols-[0.95fr_1.05fr]"
+              className="relative grid max-h-[90dvh] w-full max-w-4xl overflow-hidden rounded-[22px] border border-[#e2e5ea] bg-white shadow-2xl md:grid-cols-[0.95fr_1.05fr]"
             >
               <button
                 type="button"
@@ -214,12 +214,12 @@ export function HomyAdvisorsCarousel() {
                   setView8k(false);
                 }}
                 aria-label="Close specialist profile"
-                className="absolute end-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e3e7ee] bg-white/95 text-[#070e1a] shadow-sm transition hover:border-[#070e1a] cursor-pointer"
+                className="absolute end-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e2e5ea] bg-white/95 text-[#0e2238] shadow-sm transition hover:border-[#0e2238] cursor-pointer"
               >
                 <X size={17} />
               </button>
 
-              <div className="relative aspect-[3/4] bg-[#070e1a] md:aspect-auto md:min-h-[520px]">
+              <div className="relative aspect-[3/4] bg-[#0e2238] md:aspect-auto md:min-h-[520px]">
                 <img
                   src={view8k ? selected.portrait8k : selected.portrait}
                   alt={`${selected.name} studio portrait`}
@@ -229,7 +229,7 @@ export function HomyAdvisorsCarousel() {
                   <button
                     type="button"
                     onClick={() => setView8k((v) => !v)}
-                    className="rounded-[9px] border border-[#d7b158]/50 bg-[#070e1a]/85 px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7] backdrop-blur-md cursor-pointer"
+                    className="rounded-[9px] border border-[#b8914f]/50 bg-[#0e2238]/85 px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#efe2c6] backdrop-blur-md cursor-pointer"
                   >
                     {view8k ? 'Ultra-HD Loaded' : 'Load Ultra-HD'}
                   </button>
@@ -237,13 +237,13 @@ export function HomyAdvisorsCarousel() {
               </div>
 
               <div className="flex flex-col overflow-y-auto p-7 sm:p-9">
-                <span className="inline-flex w-fit items-center rounded-[7px] bg-[#edf7f4] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0e6954]">
+                <span className="inline-flex w-fit items-center rounded-[7px] bg-[#f3f4f6] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#1d3b5c]">
                   {selected.department}
                 </span>
-                <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#070e1a]">
+                <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#0e2238]">
                   {selected.name}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#0e6954]">
+                <p className="mt-1 text-sm font-medium text-[#1d3b5c]">
                   {selected.designation} · <span lang="ar">{selected.nameAr}</span>
                 </p>
                 <p className="mt-4 text-[15px] leading-relaxed text-[#4a5568]">{selected.summary}</p>
@@ -251,10 +251,10 @@ export function HomyAdvisorsCarousel() {
                   <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#4a5568]">
                     Core Focus Areas
                   </p>
-                  <ul className="mt-3 space-y-2 text-sm text-[#070e1a]">
+                  <ul className="mt-3 space-y-2 text-sm text-[#0e2238]">
                     {selected.specialties.map((s) => (
                       <li key={s} className="flex items-start gap-2.5">
-                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#0e6954]" />
+                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
                         <span>{s}</span>
                       </li>
                     ))}
