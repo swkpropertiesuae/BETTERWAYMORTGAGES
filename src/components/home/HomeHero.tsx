@@ -9,6 +9,7 @@ import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
 import FloatingDeviceMockups from '@/components/home/FloatingDeviceMockups';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
+import { TextWordFlip } from '@/components/ui/text-word-flip';
 import { WordsStagger } from '@/components/ui/words-stagger';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
@@ -94,8 +95,12 @@ export default function HomeHero() {
                 <HotOffersTrigger label={t.hero.priorityDesk} variant="hero" />
               </div>
 
-              <h1 id="hero-title" className="bwh-title font-display" aria-label={c.title}>
-                <WordsStagger text={c.title} delay={0.12} />
+              {/* Static first line; the second line rolls through its phrases (same motion as the final CTA). */}
+              <h1 id="hero-title" className="bwh-title font-display" aria-label={`${c.lead} ${c.words.join(' / ')}`}>
+                <span className="block">
+                  <WordsStagger text={c.lead} delay={0.12} />
+                </span>
+                <TextWordFlip words={c.words} duration={2600} className="bwh-title__flip block min-h-[1.08em]" />
               </h1>
 
               <p className="mt-6 max-w-xl text-[clamp(16px,1.25vw,18.5px)] leading-[1.65] text-[#334155]">
