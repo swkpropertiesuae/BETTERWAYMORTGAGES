@@ -1611,6 +1611,11 @@
   .bwh-frame[data-active='true'] {
     opacity: 1;
   }
+  /* Photo mirrored left-to-right so the skyline's landmark sits on the open right side,
+     away from the copy. RTL keeps the original orientation (its copy column is on the right). */
+  html:not([dir='rtl']) .bwh-frame {
+    transform: scaleX(-1);
+  }
   .bwh-frame img {
     width: 100%;
     height: 100%;
