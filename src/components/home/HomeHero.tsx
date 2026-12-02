@@ -51,30 +51,6 @@ export default function HomeHero() {
   return (
     <>
       <section className="bwh -mt-[80px] max-sm:-mt-[68px]" aria-labelledby="hero-title">
-        <div className="bwh-photo" aria-hidden="true">
-          {MORNING_SCENES.slice(0, mounted).map((s, i) => (
-            <picture key={s.id} className="bwh-frame" data-active={i === scene} data-i={i}>
-              <source type="image/avif" srcSet={buildSrcSet(s, 'avif')} sizes="100vw" />
-              <source type="image/webp" srcSet={buildSrcSet(s, 'webp')} sizes="100vw" />
-              <img
-                src={`${s.base}-2048.webp`}
-                alt=""
-                width={s.maxW}
-                height={s.maxH}
-                fetchPriority={i === 0 ? 'high' : 'low'}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            </picture>
-          ))}
-        </div>
-        <div className="bwh-scrim" aria-hidden="true" />
-        <p className="bwh-plate" aria-live="off">
-          <span className="num">{current.code}</span>
-          <span className="bwh-plate__rule" aria-hidden="true" />
-          <span>{locale === 'ar' ? current.labelAr : current.label}</span>
-        </p>
-
         <div className="holo-hero__inner">
           <div className="grid min-w-0 items-center gap-14 lg:grid-cols-[1fr_1.08fr] lg:gap-8 xl:gap-12">
             <motion.div
@@ -154,7 +130,30 @@ export default function HomeHero() {
               <p className="mt-5 max-w-xl text-[11.5px] leading-relaxed text-[#5b6675]">{swiss.regulatoryMicro}</p>
             </motion.div>
 
-            <div className="min-w-0 w-full">
+            {/* Framed photography card behind the product mockups (Huspy / Holo style), not a full-bleed photo. */}
+            <div className="bwh-visual min-w-0 w-full">
+              <div className="bwh-photo" aria-hidden="true">
+                {MORNING_SCENES.slice(0, mounted).map((s, i) => (
+                  <picture key={s.id} className="bwh-frame" data-active={i === scene} data-i={i}>
+                    <source type="image/avif" srcSet={buildSrcSet(s, 'avif')} sizes="(min-width: 1024px) 56vw, 100vw" />
+                    <source type="image/webp" srcSet={buildSrcSet(s, 'webp')} sizes="(min-width: 1024px) 56vw, 100vw" />
+                    <img
+                      src={`${s.base}-2048.webp`}
+                      alt=""
+                      width={s.maxW}
+                      height={s.maxH}
+                      fetchPriority={i === 0 ? 'high' : 'low'}
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </picture>
+                ))}
+              </div>
+              <p className="bwh-plate" aria-live="off">
+                <span className="num">{current.code}</span>
+                <span className="bwh-plate__rule" aria-hidden="true" />
+                <span>{locale === 'ar' ? current.labelAr : current.label}</span>
+              </p>
               <FloatingDeviceMockups />
             </div>
           </div>

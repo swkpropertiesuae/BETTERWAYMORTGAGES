@@ -2294,3 +2294,109 @@ html {
 .bwh-title__flip {
   color: #0e6954;
 }
+
+/* ==========================================================================
+   Home hero, Huspy / Holo direction (Dec 2026)
+   Clean light canvas with a soft logo-colour glow; the Dubai photography sits in a
+   rounded card behind the product mockups instead of bleeding across the section.
+   ========================================================================== */
+.bwh {
+  position: relative;
+  isolation: isolate;
+  background: #ffffff;
+}
+.bwh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 58% at 88% 18%, rgba(14, 158, 119, 0.11), transparent 70%),
+    radial-gradient(40% 46% at 62% 92%, rgba(215, 177, 88, 0.12), transparent 72%),
+    radial-gradient(46% 42% at 30% 0%, rgba(29, 240, 182, 0.07), transparent 70%),
+    radial-gradient(38% 40% at 0% 70%, rgba(6, 94, 73, 0.05), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
+}
+.bwh-visual {
+  position: relative;
+  padding-top: 24%;
+}
+.bwh-visual .bwh-photo,
+html[dir='rtl'] .bwh-visual .bwh-photo {
+  position: absolute;
+  inset-block: 0 14%;
+  inset-inline: 9% 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 32px;
+  -webkit-mask-image: none;
+  mask-image: none;
+  box-shadow:
+    0 0 0 1px rgba(7, 14, 26, 0.06),
+    0 50px 90px -50px rgba(7, 14, 26, 0.5),
+    0 18px 36px -24px rgba(7, 14, 26, 0.25);
+}
+/* Gentle depth under the devices; the sky stays bright. */
+.bwh-visual .bwh-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 14, 26, 0) 55%, rgba(7, 14, 26, 0.18) 100%);
+}
+.bwh-visual .bwd-stage {
+  position: relative;
+  z-index: 1;
+}
+.bwh-visual .bwd-glow {
+  display: none;
+}
+/* Location caption as a glass chip on the photo card. */
+.bwh-visual .bwh-plate,
+html[dir='rtl'] .bwh-visual .bwh-plate {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  bottom: auto;
+  inset-inline-start: calc(9% + 18px);
+  left: auto;
+  right: auto;
+  display: flex;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  color: rgba(7, 14, 26, 0.75);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 8px 20px -14px rgba(7, 14, 26, 0.4);
+}
+html[dir='ltr'] .bwh-visual .bwh-plate,
+html:not([dir='rtl']) .bwh-visual .bwh-plate {
+  left: calc(9% + 18px);
+}
+html[dir='rtl'] .bwh-visual .bwh-plate {
+  right: calc(9% + 18px);
+}
+@media (max-width: 1023px) {
+  .bwh-visual {
+    padding-top: 30%;
+  }
+  .bwh-visual .bwh-photo,
+  html[dir='rtl'] .bwh-visual .bwh-photo {
+    inset-inline: 0;
+    border-radius: 24px;
+  }
+  .bwh-visual .bwh-plate {
+    display: flex;
+    top: 12px;
+    gap: 7px;
+    padding: 5px 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+  html:not([dir='rtl']) .bwh-visual .bwh-plate { left: 12px; }
+  html[dir='rtl'] .bwh-visual .bwh-plate { right: 12px; }
+  .bwh-visual .bwh-plate__rule { width: 16px; }
+}
