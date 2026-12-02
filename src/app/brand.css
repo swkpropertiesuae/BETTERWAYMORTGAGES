@@ -2295,10 +2295,10 @@ html {
   color: #0e6954;
 }
 
+
 /* ==========================================================================
-   Home hero, Huspy / Holo direction (Dec 2026)
-   Clean light canvas with a soft logo-colour glow; the Dubai photography sits in a
-   rounded card behind the product mockups instead of bleeding across the section.
+   Home hero (Dec 2026): light canvas with a soft logo-colour glow, product mockups in
+   front of an illustrated emerald panel. Vector only, so every edge stays sharp.
    ========================================================================== */
 .bwh {
   position: relative;
@@ -2312,38 +2312,54 @@ html {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(52% 58% at 88% 18%, rgba(14, 158, 119, 0.11), transparent 70%),
-    radial-gradient(40% 46% at 62% 92%, rgba(215, 177, 88, 0.12), transparent 72%),
-    radial-gradient(46% 42% at 30% 0%, rgba(29, 240, 182, 0.07), transparent 70%),
-    radial-gradient(38% 40% at 0% 70%, rgba(6, 94, 73, 0.05), transparent 72%),
-    linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
+    radial-gradient(54% 60% at 88% 16%, rgba(14, 158, 119, 0.16), transparent 70%),
+    radial-gradient(42% 48% at 60% 94%, rgba(215, 177, 88, 0.17), transparent 72%),
+    radial-gradient(48% 44% at 28% 0%, rgba(29, 240, 182, 0.1), transparent 70%),
+    radial-gradient(40% 42% at 0% 72%, rgba(6, 94, 73, 0.07), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #f7fbf9 100%);
 }
 .bwh-visual {
   position: relative;
-  padding-top: 24%;
+  padding-top: 22%;
 }
-.bwh-visual .bwh-photo,
-html[dir='rtl'] .bwh-visual .bwh-photo {
+.bwh-panel {
   position: absolute;
-  inset-block: 0 14%;
+  inset-block: 0 13%;
   inset-inline: 9% 0;
   z-index: 0;
   overflow: hidden;
   border-radius: 32px;
-  -webkit-mask-image: none;
-  mask-image: none;
+  color: #ffffff;
+  background:
+    radial-gradient(70% 60% at 85% 0%, rgba(29, 240, 182, 0.28), transparent 62%),
+    radial-gradient(60% 55% at 0% 100%, rgba(215, 177, 88, 0.22), transparent 64%),
+    linear-gradient(150deg, #0e9e77 0%, #0b7c5f 42%, #065e49 78%, #044a3a 100%);
   box-shadow:
-    0 0 0 1px rgba(7, 14, 26, 0.06),
-    0 50px 90px -50px rgba(7, 14, 26, 0.5),
-    0 18px 36px -24px rgba(7, 14, 26, 0.25);
+    0 0 0 1px rgba(6, 94, 73, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 50px 90px -50px rgba(6, 60, 47, 0.55),
+    0 18px 36px -24px rgba(7, 14, 26, 0.22);
 }
-/* Gentle depth under the devices; the sky stays bright. */
-.bwh-visual .bwh-photo::after {
+/* Fine dot grid, like engineering paper, fading toward the bottom. */
+.bwh-panel::before {
   content: '';
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 14, 26, 0) 55%, rgba(7, 14, 26, 0.18) 100%);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+}
+.bwh-panel__skyline {
+  position: absolute;
+  inset-inline: 4%;
+  top: 6%;
+  width: 92%;
+  height: auto;
+  opacity: 0.34;
+}
+html[dir='rtl'] .bwh-panel__skyline {
+  transform: scaleX(-1);
 }
 .bwh-visual .bwd-stage {
   position: relative;
@@ -2352,51 +2368,48 @@ html[dir='rtl'] .bwh-visual .bwh-photo {
 .bwh-visual .bwd-glow {
   display: none;
 }
-/* Location caption as a glass chip on the photo card. */
-.bwh-visual .bwh-plate,
-html[dir='rtl'] .bwh-visual .bwh-plate {
-  position: absolute;
-  z-index: 2;
-  top: 18px;
-  bottom: auto;
-  inset-inline-start: calc(9% + 18px);
-  left: auto;
-  right: auto;
-  display: flex;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  color: rgba(7, 14, 26, 0.75);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
-  box-shadow: 0 8px 20px -14px rgba(7, 14, 26, 0.4);
-}
-html[dir='ltr'] .bwh-visual .bwh-plate,
-html:not([dir='rtl']) .bwh-visual .bwh-plate {
-  left: calc(9% + 18px);
-}
-html[dir='rtl'] .bwh-visual .bwh-plate {
-  right: calc(9% + 18px);
-}
 @media (max-width: 1023px) {
   .bwh-visual {
-    padding-top: 30%;
+    padding-top: 28%;
   }
-  .bwh-visual .bwh-photo,
-  html[dir='rtl'] .bwh-visual .bwh-photo {
+  .bwh-panel {
     inset-inline: 0;
     border-radius: 24px;
   }
-  .bwh-visual .bwh-plate {
-    display: flex;
-    top: 12px;
-    gap: 7px;
-    padding: 5px 10px;
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
-  }
-  html:not([dir='rtl']) .bwh-visual .bwh-plate { left: 12px; }
-  html[dir='rtl'] .bwh-visual .bwh-plate { right: 12px; }
-  .bwh-visual .bwh-plate__rule { width: 16px; }
+}
+
+/* Mockup legibility: lift the screen type so the smallest labels stay crisp, not 6px mush. */
+.bwd-stage .bwd-screen,
+.bwd-stage .bwd-phone-screen {
+  font-size: 1.36cqw;
+}
+
+/* Lender marks: wide bank logos get pill frames so they read clearly instead of being
+   squeezed into small circles. */
+.bwh-logo {
+  width: 76px;
+  height: 38px;
+  border-radius: 10px;
+  border: 0;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #e6e9f0, 0 6px 14px -10px rgba(7, 14, 26, 0.25);
+}
+.bwh-logo img {
+  width: auto;
+  height: auto;
+  max-width: 60px;
+  max-height: 20px;
+  object-fit: contain;
+}
+/* Mockup shortlist: typographic monograms, crisp at any size. */
+.bwd-logo--mono {
+  width: 3.1em;
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0b1320;
+  background: #f4f6f9;
+}
+.bwd-side-foot {
+  display: none;
 }

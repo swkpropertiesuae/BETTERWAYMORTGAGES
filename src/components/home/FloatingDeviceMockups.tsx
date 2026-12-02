@@ -109,9 +109,7 @@ export default function FloatingDeviceMockups() {
                       </p>
                       {SHORTLIST.map((b, i) => (
                         <div key={b.key} className="bwd-row">
-                          <span className="bwd-logo">
-                            <img src={b.logo} alt="" />
-                          </span>
+                          <span className="bwd-logo bwd-logo--mono">{b.short}</span>
                           <span className="bwd-row-name">
                             {b.name}
                             <em>{b.type}</em>
