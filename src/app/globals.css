@@ -38,8 +38,9 @@
 }
 
 @theme {
-  --color-white: #ffffff;
-  --color-canvas: #ffffff;
+  /* Paper-white: surfaces that used to be pure #fff are a warm, low-glare off-white. */
+  --color-white: #fbfaf7;
+  --color-canvas: #f1efe9;
   --color-teal: #0e6954;
   --color-teal-700: #0a4a3e;
   --color-teal-50: #edf7f4;
@@ -58,7 +59,7 @@
   --color-brass-700: #8a6518;
   --color-slate: #4a5568;
   --color-ink: #0b1320;
-  --color-line: #e2e6f0;
+  --color-line: #dedad0;
   --color-mint: #34dfac;
   --color-warn: #b45309;
   --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
@@ -74,7 +75,7 @@
 
 @layer base {
   :root {
-    --background: #ffffff;
+    --background: #f1efe9;
     --foreground: #070e1a;
     --primary: #070e1a;
     --primary-foreground: #ffffff;
@@ -84,7 +85,7 @@
     --bw-dark-line: rgba(255, 255, 255, 0.12);
   }
   html {
-    background-color: #ffffff;
+    background-color: #f1efe9;
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
     scroll-padding-top: 96px;

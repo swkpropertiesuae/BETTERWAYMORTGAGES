@@ -11,7 +11,7 @@
   --bw-navy-surface: #0c1524;
   --bw-stone: #f7f8fa;
   --bw-stone-2: #eff2f5;
-  --bw-line: #e2e6f0;
+  --bw-line: #dedad0;
   --bw-teal: #0e6954;
   --bw-emerald: #179373;
   --bw-emerald-light: #34dfac;
@@ -1611,6 +1611,11 @@
   .bwh-frame[data-active='true'] {
     opacity: 1;
   }
+  /* Photo mirrored left-to-right so the skyline's landmark sits on the open right side,
+     away from the copy. RTL keeps the original orientation (its copy column is on the right). */
+  html:not([dir='rtl']) .bwh-frame {
+    transform: scaleX(-1);
+  }
   .bwh-frame img {
     width: 100%;
     height: 100%;
@@ -2031,28 +2036,30 @@ html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::be
 
 
 /* ==========================================================================
-   Site-wide Radial Gradient Canvas: white (#fff) fading to indigo (#6366f1)
-   Fixed via AmbientBackdrop (.bw-ambient) across every page; all light sections
-   are transparent so the radial gradient flows cleanly behind every section.
+   Corporate tone (Nov 2026): no pure-white glare, no aurora wash.
+   Canvas = warm paper #f1efe9, raised surfaces = #fbfaf7, alt bands = #e9e5dc,
+   hairlines = #dedad0. Navy and emerald stay the brand anchors.
    Unlayered on purpose so these win over the layered legacy rules above.
    ========================================================================== */
 :root {
-  --bw-paper: #ffffff;
-  --bw-paper-2: rgba(255, 255, 255, 0.72);
-  --bw-surface: rgba(255, 255, 255, 0.88);
+  --bw-paper: #f1efe9;
+  --bw-paper-2: #e9e5dc;
+  --bw-surface: #fbfaf7;
 }
+.bw-ambient { display: none; }
 .bw-header,
 .bw-header[data-scrolled='true'] {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(241, 239, 233, 0.9);
   border-bottom-color: var(--bw-line);
 }
 .bw-header[data-scrolled='true'] { box-shadow: 0 10px 30px -24px rgba(7, 14, 26, 0.22); }
-.holo-section {
-  background: transparent;
-  border-top-color: var(--bw-line);
+.holo-section { border-top-color: var(--bw-line); }
+.holo-section--mint { background: var(--bw-paper-2); }
+.holo-section--sand {
+  background:
+    radial-gradient(900px 420px at 0% 0%, rgba(215, 177, 88, 0.08), transparent 62%),
+    #ece6d8;
 }
-.holo-section--mint { background: transparent; }
-.holo-section--sand { background: transparent; }
 .card:hover,
 .bw-spot:hover,
 .bw-spot:focus-within,
@@ -2080,15 +2087,15 @@ html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::be
 .bw-prose a { color: #0e6954; text-decoration: underline; text-decoration-color: rgba(14,105,84,.35); }
 .bw-prose a:hover { text-decoration-color: currentColor; }
 
-/* Inner-page masthead photo: subtle atmospheric accent over the radial gradient. */
+/* Inner-page masthead photo: quieter, so the sky never reads as a white-blue glare. */
 .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
-  opacity: 0.32;
-  filter: saturate(0.8);
+  opacity: 0.4;
+  filter: saturate(0.6) sepia(0.12);
 }
 
 /* ==========================================================================
    One system, every page (Dec 2026)
-   Header: transparent at the top of every page, frosted glass once scrolled.
+   Header: transparent at the top of every page, frosted paper once scrolled.
    Inner mastheads slide under the header exactly like the home hero.
    Headings, sections, cards and buttons share the home page's scale and motion.
    ========================================================================== */
@@ -2100,7 +2107,7 @@ html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::be
   -webkit-backdrop-filter: none;
 }
 .bw-header[data-scrolled='true'] {
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(241, 239, 233, 0.82);
   backdrop-filter: saturate(1.4) blur(18px);
   -webkit-backdrop-filter: saturate(1.4) blur(18px);
 }
@@ -2130,15 +2137,12 @@ html[lang='ar'] .bw-pagehero h1 { letter-spacing: 0; line-height: 1.25; }
   letter-spacing: -0.028em;
 }
 
-/* Inner-page sections: transparent over the site-wide radial gradient with hairline dividers */
-.bw-section {
-  background: transparent;
-  border-top: 1px solid var(--bw-line);
-}
-.bw-section--mist { background: transparent; }
+/* Inner-page sections: same hairline + band rhythm as home */
+.bw-section { border-top: 1px solid var(--bw-line); }
+.bw-section--mist { background: var(--bw-paper-2); }
 .bw-section--navy { border-top: 0; }
 
-/* Link tiles: frosted glass cards with an arrow disc over the radial gradient */
+/* Link tiles: raised paper cards with an arrow disc, like the home cards */
 .bw-tile {
   position: relative;
   display: flex;
@@ -2150,8 +2154,6 @@ html[lang='ar'] .bw-pagehero h1 { letter-spacing: 0; line-height: 1.25; }
   border-radius: 18px;
   border: 1px solid var(--bw-line);
   background: var(--bw-surface);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition: transform 0.45s var(--ease-expo), box-shadow 0.45s var(--ease-expo), border-color 0.3s ease;
 }
 .bw-tile:hover,
@@ -2202,7 +2204,7 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   padding-inline: 18px;
   border-radius: 10px;
   border: 1px solid rgba(7, 14, 26, 0.18);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(251, 250, 247, 0.7);
   color: #070e1a;
   font-family: var(--font-display);
   font-size: 14px;
@@ -2210,7 +2212,7 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   white-space: nowrap;
   transition: transform 0.3s var(--ease-expo), border-color 0.3s ease, background 0.3s ease;
 }
-.bw-wa-btn:hover { transform: translateY(-1px); border-color: #25d366; background: #ffffff; }
+.bw-wa-btn:hover { transform: translateY(-1px); border-color: #25d366; background: #fbfaf7; }
 .bw-wa-btn--dark { border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.06); color: #fff; }
 .bw-wa-btn--dark:hover { border-color: #25d366; background: rgba(37, 211, 102, 0.1); }
 

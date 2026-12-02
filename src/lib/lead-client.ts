@@ -19,8 +19,13 @@ export interface LeadResult {
  * attribution + page context, and fires the cross-platform lead conversion once.
  *
  * @param formId stable identifier used in OS reporting and analytics, e.g. "contact-form".
+ * @param opts.conversion false to skip the paid-media lead conversion (default true).
  */
-export async function sendLeadToOs(fields: Record<string, unknown>, formId: string): Promise<LeadResult> {
+export async function sendLeadToOs(
+  fields: Record<string, unknown>,
+  formId: string,
+  opts: { conversion?: boolean } = {},
+): Promise<LeadResult> {
   const eventId = newEventId();
   const name = String(fields.contactName ?? fields.name ?? '');
   const phone = String(fields.contactPhone ?? fields.phone ?? '');
@@ -67,7 +72,8 @@ export async function sendLeadToOs(fields: Record<string, unknown>, formId: stri
     /* explicit unsynced result below */
   }
 
-  if (result.ok) {
+  // Non-customer submissions (e.g. job applications) still reach the OS but are not reported as ad conversions.
+  if (result.ok && opts.conversion !== false) {
     trackLead({ eventId, formId, topic, referenceCode: result.referenceCode, syncedToOs: result.syncedToOs, email, phone });
   }
   return result;

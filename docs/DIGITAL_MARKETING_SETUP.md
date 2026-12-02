@@ -13,6 +13,7 @@ All website forms post through one client function, `sendLeadToOs()` in `src/lib
 | Priority Offers desk (popup) | `hot-offers-desk` |
 | 6-step pre-approval wizard (`/get-started`) | `pre-approval-wizard` |
 | Property & budget matchmaker | `property-matchmaker` |
+| Careers expression of interest (`/careers`) | `careers-interest`: `source: "careers"`, topic `Careers application — <role>`, **not** counted as an ad conversion |
 | Website live chat | separate route, `/api/os/live-chat` |
 
 `POST /api/os/leads` validates and allow-lists the fields, signs them with `BW_INTAKE_HMAC_SECRET`

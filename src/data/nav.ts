@@ -19,6 +19,7 @@ export const NAV: NavItem[] = [
         links: [
           { label: 'BetterDesk · Priority Offers', href: '/hot-offers', desc: '24-bank advisory' },
           { label: 'Pre-Approval Eligibility Check', href: '/get-started', desc: '60s DBR & DLD brief' },
+          { label: 'Dubai Mortgage Map', href: '/mortgage-map', desc: 'Pick a home, see offers' },
           { label: 'UAE Resident Mortgages', href: '/mortgages/uae-residents', desc: 'Up to 80% LTV' },
           { label: 'UAE National Mortgages', href: '/mortgages/uae-nationals', desc: 'Up to 85% LTV' },
           { label: 'Non-Resident & Global Expats', href: '/mortgages/non-resident-dubai', desc: '25 countries' },
