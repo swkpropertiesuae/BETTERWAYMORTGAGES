@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useInView, useReducedMotion } from 'motion/react';
+import { useInView } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ArrowUpRight, ArrowRight, Bell, Check, ChevronRight, CircleCheck, FileCheck2, Globe2, LockKeyhole, Pause, Play, RefreshCw, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
 import snapshot from '@/data/eibor-snapshot.json';
 import { emi, cashToClose } from '@/lib/math';

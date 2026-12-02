@@ -1,14 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent as ReactPointerEvent } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'motion/react';
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import {
   BadgeCheck,
   Building2,

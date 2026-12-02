@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ArrowRight, Building2, CheckCircle2, MapPin, Send, ShieldCheck, X } from 'lucide-react';
 import { COMMUNITIES } from '@/data/communities';
 import { cashToClose, emi } from '@/lib/math';

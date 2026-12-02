@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ArrowRight, Building2, CheckCircle2, ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { SPRING_INSTITUTIONAL, SwissSpotlightCard } from '@/components/ui/MotionPrimitives';

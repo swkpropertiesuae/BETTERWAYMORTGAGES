@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 // Adapted from 21st.dev "Words Stagger" (tom_ui): each word settles in from a soft blur, once, on load.
 // Renders spans only, so it sits inside the caller's heading; the heading keeps the full text as its name.

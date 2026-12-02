@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ArrowRight, Award, CreditCard, Gauge, ShieldCheck, Sparkles, Wallet } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { principalFromEmi } from '@/lib/math';

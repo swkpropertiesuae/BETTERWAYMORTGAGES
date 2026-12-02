@@ -35,7 +35,7 @@ export default function HomeHero() {
 
               <p className="pm-hero__sub">{c.sub}</p>
 
-              <div className="mt-10 flex flex-wrap items-center gap-3">
+              <div className="pm-hero__ctas mt-10 flex flex-wrap items-center gap-3">
                 <Link href="/get-started" className="pm-btn pm-btn--primary">
                   {c.ctaPrimary}
                   <ArrowRight size={16} strokeWidth={2} aria-hidden="true" className="rtl:rotate-180" />

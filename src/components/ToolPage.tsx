@@ -25,7 +25,7 @@ export default function ToolPage({ t }: { t: ToolMeta }) {
         </div>
       </section>
       <Section tone="mist" title="What this tool includes">
-        <ol className="grid gap-4 md:grid-cols-3">
+        <ol className={`grid gap-4 sm:grid-cols-2 ${t.method.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
           {t.method.map((m, i) => (
             <li key={m} className="card">
               <span className="eyebrow">Step {i + 1}</span>

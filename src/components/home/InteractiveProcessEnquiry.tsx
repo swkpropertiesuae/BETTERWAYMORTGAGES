@@ -399,8 +399,8 @@ export default function InteractiveProcessEnquiry({
             </h2>
             <p className="mt-4 max-w-xl text-[16px] leading-[1.62] text-[#566275]">{L.sub}</p>
 
-            {/* Step pills 1 · 2 · 3 · 4 */}
-            <div className="pm-step-pills mt-8" role="tablist" aria-label="Mortgage process stages">
+            {/* One stepper: titled tabs (no duplicate number pills), then the active step. */}
+            <div className="mt-8 grid gap-2 sm:grid-cols-2" role="tablist" aria-label="Mortgage process stages">
               {L.steps.map((st, idx) => {
                 const active = idx === activeStep;
                 return (
@@ -408,19 +408,30 @@ export default function InteractiveProcessEnquiry({
                     key={st.title}
                     type="button"
                     role="tab"
+                    id={`${id}-tab-${idx}`}
                     aria-selected={active}
+                    aria-controls={`${id}-panel`}
+                    tabIndex={active ? 0 : -1}
                     onClick={() => setActiveStep(idx)}
-                    className={`pm-step-pill ${active ? 'is-on' : ''}`}
+                    onKeyDown={(e) => {
+                      const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+                      if (!dir) return;
+                      e.preventDefault();
+                      const next = (idx + dir + L.steps.length) % L.steps.length;
+                      setActiveStep(next);
+                      document.getElementById(`${id}-tab-${next}`)?.focus();
+                    }}
+                    className={`pm-step-mini ${active ? 'is-on' : ''}`}
                   >
-                    <span className="num">{idx + 1}</span>
+                    <span className="num pm-step-mini__n">{idx + 1}</span>
+                    <span className="text-start">{st.title}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Active step detail card */}
-            <div className="pm-step-detail mt-5" role="tabpanel">
-              <span className="num text-[13px] font-semibold text-[#a97c35]">
+            <div className="pm-step-detail mt-4" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${activeStep}`}>
+              <span className="num text-[13px] font-semibold text-[#566275]">
                 0{activeStep + 1} / 0{L.steps.length}
               </span>
               <h3 className="mt-2 font-display text-[clamp(1.3rem,2vw,1.65rem)] font-semibold tracking-[-0.024em] text-[#0e2238]">
@@ -436,22 +447,6 @@ export default function InteractiveProcessEnquiry({
                 ))}
               </ul>
             </div>
-
-            {/* Compact overview list of all 4 steps */}
-            <ol className="mt-5 grid gap-2 sm:grid-cols-2">
-              {L.steps.map((st, idx) => (
-                <li key={st.title}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveStep(idx)}
-                    className={`pm-step-mini ${idx === activeStep ? 'is-on' : ''}`}
-                  >
-                    <span className="num pm-step-mini__n">{idx + 1}</span>
-                    <span className="truncate">{st.title}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
           </div>
 
           {/* RIGHT: Huspy-inspired Inline Pre-Approval Callback Form */}

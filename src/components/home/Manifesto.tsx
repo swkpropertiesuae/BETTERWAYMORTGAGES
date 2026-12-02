@@ -1,6 +1,7 @@
 'use client';
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { motion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 function Word({ w, em, p, a, b }: { w: string; em: boolean; p: MotionValue<number>; a: number; b: number }) {
   const o = useTransform(p, [a, b], [0.22, 1]);

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { CheckCircle2, Headphones, MessageSquareText, Send, UserCheck, X } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { SITE, waLink } from '@/data/site';
@@ -189,8 +190,8 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
 
         {sending && (
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#f3f4f6] px-3 py-1.5 text-[11px] font-semibold text-[#4a5568]">
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0e2238]" />
-            <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0e2238] [animation-delay:120ms]" />
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0e2238]" />
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0e2238] [animation-delay:120ms]" />
             <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#0e2238] [animation-delay:240ms]" />
           </div>
         )}

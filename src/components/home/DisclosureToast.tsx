@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { X } from 'lucide-react';
 import { SPRING_SNAPPY } from '@/components/ui/MotionPrimitives';
 

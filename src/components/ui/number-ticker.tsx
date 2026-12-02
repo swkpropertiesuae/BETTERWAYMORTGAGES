@@ -3,7 +3,8 @@
 // first time it scrolls into view. Server HTML renders the final value, so no "0" flash for
 // crawlers or no-JS readers.
 
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
+import { animate, motion, useInView, useMotionValue, useTransform } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 

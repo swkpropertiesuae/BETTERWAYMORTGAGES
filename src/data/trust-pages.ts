@@ -63,7 +63,7 @@ export const TRUST_LABELS: Record<TrustLocale, TrustLabels> = {
     follow: 'Follow us',
     ctaTitle: 'Talk to an adviser, free.',
     ctaBody: 'No fee, no obligation. We reply within 30 minutes, Mon–Sat 09:00–19:00 GST.',
-    ctaBook: 'Get my best rate', ctaWhatsApp: 'Talk to an expert',
+    ctaBook: 'Get my best rate', ctaWhatsApp: 'Talk to an adviser',
   },
   ru: {
     home: 'Главная', paid: 'Как мы зарабатываем', security: 'Защита данных',

@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ArrowRight, CheckCircle2, Expand, Mail, X } from 'lucide-react';
 import { EASE_SWISS } from '@/components/ui/MotionPrimitives';
 import { ALL_TEAM_MEMBERS, type TeamSpecialist } from '@/data/team';

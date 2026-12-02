@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
             Get my {b.short} offer
           </Link>
           <Link href="/contact" className="btn btn-ghost">
-            Talk to an expert
+            Talk to an adviser
           </Link>
         </div>
       </PageHero>

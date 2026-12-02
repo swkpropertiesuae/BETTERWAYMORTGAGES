@@ -1,5 +1,6 @@
 'use client';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { fixedThenRevert } from '@/lib/math';
 
 const ease = [0.22, 1, 0.36, 1] as const;

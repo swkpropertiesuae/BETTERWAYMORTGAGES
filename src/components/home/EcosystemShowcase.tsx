@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, Pause, Play, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { VideoBriefingModal } from '@/components/ui/MotionPrimitives';
 import { PHOTOS, srcOf, srcSetOf } from '@/data/images';

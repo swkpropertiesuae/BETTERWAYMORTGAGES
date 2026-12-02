@@ -71,7 +71,7 @@ function BankPair({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: 
             Compare them for me
           </Link>
           <Link href="/contact" className="btn btn-ghost">
-            Talk to an expert
+            Talk to an adviser
           </Link>
         </div>
       </PageHero>
