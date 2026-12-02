@@ -1,10 +1,18 @@
 'use client';
 
-import { useEffect, useRef, useState, type ComponentType } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState, type ComponentType, type PointerEvent as ReactPointerEvent } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import {
   BadgeCheck,
   Building2,
+  CalendarCheck,
   Check,
   FileCheck2,
   FileSignature,
@@ -14,47 +22,80 @@ import {
   KeyRound,
   Landmark,
   MessagesSquare,
+  Pause,
+  Play,
   ScanSearch,
   Scale,
   ShieldCheck,
+  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import { BANKS } from '@/data/banks';
 
 /**
- * The home-buyer's mortgage journey in the UAE, told from the client's side, on a loop.
+ * Home hero: the client's mortgage journey in the UAE, from finding a home to disbursal.
  *
- * Rail adapted from the 21st.dev "Vertical Descriptive Stepper" (sean0205): vertical nav,
- * icon indicator per step, a connecting separator that fills as steps complete, and a
- * description that opens on the active step. Restyled to the brand, numerals removed
- * (icons carry each stage), and paired with a stage panel that plays a small element
- * animation for whichever step is active.
+ * A dark emerald "app" card (stage title, animated scene, segmented progress) with white
+ * notification satellites floating off its edges, a travelling border light and a gentle
+ * pointer tilt. Stage logic follows the 21st.dev Vertical Descriptive Stepper (sean0205):
+ * one active step, completed steps behind it, any step selectable; laid out here as a
+ * segmented progress bar. Numerals are deliberately absent: icons and names carry stages.
  *
- * Auto-advances while visible; pauses on hover or focus; any step can be picked.
- * Reduced motion: no auto-advance and no element motion, steps stay clickable.
+ * Auto-plays while on screen; pauses on hover, focus or the pause control. Reduced motion:
+ * no auto-play, no tilt, scenes render in their final state.
  */
 
-type Step = { key: string; title: string; desc: string; icon: LucideIcon; Scene: ComponentType };
+type Toast = { icon: LucideIcon; title: string; sub: string };
+type Step = { key: string; title: string; desc: string; icon: LucideIcon; toast: Toast; Scene: ComponentType };
 
-const EMERALD = '#0e6954';
-const STEP_MS = 3600;
+const STEP_MS = 4200;
+const EASE = [0.22, 1, 0.36, 1] as const;
+const POP = { type: 'spring', stiffness: 420, damping: 22 } as const;
 
 const STEPS: Step[] = [
-  { key: 'home', title: 'Find your home', desc: 'Browse, view and shortlist the property you love.', icon: Home, Scene: SceneHome },
-  { key: 'broker', title: 'Speak to a broker', desc: 'Share your goals, income and budget in one conversation.', icon: MessagesSquare, Scene: SceneBroker },
-  { key: 'eligibility', title: 'Eligibility & DBR check', desc: 'Salary, credit report and debt burden reviewed upfront.', icon: Gauge, Scene: SceneEligibility },
-  { key: 'compare', title: 'Compare & shortlist banks', desc: 'Rates, fees and terms side by side; the best fits shortlisted.', icon: Scale, Scene: SceneCompare },
-  { key: 'preapproval', title: 'Pre-approval', desc: 'Submit your documents and receive the bank’s pre-approval.', icon: FileCheck2, Scene: ScenePreApproval },
-  { key: 'mou', title: 'Offer & MOU', desc: 'Agree the price and sign the MOU with the seller.', icon: FileSignature, Scene: SceneMou },
-  { key: 'valuation', title: 'Property valuation', desc: 'The bank’s valuer inspects the home and confirms its value.', icon: ScanSearch, Scene: SceneValuation },
-  { key: 'offer', title: 'Final offer letter', desc: 'Review and sign the bank’s final offer.', icon: BadgeCheck, Scene: SceneOfferLetter },
-  { key: 'disbursal', title: 'Transfer & disbursal', desc: 'The loan is released at transfer and the keys are yours.', icon: KeyRound, Scene: SceneDisbursal },
+  {
+    key: 'home', title: 'Find your home', desc: 'View, compare and shortlist the property you love.', icon: Home,
+    toast: { icon: CalendarCheck, title: 'Viewing booked', sub: 'Saturday morning' }, Scene: SceneHome,
+  },
+  {
+    key: 'broker', title: 'Speak to a broker', desc: 'One conversation about your goals, income and budget.', icon: MessagesSquare,
+    toast: { icon: Sparkles, title: 'Advisor assigned', sub: 'Replies in minutes' }, Scene: SceneBroker,
+  },
+  {
+    key: 'eligibility', title: 'Eligibility & DBR', desc: 'Salary, credit report and debt burden checked upfront.', icon: Gauge,
+    toast: { icon: ShieldCheck, title: 'Credit report clear', sub: 'DBR looks healthy' }, Scene: SceneEligibility,
+  },
+  {
+    key: 'compare', title: 'Compare banks', desc: 'Rates, fees and terms side by side. The best fits shortlisted.', icon: Scale,
+    toast: { icon: Scale, title: 'Best fit found', sub: 'Across the whole market' }, Scene: SceneCompare,
+  },
+  {
+    key: 'preapproval', title: 'Pre-approval', desc: 'Documents in, pre-approval out. Shop with confidence.', icon: FileCheck2,
+    toast: { icon: BadgeCheck, title: 'Pre-approval received', sub: 'Ready to make an offer' }, Scene: ScenePreApproval,
+  },
+  {
+    key: 'mou', title: 'Offer & MOU', desc: 'Agree the price and sign the MOU with the seller.', icon: FileSignature,
+    toast: { icon: FileSignature, title: 'MOU signed', sub: 'Buyer and seller' }, Scene: SceneMou,
+  },
+  {
+    key: 'valuation', title: 'Valuation', desc: 'The bank’s valuer inspects the home and confirms its value.', icon: ScanSearch,
+    toast: { icon: ScanSearch, title: 'Valuation confirmed', sub: 'Matches the agreed price' }, Scene: SceneValuation,
+  },
+  {
+    key: 'offer', title: 'Final offer letter', desc: 'Review the bank’s final offer, then sign.', icon: BadgeCheck,
+    toast: { icon: Landmark, title: 'Final offer issued', sub: 'Ready for your signature' }, Scene: SceneOfferLetter,
+  },
+  {
+    key: 'disbursal', title: 'Transfer & disbursal', desc: 'The loan is released at transfer. The keys are yours.', icon: KeyRound,
+    toast: { icon: KeyRound, title: 'Funds released', sub: 'Welcome home' }, Scene: SceneDisbursal,
+  },
 ];
 
 export default function MortgageJourney() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const [visible, setVisible] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -66,194 +107,237 @@ export default function MortgageJourney() {
     return () => io.disconnect();
   }, []);
 
-  const running = !reduce && !paused && visible;
+  const running = !reduce && !hovered && !userPaused && visible;
   useEffect(() => {
     if (!running) return;
     const id = window.setTimeout(() => setActive((a) => (a + 1) % STEPS.length), STEP_MS);
     return () => window.clearTimeout(id);
   }, [running, active]);
 
+  // Pointer tilt (desktop pointers only).
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const rx = useSpring(useTransform(py, [-0.5, 0.5], [5, -5]), { stiffness: 140, damping: 18 });
+  const ry = useSpring(useTransform(px, [-0.5, 0.5], [-6, 6]), { stiffness: 140, damping: 18 });
+  const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType === 'touch') return;
+    const b = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - b.left) / b.width - 0.5);
+    py.set((e.clientY - b.top) / b.height - 0.5);
+  };
+  const onLeave = () => { setHovered(false); px.set(0); py.set(0); };
+
   const step = STEPS[active];
+  const next = STEPS[(active + 1) % STEPS.length];
   const Scene = step.Scene;
-  const progress = active / (STEPS.length - 1);
+  const ToastIcon = step.toast.icon;
+  const StepIcon = step.icon;
 
   return (
     <div
       ref={rootRef}
-      className="bwj"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      className="bwx"
+      onPointerMove={onMove}
+      onPointerEnter={(e) => { if (e.pointerType !== 'touch') setHovered(true); }}
+      onPointerLeave={onLeave}
+      onFocusCapture={() => setHovered(true)}
+      onBlurCapture={() => setHovered(false)}
     >
-      <div className="bwj-head">
-        <span className="bwj-eyebrow">
-          <span className="bw-live-dot" aria-hidden="true" />
-          Your mortgage journey
-        </span>
-        <span className="bwj-headline">From first viewing to keys in hand</span>
-      </div>
+      <motion.div className="bwx-card" style={reduce ? undefined : { rotateX: rx, rotateY: ry }}>
+        <span className="bwx-card__beam" aria-hidden="true" />
+        <span className="bwx-card__grid" aria-hidden="true" />
 
-      <div className="bwj-body">
-        {/* Stage: element animation for the active step */}
-        <div className="bwj-stage" aria-live="polite">
-          <div className="bwj-stage__grid" aria-hidden="true" />
+        {/* App bar */}
+        <div className="bwx-bar">
+          <span className="bwx-brand">
+            <span className="bwx-brand__mark" aria-hidden="true"><Home size={13} strokeWidth={2.4} /></span>
+            Your home loan
+          </span>
+          <span className="bwx-live">
+            <span className="bwx-live__dot" aria-hidden="true" />
+            In progress
+          </span>
+        </div>
+
+        {/* Stage title */}
+        <div className="bwx-title" aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={step.key}
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease: EASE }}
+            >
+              <span className="bwx-title__eyebrow">
+                <StepIcon size={13} strokeWidth={2.4} aria-hidden="true" /> Now
+              </span>
+              <p className="bwx-title__h font-display">{step.title}</p>
+              <p className="bwx-title__p">{step.desc}</p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Scene */}
+        <div className="bwx-stage">
           <AnimatePresence mode="wait">
             <motion.div
               key={step.key}
-              className="bwj-stage__scene"
-              initial={reduce ? false : { opacity: 0, y: 14, filter: 'blur(6px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={reduce ? undefined : { opacity: 0, y: -10, filter: 'blur(6px)' }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="bwx-stage__scene"
+              initial={reduce ? false : { opacity: 0, scale: 0.96, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+              exit={reduce ? undefined : { opacity: 0, scale: 1.02, filter: 'blur(8px)' }}
+              transition={{ duration: 0.4, ease: EASE }}
             >
               <Scene />
             </motion.div>
           </AnimatePresence>
-          <p className="bwj-stage__caption">{step.title}</p>
         </div>
 
-        {/* Rail: the stepper */}
-        <nav className="bwj-rail" aria-label="Mortgage journey stages">
-          <span className="bwj-rail__track" aria-hidden="true">
-            <motion.span
-              className="bwj-rail__fill"
-              initial={false}
-              animate={{ scaleY: progress }}
-              transition={{ duration: reduce ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </span>
-          <ol role="tablist" aria-orientation="vertical" className="bwj-list">
+        {/* Progress */}
+        <div className="bwx-progress">
+          <div className="bwx-segs" role="tablist" aria-label="Mortgage journey stages">
             {STEPS.map((s, i) => {
               const state = i < active ? 'done' : i === active ? 'active' : 'todo';
-              const Icon = state === 'done' ? Check : s.icon;
               return (
-                <li key={s.key} className="bwj-item" data-state={state}>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={i === active}
-                    className="bwj-trigger"
-                    onClick={() => setActive(i)}
-                  >
-                    <span className="bwj-dot">
-                      {state === 'active' && running && (
-                        <svg className="bwj-dot__timer" viewBox="0 0 36 36" aria-hidden="true">
-                          <motion.circle
-                            key={`t-${active}`}
-                            cx="18"
-                            cy="18"
-                            r="16.5"
-                            initial={{ pathLength: 0 }}
-                            animate={{ pathLength: 1 }}
-                            transition={{ duration: STEP_MS / 1000, ease: 'linear' }}
-                          />
-                        </svg>
-                      )}
-                      <Icon size={14} strokeWidth={2.2} aria-hidden="true" />
-                    </span>
-                    <span className="bwj-text">
-                      <span className="bwj-title">{s.title}</span>
-                      <AnimatePresence initial={false}>
-                        {state === 'active' && (
-                          <motion.span
-                            className="bwj-desc"
-                            initial={reduce ? false : { height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={reduce ? undefined : { height: 0, opacity: 0 }}
-                            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                          >
-                            <span className="block pt-1">{s.desc}</span>
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                    </span>
-                  </button>
-                </li>
+                <button
+                  key={s.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === active}
+                  aria-label={s.title}
+                  title={s.title}
+                  className="bwx-seg"
+                  data-state={state}
+                  onClick={() => setActive(i)}
+                >
+                  <span className="bwx-seg__track">
+                    {state === 'active' && (
+                      <motion.span
+                        key={`f-${active}-${running}`}
+                        className="bwx-seg__fill"
+                        initial={{ scaleX: running ? 0 : 1 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: running ? STEP_MS / 1000 : 0, ease: 'linear' }}
+                      />
+                    )}
+                  </span>
+                </button>
               );
             })}
-          </ol>
-        </nav>
+          </div>
+          <div className="bwx-progress__meta">
+            <span className="bwx-next">
+              Next <b>{next.title}</b>
+            </span>
+            {!reduce && (
+              <button
+                type="button"
+                className="bwx-play"
+                onClick={() => setUserPaused((p) => !p)}
+                aria-label={userPaused ? 'Play the journey' : 'Pause the journey'}
+              >
+                {userPaused ? <Play size={12} fill="currentColor" /> : <Pause size={12} fill="currentColor" />}
+              </button>
+            )}
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Satellite: per-stage notification */}
+      <div className="bwx-toast-slot" aria-hidden="true">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={step.key}
+            className="bwx-toast"
+            initial={reduce ? false : { opacity: 0, y: -10, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? undefined : { opacity: 0, y: -6, scale: 0.96 }}
+            transition={{ ...POP, delay: reduce ? 0 : 0.5 }}
+          >
+            <span className="bwx-toast__ic"><ToastIcon size={16} strokeWidth={2.2} /></span>
+            <span className="min-w-0">
+              <span className="bwx-toast__t">{step.toast.title}</span>
+              <span className="bwx-toast__s">{step.toast.sub}</span>
+            </span>
+            <span className="bwx-toast__now">now</span>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Satellite: advisor presence */}
+      <div className="bwx-advisor" aria-hidden="true">
+        <span className="bwx-advisor__av">
+          <MessagesSquare size={15} strokeWidth={2.2} />
+          <i />
+        </span>
+        <span>
+          <span className="bwx-advisor__t">Your Betterway advisor</span>
+          <span className="bwx-advisor__s">Online · with you to the keys</span>
+        </span>
       </div>
     </div>
   );
 }
 
 /* ------------------------------------------------------------------------------------------
-   Stage scenes. Each plays once on mount (the stage remounts per step). Vector + DOM only.
+   Scenes: dark glass, mint and gold. Each plays once per mount.
    ------------------------------------------------------------------------------------------ */
 
-const pop = { type: 'spring', stiffness: 420, damping: 20 } as const;
-const ease = [0.22, 1, 0.36, 1] as const;
+function Line({ w, className = '' }: { w: string; className?: string }) {
+  return <span className={`bwx-line ${className}`} style={{ width: w }} />;
+}
 
 function SceneHome() {
   return (
-    <div className="bwj-card w-[78%]">
-      <div className="relative h-[92px] overflow-hidden rounded-[12px] bg-gradient-to-br from-[#0e6954] via-[#0b8a6c] to-[#1df0b6]">
-        <svg viewBox="0 0 200 92" className="absolute inset-0 h-full w-full" aria-hidden="true">
+    <div className="bwx-glass w-[min(80%,300px)] p-2.5">
+      <div className="bwx-photo">
+        <svg viewBox="0 0 240 120" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <circle cx="180" cy="40" r="18" fill="#f3d58a" opacity="0.9" />
           <motion.path
-            d="M0 92 V64 H22 V40 H34 V64 H48 V28 H60 L66 10 L72 28 H84 V64 H100 V46 H118 V64 H132 V34 H146 V64 H164 V52 H182 V64 H200 V92 Z"
-            fill="rgba(255,255,255,0.22)"
-            initial={{ y: 30 }}
+            d="M0 120 V86 H18 V58 H30 V86 H46 V40 H58 L66 14 L74 40 H86 V86 H104 V64 H122 V86 H138 V48 H154 V86 H172 V70 H190 V86 H208 V56 H222 V86 H240 V120 Z"
+            fill="rgba(3, 26, 21, 0.55)"
+            initial={{ y: 40 }}
             animate={{ y: 0 }}
-            transition={{ duration: 0.7, ease }}
+            transition={{ duration: 0.8, ease: EASE }}
           />
         </svg>
         <motion.span
-          className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-white shadow-md"
+          className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full bg-white shadow-lg"
           initial={{ scale: 0 }}
-          animate={{ scale: [0, 1.25, 1] }}
+          animate={{ scale: [0, 1.3, 1] }}
           transition={{ delay: 1.1, duration: 0.45 }}
         >
-          <Heart size={15} className="text-[#d92d20]" fill="#d92d20" />
+          <Heart size={15} className="text-[#e5484d]" fill="#e5484d" />
         </motion.span>
       </div>
-      <div className="mt-3 space-y-1.5">
-        <span className="block h-2.5 w-2/3 rounded-full bg-[#e3e7ee]" />
-        <span className="block h-2 w-1/2 rounded-full bg-[#eef1f5]" />
+      <div className="mt-3 flex items-end justify-between gap-3 px-1 pb-1">
+        <span className="flex flex-1 flex-col gap-1.5">
+          <Line w="72%" className="!bg-white/25" />
+          <Line w="48%" />
+        </span>
+        <motion.span className="bwx-chip" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }}>
+          <Check size={11} strokeWidth={3} /> Shortlisted
+        </motion.span>
       </div>
-      <motion.span
-        className="bwj-pill mt-3"
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.45, duration: 0.3 }}
-      >
-        <Check size={12} strokeWidth={3} /> Shortlisted
-      </motion.span>
     </div>
   );
 }
 
 function SceneBroker() {
   return (
-    <div className="flex w-[84%] flex-col gap-2.5">
-      <motion.div
-        className="bwj-bubble bwj-bubble--me self-end"
-        initial={{ opacity: 0, x: 16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.15, duration: 0.35, ease }}
-      >
+    <div className="flex w-[min(86%,330px)] flex-col gap-2.5">
+      <motion.div className="bwx-bubble bwx-bubble--me self-end" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15, duration: 0.35, ease: EASE }}>
         I found a home. Can I get a mortgage?
       </motion.div>
-      <motion.div
-        className="bwj-bubble self-start"
-        initial={{ opacity: 0, x: -16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.9, duration: 0.35, ease }}
-      >
-        Absolutely. Let’s look at your income and goals together.
+      <motion.div className="bwx-bubble self-start" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.0, duration: 0.35, ease: EASE }}>
+        Absolutely. Let’s map your income and goals, then find the right banks.
       </motion.div>
-      <motion.div
-        className="bwj-bubble flex items-center gap-1 self-start !py-3"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6 }}
-        aria-hidden="true"
-      >
+      <motion.div className="bwx-bubble flex items-center gap-1 self-start !py-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}>
         {[0, 1, 2].map((d) => (
           <motion.i
             key={d}
-            className="block h-1.5 w-1.5 rounded-full bg-[#0e6954]"
+            className="block h-1.5 w-1.5 rounded-full bg-[#1df0b6]"
             animate={{ y: [0, -3, 0], opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15 }}
           />
@@ -266,48 +350,32 @@ function SceneBroker() {
 function SceneEligibility() {
   const checks = ['Salary', 'Credit report', 'Existing loans'];
   return (
-    <div className="flex w-[84%] flex-col items-center">
-      <svg viewBox="0 0 200 112" className="w-[72%]" aria-hidden="true">
-        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#eef1f5" strokeWidth="14" strokeLinecap="round" />
-        <path d="M20 100 A80 80 0 0 1 128 25" fill="none" stroke="#cdeee2" strokeWidth="14" strokeLinecap="round" />
-        <path d="M150 42 A80 80 0 0 1 180 100" fill="none" stroke="#fbe1df" strokeWidth="14" strokeLinecap="round" />
-        <motion.path
-          d="M20 100 A80 80 0 0 1 100 20"
-          fill="none"
-          stroke={EMERALD}
-          strokeWidth="14"
-          strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.1, ease }}
-        />
-        <motion.g
-          style={{ transformBox: 'view-box', transformOrigin: '100px 100px' }}
-          initial={{ rotate: -90 }}
-          animate={{ rotate: -8 }}
-          transition={{ duration: 1.1, ease }}
-        >
-          <line x1="100" y1="100" x2="100" y2="38" stroke="#070e1a" strokeWidth="4" strokeLinecap="round" />
-        </motion.g>
-        <circle cx="100" cy="100" r="8" fill="#070e1a" />
-      </svg>
-      <motion.p
-        className="mt-1 text-[12.5px] font-semibold text-[#0e6954]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.1 }}
-      >
-        DBR within the limit
-      </motion.p>
-      <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+    <div className="flex flex-col items-center">
+      <div className="relative grid h-[132px] w-[132px] place-items-center">
+        <svg viewBox="0 0 132 132" className="absolute inset-0 -rotate-90" aria-hidden="true">
+          <circle cx="66" cy="66" r="54" fill="none" stroke="rgba(255,255,255,0.09)" strokeWidth="10" />
+          <motion.circle
+            cx="66" cy="66" r="54" fill="none" stroke="url(#bwx-ring)" strokeWidth="10" strokeLinecap="round"
+            initial={{ pathLength: 0 }} animate={{ pathLength: 0.64 }} transition={{ duration: 1.2, ease: EASE }}
+            style={{ filter: 'drop-shadow(0 0 8px rgba(29,240,182,0.55))' }}
+          />
+          <defs>
+            <linearGradient id="bwx-ring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#1df0b6" />
+              <stop offset="1" stopColor="#0ea47f" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span className="text-center">
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">DBR</span>
+          <motion.span className="font-display block text-[22px] font-semibold text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
+            Healthy
+          </motion.span>
+        </span>
+      </div>
+      <div className="mt-4 flex flex-wrap justify-center gap-1.5">
         {checks.map((c, i) => (
-          <motion.span
-            key={c}
-            className="bwj-pill"
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ ...pop, delay: 1.3 + i * 0.2 }}
-          >
+          <motion.span key={c} className="bwx-chip" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...POP, delay: 1.2 + i * 0.18 }}>
             <Check size={11} strokeWidth={3} /> {c}
           </motion.span>
         ))}
@@ -321,37 +389,30 @@ const COMPARE_BANKS = ['emirates-nbd', 'fab', 'adcb']
   .filter((b): b is (typeof BANKS)[number] => Boolean(b));
 
 function SceneCompare() {
-  const widths = [0.62, 0.9, 0.74];
+  const widths = [0.58, 0.9, 0.72];
   const best = 1;
   return (
-    <div className="flex w-[86%] flex-col gap-2">
+    <div className="flex w-[min(88%,340px)] flex-col gap-2">
       {COMPARE_BANKS.map((b, i) => (
         <motion.div
           key={b.key}
-          className={`bwj-row ${i === best ? 'is-best' : ''}`}
-          initial={{ opacity: 0, x: -12 }}
+          className={`bwx-row ${i === best ? 'is-best' : ''}`}
+          initial={{ opacity: 0, x: -14 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.12 * i, duration: 0.35, ease }}
+          transition={{ delay: 0.12 * i, duration: 0.35, ease: EASE }}
         >
-          <span className="bwh-logo shrink-0" title={b.name}>
-            <img src={b.logo} alt="" />
-          </span>
-          <span className="relative h-2 flex-1 overflow-hidden rounded-full bg-[#eef1f5]">
+          <span className="bwh-logo shrink-0" title={b.name}><img src={b.logo} alt="" /></span>
+          <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
             <motion.span
               className="absolute inset-y-0 left-0 rounded-full"
-              style={{ background: i === best ? EMERALD : '#9fb3ac' }}
+              style={{ background: i === best ? 'linear-gradient(90deg,#0ea47f,#1df0b6)' : 'rgba(255,255,255,0.28)' }}
               initial={{ width: 0 }}
               animate={{ width: `${widths[i] * 100}%` }}
-              transition={{ delay: 0.4 + 0.12 * i, duration: 0.8, ease }}
+              transition={{ delay: 0.4 + 0.12 * i, duration: 0.9, ease: EASE }}
             />
           </span>
           {i === best && (
-            <motion.span
-              className="bwj-pill !bg-[#fbf3df] !text-[#8a6516]"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ ...pop, delay: 1.4 }}
-            >
+            <motion.span className="bwx-chip bwx-chip--gold" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ ...POP, delay: 1.4 }}>
               Best fit
             </motion.span>
           )}
@@ -364,14 +425,14 @@ function SceneCompare() {
 function ScenePreApproval() {
   const docs = ['Passport & visa', 'Emirates ID', 'Salary certificate', 'Bank statements'];
   return (
-    <div className="relative w-[80%]">
-      <div className="bwj-card flex flex-col gap-2">
+    <div className="relative w-[min(78%,290px)]">
+      <div className="bwx-glass flex flex-col gap-2.5 p-4">
         {docs.map((d, i) => (
-          <div key={d} className="flex items-center gap-2.5 text-[12.5px] font-medium text-[#0b1320]">
+          <div key={d} className="flex items-center gap-2.5 text-[13px] font-medium text-white/90">
             <motion.span
               className="grid h-5 w-5 place-items-center rounded-full"
-              initial={{ backgroundColor: '#eef1f5', color: '#eef1f5' }}
-              animate={{ backgroundColor: EMERALD, color: '#ffffff' }}
+              initial={{ backgroundColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0)' }}
+              animate={{ backgroundColor: '#1df0b6', color: '#03241c' }}
               transition={{ delay: 0.3 + i * 0.3, duration: 0.25 }}
             >
               <Check size={11} strokeWidth={3.2} />
@@ -381,12 +442,12 @@ function ScenePreApproval() {
         ))}
       </div>
       <motion.span
-        className="bwj-stamp -bottom-4 -right-3"
-        initial={{ opacity: 0, scale: 1.8, rotate: -24 }}
+        className="bwx-seal -bottom-5 -right-4"
+        initial={{ opacity: 0, scale: 1.8, rotate: -30 }}
         animate={{ opacity: 1, scale: 1, rotate: -10 }}
-        transition={{ delay: 1.7, duration: 0.35, ease }}
+        transition={{ delay: 1.7, duration: 0.35, ease: EASE }}
       >
-        Pre-approved
+        <BadgeCheck size={14} /> Pre-approved
       </motion.span>
     </div>
   );
@@ -394,34 +455,25 @@ function ScenePreApproval() {
 
 function SceneMou() {
   return (
-    <div className="bwj-card w-[74%]">
-      <div className="flex items-center gap-2">
-        <FileSignature size={16} className="text-[#0e6954]" />
-        <span className="text-[12.5px] font-semibold text-[#0b1320]">Memorandum of Understanding</span>
+    <div className="bwx-glass w-[min(78%,300px)] p-4">
+      <div className="flex items-center gap-2 text-[13px] font-semibold text-white">
+        <FileSignature size={15} className="text-[#1df0b6]" /> Memorandum of Understanding
       </div>
-      <div className="mt-3 space-y-1.5">
-        {['w-full', 'w-11/12', 'w-4/5', 'w-2/3'].map((w) => (
-          <span key={w} className={`block h-1.5 rounded-full bg-[#eef1f5] ${w}`} />
-        ))}
+      <div className="mt-3 flex flex-col gap-1.5">
+        <Line w="100%" /><Line w="92%" /><Line w="80%" /><Line w="64%" />
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-2 gap-4">
         {['Buyer', 'Seller'].map((who, i) => (
           <div key={who}>
             <svg viewBox="0 0 120 34" className="h-8 w-full" aria-hidden="true">
               <motion.path
                 d={i === 0 ? 'M4 24 C 16 4, 24 30, 36 16 S 56 4, 62 22 S 86 30, 96 12 L 116 18' : 'M4 20 C 14 30, 26 6, 40 20 S 60 30, 72 10 S 98 24, 116 14'}
-                fill="none"
-                stroke="#070e1a"
-                strokeWidth="2"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
+                fill="none" stroke="#1df0b6" strokeWidth="2" strokeLinecap="round"
+                initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
                 transition={{ delay: 0.4 + i * 0.9, duration: 0.9, ease: 'easeInOut' }}
               />
             </svg>
-            <span className="block border-t border-[#d6dce5] pt-1 text-[10.5px] font-semibold uppercase tracking-wide text-[#5b6675]">
-              {who}
-            </span>
+            <span className="block border-t border-white/15 pt-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/50">{who}</span>
           </div>
         ))}
       </div>
@@ -431,25 +483,18 @@ function SceneMou() {
 
 function SceneValuation() {
   return (
-    <div className="flex w-[80%] flex-col items-center">
-      <div className="relative grid h-[118px] w-[150px] place-items-center overflow-hidden rounded-[14px] border border-[#d6dce5] bg-white">
-        <Building2 size={58} strokeWidth={1.3} className="text-[#0e6954]" />
+    <div className="flex flex-col items-center">
+      <div className="bwx-glass relative grid h-[128px] w-[164px] place-items-center overflow-hidden">
+        <Building2 size={60} strokeWidth={1.2} className="text-white/85" />
         <motion.span
-          className="absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-[#1df0b6]/40 to-transparent"
-          initial={{ top: '-30%' }}
-          animate={{ top: ['-30%', '100%', '-30%'] }}
-          transition={{ duration: 1.8, ease: 'easeInOut' }}
+          className="absolute inset-x-0 h-10 bg-gradient-to-b from-transparent via-[#1df0b6]/35 to-transparent"
+          initial={{ top: '-30%' }} animate={{ top: ['-30%', '100%', '-30%'] }} transition={{ duration: 2, ease: 'easeInOut' }}
         />
         {['left-2 top-2 border-l-2 border-t-2', 'right-2 top-2 border-r-2 border-t-2', 'left-2 bottom-2 border-l-2 border-b-2', 'right-2 bottom-2 border-r-2 border-b-2'].map((c) => (
-          <span key={c} className={`absolute h-4 w-4 rounded-[3px] border-[#0e6954] ${c}`} />
+          <span key={c} className={`absolute h-4 w-4 rounded-[3px] border-[#1df0b6] ${c}`} />
         ))}
       </div>
-      <motion.span
-        className="bwj-pill mt-4"
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.9, duration: 0.3 }}
-      >
+      <motion.span className="bwx-chip mt-4" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2 }}>
         <ShieldCheck size={12} strokeWidth={2.6} /> Value confirmed
       </motion.span>
     </div>
@@ -458,88 +503,67 @@ function SceneValuation() {
 
 function SceneOfferLetter() {
   return (
-    <div className="relative w-[72%]">
-      <motion.div
-        className="bwj-card"
-        initial={{ y: 26, rotate: 2 }}
-        animate={{ y: 0, rotate: 0 }}
-        transition={{ duration: 0.55, ease }}
-      >
+    <div className="relative w-[min(74%,280px)]">
+      <motion.div className="bwx-glass p-4" initial={{ y: 26, rotate: 2 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 0.55, ease: EASE }}>
         <div className="flex items-center gap-2">
-          <span className="grid h-7 w-7 place-items-center rounded-[8px] bg-[#e6f5ef] text-[#0e6954]">
-            <Landmark size={15} />
-          </span>
-          <span className="text-[12.5px] font-semibold text-[#0b1320]">Final offer letter</span>
+          <span className="grid h-7 w-7 place-items-center rounded-[9px] bg-[#1df0b6]/15 text-[#1df0b6]"><Landmark size={15} /></span>
+          <span className="text-[13px] font-semibold text-white">Final offer letter</span>
         </div>
-        <div className="mt-3 space-y-1.5">
-          {['w-full', 'w-10/12', 'w-full', 'w-3/5'].map((w, i) => (
-            <span key={i} className={`block h-1.5 rounded-full bg-[#eef1f5] ${w}`} />
-          ))}
+        <div className="mt-3 flex flex-col gap-1.5">
+          <Line w="100%" /><Line w="84%" /><Line w="100%" /><Line w="58%" />
         </div>
-        <div className="mt-4 h-6" />
+        <div className="h-8" />
       </motion.div>
       <motion.span
-        className="bwj-stamp bottom-3 right-3"
-        initial={{ opacity: 0, scale: 2, rotate: 10 }}
+        className="bwx-seal bottom-3 right-3"
+        initial={{ opacity: 0, scale: 2, rotate: 12 }}
         animate={{ opacity: 1, scale: 1, rotate: -8 }}
-        transition={{ delay: 1.0, duration: 0.3, ease }}
+        transition={{ delay: 1.0, duration: 0.3, ease: EASE }}
       >
-        Approved
+        <Check size={13} strokeWidth={3} /> Approved
       </motion.span>
     </div>
   );
 }
 
 function SceneDisbursal() {
-  const sparks = Array.from({ length: 10 }, (_, i) => i);
+  const sparks = Array.from({ length: 12 }, (_, i) => i);
   return (
-    <div className="relative flex w-[84%] flex-col items-center">
-      <motion.div
-        className="bwj-card flex w-[78%] items-center gap-3 !py-3"
-        initial={{ x: -30, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease }}
-      >
-        <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-[#fbf3df] text-[#8a6516]">
-          <Landmark size={15} />
-        </span>
+    <div className="flex w-[min(86%,320px)] flex-col items-center">
+      <motion.div className="bwx-glass flex w-full items-center gap-3 px-3.5 py-3" initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.5, ease: EASE }}>
+        <span className="grid h-8 w-8 place-items-center rounded-[9px] bg-[#d7b158]/15 text-[#f3d58a]"><Landmark size={15} /></span>
         <span className="flex-1">
-          <span className="block text-[12px] font-semibold text-[#0b1320]">Loan released to seller</span>
-          <span className="mt-1 block h-1.5 w-2/3 rounded-full bg-[#eef1f5]" />
+          <span className="block text-[12.5px] font-semibold text-white">Loan released to seller</span>
+          <Line w="60%" className="mt-1.5" />
         </span>
-        <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...pop, delay: 0.7 }}>
-          <BadgeCheck size={18} className="text-[#0e6954]" />
+        <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ ...POP, delay: 0.7 }}>
+          <BadgeCheck size={18} className="text-[#1df0b6]" />
         </motion.span>
       </motion.div>
-      <div className="relative mt-5 grid h-[72px] w-[72px] place-items-center">
+      <div className="relative mt-5 grid h-[76px] w-[76px] place-items-center">
         {sparks.map((i) => {
           const a = (i / sparks.length) * Math.PI * 2;
           return (
             <motion.i
               key={i}
               className="absolute block h-1.5 w-1.5 rounded-full"
-              style={{ background: i % 2 ? '#d7b158' : '#1df0b6' }}
+              style={{ background: i % 2 ? '#f3d58a' : '#1df0b6' }}
               initial={{ x: 0, y: 0, opacity: 0 }}
-              animate={{ x: Math.cos(a) * 46, y: Math.sin(a) * 46, opacity: [0, 1, 0] }}
-              transition={{ delay: 1.3, duration: 0.9, ease: 'easeOut' }}
+              animate={{ x: Math.cos(a) * 54, y: Math.sin(a) * 54, opacity: [0, 1, 0] }}
+              transition={{ delay: 1.3, duration: 1, ease: 'easeOut' }}
             />
           );
         })}
         <motion.span
-          className="grid h-[72px] w-[72px] place-items-center rounded-full bg-gradient-to-br from-[#d7b158] to-[#b08a2e] text-white shadow-[0_12px_30px_-10px_rgba(176,138,46,0.7)]"
+          className="grid h-[76px] w-[76px] place-items-center rounded-full bg-gradient-to-br from-[#f3d58a] to-[#b08a2e] text-[#2b2108] shadow-[0_0_40px_rgba(243,213,138,0.45)]"
           initial={{ scale: 0, rotate: -40 }}
           animate={{ scale: 1, rotate: 0 }}
-          transition={{ ...pop, delay: 1.0 }}
+          transition={{ ...POP, delay: 1.0 }}
         >
-          <KeyRound size={30} strokeWidth={2} />
+          <KeyRound size={32} strokeWidth={2} />
         </motion.span>
       </div>
-      <motion.p
-        className="mt-3 text-[13px] font-semibold text-[#070e1a]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-      >
+      <motion.p className="font-display mt-3 text-[15px] font-semibold text-white" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>
         Keys in hand
       </motion.p>
     </div>
