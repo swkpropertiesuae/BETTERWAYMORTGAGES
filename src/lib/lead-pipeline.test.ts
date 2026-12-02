@@ -54,3 +54,13 @@ test('info and support e-mails are published in both footers', () => {
     assert.match(src(f), /SITE\.supportEmail/, f);
   }
 });
+
+test('careers expression of interest posts to Betterway OS without counting as an ad conversion', () => {
+  const page = src('src/app/(en)/careers/page.tsx');
+  assert.match(page, /<CareersInterest roles=\{ROLES\}/);
+  assert.doesNotMatch(page, /mailto:/, 'careers page should not fall back to a bare mailto link');
+  const form = src('src/components/CareersInterest.tsx');
+  assert.match(form, /sendLeadToOs\(/);
+  assert.match(form, /'careers-interest'/);
+  assert.match(form, /conversion: false/);
+});

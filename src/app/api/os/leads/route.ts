@@ -18,6 +18,17 @@ function cleanStr(val: unknown, maxLen: number): string {
     .slice(0, maxLen);
 }
 
+/** Multi-line free text (notes): same as cleanStr but keeps line breaks. */
+function cleanText(val: unknown, maxLen: number): string {
+  if (typeof val !== 'string') return '';
+  return val
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f<>]/g, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, maxLen);
+}
+
 function cleanNum(val: unknown, min: number, max: number): number | undefined {
   if (val === undefined || val === null || val === '') return undefined;
   const n = Number(val);
@@ -129,7 +140,7 @@ export async function POST(req: Request) {
       reraBrn: cleanStr(body.reraBrn, 48) || undefined,
       partnerRef: cleanStr(body.partnerRef, 80) || undefined,
       slot: cleanStr(body.slot ?? body.preferredSlot, 64) || undefined,
-      notes: cleanStr(body.notes, 1000) || undefined,
+      notes: cleanText(body.notes, 1000) || undefined,
       propertyPriceAed: cleanNum(body.propertyPriceAed ?? body.propertyValue ?? body.price, 100_000, 500_000_000),
       monthlyIncomeAed: cleanNum(body.monthlyIncomeAed ?? body.income, 1_000, 50_000_000),
       downPaymentPct: cleanNum(body.downPaymentPct, 5, 95),
