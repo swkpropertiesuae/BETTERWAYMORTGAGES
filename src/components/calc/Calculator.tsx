@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { Copy, Check } from 'lucide-react';
-import { CALCS, type Row } from './registry';
+import { CALCS, type Row, type Chart, type Step } from './registry';
 
 type Lang = 'en' | 'ar';
+const arMonths = (n: number) => (n === 1 ? 'شهر' : n === 2 ? 'شهران' : n <= 10 ? 'أشهر' : 'شهراً');
 const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
 
 export function fmt(r: Row, lang: Lang = 'en') {
@@ -51,7 +52,7 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
               <label htmlFor={`${slug}-${i.k}`} className="text-sm font-medium text-ink">{i.label[lang]}</label>
               {!i.options && (
                 <span className="num text-sm font-semibold text-navy">
-                  {i.unit === 'AED' ? aed(v[i.k]) : `${v[i.k]}${i.unit === '%' ? '%' : i.unit === 'yrs' ? (lang === 'ar' ? ' سنة' : ' yrs') : ''}`}
+                  {i.unit === 'AED' ? aed(v[i.k]) : `${v[i.k]}${i.unit === '%' ? '%' : i.unit === 'yrs' ? (lang === 'ar' ? ' سنة' : ' yrs') : i.unit === 'mo' ? (lang === 'ar' ? ` ${arMonths(v[i.k])}` : v[i.k] === 1 ? ' month' : ' months') : ''}`}
                 </span>
               )}
             </div>
@@ -100,6 +101,18 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
         )}
       </div>
 
+      {out.chart && (
+        <div className="lg:col-span-2">
+          <PaymentChart chart={out.chart} lang={lang} />
+        </div>
+      )}
+
+      {out.timeline && (
+        <div className="lg:col-span-2">
+          <Timeline steps={out.timeline} lang={lang} />
+        </div>
+      )}
+
       {out.text && (
         <div className="lg:col-span-2">
           <div className="relative bw-surface">
@@ -111,6 +124,91 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+const TONE = { gold: '#a8812a', mint: '#0e6954' } as const;
+const kAed = (n: number) => (n >= 10_000 ? `${Math.round(n / 1000)}k` : `${(n / 1000).toFixed(1)}k`);
+
+/** Year-by-year monthly payment as step lines; the vertical jump marks each offer's revert year. */
+function PaymentChart({ chart, lang }: { chart: Chart; lang: Lang }) {
+  const W = 960, H = 260, L = 44, R = 12, T = 14, B = 30;
+  const n = Math.max(...chart.series.map((s) => s.points.length));
+  const all = chart.series.flatMap((s) => s.points);
+  const span = Math.max(...all) - Math.min(...all) || Math.max(...all) * 0.1 || 1;
+  const lo = Math.max(0, Math.min(...all) - span * 0.35), hi = Math.max(...all) + span * 0.35;
+  const x = (i: number) => L + (i / n) * (W - L - R);
+  const y = (val: number) => T + (1 - (val - lo) / (hi - lo)) * (H - T - B);
+  const ticks = [0, 1, 2, 3].map((k) => lo + ((hi - lo) * k) / 3);
+  const path = (pts: number[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p)} H${x(i + 1)}`).join(' ');
+
+  return (
+    <figure className="bw-surface p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <figcaption className="text-sm font-semibold text-ink">{chart.title[lang]}</figcaption>
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink/70">
+          {chart.series.map((s) => (
+            <li key={s.label.en} className="flex items-center gap-2">
+              <span className="h-[3px] w-5 rounded-full" style={{ background: TONE[s.tone] }} />
+              <span className="font-medium text-ink">{s.label[lang]}</span>
+              {s.switchAt && s.switchAt < n && (
+                <span>{lang === 'ar' ? `يتحول للمتغير بعد السنة ${s.switchAt}` : `reverts after year ${s.switchAt}`}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full" role="img" aria-label={chart.title[lang]}>
+        {ticks.map((tv) => (
+          <g key={tv}>
+            <line x1={L} x2={W - R} y1={y(tv)} y2={y(tv)} stroke="#0b1b33" strokeOpacity={0.08} />
+            <text x={L - 8} y={y(tv) + 4} textAnchor="end" fontSize="12" fill="#0b1b33" fillOpacity={0.55}>{kAed(tv)}</text>
+          </g>
+        ))}
+        {Array.from({ length: n }, (_, i) => (
+          <text key={i} x={(x(i) + x(i + 1)) / 2} y={H - 12} textAnchor="middle" fontSize="12" fill="#0b1b33" fillOpacity={0.55}>
+            {lang === 'ar' ? i + 1 : `Y${i + 1}`}
+          </text>
+        ))}
+        {chart.series.map((s) => (
+          <g key={s.label.en}>
+            <path d={path(s.points)} fill="none" stroke={TONE[s.tone]} strokeWidth={2.25} strokeLinejoin="round" />
+            {s.switchAt && s.switchAt < s.points.length && (
+              <circle cx={x(s.switchAt)} cy={y(s.points[s.switchAt])} r={4} fill="#fff" stroke={TONE[s.tone]} strokeWidth={2} />
+            )}
+          </g>
+        ))}
+      </svg>
+      <p className="mt-1 text-[11px] text-ink/55">{chart.yLabel[lang]}</p>
+    </figure>
+  );
+}
+
+function Timeline({ steps, lang }: { steps: Step[]; lang: Lang }) {
+  return (
+    <div className="bw-surface p-5 sm:p-6">
+      <p className="text-sm font-semibold text-ink">{lang === 'ar' ? 'الجدول الزمني حتى التسليم' : 'Your timeline to handover'}</p>
+      <ol className="mt-5">
+        {steps.map((st, i) => (
+          <li key={st.label.en} className="relative flex gap-4 pb-5 last:pb-0">
+            {i < steps.length - 1 && <span className="absolute start-[7px] top-5 bottom-0 w-px bg-ink/10" aria-hidden="true" />}
+            <span
+              className={`relative mt-1 h-[15px] w-[15px] shrink-0 rounded-full border-2 ${
+                st.tone === 'due' ? 'border-brass bg-brass' : st.tone === 'now' ? 'border-[#0e6954] bg-[#0e6954]' : 'border-ink/25 bg-white'
+              }`}
+              aria-hidden="true"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <p className="text-sm font-semibold text-ink">{st.label[lang]}</p>
+                <p className={`num text-xs font-semibold ${st.tone === 'now' ? 'text-[#0e6954]' : 'text-navy'}`}>{st.when[lang]}</p>
+              </div>
+              <p className="mt-1 text-[13px] leading-relaxed text-ink/70">{st.detail[lang]}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

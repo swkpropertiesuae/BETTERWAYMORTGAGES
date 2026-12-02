@@ -13,6 +13,7 @@ export const TOOLS: ToolMeta[] = [
       'Calculates standard monthly principal-and-interest instalments from the loan amount, annual interest rate and loan tenure you select.',
       'Applies published Dubai Land Department registration charges: 4% transfer fee plus AED 580 title deed admin fee, and 0.25% mortgage registration plus AED 290.',
       'Includes DLD trustee registration fees and optional valuation and brokerage inputs so you can review upfront cash requirements before applying.',
+      'Optional valuation buffer: if the bank values the property 5% or 10% below the agreed price, the loan is capped on the lower figure and the gap is added to your cash to close.',
     ],
   },
   {
@@ -34,11 +35,11 @@ export const TOOLS: ToolMeta[] = [
     name: 'Fixed vs EIBOR Revert Analyser',
     ar: 'محلل الفائدة الثابتة مقابل المتغيرة',
     title: 'Fixed Period vs EIBOR Revert Payment Analyser',
-    capsule: 'Compare your monthly payment during an introductory fixed period against the variable payment once your loan switches to a 3-month EIBOR benchmark plus the lender’s contractual margin and minimum floor.',
+    capsule: 'Compare two written bank offers side by side: the monthly payment during each introductory fixed period, the variable payment once each switches to 3-month EIBOR plus its margin and floor, and the interest each costs over 5, 7 or 10 years.',
     method: [
-      'Models monthly instalments during your chosen introductory fixed-rate term.',
+      'Models monthly instalments for two offers, each with its own fixed rate, fixed period and margin, which you enter from the bank’s written offer.',
       'Applies your entered 3-month EIBOR assumption plus bank margin—or the contractual minimum floor rate if higher—after the fixed term ends.',
-      'Summarises five-year cumulative interest based strictly on the rate, margin and floor inputs you provide.',
+      'Charts both payments year by year and totals interest over the horizon you choose, based strictly on the rates, margins and floor you provide.',
     ],
   },
   {
@@ -65,6 +66,7 @@ export const TOOLS: ToolMeta[] = [
       'Determines the remaining developer completion balance from your original purchase price and payment plan split.',
       'Applies your selected loan-to-value percentage to the completion valuation you enter.',
       'Includes standard Dubai mortgage registration, title deed, trustee and valuation charges where Oqood was already paid at launch.',
+      'Builds a timeline from your months to handover and the pre-approval validity (60 or 90 days), so the approval is still valid when the final offer is issued.',
     ],
   },
   {

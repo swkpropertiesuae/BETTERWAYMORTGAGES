@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { emi, principalFromEmi, cashToClose, borrowingPower, earlySettlementFee, buyoutSavings, handoverRelease, goldenVisa, overpayment, balanceAfter } from './math.ts';
+import { emi, principalFromEmi, cashToClose, borrowingPower, earlySettlementFee, buyoutSavings, handoverRelease, goldenVisa, overpayment, balanceAfter, valuationShortfall, handoverPlan, fixedThenRevert } from './math.ts';
 
 const near = (a: number, b: number, tol = 1) => assert.ok(Math.abs(a - b) <= tol, `${a} not within ${tol} of ${b}`);
 
@@ -69,4 +69,26 @@ test('blueprint inventory has exactly 372 unique URLs', async () => {
   const { ROUTES } = await import('./routes.ts');
   assert.equal(ROUTES.length, 372);
   assert.equal(new Set(ROUTES.map((r) => r.path)).size, 372);
+});
+
+test('valuation shortfall: buyer funds the LTV gap when the bank values below price', () => {
+  assert.equal(valuationShortfall(2_000_000, 20, 0).shortfall, 0);
+  const r = valuationShortfall(2_000_000, 20, 5);
+  assert.equal(r.valuation, 1_900_000);
+  assert.ok(Math.abs(r.shortfall - 80_000) < 1e-6); // 80% of the AED 100k gap
+});
+
+test('handover plan: approval stays valid through the final offer', () => {
+  const far = handoverPlan(9, 60);
+  assert.ok(far.applyAt > 0 && far.docsAt < far.applyAt);
+  assert.ok(far.expiresAt >= far.offerAt);
+  const near = handoverPlan(1, 90);
+  assert.equal(near.applyAt, 0);
+  assert.equal(near.docsAt, 0);
+});
+
+test('fixed-to-revert: higher margin raises the post-fix payment', () => {
+  const a = fixedThenRevert(1_500_000, 25, 4, 1, 4.2, 1.75, 3, 7);
+  const b = fixedThenRevert(1_500_000, 25, 4, 1, 4.2, 1.25, 3, 7);
+  assert.ok(a.revertEmi > b.revertEmi && a.cost > b.cost);
 });

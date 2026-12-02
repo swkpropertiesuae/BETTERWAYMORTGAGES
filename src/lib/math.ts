@@ -48,6 +48,14 @@ export function cashToClose({ price, downPct, bankFeePct = 0, agency = true, off
   return { down, loan, dld, mortgageReg, trustee, valuation, agencyFee, bankFee, fees, total: down + fees };
 }
 
+/** Cash needed when the bank values the property below the agreed price: the loan is capped at
+ * LTV × valuation, so the gap between that and LTV × price is paid in cash on top of the deposit. */
+export function valuationShortfall(price: number, downPct: number, belowPct: number) {
+  const valuation = price * (1 - belowPct / 100);
+  const ltv = 1 - downPct / 100;
+  return { valuation, shortfall: Math.max(0, price * ltv - valuation * ltv) };
+}
+
 export type DbrInput = { salary: number; existingEmis: number; cardLimits: number; ccFactor?: 3 | 5; years: number; stressRate?: number };
 
 /** CBUAE 50% DBR borrowing power. */
@@ -134,6 +142,20 @@ export function handoverRelease(purchase: number, balancePct: number, valuation:
   const cashOut = Math.max(0, loanCap - owed);
   const fees = 0.0025 * loanCap + 290 + 4200 + 580 + 3150;
   return { owed, loanCap, cashOut, fees, uplift: valuation - purchase };
+}
+
+/**
+ * Off-plan pre-approval timing, in months from today. The approval should still be valid when the
+ * final offer is issued (about three weeks before handover), so the latest sensible application
+ * date is handover minus the validity window, and documents are gathered two weeks before that.
+ */
+export function handoverPlan(monthsToHandover: number, validityDays: number) {
+  const validity = validityDays / 30.44;
+  const offerAt = Math.max(0, monthsToHandover - 0.75);
+  const applyAt = Math.max(0, monthsToHandover - validity);
+  const docsAt = Math.max(0, applyAt - 0.5);
+  const expiresAt = applyAt + validity;
+  return { docsAt, applyAt, offerAt, expiresAt };
 }
 
 /** 2026 Golden Visa fee estimate (Module 11). */
