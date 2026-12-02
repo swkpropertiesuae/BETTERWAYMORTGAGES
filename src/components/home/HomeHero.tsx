@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Building2, Play } from 'lucide-react';
-import { useBenchmark } from '@/components/StartupExperience';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
@@ -13,7 +12,7 @@ import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import { WordsStagger } from '@/components/ui/words-stagger';
 import { BANKS } from '@/data/banks';
 import { HOME_COPY } from '@/data/home-copy';
-import { buildHeroDossier, buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase';
+import { buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase';
 
 // Long hold + long overlapping dissolve: the eye registers a change of light, never a cut.
 const SCENE_HOLD_MS = 8000;
@@ -27,11 +26,9 @@ const TRUST_LOGOS = ['emirates-nbd', 'fab', 'adcb', 'dib', 'hsbc']
  * while drifting, masked so they melt into the page background behind the copy.
  */
 export default function HomeHero() {
-  const { data } = useBenchmark();
   const { locale, t, swiss } = useLocaleCurrency();
   const c = HOME_COPY[locale].hero;
   const reduce = useReducedMotion();
-  const dossier = buildHeroDossier(data.latest.threeMonth);
   const [videoOpen, setVideoOpen] = useState(false);
   const [matchmakerOpen, setMatchmakerOpen] = useState(false);
   const [scene, setScene] = useState(0);
@@ -89,7 +86,6 @@ export default function HomeHero() {
                 <span className="bw-hero-chip">
                   <span className="bw-live-dot" aria-hidden="true" />
                   <span>{t.hero.eiborLabel}</span>
-                  <strong className="num text-[#0e6954]">{dossier.eiborFormatted}</strong>
                 </span>
                 <button type="button" onClick={() => setVideoOpen(true)} className="bw-hero-chip bw-hero-chip--interactive">
                   <Play size={11} fill="currentColor" className="text-[#0e6954]" />

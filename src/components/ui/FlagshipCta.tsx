@@ -5,7 +5,6 @@ import { GradientBackground } from '@/components/ui/dark-gradient-background';
 import { HOME_COPY } from '@/data/home-copy';
 import { ArrowRight, FileDown, Globe, ShieldCheck } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
-import { useBenchmark } from '@/components/StartupExperience';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { waLink } from '@/data/site';
 
@@ -14,7 +13,6 @@ import { waLink } from '@/data/site';
  * 100% localized across EN, AR, RU, ZH, FR, ES with 4K dark transparent brand wordmark.
  */
 export default function FlagshipCta() {
-  const { data } = useBenchmark();
   const { ext, locale } = useLocaleCurrency();
   const fc = HOME_COPY[locale].final;
   const icons = [ShieldCheck, FileDown, Globe, ArrowRight] as const;
@@ -35,8 +33,7 @@ export default function FlagshipCta() {
                 />
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#070e1a]/75 px-3 py-1 text-xs font-medium text-white">
                   <span className="bw-live-dot" aria-hidden="true" />
-                  <span>CBUAE 3M EIBOR</span>
-                  <strong className="num text-[#fcf1b7]">{data.latest.threeMonth.toFixed(2)}%</strong>
+                  <span>24 UAE banks · CBUAE-regulated</span>
                 </span>
               </div>
 

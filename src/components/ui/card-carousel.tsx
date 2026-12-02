@@ -56,7 +56,7 @@ export function CardCarousel({
   };
 
   const btn =
-    'grid size-11 cursor-pointer place-items-center rounded-full border border-[#dedad0] bg-[#fbfaf7] text-[#070e1a] transition duration-300 hover:-translate-y-0.5 hover:border-[#070e1a] hover:bg-[#070e1a] hover:text-white disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[#0e6954]';
+    'grid size-11 cursor-pointer place-items-center rounded-full border border-[#e6e9f0] bg-[#ffffff] text-[#070e1a] transition duration-300 hover:-translate-y-0.5 hover:border-[#070e1a] hover:bg-[#070e1a] hover:text-white disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-[#0e6954]';
 
   return (
     <div className={cn('w-full', className)}>
@@ -87,7 +87,7 @@ export function CardCarousel({
         ))}
       </div>
       <div className="mt-6 flex items-center gap-5">
-        <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-[#dedad0]" aria-hidden="true">
+        <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-[#e6e9f0]" aria-hidden="true">
           <span
             className="absolute inset-y-0 start-0 rounded-full bg-[#0e6954] transition-[width] duration-300"
             style={{ width: `${Math.max(12, progress * 100)}%` }}

@@ -237,7 +237,7 @@ export default function HoloMortgageCalc() {
               <div>
                 <p className="text-sm font-semibold text-[#070e1a]">{t.calc.rateLabel}</p>
                 <p className="text-xs text-[#4a5568]">
-                  Live CBUAE 3M EIBOR: <strong className="num text-[#0e6954]">{calc.eibor3m.toFixed(2)}%</strong>
+                  Set this to the rate in your written bank offer
                 </p>
               </div>
               <div className="holo-stepper">
@@ -266,7 +266,7 @@ export default function HoloMortgageCalc() {
             {[
               `${ext.calcUi.bullet1} (${ext.calcUi.residencyCaps[RESIDENCY_KEYS.findIndex((k) => k.key === residency)]})`,
               ext.calcUi.bullet2,
-              `${ext.calcUi.bullet3} (${calc.eibor3m.toFixed(2)}%)`,
+              ext.calcUi.bullet3,
             ].map((point) => (
               <li key={point} className="flex items-start gap-2">
                 <Check size={14} className="mt-0.5 shrink-0 text-[#0e6954]" />
@@ -394,14 +394,6 @@ export default function HoloMortgageCalc() {
                 <div className="flex justify-between border-b border-white/12 pb-3 text-base font-bold">
                   <span>{ext.calcUi.afterFixed}</span>
                   <span className="num text-[#fcf1b7]">{formatMoney(calc.revertMonthly)}/mo</span>
-                </div>
-                <div className="flex justify-between text-white/75">
-                  <span>Published CBUAE 3M EIBOR</span>
-                  <span className="num font-semibold text-[#34dfac]">{calc.eibor3m.toFixed(2)}%</span>
-                </div>
-                <div className="flex justify-between text-white/75">
-                  <span>Illustrative revert rate (+1.50% margin)</span>
-                  <span className="num font-semibold text-white">{calc.revertRate.toFixed(2)}%</span>
                 </div>
                 <p className="rounded-[12px] border border-white/10 bg-[#0c1524] p-3.5 text-xs leading-relaxed text-white/65">
                   Illustrative planning check only. Contact our Dubai desk to review written Final Offer Letter revert

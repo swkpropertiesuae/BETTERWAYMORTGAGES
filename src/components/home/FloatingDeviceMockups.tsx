@@ -7,7 +7,7 @@ import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
 import { emi } from '@/lib/math';
 
-// Illustrative case shown on the device screens (matches the 4.19% / 25y planning rate used elsewhere).
+// Illustrative case shown on the device screens. No rate is displayed anywhere on them.
 const PRICE = 2_500_000;
 const LOAN = 2_000_000;
 const RATE = 4.19;
@@ -27,7 +27,6 @@ export default function FloatingDeviceMockups() {
   const ar = locale === 'ar';
   const reduce = useReducedMotion();
 
-  const eibor = data.latest.threeMonth;
   const monthly = emi(LOAN, RATE, YEARS);
 
   // 30-day EIBOR sparkline from published fixings
@@ -84,7 +83,7 @@ export default function FloatingDeviceMockups() {
                       <p className="bwd-h">Lender comparison</p>
                     </div>
                     <span className="bwd-live">
-                      <i /> 3M EIBOR <b>{eibor.toFixed(2)}%</b>
+                      <i /> Secure portal
                     </span>
                   </div>
 
@@ -123,9 +122,9 @@ export default function FloatingDeviceMockups() {
                     </div>
                     <div className="bwd-card">
                       <p className="bwd-card-h">
-                        3M EIBOR <span>30 days</span>
+                        EIBOR trend <span>30 days</span>
                       </p>
-                      <p className="bwd-big">{eibor.toFixed(3)}%</p>
+                      <p className="bwd-big">Tracked daily</p>
                       <svg viewBox="0 0 100 38" preserveAspectRatio="none" className="bwd-spark" aria-hidden="true">
                         <defs>
                           <linearGradient id="bwd-area" x1="0" y1="0" x2="0" y2="1">
