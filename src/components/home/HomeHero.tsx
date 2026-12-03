@@ -7,6 +7,7 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
+import HeroDashboardLaptop from '@/components/home/HeroDashboardLaptop';
 import { HeadlineRotator } from '@/components/ui/headline-rotator';
 import { HOME_COPY } from '@/data/home-copy';
 import type { LocaleCode } from '@/data/i18n';
@@ -35,8 +36,9 @@ const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
 
 /**
  * Home hero: NexaHome-inspired architectural rounded cinema frame with sculpted top-corner ears,
- * keeping the last deployment's rolling two-line headline ("Make UAE banks / compete for you.")
- * over an 8K cinematic transition reel of Dubai's most iconic landmarks.
+ * keeping the last deployment's rolling two-line headline ("Make UAE banks / compete for you."),
+ * paired with a precision MacBook Pro Betterway Portal dashboard mockup over an 8K cinematic
+ * transition reel of Dubai's most iconic landmarks.
  */
 export default function HomeHero() {
   const { locale, t } = useLocaleCurrency();
@@ -106,57 +108,68 @@ export default function HomeHero() {
             ))}
           </div>
 
-          {/* Feathered sunlit cream atmosphere behind left copy & center sky nav; right architecture stays razor clear */}
+          {/* High-contrast feathered sunlit-paper atmosphere guaranteeing 100% legible text over every 8K landmark */}
           <div className="nxh-mist" aria-hidden="true" />
 
-          {/* Left-Aligned Luxury Editorial Hero Stack */}
+          {/* Foreground 2-Column Editorial Hero + Precision Laptop Dashboard Mockup */}
           <div className="holo-hero__inner nxh-inner">
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE_SWISS }}
-              className="nxh-copy"
-            >
-              <p className="nxh-eyebrow">
-                <span>{HERO_EYEBROW[locale]}</span>
-                <span className="nxh-eyebrow__rule" aria-hidden="true" />
-              </p>
+            <div className="nxh-grid">
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: EASE_SWISS }}
+                className="nxh-copy"
+              >
+                <p className="nxh-eyebrow">
+                  <span>{HERO_EYEBROW[locale]}</span>
+                  <span className="nxh-eyebrow__rule" aria-hidden="true" />
+                </p>
 
-              {/* Preserves exact rolling two-line headline from the last deployment */}
-              <h1 id="hero-title" className="nxh-title font-display" aria-label={`${c.lead} ${c.words[0]}`}>
-                <span className="block">{c.lead}</span>
-                <HeadlineRotator words={c.words} className="nxh-hero__flip" />
-              </h1>
+                {/* Preserves exact rolling two-line headline from the last deployment */}
+                <h1 id="hero-title" className="nxh-title font-display" aria-label={`${c.lead} ${c.words[0]}`}>
+                  <span className="block">{c.lead}</span>
+                  <HeadlineRotator words={c.words} className="nxh-hero__flip" />
+                </h1>
 
-              <p className="nxh-sub">{HERO_SUB_COMPACT[locale]}</p>
+                <p className="nxh-sub">{HERO_SUB_COMPACT[locale]}</p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="/get-started" className="nxh-cta">
-                  <span>{c.ctaPrimary}</span>
-                  <span className="nxh-cta__disc" aria-hidden="true">
-                    <ArrowUpRight size={17} strokeWidth={2.2} className="rtl:-scale-x-100" />
-                  </span>
-                </Link>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link href="/get-started" className="nxh-cta">
+                    <span>{c.ctaPrimary}</span>
+                    <span className="nxh-cta__disc" aria-hidden="true">
+                      <ArrowUpRight size={17} strokeWidth={2.2} className="rtl:-scale-x-100" />
+                    </span>
+                  </Link>
 
-                <button
-                  type="button"
-                  onClick={() => setMatchmakerOpen(true)}
-                  className="nxh-cta-ghost"
-                >
-                  {c.ctaSecondary}
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setMatchmakerOpen(true)}
+                    className="nxh-cta-ghost"
+                  >
+                    {c.ctaSecondary}
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setVideoOpen(true)}
-                  aria-label={t.hero.watchBriefing}
-                  title={t.hero.watchBriefing}
-                  className="nxh-play-btn"
-                >
-                  <Play size={13} fill="currentColor" aria-hidden="true" />
-                </button>
-              </div>
-            </motion.div>
+                  <button
+                    type="button"
+                    onClick={() => setVideoOpen(true)}
+                    aria-label={t.hero.watchBriefing}
+                    title={t.hero.watchBriefing}
+                    className="nxh-play-btn"
+                  >
+                    <Play size={13} fill="currentColor" aria-hidden="true" />
+                  </button>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.72, delay: 0.1, ease: EASE_SWISS }}
+                className="nxh-visual"
+              >
+                <HeroDashboardLaptop />
+              </motion.div>
+            </div>
 
             {/* Discreet 8K Iconic Dubai Landmark Switcher */}
             <div className="nxh-reel" role="region" aria-label="Dubai landmark showcase">

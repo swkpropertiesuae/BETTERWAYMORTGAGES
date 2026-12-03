@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, FileDown, ShieldCheck } from 'lucide-react';
-import { Cta, Crumbs, JsonLd, SectionTag } from '@/components/ui';
+import { Cta, Crumbs, JsonLd, SculptedHeroEars, SectionTag } from '@/components/ui';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import { TEAM_SPECIALISTS } from '@/data/team';
 import { BANKS } from '@/data/banks';
@@ -74,45 +74,48 @@ export default async function HotOffersPage() {
 
   return (
     <div className="holo-canvas holo-canvas--page">
-      <section className="holo-section holo-section--dark bw-pagehero">
-        <div className="bw-ph-main wrap space-y-6">
-          <div className="[&_a]:text-white/70 [&_nav]:text-white/60 [&_span[aria-current]]:text-white">
-            <Crumbs items={[{ name: 'Priority Offers Desk', href: '/hot-offers' }]} />
-          </div>
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div className="space-y-5">
-              <h1 className="font-display text-[clamp(32px,4.2vw,54px)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
-                Compare {BANKS.length} UAE banks in one structured offer dossier.
-              </h1>
-              <p className="text-[15.5px] leading-relaxed text-white/75" data-aeo-answer="true">
-                Whether you are buying your first Dubai home (up to 80% expat / 85% UAE National LTV), auditing a
-                post-fixed EIBOR revert margin under the 1% / AED 10,000 CBUAE cap, or structuring an AED 2,000,000+
-                Golden Visa purchase from abroad, our Dubai advisory desk prepares written lender comparisons upfront.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <HotOffersTrigger label="Open Interactive Priority Offers Console" variant="hero" />
-                <Cta href="/get-started" tone="light">
-                  Start 60s Pre-Approval
-                </Cta>
-              </div>
+      <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
+        <div className="nxh-card nxh-card--inner nxh-card--dark bw-pagehero holo-section--dark">
+          <SculptedHeroEars />
+          <div className="bw-ph-main wrap relative z-10 space-y-6 py-10 lg:py-14">
+            <div className="[&_a]:text-white/75 [&_nav]:text-white/65 [&_span[aria-current]]:text-white">
+              <Crumbs items={[{ name: 'Priority Offers Desk', href: '/hot-offers' }]} />
             </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {ADVISORS.map((m) => (
-                <div key={m.slug} className="overflow-hidden rounded-[18px] border border-white/14 bg-[#0c1524]">
-                  <img
-                    src={m.portrait}
-                    alt={`${m.name} — ${m.designation}`}
-                    width={900}
-                    height={1200}
-                    className="aspect-[3/4] w-full object-cover object-center"
-                  />
-                  <div className="p-4">
-                    <p className="font-display text-base font-bold text-white">{m.name}</p>
-                    <p className="text-xs font-medium text-[#34dfac]">{m.designation}</p>
-                  </div>
+            <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+              <div className="space-y-5">
+                <h1 className="font-display text-[clamp(32px,4.2vw,54px)] font-bold leading-[1.06] tracking-[-0.03em] !text-white">
+                  Compare {BANKS.length} UAE banks in one structured offer dossier.
+                </h1>
+                <p className="text-[15.5px] leading-relaxed text-white/82" data-aeo-answer="true">
+                  Whether you are buying your first Dubai home (up to 80% expat / 85% UAE National LTV), auditing a
+                  post-fixed EIBOR revert margin under the 1% / AED 10,000 CBUAE cap, or structuring an AED 2,000,000+
+                  Golden Visa purchase from abroad, our Dubai advisory desk prepares written lender comparisons upfront.
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <HotOffersTrigger label="Open Interactive Priority Offers Console" variant="hero" />
+                  <Cta href="/get-started" tone="light">
+                    Start 60s Pre-Approval
+                  </Cta>
                 </div>
-              ))}
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                {ADVISORS.map((m) => (
+                  <div key={m.slug} className="overflow-hidden rounded-[18px] border border-white/14 bg-[#0c1524]">
+                    <img
+                      src={m.portrait}
+                      alt={`${m.name} — ${m.designation}`}
+                      width={900}
+                      height={1200}
+                      className="aspect-[3/4] w-full object-cover object-center"
+                    />
+                    <div className="p-4">
+                      <p className="font-display text-base font-bold text-white">{m.name}</p>
+                      <p className="text-xs font-medium text-[#34dfac]">{m.designation}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

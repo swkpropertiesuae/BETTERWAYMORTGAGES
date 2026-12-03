@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
 import Link from 'next/link';
 import { ArrowRight, Building2, CheckCircle2, FileCheck2, MapPin, ShieldCheck } from 'lucide-react';
-import { Cta, CtaBand, SectionTag } from '@/components/ui';
+import { Cta, CtaBand, SculptedHeroEars, SectionTag } from '@/components/ui';
 import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import LogoMarquee from '@/components/LogoMarquee';
 import { BANKS } from '@/data/banks';
@@ -43,37 +43,43 @@ export default function ConciergePage() {
 
   return (
     <div className="holo-canvas holo-canvas--page">
-      {/* Rounded Concierge Hero */}
-      <section className="holo-section bw-pagehero">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="bw-ph-main space-y-6">
-            <SectionTag>BetterClose · Buying &amp; Transfer Desk</SectionTag>
-            <h1 className="holo-display-h2">
-              Confirm your financing before you sign Form F.
-            </h1>
-            <p className="holo-lead max-w-xl">
-              Buyers routinely agree a price before checking credit-card DBR reductions, bank valuation norms, or total
-              DLD transfer cash. Our closing desk aligns mortgage approval, Form F protection clauses, and
-              trustee execution before funds move.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Cta href="/get-started">Build My 60s Dossier</Cta>
-              <Cta href="/tools/form-f-clause-generator" tone="ghost">
-                Form F Clause Generator
-              </Cta>
-            </div>
-          </div>
+      {/* Sculpted Architectural Concierge Hero */}
+      <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
+        <div className="nxh-card nxh-card--inner bw-pagehero">
+          <SculptedHeroEars />
+          <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
+          <div className="wrap relative z-10 py-10 lg:py-14">
+            <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+              <div className="bw-ph-main space-y-6">
+                <SectionTag>BetterClose · Buying &amp; Transfer Desk</SectionTag>
+                <h1 className="holo-display-h2">
+                  Confirm your financing before you sign Form F.
+                </h1>
+                <p className="holo-lead max-w-xl !text-[#1f2a37]">
+                  Buyers routinely agree a price before checking credit-card DBR reductions, bank valuation norms, or total
+                  DLD transfer cash. Our closing desk aligns mortgage approval, Form F protection clauses, and
+                  trustee execution before funds move.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Cta href="/get-started">Build My 60s Dossier</Cta>
+                  <Cta href="/tools/form-f-clause-generator" tone="ghost">
+                    Form F Clause Generator
+                  </Cta>
+                </div>
+              </div>
 
-          <div className="overflow-hidden rounded-[24px] border border-white/80 shadow-[0_24px_56px_-28px_rgba(8,15,28,0.3)]">
-            <img
-              src={srcOf(PHOTOS.conciergeInterior)}
-              srcSet={srcSetOf(PHOTOS.conciergeInterior)}
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              alt={PHOTOS.conciergeInterior.alt}
-              width={PHOTOS.conciergeInterior.width}
-              height={PHOTOS.conciergeInterior.height}
-              className="aspect-[16/11] w-full object-cover"
-            />
+              <div className="overflow-hidden rounded-[24px] border border-white/80 shadow-[0_24px_56px_-28px_rgba(8,15,28,0.3)]">
+                <img
+                  src={srcOf(PHOTOS.conciergeInterior)}
+                  srcSet={srcSetOf(PHOTOS.conciergeInterior)}
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  alt={PHOTOS.conciergeInterior.alt}
+                  width={PHOTOS.conciergeInterior.width}
+                  height={PHOTOS.conciergeInterior.height}
+                  className="aspect-[16/11] w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

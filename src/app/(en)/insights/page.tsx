@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, FileDown, Flame, Sparkles } from 'lucide-react';
-import { Cta, Crumbs, JsonLd, SectionTag } from '@/components/ui';
+import { Cta, Crumbs, JsonLd, SculptedHeroEars, SectionTag } from '@/components/ui';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import { FEATURED_PDFS, PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
 import { speakablePageSchema, pdfCatalogSchema } from '@/lib/seo-schema';
@@ -31,26 +31,32 @@ const CATEGORIES = [
 export default function InsightsHubPage() {
   return (
     <div className="holo-canvas holo-canvas--page">
-      <section className="holo-section bw-pagehero">
-        <div className="bw-ph-main mx-auto max-w-[1220px] space-y-6">
-          <Crumbs items={[{ name: 'Insights & Guides', href: '/insights' }]} />
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-3xl space-y-4">
-              <SectionTag>UAE Mortgage Intelligence · 36 Deep Guides</SectionTag>
-              <h1 className="holo-display-h2">
-                Dubai &amp; UAE mortgage insights built for clear decisions.
-              </h1>
-              <p className="holo-lead" data-aeo-answer="true">
-                Explore {SEO_TOPICS.length} CBUAE-grounded guides covering live EIBOR revert rules, 80% / 85% LTV caps,
-                4% Dubai Land Department fees, Islamic Ijara vs Murabaha structures, overseas buyer rules, and community
-                financing across Dubai, Abu Dhabi, and Ras Al Khaimah.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <HotOffersTrigger label="Open Hot Offers Desk" variant="dark" />
-              <Cta href="/downloads" tone="ghost" size="sm">
-                Download Free PDF Guides
-              </Cta>
+      <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
+        <div className="nxh-card nxh-card--inner bw-pagehero">
+          <SculptedHeroEars />
+          <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
+          <div className="wrap relative z-10 py-10 lg:py-14">
+            <div className="bw-ph-main space-y-6">
+              <Crumbs items={[{ name: 'Insights & Guides', href: '/insights' }]} />
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <div className="max-w-3xl space-y-4">
+                  <SectionTag>UAE Mortgage Intelligence · 36 Deep Guides</SectionTag>
+                  <h1 className="holo-display-h2">
+                    Dubai &amp; UAE mortgage insights built for clear decisions.
+                  </h1>
+                  <p className="holo-lead !text-[#1f2a37]" data-aeo-answer="true">
+                    Explore {SEO_TOPICS.length} CBUAE-grounded guides covering live EIBOR revert rules, 80% / 85% LTV caps,
+                    4% Dubai Land Department fees, Islamic Ijara vs Murabaha structures, overseas buyer rules, and community
+                    financing across Dubai, Abu Dhabi, and Ras Al Khaimah.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <HotOffersTrigger label="Open Hot Offers Desk" variant="dark" />
+                  <Cta href="/downloads" tone="ghost" size="sm">
+                    Download Free PDF Guides
+                  </Cta>
+                </div>
+              </div>
             </div>
           </div>
         </div>

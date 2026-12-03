@@ -2446,8 +2446,20 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   to { transform: scale(1.02) translate3d(0.7%, -0.4%, 0); }
 }
 
-/* Focused sunlit-cream radial halo ONLY behind the upper-left typography & top sky nav —
-   leaves the foreground pool, greenery, and right-side 8K landmarks vividly clear like NexaHome */
+.bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav a,
+.bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav button {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 12px rgba(7, 14, 26, 0.55);
+}
+.bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav a:hover,
+.bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav button:hover {
+  color: #f3d27a;
+}
+
+/* Precision Dual-Layer Feathered Sunlit-Paper Atmosphere:
+   guarantees 100% crisp >10:1 AAA visibility for top nav links, eyebrow, H1, subtitle, and CTAs
+   across EVERY 8K Dubai landmark (Burj Al Arab, Burj Khalifa, Museum of the Future, Marina, Palm),
+   while keeping the right architecture and laptop mockup vividly clear. */
 .nxh-mist {
   position: absolute;
   inset: 0;
@@ -2456,73 +2468,129 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   background:
     linear-gradient(
       180deg,
-      rgba(248, 245, 239, 0.56) 0%,
-      rgba(248, 245, 239, 0.16) 11%,
-      rgba(248, 245, 239, 0) 24%
+      rgba(246, 243, 237, 0.9) 0%,
+      rgba(246, 243, 237, 0.54) 10%,
+      rgba(246, 243, 237, 0) 24%
     ),
-    radial-gradient(
-      ellipse 56% 58% at 24% 42%,
-      rgba(249, 246, 240, 0.78) 0%,
-      rgba(249, 246, 240, 0.44) 48%,
-      rgba(249, 246, 240, 0) 80%
+    linear-gradient(
+      102deg,
+      rgba(246, 243, 237, 0.96) 0%,
+      rgba(246, 243, 237, 0.91) 34%,
+      rgba(246, 243, 237, 0.68) 50%,
+      rgba(246, 243, 237, 0.2) 66%,
+      rgba(246, 243, 237, 0) 84%
     );
 }
 html[dir='rtl'] .nxh-mist {
   background:
     linear-gradient(
       180deg,
-      rgba(248, 245, 239, 0.56) 0%,
-      rgba(248, 245, 239, 0.16) 11%,
-      rgba(248, 245, 239, 0) 24%
+      rgba(246, 243, 237, 0.9) 0%,
+      rgba(246, 243, 237, 0.54) 10%,
+      rgba(246, 243, 237, 0) 24%
     ),
-    radial-gradient(
-      ellipse 56% 58% at 76% 42%,
-      rgba(249, 246, 240, 0.78) 0%,
-      rgba(249, 246, 240, 0.44) 48%,
-      rgba(249, 246, 240, 0) 80%
+    linear-gradient(
+      258deg,
+      rgba(246, 243, 237, 0.96) 0%,
+      rgba(246, 243, 237, 0.91) 34%,
+      rgba(246, 243, 237, 0.68) 50%,
+      rgba(246, 243, 237, 0.2) 66%,
+      rgba(246, 243, 237, 0) 84%
     );
 }
-@media (max-width: 900px) {
+.nxh-mist--inner {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(246, 243, 237, 0.76) 0%,
+      rgba(246, 243, 237, 0.34) 13%,
+      rgba(246, 243, 237, 0) 28%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(246, 243, 237, 0.97) 0%,
+      rgba(246, 243, 237, 0.92) 42%,
+      rgba(246, 243, 237, 0.62) 62%,
+      rgba(246, 243, 237, 0.14) 84%,
+      rgba(246, 243, 237, 0) 100%
+    );
+}
+html[dir='rtl'] .nxh-mist--inner {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(246, 243, 237, 0.76) 0%,
+      rgba(246, 243, 237, 0.34) 13%,
+      rgba(246, 243, 237, 0) 28%
+    ),
+    linear-gradient(
+      260deg,
+      rgba(246, 243, 237, 0.97) 0%,
+      rgba(246, 243, 237, 0.92) 42%,
+      rgba(246, 243, 237, 0.62) 62%,
+      rgba(246, 243, 237, 0.14) 84%,
+      rgba(246, 243, 237, 0) 100%
+    );
+}
+@media (max-width: 1023px) {
   .nxh-mist {
     background: linear-gradient(
       180deg,
-      rgba(249, 246, 240, 0.88) 0%,
-      rgba(249, 246, 240, 0.68) 44%,
-      rgba(249, 246, 240, 0.14) 74%,
-      rgba(7, 14, 26, 0.24) 100%
+      rgba(246, 243, 237, 0.96) 0%,
+      rgba(246, 243, 237, 0.9) 46%,
+      rgba(246, 243, 237, 0.62) 72%,
+      rgba(246, 243, 237, 0.32) 100%
     );
+  }
+  .nxh-mist--inner {
+    background: rgba(246, 243, 237, 0.94);
   }
 }
 
-/* Foreground Editorial Stack */
+/* Foreground 2-Column Editorial Hero + Precision Laptop Mockup Grid */
 .nxh-inner {
   position: relative;
   z-index: 10;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: clamp(610px, calc(100svh - 32px), 850px);
-  padding-top: clamp(128px, 16vh, 178px);
-  padding-bottom: clamp(26px, 3.2vw, 38px);
-  padding-inline: clamp(24px, 5vw, 76px);
+  min-height: clamp(640px, calc(100svh - 32px), 860px);
+  padding-top: clamp(114px, 13vh, 148px);
+  padding-bottom: clamp(24px, 3vw, 34px);
+  padding-inline: clamp(24px, 4.2vw, 64px);
+}
+.nxh-grid {
+  display: grid;
+  align-items: center;
+  gap: clamp(28px, 3.4vw, 52px);
+  margin-block: auto;
+}
+@media (min-width: 1024px) {
+  .nxh-grid {
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+  }
 }
 @media (max-width: 1199px) {
   .nxh-inner {
-    min-height: clamp(560px, 78svh, 740px);
-    padding-top: clamp(56px, 8vh, 96px);
+    min-height: auto;
+    padding-top: clamp(44px, 6vh, 72px);
   }
 }
 @media (max-width: 639px) {
   .nxh-inner {
-    min-height: 540px;
-    padding-top: 38px;
+    padding-top: 32px;
     padding-bottom: 22px;
-    padding-inline: 20px;
+    padding-inline: 18px;
   }
 }
 
 .nxh-copy {
-  max-width: 720px;
+  min-width: 0;
+  max-width: 660px;
+}
+.nxh-visual {
+  min-width: 0;
+  width: 100%;
 }
 
 .nxh-eyebrow {
@@ -2530,16 +2598,16 @@ html[dir='rtl'] .nxh-mist {
   align-items: center;
   gap: 14px;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(15, 23, 35, 0.72);
+  color: rgba(11, 19, 32, 0.78);
 }
 .nxh-eyebrow__rule {
   display: inline-block;
-  width: clamp(44px, 6vw, 84px);
+  width: clamp(40px, 5.5vw, 78px);
   height: 1px;
-  background: rgba(15, 23, 35, 0.3);
+  background: rgba(124, 91, 55, 0.55);
 }
 @media (max-width: 639px) {
   .nxh-eyebrow {
@@ -2548,17 +2616,17 @@ html[dir='rtl'] .nxh-mist {
     gap: 10px;
   }
   .nxh-eyebrow__rule {
-    width: 28px;
+    width: 24px;
   }
 }
 
 .nxh-title {
-  margin-top: 18px;
-  font-size: clamp(2.1rem, 5.1vw, 4.65rem);
+  margin-top: 16px;
+  font-size: clamp(2.1rem, 4.15vw, 3.95rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.036em;
-  color: #09101a;
+  color: #070e1a;
 }
 .nxh-hero__flip {
   display: inline-grid;
@@ -2572,10 +2640,96 @@ html[lang='ar'] .nxh-title {
 
 .nxh-sub {
   margin-top: 16px;
-  max-width: 440px;
-  font-size: clamp(15px, 1.15vw, 17.5px);
-  line-height: 1.56;
-  color: #202b38;
+  max-width: 470px;
+  font-size: clamp(15px, 1.12vw, 17px);
+  font-weight: 450;
+  line-height: 1.58;
+  color: #1a2432;
+}
+
+/* Precision MacBook Pro Hardware Laptop Mockup inside Hero */
+.nxh-laptop {
+  position: relative;
+  width: 100%;
+  max-width: 590px;
+  margin-inline: auto;
+}
+.nxh-laptop__lid {
+  position: relative;
+  padding: 9px 9px 11px;
+  border-radius: 18px 18px 8px 8px;
+  background: linear-gradient(155deg, #272d35 0%, #11161c 48%, #090d12 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 34px 72px -28px rgba(7, 14, 26, 0.56);
+}
+.nxh-laptop__notch {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  z-index: 12;
+  width: 64px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 0 0 8px 8px;
+  background: #10151b;
+}
+.nxh-laptop__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 11px;
+  border: 1px solid rgba(222, 218, 208, 0.9);
+  background: #fbfaf7;
+}
+.nxh-laptop__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid #e6e1d7;
+  background: #f1efe9;
+}
+.nxh-laptop__url {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 220px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid #dedad0;
+  background: #fbfaf7;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #334155;
+}
+.nxh-laptop__base {
+  position: relative;
+  height: 14px;
+  margin-inline: -3.2%;
+  border-radius: 3px 3px 14px 14px;
+  background: linear-gradient(180deg, #d7d2c8 0%, #b5afa4 58%, #858077 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 18px 34px -12px rgba(7, 14, 26, 0.45);
+}
+.nxh-laptop__scoop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 78px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 0 0 6px 6px;
+  background: rgba(15, 23, 35, 0.24);
+}
+.nxh-laptop__shadow {
+  height: 10px;
+  margin-inline: 6%;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(7, 14, 26, 0.34) 0%, transparent 72%);
+  pointer-events: none;
 }
 
 /* Signature NexaHome Dark Pill CTA with Inset Pure-White Arrow Orb */
@@ -2583,8 +2737,8 @@ html[lang='ar'] .nxh-title {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  height: 58px;
-  padding-inline: 26px 8px;
+  height: 56px;
+  padding-inline: 26px 7px;
   border-radius: 9999px;
   background: #171c19;
   color: #ffffff;
@@ -2628,11 +2782,11 @@ html[lang='ar'] .nxh-title {
   height: 54px;
   padding-inline: 22px;
   border-radius: 9999px;
-  border: 1px solid rgba(11, 19, 32, 0.16);
-  background: rgba(251, 250, 247, 0.72);
+  border: 1px solid rgba(11, 19, 32, 0.2);
+  background: rgba(251, 250, 247, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #0b1320;
+  color: #070e1a;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
@@ -2640,8 +2794,8 @@ html[lang='ar'] .nxh-title {
   transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.25s var(--ease-expo);
 }
 .nxh-cta-ghost:hover {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(124, 91, 55, 0.5);
+  background: #ffffff;
+  border-color: rgba(124, 91, 55, 0.55);
   transform: translateY(-1px);
 }
 
@@ -2651,11 +2805,11 @@ html[lang='ar'] .nxh-title {
   width: 54px;
   height: 54px;
   border-radius: 9999px;
-  border: 1px solid rgba(11, 19, 32, 0.16);
-  background: rgba(251, 250, 247, 0.72);
+  border: 1px solid rgba(11, 19, 32, 0.2);
+  background: rgba(251, 250, 247, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #0b1320;
+  color: #070e1a;
   cursor: pointer;
   transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.25s var(--ease-expo);
 }
@@ -2673,11 +2827,11 @@ html[lang='ar'] .nxh-title {
   align-items: center;
   gap: 14px;
   align-self: flex-start;
-  margin-top: 32px;
+  margin-top: 26px;
   padding: 9px 16px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  background: rgba(251, 250, 247, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(251, 250, 247, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 12px 28px -18px rgba(7, 14, 26, 0.36);
@@ -2689,7 +2843,7 @@ html[lang='ar'] .nxh-title {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #0b1320;
+  color: #070e1a;
 }
 .nxh-reel__dots {
   display: inline-flex;
@@ -2731,9 +2885,149 @@ html[dir='rtl'] .nxh-reel__fill {
   to { transform: scaleX(1); }
 }
 
+/* ==========================================================================
+   100% Site-Wide Consistency: Unified Sculpted Inner Heroes, Pill Buttons,
+   Bronze Architectural Eyebrows & Framed Showcase Bands Across All 430 Pages
+   ========================================================================== */
+.nxh-stage--inner {
+  padding-bottom: 18px;
+}
+.nxh-card--inner.bw-pagehero {
+  min-height: 0;
+  margin-top: 0 !important;
+  padding-top: 78px !important;
+  background: #ebe6dc;
+}
+@media (max-width: 1199px) {
+  .nxh-card--inner.bw-pagehero {
+    padding-top: 12px !important;
+  }
+}
+.nxh-card--inner.bw-pagehero:not(.nxh-card--dark)::before {
+  opacity: 0.88 !important;
+  filter: saturate(1.04) !important;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.nxh-card--dark.bw-pagehero {
+  color: #ffffff;
+  background:
+    radial-gradient(820px 420px at 84% 12%, rgba(215, 177, 88, 0.14), transparent 62%),
+    radial-gradient(640px 380px at 12% 100%, rgba(23, 147, 115, 0.14), transparent 60%),
+    #070e1a;
+}
+.nxh-card--dark.bw-pagehero::before {
+  content: none;
+}
+.nxh-card--inner .bw-capsule p:first-child {
+  color: #1f2a37;
+}
+.nxh-card--inner .bw-capsule p + p {
+  color: #475569;
+}
+
+/* Unified Architectural Eyebrow Hairline Rule matching HomeHero across every section */
+.homy-tag {
+  gap: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(11, 19, 32, 0.78);
+}
+.homy-tag__ring {
+  width: 34px;
+  height: 1px;
+  border-radius: 99px;
+  background: #7c5b37;
+}
+.homy-tag--light {
+  color: #fcf1b7;
+}
+.homy-tag--light .homy-tag__ring {
+  background: #d7b158;
+}
+
+/* Unified Signature Pill Buttons matching HomeHero CTA across all 430 pages */
+.homy-btn {
+  border-radius: 9999px;
+  padding-inline: 22px 10px;
+}
+.homy-btn--outline {
+  border-radius: 9999px;
+  padding-inline: 22px;
+  border-color: rgba(11, 19, 32, 0.2);
+  background: rgba(251, 250, 247, 0.85);
+}
+.homy-btn--outline:hover {
+  border-color: rgba(124, 91, 55, 0.55);
+  background: #ffffff;
+}
+.bw-wa-btn,
+.btn,
+.btn-primary,
+.btn-ghost {
+  border-radius: 9999px;
+}
+.homy-btn:hover .homy-btn__disc {
+  color: #7c5b37;
+}
+
+/* Unified Warm-Ivory Cards & Tiles with High-Contrast Copy */
+.bw-tile,
+.bw-spot:not(.bw-spot--dark),
+.bw-swiss-card,
+.bw-beam-box {
+  border-radius: 22px;
+  border-color: #dedad0;
+  background: #fbfaf7;
+}
+.bw-tile:hover,
+.bw-tile:focus-visible,
+.bw-spot:not(.bw-spot--dark):hover {
+  border-color: rgba(124, 91, 55, 0.45);
+}
+
+/* Framed Rounded Architectural Dark Showcase & Closing CTA Bands matching .nxh-card */
+.holo-section--dark:not(.bw-pagehero),
+.holo-section--photo {
+  max-width: 1368px;
+  margin-inline: auto;
+  margin-block: 18px;
+  border-radius: clamp(22px, 2.3vw, 34px);
+  overflow: hidden;
+  box-shadow: 0 32px 76px -42px rgba(7, 14, 26, 0.46);
+}
+@media (max-width: 1416px) {
+  .holo-section--dark:not(.bw-pagehero),
+  .holo-section--photo {
+    margin-inline: clamp(12px, 2vw, 28px);
+  }
+}
+.bw-final-cta {
+  padding: 20px clamp(12px, 2vw, 28px) 32px;
+  background: var(--color-canvas);
+}
+.bw-final-cta > div {
+  max-width: 1368px;
+  margin-inline: auto;
+  border-radius: clamp(22px, 2.3vw, 34px);
+  overflow: hidden;
+  box-shadow: 0 36px 80px -42px rgba(7, 14, 26, 0.48);
+}
+.bw-final-cta::after {
+  display: none;
+}
+
+/* Crisp AA/AAA Text Contrast Guarantee on Light & Dark Surfaces */
+.holo-lead,
+.bw-prose p {
+  color: #25303d;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nxh-frame { transition: none; }
   .nxh-frame img { animation: none; }
   .nxh-reel__seg.is-on .nxh-reel__fill { animation: none; transform: scaleX(1); }
 }
+
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
-import { Cta, Crumbs, JsonLd, SectionTag } from '@/components/ui';
+import { Cta, Crumbs, JsonLd, SculptedHeroEars, SectionTag } from '@/components/ui';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import PdfLibraryBrowser from '@/components/PdfLibraryBrowser';
 import LogoMarquee from '@/components/LogoMarquee';
@@ -28,28 +28,33 @@ export const metadata: Metadata = {
 export default function DownloadsPage() {
   return (
     <div className="holo-canvas holo-canvas--page">
-      <section className="holo-section bw-pagehero">
-        <div className="bw-ph-main mx-auto max-w-[1220px] space-y-8">
-          <Crumbs items={[{ name: '52 Free PDF Guides', href: '/downloads' }]} />
+      <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
+        <div className="nxh-card nxh-card--inner bw-pagehero">
+          <SculptedHeroEars />
+          <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
+          <div className="wrap relative z-10 py-10 lg:py-14">
+            <div className="bw-ph-main space-y-6">
+              <Crumbs items={[{ name: '52 Free PDF Guides', href: '/downloads' }]} />
 
-          {/* Hero Banner Over Global Pipo Background */}
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-3xl space-y-4">
-              <SectionTag>Executive PDF Library · {PDF_RESOURCES.length} Free Guides · Zero Email Gate</SectionTag>
-              <h1 className="holo-display-h2">
-                {PDF_RESOURCES.length} essential &amp; neglected UAE mortgage PDF guides.
-              </h1>
-              <p className="holo-lead" data-aeo-answer="true">
-                Every critical policy rule banks rarely explain before you sign Form F—written cleanly by our Dubai
-                mortgage specialists across {PDF_CATEGORIES.length} practical categories. Download any A4 print-ready
-                PDF instantly with zero email wall.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <HotOffersTrigger label="Open BetterDesk Offers" variant="dark" />
-              <Cta href="/get-started" size="sm">
-                Start 60s Check
-              </Cta>
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <div className="max-w-3xl space-y-4">
+                  <SectionTag>Executive PDF Library · {PDF_RESOURCES.length} Free Guides · Zero Email Gate</SectionTag>
+                  <h1 className="holo-display-h2">
+                    {PDF_RESOURCES.length} essential &amp; neglected UAE mortgage PDF guides.
+                  </h1>
+                  <p className="holo-lead !text-[#1f2a37]" data-aeo-answer="true">
+                    Every critical policy rule banks rarely explain before you sign Form F—written cleanly by our Dubai
+                    mortgage specialists across {PDF_CATEGORIES.length} practical categories. Download any A4 print-ready
+                    PDF instantly with zero email wall.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <HotOffersTrigger label="Open BetterDesk Offers" variant="dark" />
+                  <Cta href="/get-started" size="sm">
+                    Start 60s Check
+                  </Cta>
+                </div>
+              </div>
             </div>
           </div>
         </div>

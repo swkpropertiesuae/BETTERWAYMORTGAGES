@@ -162,6 +162,30 @@ export function Crumbs({
   );
 }
 
+/** Shared sculpted top-left & top-right concave paper ears matching the Home Hero silhouette site-wide. */
+export function SculptedHeroEars() {
+  return (
+    <>
+      <div className="nxh-ear nxh-ear--left" aria-hidden="true">
+        <svg className="nxh-fillet nxh-fillet--top" viewBox="0 0 32 32" fill="none">
+          <path d="M0 0H32C14.3269 0 0 14.3269 0 32V0Z" fill="var(--color-canvas)" />
+        </svg>
+        <svg className="nxh-fillet nxh-fillet--bottom" viewBox="0 0 32 32" fill="none">
+          <path d="M0 0H32C14.3269 0 0 14.3269 0 32V0Z" fill="var(--color-canvas)" />
+        </svg>
+      </div>
+      <div className="nxh-ear nxh-ear--right" aria-hidden="true">
+        <svg className="nxh-fillet nxh-fillet--top" viewBox="0 0 32 32" fill="none">
+          <path d="M32 0H0C17.6731 0 32 14.3269 32 32V0Z" fill="var(--color-canvas)" />
+        </svg>
+        <svg className="nxh-fillet nxh-fillet--bottom" viewBox="0 0 32 32" fill="none">
+          <path d="M32 0H0C17.6731 0 32 14.3269 32 32V0Z" fill="var(--color-canvas)" />
+        </svg>
+      </div>
+    </>
+  );
+}
+
 export function PageHero({
   crumbs,
   eyebrow,
@@ -183,37 +207,40 @@ export function PageHero({
 }) {
   const cut = title.indexOf(': ');
   const [head, sub] = cut > 0 ? [title.slice(0, cut), title.slice(cut + 2)] : [title, ''];
-  // No default side card: the photograph behind the masthead carries the right half, as on home.
   const side = aside || null;
   const sideCols = side ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)]' : '';
   return (
-    <section className="bw-pagehero">
-      <div className="wrap relative py-10 lg:py-14">
-        <Crumbs items={crumbs} home={home} />
-        <div className={`mt-7 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
-          <div className="bw-ph-main min-w-0">
-            {eyebrow && (
-              <div className="mb-4">
-                <SectionTag>{eyebrow}</SectionTag>
-              </div>
-            )}
-            <h1 className="max-w-4xl [overflow-wrap:anywhere]" aria-label={sub ? `${head}: ${sub}` : head}>
-              <WordsStagger text={head} delay={0.08} />
-              {sub && (
-                <span className="mt-3.5 block font-sans text-lg font-normal leading-snug tracking-normal text-[#4a5568] sm:text-xl">
-                  {sub}
-                </span>
+    <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
+      <div className="nxh-card nxh-card--inner bw-pagehero">
+        <SculptedHeroEars />
+        <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
+        <div className="wrap relative z-10 py-10 lg:py-14">
+          <Crumbs items={crumbs} home={home} />
+          <div className={`mt-6 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
+            <div className="bw-ph-main min-w-0">
+              {eyebrow && (
+                <div className="mb-4">
+                  <SectionTag>{eyebrow}</SectionTag>
+                </div>
               )}
-            </h1>
-            {capsule && (
-              <div className="bw-capsule mt-6 max-w-2xl" data-capsule>
-                <p className="text-[15.5px] leading-relaxed text-[#0b1320]">{capsule}</p>
-                {updated && <p className="mt-2 text-xs text-[#4a5568]">{SITE.asOf}</p>}
-              </div>
-            )}
-            {children}
+              <h1 className="max-w-4xl [overflow-wrap:anywhere]" aria-label={sub ? `${head}: ${sub}` : head}>
+                <WordsStagger text={head} delay={0.08} />
+                {sub && (
+                  <span className="mt-3 block font-display text-[clamp(1.25rem,2.1vw,1.75rem)] font-semibold leading-snug tracking-[-0.02em] text-[#7c5b37]">
+                    {sub}
+                  </span>
+                )}
+              </h1>
+              {capsule && (
+                <div className="bw-capsule mt-5 max-w-2xl" data-capsule>
+                  <p className="text-[16px] leading-relaxed text-[#1f2a37]">{capsule}</p>
+                  {updated && <p className="mt-2.5 text-xs font-medium text-[#4a5568]">{SITE.asOf}</p>}
+                </div>
+              )}
+              {children}
+            </div>
+            {side}
           </div>
-          {side}
         </div>
       </div>
     </section>

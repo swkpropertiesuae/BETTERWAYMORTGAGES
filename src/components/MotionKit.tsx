@@ -12,13 +12,10 @@ export default function MotionKit() {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove('bw-motion');
-    const header = document.querySelector('.bw-header');
-    const isHome = path === '/' || path === '/ru' || path === '/zh' || path === '/fr' || path === '/es';
 
     let raf = 0;
     const syncScroll = () => {
       raf = 0;
-      header?.setAttribute('data-scrolled', String(!isHome || window.scrollY > 24));
       const progress = computeScrollProgress(window.scrollY, root.scrollHeight, window.innerHeight);
       root.style.setProperty('--scroll-progress', progress.toFixed(4));
     };

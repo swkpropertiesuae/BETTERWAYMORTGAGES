@@ -44,8 +44,8 @@ export default function Header() {
   const { locale, setLocale, currency, setCurrency, fxRates, t } = useLocaleCurrency();
 
   const isFlow = path === '/get-started';
-  const isHomeRoute = path === '/' || /^\/(ar|ru|zh|fr|es)\/?$/.test(path);
-  const isHomeHero = isHomeRoute && !scrolled && !mobile;
+  const isDarkHero = path === '/edge' || path === '/hot-offers';
+  const isHomeHero = !isFlow && !scrolled && !mobile;
 
   const activeLocaleMeta = LOCALES.find((l) => l.code === locale) ?? LOCALES[0];
 
@@ -131,6 +131,7 @@ export default function Header() {
       className={`bw-header ${mobile ? '!z-[52]' : ''}`}
       data-over-hero="false"
       data-home-hero={isHomeHero ? 'true' : 'false'}
+      data-dark-hero={isHomeHero && isDarkHero ? 'true' : 'false'}
       data-scrolled={scrolled || mobile ? 'true' : 'false'}
     >
       <div className="wrap bw-header__bar">

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Building2, CheckCircle2, Cpu, Globe2, Layers, ShieldCheck } from 'lucide-react';
-import { Cta, SectionTag } from '@/components/ui';
+import { Cta, SculptedHeroEars, SectionTag } from '@/components/ui';
 import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import LogoMarquee from '@/components/LogoMarquee';
 import FlagshipCta from '@/components/ui/FlagshipCta';
@@ -42,51 +42,54 @@ const TIERS = [
 export default function EdgePage() {
   return (
     <div className="holo-canvas holo-canvas--page">
-      <div className="wrap pb-8 lg:pb-12">
-      <section className="holo-section bw-fintech-stage bw-pagehero bw-bleed !min-h-0">
-        <div className="relative z-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="bw-ph-main space-y-6">
-            <SectionTag light>BetterCore · Proprietary Operating Core</SectionTag>
-            <h1 className="font-display text-[clamp(36px,4.8vw,68px)] font-extrabold leading-[1.03] tracking-[-0.03em] text-white">
-              Run your UAE mortgage practice on BetterCore.
-            </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-white/75">
-              Our 24-bank comparison schedules, daily CBUAE EIBOR calculators, and structured transfer-day workflows —
-              built as reliable operating infrastructure for advisors and brokerage teams.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Cta href="/contact" tone="light">
-                Request BetterCore Demo
-              </Cta>
-              <Cta href={SITE.osLoginUrl} tone="ghost" external className="!border-white/30 !text-white hover:!bg-white/10">
-                Sign in to BetterVault
-              </Cta>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              [Cpu, 'Deterministic Math Engine', 'Instant CBUAE LTV, 50% DBR, and itemised DLD calculations'],
-              [Layers, '24-Lender Directory', 'Conventional & Islamic UAE lender matrices in one desk'],
-              [ShieldCheck, 'CBUAE Compliance Ready', 'Transparent written-offer workflows and KFS checklists'],
-              [Globe2, 'Bilingual EN & العربية', 'Native right-to-left Arabic client journeys out of the box'],
-            ].map(([Icon, title, body]) => {
-              const Comp = Icon as typeof Cpu;
-              return (
-                <div
-                  key={title as string}
-                  className="rounded-[20px] border border-white/12 bg-white/[0.05] p-5 backdrop-blur-md"
-                >
-                  <Comp size={22} className="text-[#34dfac]" />
-                  <h3 className="mt-4 font-display text-base font-bold text-white">{title as string}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">{body as string}</p>
+      <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
+        <div className="nxh-card nxh-card--inner nxh-card--dark bw-pagehero holo-section--dark">
+          <SculptedHeroEars />
+          <div className="wrap relative z-10 py-10 lg:py-14">
+            <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+              <div className="bw-ph-main space-y-6">
+                <SectionTag light>BetterCore · Proprietary Operating Core</SectionTag>
+                <h1 className="font-display text-[clamp(36px,4.8vw,64px)] font-extrabold leading-[1.04] tracking-[-0.03em] !text-white">
+                  Run your UAE mortgage practice on BetterCore.
+                </h1>
+                <p className="max-w-xl text-lg leading-relaxed text-white/82">
+                  Our 24-bank comparison schedules, daily CBUAE EIBOR calculators, and structured transfer-day workflows —
+                  built as reliable operating infrastructure for advisors and brokerage teams.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Cta href="/contact" tone="light">
+                    Request BetterCore Demo
+                  </Cta>
+                  <Cta href={SITE.osLoginUrl} tone="ghost" external className="!border-white/30 !text-white hover:!bg-white/10">
+                    Sign in to BetterVault
+                  </Cta>
                 </div>
-              );
-            })}
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  [Cpu, 'Deterministic Math Engine', 'Instant CBUAE LTV, 50% DBR, and itemised DLD calculations'],
+                  [Layers, '24-Lender Directory', 'Conventional & Islamic UAE lender matrices in one desk'],
+                  [ShieldCheck, 'CBUAE Compliance Ready', 'Transparent written-offer workflows and KFS checklists'],
+                  [Globe2, 'Bilingual EN & العربية', 'Native right-to-left Arabic client journeys out of the box'],
+                ].map(([Icon, title, body]) => {
+                  const Comp = Icon as typeof Cpu;
+                  return (
+                    <div
+                      key={title as string}
+                      className="rounded-[20px] border border-white/12 bg-white/[0.06] p-5 backdrop-blur-md"
+                    >
+                      <Comp size={22} className="text-[#34dfac]" />
+                      <h3 className="mt-4 font-display text-base font-bold text-white">{title as string}</h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-white/75">{body as string}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
-      </div>
 
       <section className="holo-section">
         <div className="mb-10 max-w-2xl space-y-3">
