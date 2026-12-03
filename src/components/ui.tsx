@@ -226,7 +226,7 @@ export function PageHero({
               <h1 className="max-w-4xl [overflow-wrap:anywhere]" aria-label={sub ? `${head}: ${sub}` : head}>
                 <WordsStagger text={head} delay={0.08} />
                 {sub && (
-                  <span className="mt-3 block font-display text-[clamp(1.25rem,2.1vw,1.75rem)] font-semibold leading-snug tracking-[-0.02em] text-[#7c5b37]">
+                  <span className="mt-3 block font-display text-[clamp(1.25rem,2.1vw,1.75rem)] font-semibold leading-snug tracking-[-0.02em] text-[#0e6954]">
                     {sub}
                   </span>
                 )}

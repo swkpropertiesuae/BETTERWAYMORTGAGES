@@ -16,14 +16,20 @@ type DrawerCard = {
   role: string;
   /** Verbatim public Google review excerpt from src/data/reviews.ts; **phrase** renders highlighted. */
   quote: string;
-  bg: string;
+  /** Brand-derived gradient card surface matching public/brand/icon.svg. */
+  surface: string;
+  /** Seamless solid top-edge match for the die-cut folder tab. */
+  tabBg: string;
   ink: string;
+  starColor: string;
+  dotColor: string;
   isDark?: boolean;
 };
 
 /**
  * Eight verbatim Betterway Mortgages public Google reviews (matching src/data/reviews.ts),
- * styled in Betterway's warm archival Atelier palette. No fabricated counts or averages.
+ * styled exclusively in Betterway's official logo palette (Emerald #0E9E77/#065E49,
+ * Sovereign Gold #FAD04E/#DDA222/#8A5C0C, Gloss Obsidian #070E1A, Architectural Ivory #FBFAF7).
  */
 const BASE_CARDS: DrawerCard[] = [
   {
@@ -35,8 +41,11 @@ const BASE_CARDS: DrawerCard[] = [
     role: 'Dubai Home Buyer',
     quote:
       'The mortgage process in Dubai felt overwhelming, but he made it incredibly simple. He was proactive, always available on WhatsApp to answer my questions, and **secured a much better rate** than my own bank offered.',
-    bg: '#e9b23b',
-    ink: '#171c19',
+    surface: 'linear-gradient(150deg, #f7d56e 0%, #dda222 100%)',
+    tabBg: '#f3cf62',
+    ink: '#070e1a',
+    starColor: '#070e1a',
+    dotColor: '#0e6954',
   },
   {
     id: 'momin',
@@ -47,8 +56,11 @@ const BASE_CARDS: DrawerCard[] = [
     role: 'UAE Mortgage Client',
     quote:
       'They never overpromised anything or gave me false expectations about the banks or their procedures. Every step was clearly explained… It was about having **people I could trust**.',
-    bg: '#c8553d',
-    ink: '#faf8f2',
+    surface: 'linear-gradient(150deg, #109b75 0%, #055844 100%)',
+    tabBg: '#0e8f6b',
+    ink: '#ffffff',
+    starColor: '#fad04e',
+    dotColor: '#fad04e',
     isDark: true,
   },
   {
@@ -60,8 +72,11 @@ const BASE_CARDS: DrawerCard[] = [
     role: 'Pre-Approval to Keys',
     quote:
       'They have done excellent job from securing pre approvals to finalizing everything with step by step guidance n support. Cherry on top **‘at Zero Cost’**.',
-    bg: '#8da46a',
-    ink: '#171c19',
+    surface: 'linear-gradient(150deg, #fdfcf9 0%, #efe9da 100%)',
+    tabBg: '#fbf9f4',
+    ink: '#070e1a',
+    starColor: '#b57d1e',
+    dotColor: '#0e6954',
   },
   {
     id: 'bilal',
@@ -72,8 +87,12 @@ const BASE_CARDS: DrawerCard[] = [
     role: 'Dubai Home Buyer',
     quote:
       "Mortgage applications can vary greatly depending on the bank and your profile, and mine wasn't the simplest case; **but they handled it with care**.",
-    bg: '#e7a9a1',
-    ink: '#171c19',
+    surface: 'linear-gradient(150deg, #182336 0%, #070e1a 100%)',
+    tabBg: '#151f30',
+    ink: '#f8fafc',
+    starColor: '#fad04e',
+    dotColor: '#1df0b6',
+    isDark: true,
   },
   {
     id: 'prajith',
@@ -84,8 +103,11 @@ const BASE_CARDS: DrawerCard[] = [
     role: 'Non-Listed Employer',
     quote:
       'Your guidance throughout the entire process—from the initial steps to the final approval—was **incredibly helpful and reassuring**… there were many issues with my salary credits and company was not listed.',
-    bg: '#344978',
-    ink: '#faf8f2',
+    surface: 'linear-gradient(150deg, #095645 0%, #032d23 100%)',
+    tabBg: '#084e3e',
+    ink: '#ffffff',
+    starColor: '#fad04e',
+    dotColor: '#1df0b6',
     isDark: true,
   },
   {
@@ -97,8 +119,11 @@ const BASE_CARDS: DrawerCard[] = [
     role: 'Dubai Mortgage Client',
     quote:
       'I have had experience with other companies before. Ashwini stands out for her **impeccable attention to detail** and willingness to help. The big difference is that she is always there for you.',
-    bg: '#f1e2c4',
-    ink: '#171c19',
+    surface: 'linear-gradient(150deg, #f8eccb 0%, #e5cd92 100%)',
+    tabBg: '#f4e6bf',
+    ink: '#070e1a',
+    starColor: '#8a5c0c',
+    dotColor: '#0e6954',
   },
   {
     id: 'rohan',
@@ -109,8 +134,12 @@ const BASE_CARDS: DrawerCard[] = [
     role: 'UAE Property Buyer',
     quote:
       'He kept me updated at every step, patiently answered all my questions, and made what could have been a stressful process **smooth and hassle-free**.',
-    bg: '#d98a4e',
-    ink: '#171c19',
+    surface: 'linear-gradient(150deg, #b8811f 0%, #7d5009 100%)',
+    tabBg: '#b07a1b',
+    ink: '#fffdf7',
+    starColor: '#fff2b8',
+    dotColor: '#fff2b8',
+    isDark: true,
   },
   {
     id: 'farooq',
@@ -121,8 +150,11 @@ const BASE_CARDS: DrawerCard[] = [
     role: 'Dubai Home Buyer',
     quote:
       'You do not need to do anything, sit and relax they will do all the work. Starting from **initial mortgage approval till the final signing**.',
-    bg: '#6b8c79',
-    ink: '#121916',
+    surface: 'linear-gradient(150deg, #daf0e8 0%, #b7ddd0 100%)',
+    tabBg: '#d2ece3',
+    ink: '#05261e',
+    starColor: '#0e6954',
+    dotColor: '#0e6954',
   },
 ];
 
@@ -134,8 +166,11 @@ const ARABIC_LEAD_CARD: DrawerCard = {
   category: 'تقييم موثّق · جوجل',
   role: 'عميل تمويل عقاري · دبي',
   quote: 'تهتم الشركه بعملاءها **وتحافظ علي ارضائهم** وتتوفر لديهم كل المميزات للتعامل',
-  bg: '#e9b23b',
-  ink: '#171c19',
+  surface: 'linear-gradient(150deg, #f7d56e 0%, #dda222 100%)',
+  tabBg: '#f3cf62',
+  ink: '#070e1a',
+  starColor: '#070e1a',
+  dotColor: '#0e6954',
 };
 
 type DrawerUiCopy = {
@@ -149,15 +184,15 @@ type DrawerUiCopy = {
 
 const DRAWER_COPY: Record<LocaleCode, DrawerUiCopy> = {
   en: {
-    regionLabel: 'Betterway Mortgages client reviews drawer',
+    regionLabel: 'Betterway Mortgages client reviews vault drawer',
     plateTitle: 'Client Reviews',
     plateSub: 'BETTERWAY · GOOGLE',
     verifiedLabel: 'Google',
-    nextLabel: 'Pull drawer for next client review',
+    nextLabel: 'Pull vault handle for next client review',
     showPrefix: 'Show review from',
   },
   ar: {
-    regionLabel: 'أرشيف تقييمات عملاء Betterway للتمويل العقاري',
+    regionLabel: 'خزنة تقييمات عملاء Betterway للتمويل العقاري',
     plateTitle: 'آراء العملاء',
     plateSub: 'BETTERWAY · جوجل',
     verifiedLabel: 'جوجل',
@@ -173,7 +208,7 @@ const DRAWER_COPY: Record<LocaleCode, DrawerUiCopy> = {
     showPrefix: 'Показать отзыв',
   },
   zh: {
-    regionLabel: 'Betterway 按揭客户评价抽屉',
+    regionLabel: 'Betterway 按揭客户评价档案柜',
     plateTitle: '客户评价',
     plateSub: 'BETTERWAY · GOOGLE',
     verifiedLabel: 'Google',
@@ -232,9 +267,9 @@ function renderHighlightedQuote(quote: string, isDark?: boolean) {
   });
 }
 
-function FiveStars() {
+function FiveStars({ color }: { color: string }) {
   return (
-    <span className="btd-stars" aria-label="5 out of 5">
+    <span className="btd-stars" style={{ color }} aria-label="5 out of 5">
       {Array.from({ length: 5 }, (_, i) => (
         <svg key={i} viewBox="0 0 20 20" className="h-[12px] w-[12px] fill-current sm:h-[13px] sm:w-[13px]" aria-hidden="true">
           <path d="M10 1.6l2.55 5.18 5.72.83-4.14 4.03.98 5.7L10 14.65l-5.11 2.69.98-5.7-4.14-4.03 5.72-.83z" />
@@ -256,9 +291,10 @@ function GoogleMark() {
 }
 
 /**
- * Interactive archival card-catalog Testimonial Drawer tailored to Betterway Mortgages:
- * 8 stacked die-cut folder cards seated inside a warm oak cabinet with brushed brass hardware,
- * clickable staggered tabs, tactile drag-to-cycle gestures, keyboard navigation, and hover-pausing autoplay.
+ * Betterway Mortgages Signature Private-Banking Vault Testimonial Drawer:
+ * Recreated directly from the Betterway logo's Gloss Obsidian, Signature Emerald,
+ * and Sovereign Gold material DNA — with 8 staggered dossier cards, Betterway emblem
+ * brass nameplate, interactive pull bar, drag-to-cycle gestures, and full responsive fit.
  */
 export default function HeroTestimonialDrawer() {
   const { locale } = useLocaleCurrency();
@@ -352,16 +388,16 @@ export default function HeroTestimonialDrawer() {
       }}
     >
       <div className="btd-stage">
-        {/* Back Oak Drawer Cavity & Upper Lip */}
+        {/* Deep Obsidian-Emerald Vault Cavity & Betterway Emerald-Gold Crest Lip */}
         <div className="btd-well" aria-hidden="true">
           <div className="btd-well__lip" />
         </div>
 
-        {/* Clipped Layer Holding All 8 Layered Archival Folder Cards */}
+        {/* Clipped Layer Holding All 8 Brand-Matched Archival Dossier Cards */}
         <div className="btd-cards-clip">
           {cards.map((card, idx) => {
             const isActive = idx === active;
-            const col = idx % 3; // 0 = start, 1 = center, 2 = end
+            const col = idx % 3;
             const restY = metrics.wellTop + metrics.tabH + 4 + idx * metrics.stackStep;
             const peekOffset = !isActive && hoveredTab === idx ? -7 : 0;
             const targetY = isActive ? metrics.tabH : restY + peekOffset;
@@ -400,14 +436,17 @@ export default function HeroTestimonialDrawer() {
                 onDragEnd={handleDragEnd}
               >
                 <article
-                  className={`btd-card ${cornerClass} ${isActive ? 'is-active' : ''}`}
-                  style={{ backgroundColor: card.bg, color: card.ink }}
+                  className={`btd-card ${cornerClass} ${card.isDark ? 'btd-card--dark' : 'btd-card--light'} ${isActive ? 'is-active' : ''}`}
+                  style={{ background: card.surface, color: card.ink }}
                 >
-                  {/* Integral Die-Cut Staggered Folder Tab */}
+                  {/* Signature Betterway Diagonal Gloss Sheen (echoing bw-gloss-sheen in icon.svg) */}
+                  <span className="btd-card__sheen" aria-hidden="true" />
+
+                  {/* Integral Chamfered Folder Tab with Emerald/Gold Status Jewel */}
                   <button
                     type="button"
                     className={`btd-tab ${tabPosClass}`}
-                    style={{ backgroundColor: card.bg, color: card.ink }}
+                    style={{ backgroundColor: card.tabBg, color: card.ink }}
                     aria-label={`${ui.showPrefix} ${card.name}`}
                     aria-pressed={isActive}
                     onPointerDown={(e) => e.stopPropagation()}
@@ -426,8 +465,15 @@ export default function HeroTestimonialDrawer() {
                       }
                     }}
                   >
-                    <span dir="auto" className="btd-tab__name">
-                      {card.name}
+                    <span className="btd-tab__lead">
+                      <span
+                        className="btd-tab__dot"
+                        style={{ backgroundColor: card.dotColor }}
+                        aria-hidden="true"
+                      />
+                      <span dir="auto" className="btd-tab__name">
+                        {card.name}
+                      </span>
                     </span>
                     <span className="btd-tab__num num">{card.num}</span>
                   </button>
@@ -438,10 +484,10 @@ export default function HeroTestimonialDrawer() {
                       <span dir="auto" className="btd-card__index num">
                         No. {card.num} · {card.category}
                       </span>
-                      <FiveStars />
+                      <FiveStars color={card.starColor} />
                     </div>
 
-                    {/* Verbatim Client Quote with Signature Highlighted Key Phrase */}
+                    {/* Verbatim Client Quote with Highlighted Key Phrase */}
                     <blockquote dir="auto" className="btd-card__quote">
                       “{renderHighlightedQuote(card.quote, card.isDark)}”
                     </blockquote>
@@ -478,7 +524,7 @@ export default function HeroTestimonialDrawer() {
                       >
                         <GoogleMark />
                         <span>{ui.verifiedLabel}</span>
-                        <ArrowUpRight size={11} strokeWidth={2.3} className="opacity-70 rtl:-scale-x-100" aria-hidden="true" />
+                        <ArrowUpRight size={11} strokeWidth={2.3} className="opacity-75 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
                     </footer>
                   </div>
@@ -488,24 +534,33 @@ export default function HeroTestimonialDrawer() {
           })}
         </div>
 
-        {/* Left & Right Beveled Oak Side Rails (Layer over tucked cards, behind front face) */}
+        {/* Machined Gloss-Obsidian Side Rails with Subtle Gold Edge Catch-Light */}
         <div className="btd-rail btd-rail--left" aria-hidden="true" />
         <div className="btd-rail btd-rail--right" aria-hidden="true" />
 
-        {/* Ribbed Warm Oak Drawer Front Face + Brushed Brass Label Plate & Pull Handle */}
+        {/* Betterway Fluted Gloss-Obsidian Vault Face + Sovereign Gold Emblem Plate & Pull Handle */}
         <div className="btd-front">
           <div className="btd-front__recess">
-            {/* Machined Brass Nameplate with Twin Dome Rivets */}
+            {/* Brushed Sovereign Gold Bezel Housing the Official Betterway Emblem */}
             <div className="btd-plate">
               <span className="btd-rivet btd-rivet--left" aria-hidden="true" />
               <span className="btd-rivet btd-rivet--right" aria-hidden="true" />
-              <div className="btd-plate__paper">
-                <span className="btd-plate__title">{ui.plateTitle}</span>
-                <span className="btd-plate__sub">{ui.plateSub}</span>
+              <div className="btd-plate__medallion">
+                <img
+                  src="/brand/icon.svg"
+                  alt=""
+                  width={22}
+                  height={22}
+                  className="btd-plate__icon"
+                />
+                <div className="btd-plate__copy">
+                  <span className="btd-plate__title">{ui.plateTitle}</span>
+                  <span className="btd-plate__sub">{ui.plateSub}</span>
+                </div>
               </div>
             </div>
 
-            {/* Interactive Brushed Brass Drawer Pull Handle */}
+            {/* Interactive Brushed Sovereign Gold Pull Handle with Emerald Jewel Core */}
             <motion.button
               type="button"
               onClick={() => {
@@ -519,7 +574,9 @@ export default function HeroTestimonialDrawer() {
             >
               <span className="btd-handle__boss btd-handle__boss--left" aria-hidden="true" />
               <span className="btd-handle__boss btd-handle__boss--right" aria-hidden="true" />
-              <span className="btd-handle__bar" aria-hidden="true" />
+              <span className="btd-handle__bar" aria-hidden="true">
+                <span className="btd-handle__emerald" />
+              </span>
             </motion.button>
           </div>
         </div>

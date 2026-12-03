@@ -174,8 +174,8 @@ export default function HomeHero() {
             {/* Discreet 8K Iconic Dubai Landmark Switcher */}
             <div className="nxh-reel" role="region" aria-label="Dubai landmark showcase">
               <span className="nxh-reel__label">
-                <span className="num font-semibold text-[#7c5b37]">{current.code}</span>
-                <span className="opacity-35" aria-hidden="true">/</span>
+                <span className="num font-semibold text-[#fad04e]">{current.code}</span>
+                <span className="opacity-40" aria-hidden="true">/</span>
                 <span>{locale === 'ar' ? current.labelAr : current.label}</span>
               </span>
               <div className="nxh-reel__dots" role="tablist" aria-label="Select Dubai landmark">

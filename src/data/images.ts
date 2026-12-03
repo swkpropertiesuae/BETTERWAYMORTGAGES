@@ -28,50 +28,55 @@ export type SitePhoto = {
 const P = <T extends Record<string, SitePhoto>>(photos: T) => photos;
 
 export const PHOTOS = P({
-  heroBurjAlArab: {
-    base: '/images/hero-burj-al-arab',
+  heroBurjTwilight: {
+    base: '/images/hero-burj-twilight',
     widths: [1280, 2048, 3840, 7680],
     avif: true,
     width: 7680,
     height: 4320,
-    alt: 'Sunlit travertine infinity-pool residence in Jumeirah overlooking the iconic Burj Al Arab at golden sunrise',
-    usedIn: 'Home hero, frame 1 — Burj Al Arab & Jumeirah (src/components/home/HomeHero.tsx)',
+    alt: 'Aerial twilight drone panorama of Downtown Dubai and Burj Khalifa glowing in golden dusk light under a cobalt sky',
+    usedIn: 'Home hero, frame 1 — Burj Khalifa & Downtown Twilight (src/components/home/HomeHero.tsx)',
+    source: 'Pexels photo 33687833 (Pexels licence)',
   },
-  heroDowntown: {
-    base: '/images/hero-morning-01',
+  heroMarinaSunset: {
+    base: '/images/hero-marina-sunset',
     widths: [1280, 2048, 3840, 7680],
     avif: true,
     width: 7680,
     height: 4320,
-    alt: 'Bright morning daylight aerial view of Downtown Dubai, Burj Khalifa, and clear blue skies',
-    usedIn: 'Home hero, frame 2 — Downtown Dubai & Burj Khalifa',
+    alt: 'Golden-hour sunset aerial view over Dubai Marina illuminated skyscrapers and waterfront canal reflections',
+    usedIn: 'Home hero, frame 2 — Dubai Marina Golden Sunset',
+    source: 'Pexels photo 325193 (Pexels licence)',
   },
-  heroMuseumFuture: {
-    base: '/images/hero-museum-future',
+  heroDowntownNight: {
+    base: '/images/hero-downtown-night',
     widths: [1280, 2048, 3840, 7680],
     avif: true,
     width: 7680,
     height: 4320,
-    alt: 'Golden morning panorama of Dubai Museum of the Future and Emirates Towers along Sheikh Zayed Road',
-    usedIn: 'Home hero, frame 3 — Museum of the Future & DIFC',
+    alt: 'Night aerial drone view of Sheikh Zayed Road golden light trails and Downtown Dubai illuminated skyline',
+    usedIn: 'Home hero, frame 3 — Sheikh Zayed Road Night Aerial',
+    source: 'Pexels photo 31356410 (Pexels licence)',
   },
-  heroMarina: {
-    base: '/images/hero-morning-03',
+  heroMuseumNight: {
+    base: '/images/hero-museum-night',
     widths: [1280, 2048, 3840, 7680],
     avif: true,
     width: 7680,
     height: 4320,
-    alt: 'Crisp morning sunlight over Dubai Marina waterfront residences, yachts, and timber promenade',
-    usedIn: 'Home hero, frame 4 — Dubai Marina & Harbour',
+    alt: 'Museum of the Future illuminated Arabic calligraphy and Emirates Towers against the night sky along DIFC',
+    usedIn: 'Home hero, frame 4 — Museum of the Future & DIFC Night',
+    source: 'Pexels photo 14292166 (Pexels licence)',
   },
-  heroPalm: {
-    base: '/images/hero-morning-04',
+  heroHarbourNight: {
+    base: '/images/hero-harbour-night',
     widths: [1280, 2048, 3840, 7680],
     avif: true,
     width: 7680,
     height: 4320,
-    alt: 'Clear morning view from Palm Jumeirah across turquoise Gulf waters toward Dubai Harbour',
-    usedIn: 'Home hero, frame 5 — Palm Jumeirah',
+    alt: 'Blue-hour night aerial view over Dubai Marina harbour yachts and illuminated coastal skyline',
+    usedIn: 'Home hero, frame 5 — Dubai Harbour Blue Hour',
+    source: 'Pexels photo 13398528 (Pexels licence)',
   },
   aboutResidence: {
     base: '/images/hero-morning-02',

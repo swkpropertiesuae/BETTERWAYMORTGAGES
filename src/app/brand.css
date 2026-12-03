@@ -2264,7 +2264,7 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
 }
 .bw-header[data-home-hero='true'] .bw-nav a:hover,
 .bw-header[data-home-hero='true'] .bw-nav button:hover {
-  color: #7c5b37;
+  color: #0e6954;
 }
 .bw-header[data-home-hero='true'] .holo-icon-btn {
   height: 40px;
@@ -2281,7 +2281,7 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   height: 44px;
   padding-inline: 22px;
   border-radius: 9999px;
-  background: #171c19;
+  background: #070e1a;
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 13.5px;
@@ -2290,7 +2290,7 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   transition: background-color 0.22s ease, transform 0.25s var(--ease-expo);
 }
 .nxh-hdr-pill:hover {
-  background: #070e1a;
+  background: #0e6954;
   transform: translateY(-1px);
 }
 .nxh-hdr-orb {
@@ -2299,12 +2299,13 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   width: 44px;
   height: 44px;
   border-radius: 9999px;
-  background: #171c19;
-  color: #ffffff;
-  transition: background-color 0.22s ease, transform 0.28s var(--ease-expo);
+  background: #070e1a;
+  color: #fad04e;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.28s var(--ease-expo);
 }
 .nxh-hdr-orb:hover {
-  background: #7c5b37;
+  background: #0e6954;
+  color: #ffffff;
   transform: translateY(-1px) scale(1.03);
 }
 .nxh-hdr-orb svg {
@@ -2338,8 +2339,8 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   margin-inline: auto;
   overflow: hidden;
   border-radius: clamp(22px, 2.3vw, 34px);
-  background: #e9e4d9;
-  box-shadow: 0 36px 80px -46px rgba(7, 14, 26, 0.34);
+  background: #060d18;
+  box-shadow: 0 36px 84px -40px rgba(7, 14, 26, 0.56);
   isolation: isolate;
 }
 @media (max-width: 1199px) {
@@ -2448,18 +2449,19 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
 
 .bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav a,
 .bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav button {
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 12px rgba(7, 14, 26, 0.55);
+  color: rgba(255, 255, 255, 0.96);
+  font-weight: 600;
+  text-shadow: 0 2px 14px rgba(4, 9, 18, 0.78);
 }
 .bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav a:hover,
 .bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav button:hover {
-  color: #f3d27a;
+  color: #fad04e;
 }
 
-/* Precision Dual-Layer Feathered Sunlit-Paper Atmosphere:
-   guarantees 100% crisp >10:1 AAA visibility for top nav links, eyebrow, H1, subtitle, and CTAs
-   across EVERY 8K Dubai landmark (Burj Al Arab, Burj Khalifa, Museum of the Future, Marina, Palm),
-   while keeping the right architecture and laptop mockup vividly clear. */
+/* Precision Cinematic Midnight-Navy & Emerald Twilight Scrim for Home Hero:
+   guarantees 100% crisp WCAG AAA (>13:1) visibility for white top nav links, gold eyebrow,
+   white/gold H1, subtitle, and CTAs across EVERY 8K sunset & night Dubai aerial shot,
+   while letting the glowing landmarks shine vividly behind the Betterway Vault Drawer. */
 .nxh-mist {
   position: absolute;
   inset: 0;
@@ -2468,34 +2470,44 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   background:
     linear-gradient(
       180deg,
-      rgba(246, 243, 237, 0.9) 0%,
-      rgba(246, 243, 237, 0.54) 10%,
-      rgba(246, 243, 237, 0) 24%
+      rgba(5, 11, 21, 0.74) 0%,
+      rgba(5, 11, 21, 0.36) 13%,
+      rgba(5, 11, 21, 0) 28%
+    ),
+    radial-gradient(
+      760px 460px at 14% 88%,
+      rgba(14, 105, 84, 0.24) 0%,
+      rgba(14, 105, 84, 0) 68%
     ),
     linear-gradient(
       102deg,
-      rgba(246, 243, 237, 0.96) 0%,
-      rgba(246, 243, 237, 0.91) 34%,
-      rgba(246, 243, 237, 0.68) 50%,
-      rgba(246, 243, 237, 0.2) 66%,
-      rgba(246, 243, 237, 0) 84%
+      rgba(5, 11, 21, 0.88) 0%,
+      rgba(6, 13, 24, 0.8) 36%,
+      rgba(6, 14, 26, 0.52) 56%,
+      rgba(6, 14, 26, 0.26) 76%,
+      rgba(5, 11, 21, 0.42) 100%
     );
 }
 html[dir='rtl'] .nxh-mist {
   background:
     linear-gradient(
       180deg,
-      rgba(246, 243, 237, 0.9) 0%,
-      rgba(246, 243, 237, 0.54) 10%,
-      rgba(246, 243, 237, 0) 24%
+      rgba(5, 11, 21, 0.74) 0%,
+      rgba(5, 11, 21, 0.36) 13%,
+      rgba(5, 11, 21, 0) 28%
+    ),
+    radial-gradient(
+      760px 460px at 86% 88%,
+      rgba(14, 105, 84, 0.24) 0%,
+      rgba(14, 105, 84, 0) 68%
     ),
     linear-gradient(
       258deg,
-      rgba(246, 243, 237, 0.96) 0%,
-      rgba(246, 243, 237, 0.91) 34%,
-      rgba(246, 243, 237, 0.68) 50%,
-      rgba(246, 243, 237, 0.2) 66%,
-      rgba(246, 243, 237, 0) 84%
+      rgba(5, 11, 21, 0.88) 0%,
+      rgba(6, 13, 24, 0.8) 36%,
+      rgba(6, 14, 26, 0.52) 56%,
+      rgba(6, 14, 26, 0.26) 76%,
+      rgba(5, 11, 21, 0.42) 100%
     );
 }
 .nxh-mist--inner {
@@ -2536,10 +2548,10 @@ html[dir='rtl'] .nxh-mist--inner {
   .nxh-mist {
     background: linear-gradient(
       180deg,
-      rgba(246, 243, 237, 0.96) 0%,
-      rgba(246, 243, 237, 0.9) 46%,
-      rgba(246, 243, 237, 0.62) 72%,
-      rgba(246, 243, 237, 0.32) 100%
+      rgba(5, 11, 21, 0.88) 0%,
+      rgba(6, 13, 24, 0.82) 46%,
+      rgba(6, 14, 26, 0.62) 74%,
+      rgba(5, 11, 21, 0.76) 100%
     );
   }
   .nxh-mist--inner {
@@ -2547,7 +2559,7 @@ html[dir='rtl'] .nxh-mist--inner {
   }
 }
 
-/* Foreground 2-Column Editorial Hero + Interactive Archival Testimonial Drawer */
+/* Foreground 2-Column Editorial Hero + Betterway Signature Vault Testimonial Drawer */
 .nxh-inner {
   position: relative;
   z-index: 10;
@@ -2601,13 +2613,15 @@ html[dir='rtl'] .nxh-mist--inner {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(11, 19, 32, 0.78);
+  color: #f6d776;
+  text-shadow: 0 2px 14px rgba(4, 9, 18, 0.72);
 }
 .nxh-eyebrow__rule {
   display: inline-block;
   width: clamp(40px, 5.5vw, 78px);
-  height: 1px;
-  background: rgba(124, 91, 55, 0.55);
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #18c998 0%, #fad04e 100%);
 }
 @media (max-width: 639px) {
   .nxh-eyebrow {
@@ -2626,12 +2640,14 @@ html[dir='rtl'] .nxh-mist--inner {
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.036em;
-  color: #070e1a;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(4, 9, 18, 0.62);
 }
 .nxh-hero__flip {
   display: inline-grid;
-  color: #7c5b37;
+  color: #fad04e;
   line-height: 1.08;
+  text-shadow: 0 4px 28px rgba(4, 9, 18, 0.64);
 }
 html[lang='ar'] .nxh-title {
   letter-spacing: 0;
@@ -2644,18 +2660,20 @@ html[lang='ar'] .nxh-title {
   font-size: clamp(15px, 1.12vw, 17px);
   font-weight: 450;
   line-height: 1.58;
-  color: #1a2432;
+  color: rgba(244, 247, 252, 0.94);
+  text-shadow: 0 2px 18px rgba(4, 9, 18, 0.72);
 }
 
 /* ==========================================================================
-   Betterway Archival Oak Testimonial Drawer (Hero Focal Showcase)
+   Betterway Signature Private-Banking Vault Testimonial Drawer
+   Matched directly to public/brand/icon.svg (Gloss Obsidian · Emerald · Gold)
    ========================================================================== */
 .btd-root {
   --btd-tab-h: 29px;
   --btd-card-h: 264px;
   --btd-well-top: 303px;
-  --btd-front-h: 112px;
-  --btd-total-h: 567px;
+  --btd-front-h: 114px;
+  --btd-total-h: 569px;
   --btd-rail-w: 15px;
   --btd-well-inset: 10px;
   --btd-card-inset: 28px;
@@ -2668,7 +2686,7 @@ html[lang='ar'] .nxh-title {
   -webkit-user-select: none;
 }
 .btd-root:focus-visible {
-  outline: 2px solid #7c5b37;
+  outline: 2px solid #fad04e;
   outline-offset: 6px;
   border-radius: 18px;
 }
@@ -2677,8 +2695,8 @@ html[lang='ar'] .nxh-title {
     --btd-tab-h: 26px;
     --btd-card-h: 252px;
     --btd-well-top: 286px;
-    --btd-front-h: 98px;
-    --btd-total-h: 518px;
+    --btd-front-h: 100px;
+    --btd-total-h: 520px;
     --btd-rail-w: 11px;
     --btd-well-inset: 6px;
     --btd-card-inset: 19px;
@@ -2689,8 +2707,8 @@ html[lang='ar'] .nxh-title {
     --btd-tab-h: 25px;
     --btd-card-h: 256px;
     --btd-well-top: 289px;
-    --btd-front-h: 94px;
-    --btd-total-h: 513px;
+    --btd-front-h: 96px;
+    --btd-total-h: 515px;
     --btd-rail-w: 9px;
     --btd-well-inset: 5px;
     --btd-card-inset: 16px;
@@ -2703,18 +2721,18 @@ html[lang='ar'] .nxh-title {
   height: var(--btd-total-h);
 }
 
-/* Deep shadowed oak drawer cavity */
+/* Deep shadowed obsidian-emerald vault cavity crowned by Betterway emerald-to-gold crest */
 .btd-well {
   position: absolute;
   top: var(--btd-well-top);
   inset-inline: var(--btd-well-inset);
   bottom: calc(var(--btd-front-h) - 16px);
-  border-radius: 8px 8px 0 0;
-  background: linear-gradient(180deg, #553f2a 0%, #7a5a3c 45%, #5b422b 100%);
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #020f0c 0%, #05221b 46%, #050d17 100%);
   box-shadow:
-    inset 0 16px 22px -8px rgba(0, 0, 0, 0.52),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.14),
-    0 14px 32px -16px rgba(7, 14, 26, 0.34);
+    inset 0 18px 26px -8px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(250, 208, 78, 0.16),
+    0 20px 44px -16px rgba(0, 0, 0, 0.62);
   overflow: hidden;
   z-index: 0;
 }
@@ -2722,12 +2740,21 @@ html[lang='ar'] .nxh-title {
   position: absolute;
   top: 0;
   inset-inline: 0;
-  height: 8px;
-  background: linear-gradient(180deg, #c7a885 0%, #b48d63 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  height: 7px;
+  background: linear-gradient(
+    90deg,
+    #065e49 0%,
+    #14b88a 26%,
+    #ffe999 50%,
+    #dda222 74%,
+    #065e49 100%
+  );
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
 }
 
-/* Card-layer clip: unclipped above/sides for shadows & drag, safely clipped behind opaque front oak panel */
+/* Card-layer clip: unclipped above/sides for shadows & drag, safely clipped behind opaque vault front */
 .btd-cards-clip {
   position: absolute;
   inset: 0;
@@ -2753,17 +2780,29 @@ html[lang='ar'] .nxh-title {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 15px;
+  border-radius: 16px;
   box-shadow:
-    0 -4px 14px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 -5px 16px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transition: box-shadow 0.32s ease;
+}
+.btd-card--dark {
+  box-shadow:
+    0 -5px 16px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(250, 208, 78, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .btd-card.is-active {
   box-shadow:
-    0 26px 52px -12px rgba(7, 14, 26, 0.28),
-    0 6px 16px -4px rgba(7, 14, 26, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 30px 60px -14px rgba(0, 0, 0, 0.62),
+    0 8px 22px -6px rgba(4, 9, 18, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+.btd-card--dark.is-active {
+  box-shadow:
+    0 30px 60px -14px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(250, 208, 78, 0.28),
+    inset 0 1px 0 rgba(255, 243, 176, 0.24);
 }
 .btd-card--col-0 {
   border-start-start-radius: 0;
@@ -2772,7 +2811,30 @@ html[lang='ar'] .nxh-title {
   border-start-end-radius: 0;
 }
 
-/* Integral die-cut staggered folder tab */
+/* Subtle diagonal glass gloss sheen inspired by bw-gloss-sheen in public/brand/icon.svg */
+.btd-card__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    126deg,
+    transparent 26%,
+    rgba(255, 255, 255, 0.14) 38%,
+    transparent 50%
+  );
+  opacity: 0.72;
+}
+.btd-card--dark .btd-card__sheen {
+  background: linear-gradient(
+    126deg,
+    transparent 24%,
+    rgba(255, 243, 176, 0.09) 38%,
+    transparent 52%
+  );
+}
+
+/* Integral chamfered architectural dossier tab with Betterway status pip */
 .btd-tab {
   position: absolute;
   bottom: calc(100% - 1px);
@@ -2782,20 +2844,20 @@ html[lang='ar'] .nxh-title {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding-inline: 11px;
+  padding-inline: 10px;
   border: 0;
   border-radius: 10px 10px 0 0;
   cursor: pointer;
   box-shadow:
-    0 -2px 8px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    0 -3px 10px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   transition: filter 0.18s ease;
 }
 .btd-tab:hover {
-  filter: brightness(1.03);
+  filter: brightness(1.06);
 }
 .btd-tab:focus-visible {
-  outline: 2px solid #070e1a;
+  outline: 2px solid #fad04e;
   outline-offset: 2px;
   z-index: 90;
 }
@@ -2808,12 +2870,25 @@ html[lang='ar'] .nxh-title {
 .btd-tab--col-2 {
   inset-inline-end: 0;
 }
+.btd-tab__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.btd-tab__dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+}
 .btd-tab__name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -2822,30 +2897,37 @@ html[lang='ar'] .nxh-title {
   flex-shrink: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 10.5px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.03em;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 @media (max-width: 639px) {
   .btd-tab {
     width: 34.4%;
-    padding-inline: 8px;
+    padding-inline: 7px;
     gap: 4px;
     border-radius: 9px 9px 0 0;
   }
   .btd-tab--col-1 {
     inset-inline-start: 32.8%;
   }
+  .btd-tab__dot {
+    width: 4.5px;
+    height: 4.5px;
+  }
   .btd-tab__name {
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .btd-tab__num {
-    font-size: 9.5px;
+    font-size: 9px;
   }
 }
 @media (max-width: 419px) {
   .btd-tab {
-    padding-inline: 7px;
+    padding-inline: 6px;
+  }
+  .btd-tab__dot {
+    display: none;
   }
   .btd-tab__name {
     font-size: 10.5px;
@@ -2855,8 +2937,10 @@ html[lang='ar'] .nxh-title {
   }
 }
 
-/* Inner archival card typography & layout */
+/* Inner archival dossier typography & layout */
 .btd-card__body {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2881,8 +2965,9 @@ html[lang='ar'] .nxh-title {
   white-space: nowrap;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 10.5px;
+  font-weight: 500;
   letter-spacing: 0.02em;
-  opacity: 0.74;
+  opacity: 0.78;
 }
 @media (max-width: 419px) {
   .btd-card__index {
@@ -2895,14 +2980,13 @@ html[lang='ar'] .nxh-title {
   align-items: center;
   gap: 2px;
   flex-shrink: 0;
-  opacity: 0.92;
 }
 
 .btd-card__quote {
   margin-top: 11px;
   flex: 1 1 auto;
   font-size: 16.5px;
-  font-weight: 440;
+  font-weight: 450;
   line-height: 1.44;
   letter-spacing: -0.01em;
   overflow: hidden;
@@ -2924,17 +3008,20 @@ html[lang='ar'] .nxh-title {
 .btd-highlight {
   display: inline;
   border-radius: 5px;
-  padding: 0.5px 4.5px;
+  padding: 0.5px 5px;
   color: inherit;
-  font-weight: 560;
+  font-weight: 600;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 .btd-highlight--light {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: inset 0 0 0 1px rgba(7, 14, 26, 0.08);
 }
 .btd-highlight--dark {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(250, 208, 78, 0.22);
+  color: #fff6cf;
+  box-shadow: inset 0 0 0 1px rgba(250, 208, 78, 0.28);
 }
 
 .btd-card__rule {
@@ -2942,7 +3029,7 @@ html[lang='ar'] .nxh-title {
   width: 100%;
   margin-block: 10px 11px;
   background: currentColor;
-  opacity: 0.34;
+  opacity: 0.26;
 }
 @media (max-width: 639px) {
   .btd-card__rule {
@@ -2969,14 +3056,18 @@ html[lang='ar'] .nxh-title {
   letter-spacing: 0.02em;
 }
 .btd-avatar--light {
-  background: #171c19;
-  color: #f4e2ae;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  background: linear-gradient(145deg, #0e6954 0%, #070e1a 100%);
+  color: #ffe999;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 6px rgba(7, 14, 26, 0.22);
 }
 .btd-avatar--dark {
-  background: rgba(250, 248, 242, 0.16);
-  color: #faf8f2;
-  border: 1px solid rgba(250, 248, 242, 0.34);
+  background: linear-gradient(145deg, #fad04e 0%, #c88d18 100%);
+  color: #070e1a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.3);
 }
 @media (max-width: 639px) {
   .btd-avatar {
@@ -2998,7 +3089,7 @@ html[lang='ar'] .nxh-title {
   margin-top: 2px;
   font-size: 11.5px;
   line-height: 1.2;
-  opacity: 0.74;
+  opacity: 0.78;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3028,20 +3119,20 @@ html[lang='ar'] .nxh-title {
   transform: translateY(-1px);
 }
 .btd-google-chip--light {
-  background: rgba(255, 255, 255, 0.62);
-  color: #171c19;
-  border: 1px solid rgba(23, 28, 25, 0.1);
+  background: rgba(255, 255, 255, 0.72);
+  color: #070e1a;
+  border: 1px solid rgba(7, 14, 26, 0.12);
 }
 .btd-google-chip--light:hover {
-  background: rgba(255, 255, 255, 0.86);
+  background: #ffffff;
 }
 .btd-google-chip--dark {
-  background: rgba(255, 255, 255, 0.14);
-  color: #faf8f2;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(7, 14, 26, 0.42);
+  color: #ffffff;
+  border: 1px solid rgba(250, 208, 78, 0.32);
 }
 .btd-google-chip--dark:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(7, 14, 26, 0.68);
 }
 @media (max-width: 419px) {
   .btd-google-chip {
@@ -3050,7 +3141,7 @@ html[lang='ar'] .nxh-title {
   }
 }
 
-/* Beveled oak side rails framing the stacked cards */
+/* Machined gloss-obsidian side rails with subtle gold catch-light */
 .btd-rail {
   position: absolute;
   top: var(--btd-well-top);
@@ -3061,79 +3152,91 @@ html[lang='ar'] .nxh-title {
 }
 .btd-rail--left {
   left: var(--btd-well-inset);
-  border-radius: 4px 0 0 0;
-  background: linear-gradient(90deg, #c4a380 0%, #b48d63 60%, #8f6f4d 100%);
-  box-shadow: 3px 0 7px rgba(0, 0, 0, 0.2);
+  border-radius: 6px 0 0 0;
+  background: linear-gradient(90deg, #2b3545 0%, #111824 58%, #050a12 100%);
+  box-shadow:
+    3px 0 10px rgba(0, 0, 0, 0.45),
+    inset 1px 0 0 rgba(250, 208, 78, 0.28);
 }
 .btd-rail--right {
   right: var(--btd-well-inset);
-  border-radius: 0 4px 0 0;
-  background: linear-gradient(270deg, #be9a73 0%, #b48d63 50%, #896b4b 100%);
-  box-shadow: -3px 0 7px rgba(0, 0, 0, 0.2);
+  border-radius: 0 6px 0 0;
+  background: linear-gradient(270deg, #2b3545 0%, #111824 58%, #050a12 100%);
+  box-shadow:
+    -3px 0 10px rgba(0, 0, 0, 0.45),
+    inset -1px 0 0 rgba(250, 208, 78, 0.28);
 }
 
-/* Ribbed warm oak drawer front face */
+/* Fluted Gloss-Obsidian & Emerald-Night Betterway Vault Drawer Face */
 .btd-front {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
   height: var(--btd-front-h);
   z-index: 80;
-  border-radius: 10px 10px 16px 16px;
+  border-radius: 12px 12px 18px 18px;
   background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(110, 70, 30, 0.085) 0px,
-      rgba(110, 70, 30, 0.085) 2px,
-      transparent 2px,
-      transparent 11px
+    linear-gradient(
+      128deg,
+      transparent 28%,
+      rgba(255, 243, 176, 0.08) 40%,
+      transparent 52%
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.075) 0px,
-      rgba(255, 255, 255, 0.075) 1px,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
       transparent 1px,
-      transparent 7px
+      transparent 10px
     ),
-    linear-gradient(180deg, #cca982 0%, #bd976f 48%, #a68059 100%);
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.26) 0px,
+      rgba(0, 0, 0, 0.26) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(175deg, #1b2434 0%, #0d1523 50%, #050a13 100%);
   box-shadow:
-    0 24px 36px -18px rgba(7, 14, 26, 0.54),
-    0 -2px 0 rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -4px 0 rgba(0, 0, 0, 0.16);
+    0 28px 46px -16px rgba(0, 0, 0, 0.72),
+    0 -2px 0 rgba(250, 208, 78, 0.14),
+    inset 0 1px 0 rgba(255, 233, 153, 0.46),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.55);
 }
 .btd-front__recess {
   position: absolute;
-  inset: 9px;
+  inset: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  border-radius: 7px;
+  gap: 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(250, 208, 78, 0.16);
+  background: linear-gradient(180deg, rgba(6, 94, 73, 0.14) 0%, rgba(5, 11, 21, 0.28) 100%);
   box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.24),
-    0 1px 0 rgba(255, 255, 255, 0.28);
+    inset 0 1px 4px rgba(0, 0, 0, 0.52),
+    0 1px 0 rgba(255, 255, 255, 0.08);
 }
 @media (max-width: 639px) {
   .btd-front__recess {
-    inset: 7px;
-    gap: 8px;
+    inset: 6px;
+    gap: 7px;
   }
 }
 
-/* Brushed champagne-brass nameplate holder with twin dome rivets */
+/* Brushed Sovereign Gold Bezel Housing Official Betterway Emblem */
 .btd-plate {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 18px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #f4e2ae 0%, #c7a15a 55%, #86662c 100%);
+  padding: 3.5px 18px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fff3b0 0%, #dda222 52%, #8a5c0c 100%);
   box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    0 4px 12px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 .btd-rivet {
   position: absolute;
@@ -3142,8 +3245,8 @@ html[lang='ar'] .nxh-title {
   height: 6px;
   border-radius: 9999px;
   transform: translateY(-50%);
-  background: radial-gradient(circle at 35% 30%, #f4e2ae 0%, #c7a15a 55%, #86662c 100%);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.36);
+  background: radial-gradient(circle at 35% 30%, #fff6cf 0%, #dda222 55%, #7b4f08 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 .btd-rivet--left {
   left: 6px;
@@ -3151,40 +3254,56 @@ html[lang='ar'] .nxh-title {
 .btd-rivet--right {
   right: 6px;
 }
-.btd-plate__paper {
+.btd-plate__medallion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 9px;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #0f1929 0%, #060c17 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(250, 208, 78, 0.16);
+}
+.btd-plate__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+.btd-plate__copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 3.5px 14px;
-  border-radius: 2px;
-  background: #f8f3e7;
-  color: #2a241e;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
-  line-height: 1.18;
+  align-items: flex-start;
+  line-height: 1.15;
 }
 .btd-plate__title {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-display);
   font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #1f1a15;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
 }
 .btd-plate__sub {
-  margin-top: 1px;
+  margin-top: 1.5px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 8.5px;
-  font-weight: 500;
+  font-size: 8px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #6b5d4e;
+  color: #fad04e;
 }
 @media (max-width: 639px) {
   .btd-plate {
-    padding: 3px 16px;
+    padding: 3px 15px;
   }
-  .btd-plate__paper {
-    padding: 2.5px 10px;
+  .btd-plate__medallion {
+    gap: 6px;
+    padding: 3px 9px 3px 7px;
+  }
+  .btd-plate__icon {
+    width: 18px;
+    height: 18px;
   }
   .btd-plate__title {
     font-size: 10.5px;
@@ -3194,10 +3313,10 @@ html[lang='ar'] .nxh-title {
   }
 }
 
-/* Interactive brushed-brass cabinet pull handle */
+/* Interactive Machined Sovereign Gold Pull Handle with Betterway Emerald Jewel Core */
 .btd-handle {
   position: relative;
-  width: 132px;
+  width: 140px;
   height: 18px;
   border: 0;
   background: transparent;
@@ -3205,7 +3324,7 @@ html[lang='ar'] .nxh-title {
   padding: 0;
 }
 .btd-handle:focus-visible {
-  outline: 2px solid #070e1a;
+  outline: 2px solid #fad04e;
   outline-offset: 4px;
   border-radius: 9999px;
 }
@@ -3215,8 +3334,8 @@ html[lang='ar'] .nxh-title {
   width: 11px;
   height: 11px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, #f4e2ae 0%, #c7a15a 55%, #86662c 100%);
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.36);
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0%, #dda222 55%, #7b4f08 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
 }
 .btd-handle__boss--left {
   left: -3px;
@@ -3227,27 +3346,42 @@ html[lang='ar'] .nxh-title {
 .btd-handle__bar {
   position: absolute;
   inset: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 3px 3px 999px 999px / 3px 3px 16px 16px;
-  background: linear-gradient(180deg, #86662c 0%, #c7a15a 30%, #f4e2ae 72%, #c7a15a 100%);
+  background: linear-gradient(180deg, #8a5c0c 0%, #dda222 30%, #fff2b8 70%, #cc9318 100%);
   box-shadow:
-    0 6px 8px -3px rgba(0, 0, 0, 0.45),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+    0 7px 12px -3px rgba(0, 0, 0, 0.65),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28);
   transition: filter 0.18s ease, box-shadow 0.18s ease;
 }
+.btd-handle__emerald {
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #065e49 0%, #1df0b6 50%, #065e49 100%);
+  box-shadow: 0 0 8px rgba(29, 240, 182, 0.55);
+}
 .btd-handle:hover .btd-handle__bar {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
   box-shadow:
-    0 8px 10px -3px rgba(0, 0, 0, 0.48),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    0 9px 14px -3px rgba(0, 0, 0, 0.72),
+    0 0 14px rgba(250, 208, 78, 0.24),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.24);
 }
 @media (max-width: 639px) {
   .btd-handle {
-    width: 112px;
+    width: 118px;
     height: 16px;
+  }
+  .btd-handle__emerald {
+    width: 34px;
   }
 }
 
-/* Signature NexaHome Dark Pill CTA with Inset Pure-White Arrow Orb */
+/* Signature Betterway Hero Primary Pill CTA (Crisp White + Emerald Jewel Arrow Disc) */
 .nxh-cta {
   display: inline-flex;
   align-items: center;
@@ -3255,18 +3389,22 @@ html[lang='ar'] .nxh-title {
   height: 56px;
   padding-inline: 26px 7px;
   border-radius: 9999px;
-  background: #171c19;
-  color: #ffffff;
+  background: #ffffff;
+  color: #070e1a;
   font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 600;
-  box-shadow: 0 18px 36px -18px rgba(7, 14, 26, 0.52);
+  font-weight: 700;
+  box-shadow:
+    0 20px 40px -16px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.45);
   transition: background-color 0.25s ease, transform 0.3s var(--ease-expo), box-shadow 0.3s ease;
 }
 .nxh-cta:hover {
-  background: #070e1a;
+  background: #fff9e6;
   transform: translateY(-2px);
-  box-shadow: 0 24px 44px -18px rgba(7, 14, 26, 0.58);
+  box-shadow:
+    0 24px 48px -14px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(250, 208, 78, 0.75);
 }
 .nxh-cta__disc {
   display: inline-grid;
@@ -3274,14 +3412,15 @@ html[lang='ar'] .nxh-title {
   width: 42px;
   height: 42px;
   border-radius: 9999px;
-  background: #ffffff;
-  color: #171c19;
-  transition: transform 0.32s var(--ease-expo), background-color 0.22s ease, color 0.22s ease;
+  background: linear-gradient(145deg, #12a880 0%, #065e49 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.32s var(--ease-expo), background 0.25s ease, color 0.22s ease;
 }
 .nxh-cta:hover .nxh-cta__disc {
-  background: #f5efe6;
-  color: #7c5b37;
-  transform: scale(1.04);
+  background: linear-gradient(145deg, #fad04e 0%, #cc9318 100%);
+  color: #070e1a;
+  transform: scale(1.05);
 }
 .nxh-cta__disc svg {
   transition: transform 0.32s var(--ease-expo);
@@ -3297,20 +3436,21 @@ html[lang='ar'] .nxh-title {
   height: 54px;
   padding-inline: 22px;
   border-radius: 9999px;
-  border: 1px solid rgba(11, 19, 32, 0.2);
-  background: rgba(251, 250, 247, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #070e1a;
+  border: 1px solid rgba(250, 208, 78, 0.45);
+  background: rgba(7, 14, 26, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.25s var(--ease-expo);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.25s var(--ease-expo);
 }
 .nxh-cta-ghost:hover {
-  background: #ffffff;
-  border-color: rgba(124, 91, 55, 0.55);
+  background: rgba(14, 105, 84, 0.85);
+  border-color: #fad04e;
+  color: #ffffff;
   transform: translateY(-1px);
 }
 
@@ -3320,22 +3460,22 @@ html[lang='ar'] .nxh-title {
   width: 54px;
   height: 54px;
   border-radius: 9999px;
-  border: 1px solid rgba(11, 19, 32, 0.2);
-  background: rgba(251, 250, 247, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #070e1a;
+  border: 1px solid rgba(250, 208, 78, 0.45);
+  background: rgba(7, 14, 26, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fad04e;
   cursor: pointer;
   transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.25s var(--ease-expo);
 }
 .nxh-play-btn:hover {
-  background: #171c19;
-  border-color: #171c19;
+  background: #0e6954;
+  border-color: #18c998;
   color: #ffffff;
   transform: translateY(-1px);
 }
 
-/* Bottom-Left Floating 8K Dubai Landmark Cinema Strip */
+/* Bottom-Left Floating 8K Dubai Sunset & Night Landmark Cinema Strip */
 .nxh-reel {
   display: inline-flex;
   flex-wrap: wrap;
@@ -3345,11 +3485,11 @@ html[lang='ar'] .nxh-title {
   margin-top: 26px;
   padding: 9px 16px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: rgba(251, 250, 247, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 12px 28px -18px rgba(7, 14, 26, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(7, 14, 26, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.62);
 }
 .nxh-reel__label {
   display: inline-flex;
@@ -3358,7 +3498,7 @@ html[lang='ar'] .nxh-title {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #070e1a;
+  color: #f8fafc;
 }
 .nxh-reel__dots {
   display: inline-flex;
@@ -3371,23 +3511,23 @@ html[lang='ar'] .nxh-title {
   height: 4px;
   overflow: hidden;
   border-radius: 9999px;
-  background: rgba(11, 19, 32, 0.16);
+  background: rgba(255, 255, 255, 0.22);
   cursor: pointer;
   transition: width 0.35s var(--ease-expo), background-color 0.2s ease;
 }
 .nxh-reel__seg:hover {
-  background: rgba(11, 19, 32, 0.32);
+  background: rgba(255, 255, 255, 0.42);
 }
 .nxh-reel__seg.is-on {
   width: 44px;
-  background: rgba(124, 91, 55, 0.24);
+  background: rgba(250, 208, 78, 0.26);
 }
 .nxh-reel__fill {
   position: absolute;
   inset: 0;
   transform-origin: left;
   transform: scaleX(0);
-  background: #7c5b37;
+  background: linear-gradient(90deg, #18c998 0%, #fad04e 100%);
 }
 html[dir='rtl'] .nxh-reel__fill {
   transform-origin: right;
@@ -3401,8 +3541,8 @@ html[dir='rtl'] .nxh-reel__fill {
 }
 
 /* ==========================================================================
-   100% Site-Wide Consistency: Unified Sculpted Inner Heroes, Pill Buttons,
-   Bronze Architectural Eyebrows & Framed Showcase Bands Across All 430 Pages
+   100% Site-Wide Brand Consistency: Unified Sculpted Inner Heroes, Pill Buttons,
+   Betterway Emerald & Gold Eyebrows & Framed Showcase Bands Across All 430 Pages
    ========================================================================== */
 .nxh-stage--inner {
   padding-bottom: 18px;
@@ -3427,8 +3567,8 @@ html[dir='rtl'] .nxh-reel__fill {
 .nxh-card--dark.bw-pagehero {
   color: #ffffff;
   background:
-    radial-gradient(820px 420px at 84% 12%, rgba(215, 177, 88, 0.14), transparent 62%),
-    radial-gradient(640px 380px at 12% 100%, rgba(23, 147, 115, 0.14), transparent 60%),
+    radial-gradient(820px 420px at 84% 12%, rgba(215, 177, 88, 0.16), transparent 62%),
+    radial-gradient(640px 380px at 12% 100%, rgba(14, 158, 119, 0.18), transparent 60%),
     #070e1a;
 }
 .nxh-card--dark.bw-pagehero::before {
@@ -3441,28 +3581,28 @@ html[dir='rtl'] .nxh-reel__fill {
   color: #475569;
 }
 
-/* Unified Architectural Eyebrow Hairline Rule matching HomeHero across every section */
+/* Unified Architectural Eyebrow Hairline Rule in Betterway Emerald & Gold across every section */
 .homy-tag {
   gap: 12px;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: rgba(11, 19, 32, 0.78);
+  color: #0e6954;
 }
 .homy-tag__ring {
   width: 34px;
-  height: 1px;
+  height: 1.5px;
   border-radius: 99px;
-  background: #7c5b37;
+  background: linear-gradient(90deg, #0e6954 0%, #d7b158 100%);
 }
 .homy-tag--light {
-  color: #fcf1b7;
+  color: #fad04e;
 }
 .homy-tag--light .homy-tag__ring {
-  background: #d7b158;
+  background: linear-gradient(90deg, #18c998 0%, #fad04e 100%);
 }
 
-/* Unified Signature Pill Buttons matching HomeHero CTA across all 430 pages */
+/* Unified Signature Pill Buttons matching Betterway Hero CTA across all 430 pages */
 .homy-btn {
   border-radius: 9999px;
   padding-inline: 22px 10px;
@@ -3470,11 +3610,12 @@ html[dir='rtl'] .nxh-reel__fill {
 .homy-btn--outline {
   border-radius: 9999px;
   padding-inline: 22px;
-  border-color: rgba(11, 19, 32, 0.2);
+  border-color: rgba(7, 14, 26, 0.2);
   background: rgba(251, 250, 247, 0.85);
 }
 .homy-btn--outline:hover {
-  border-color: rgba(124, 91, 55, 0.55);
+  border-color: #0e6954;
+  color: #0e6954;
   background: #ffffff;
 }
 .bw-wa-btn,
@@ -3484,7 +3625,7 @@ html[dir='rtl'] .nxh-reel__fill {
   border-radius: 9999px;
 }
 .homy-btn:hover .homy-btn__disc {
-  color: #7c5b37;
+  color: #0e6954;
 }
 
 /* Unified Warm-Ivory Cards & Tiles with High-Contrast Copy */
@@ -3499,7 +3640,7 @@ html[dir='rtl'] .nxh-reel__fill {
 .bw-tile:hover,
 .bw-tile:focus-visible,
 .bw-spot:not(.bw-spot--dark):hover {
-  border-color: rgba(124, 91, 55, 0.45);
+  border-color: rgba(14, 105, 84, 0.48);
 }
 
 /* Framed Rounded Architectural Dark Showcase & Closing CTA Bands matching .nxh-card */

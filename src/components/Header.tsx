@@ -44,7 +44,15 @@ export default function Header() {
   const { locale, setLocale, currency, setCurrency, fxRates, t } = useLocaleCurrency();
 
   const isFlow = path === '/get-started';
-  const isDarkHero = path === '/edge' || path === '/hot-offers';
+  const isDarkHero =
+    path === '/' ||
+    path === '/ar' ||
+    path === '/ru' ||
+    path === '/zh' ||
+    path === '/fr' ||
+    path === '/es' ||
+    path === '/edge' ||
+    path === '/hot-offers';
   const isHomeHero = !isFlow && !scrolled && !mobile;
 
   const activeLocaleMeta = LOCALES.find((l) => l.code === locale) ?? LOCALES[0];
@@ -191,7 +199,9 @@ export default function Header() {
                     layoutId="bw-nav-active-bar"
                     transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
                     className={`pointer-events-none absolute inset-x-3 bottom-1 h-[2px] rounded-full ${
-                      'bg-[#0e6954]'
+                      isHomeHero && isDarkHero
+                        ? 'bg-gradient-to-r from-[#18c998] to-[#fad04e]'
+                        : 'bg-[#0e6954]'
                     }`}
                   />
                 )}
@@ -231,7 +241,9 @@ export default function Header() {
                     layoutId="bw-nav-active-bar"
                     transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
                     className={`pointer-events-none absolute inset-x-3 bottom-1 h-[2px] rounded-full ${
-                      'bg-[#0e6954]'
+                      isHomeHero && isDarkHero
+                        ? 'bg-gradient-to-r from-[#18c998] to-[#fad04e]'
+                        : 'bg-[#0e6954]'
                     }`}
                   />
                 )}

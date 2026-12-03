@@ -37,7 +37,7 @@ export function ArHero({
                     </span>
                   )}
                   {i < all.length - 1 ? (
-                    <Link href={h} className="hover:text-[#7c5b37]">
+                    <Link href={h} className="hover:text-[#0e6954]">
                       {n}
                     </Link>
                   ) : (
