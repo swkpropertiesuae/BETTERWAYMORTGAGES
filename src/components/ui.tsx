@@ -9,6 +9,7 @@ import type { Faq as FaqT } from '@/data/products';
 import { GradientBackground } from '@/components/ui/dark-gradient-background';
 import { WordsStagger } from '@/components/ui/words-stagger';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
+import InnerHeroShowcase from '@/components/hero/InnerHeroShowcase';
 
 export const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
 export const aedM = (n: number) => `AED ${n >= 10 ? n.toFixed(1) : n.toFixed(2)}M`;
@@ -117,28 +118,30 @@ export function Disclosure({ dark = false }: { dark?: boolean }) {
 export function Crumbs({
   items,
   home = { name: 'Home', href: '/' },
+  dark = false,
 }: {
   items: { name: string; href: string }[];
   home?: { name: string; href: string };
+  dark?: boolean;
 }) {
   const all = [home, ...items];
   return (
     <>
-      <nav aria-label="Breadcrumb" className="text-xs font-medium text-[#4a5568]">
+      <nav aria-label="Breadcrumb" className={`text-xs font-medium ${dark ? 'text-white/65' : 'text-[#4a5568]'}`}>
         <ol className="flex flex-wrap items-center gap-1.5">
           {all.map((c, i) => (
             <li key={c.href} className="flex items-center gap-1.5">
               {i > 0 && (
-                <span aria-hidden="true" className="text-[#cbd5e1]">
+                <span aria-hidden="true" className={dark ? 'text-white/30' : 'text-[#cbd5e1]'}>
                   /
                 </span>
               )}
               {i < all.length - 1 ? (
-                <Link href={c.href} className="transition hover:text-[#070e1a]">
+                <Link href={c.href} className={`transition ${dark ? 'hover:text-[#fad04e]' : 'hover:text-[#070e1a]'}`}>
                   {c.name}
                 </Link>
               ) : (
-                <span aria-current="page" className="font-semibold text-[#070e1a]">
+                <span aria-current="page" className={`font-semibold ${dark ? 'text-white' : 'text-[#070e1a]'}`}>
                   {c.name}
                 </span>
               )}
@@ -207,39 +210,39 @@ export function PageHero({
 }) {
   const cut = title.indexOf(': ');
   const [head, sub] = cut > 0 ? [title.slice(0, cut), title.slice(cut + 2)] : [title, ''];
-  const side = aside || null;
-  const sideCols = side ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)]' : '';
+  const side = aside === false ? null : aside ?? <InnerHeroShowcase />;
+  const sideCols = side ? 'lg:grid-cols-[minmax(0,1.12fr)_minmax(340px,0.88fr)]' : '';
   return (
     <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
-      <div className="nxh-card nxh-card--inner bw-pagehero">
+      <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
         <SculptedHeroEars />
         <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
         <div className="wrap relative z-10 py-10 lg:py-14">
-          <Crumbs items={crumbs} home={home} />
+          <Crumbs items={crumbs} home={home} dark />
           <div className={`mt-6 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
             <div className="bw-ph-main min-w-0">
               {eyebrow && (
                 <div className="mb-4">
-                  <SectionTag>{eyebrow}</SectionTag>
+                  <SectionTag light>{eyebrow}</SectionTag>
                 </div>
               )}
-              <h1 className="max-w-4xl [overflow-wrap:anywhere]" aria-label={sub ? `${head}: ${sub}` : head}>
+              <h1 className="max-w-4xl !text-white [overflow-wrap:anywhere]" aria-label={sub ? `${head}: ${sub}` : head}>
                 <WordsStagger text={head} delay={0.08} />
                 {sub && (
-                  <span className="mt-3 block font-display text-[clamp(1.25rem,2.1vw,1.75rem)] font-semibold leading-snug tracking-[-0.02em] text-[#0e6954]">
+                  <span className="mt-3 block font-display text-[clamp(1.25rem,2.1vw,1.75rem)] font-semibold leading-snug tracking-[-0.02em] text-[#fad04e]">
                     {sub}
                   </span>
                 )}
               </h1>
               {capsule && (
                 <div className="bw-capsule mt-5 max-w-2xl" data-capsule>
-                  <p className="text-[16px] leading-relaxed text-[#1f2a37]">{capsule}</p>
-                  {updated && <p className="mt-2.5 text-xs font-medium text-[#4a5568]">{SITE.asOf}</p>}
+                  <p className="text-[16px] leading-relaxed text-white/90">{capsule}</p>
+                  {updated && <p className="mt-2.5 text-xs font-medium text-white/65">{SITE.asOf}</p>}
                 </div>
               )}
               {children}
             </div>
-            {side}
+            {side && <div className="min-w-0">{side}</div>}
           </div>
         </div>
       </div>

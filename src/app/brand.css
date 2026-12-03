@@ -1967,32 +1967,18 @@
 .bw-pagehero:is(.holo-section--dark, .bw-fintech-stage)::before {
   content: none;
 }
-.bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
+.nxh-card--inner.bw-pagehero:not(.nxh-card--dark)::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
-  background: image-set(url('/images/downtown-day-3840.avif') type('image/avif'), url('/images/downtown-day-3840.webp') type('image/webp')) 70% 42% / cover no-repeat;
-  -webkit-mask-image: linear-gradient(90deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
-  mask-composite: intersect;
-}
-html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
-  -webkit-mask-image: linear-gradient(270deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(270deg, transparent 30%, rgba(0, 0, 0, 0.55) 52%, #000 72%),
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 62%, transparent 100%);
-}
-@media (max-width: 1023px) {
-  /* Stacked: the copy fills the full width, so any photo would sit behind text. Phones and
-     tablets get the plain page background; the photo is a desktop-only accent. */
-  .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
-    content: none;
-  }
+  background: image-set(
+      url('/images/page-masthead-night-3840.avif') type('image/avif'),
+      url('/images/page-masthead-night-3840.webp') type('image/webp')
+    )
+    64% 48% / cover no-repeat;
+  opacity: 0.96;
 }
 /* The lead paragraph under an inner h1: no bar down the side, just the text. */
 .bw-pagehero .bw-capsule {
@@ -2082,11 +2068,7 @@ html[dir='rtl'] .bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::be
 .bw-prose a { color: #0e6954; text-decoration: underline; text-decoration-color: rgba(14,105,84,.35); }
 .bw-prose a:hover { text-decoration-color: currentColor; }
 
-/* Inner-page masthead photo: quieter, so the sky never reads as a white-blue glare. */
-.bw-pagehero:not(.holo-section--dark):not(.bw-fintech-stage)::before {
-  opacity: 0.4;
-  filter: saturate(0.6) sepia(0.12);
-}
+/* Inner-page masthead photo inherits full-resolution twilight clarity from .nxh-card--inner.bw-pagehero::before */
 
 /* ==========================================================================
    One system, every page (Dec 2026)
@@ -2514,48 +2496,56 @@ html[dir='rtl'] .nxh-mist {
   background:
     linear-gradient(
       180deg,
-      rgba(246, 243, 237, 0.76) 0%,
-      rgba(246, 243, 237, 0.34) 13%,
-      rgba(246, 243, 237, 0) 28%
+      rgba(5, 11, 21, 0.78) 0%,
+      rgba(5, 11, 21, 0.38) 15%,
+      rgba(5, 11, 21, 0) 32%
+    ),
+    radial-gradient(
+      700px 420px at 14% 92%,
+      rgba(14, 105, 84, 0.24) 0%,
+      rgba(14, 105, 84, 0) 68%
     ),
     linear-gradient(
-      100deg,
-      rgba(246, 243, 237, 0.97) 0%,
-      rgba(246, 243, 237, 0.92) 42%,
-      rgba(246, 243, 237, 0.62) 62%,
-      rgba(246, 243, 237, 0.14) 84%,
-      rgba(246, 243, 237, 0) 100%
+      102deg,
+      rgba(5, 11, 21, 0.91) 0%,
+      rgba(6, 13, 24, 0.84) 40%,
+      rgba(6, 14, 26, 0.58) 62%,
+      rgba(6, 14, 26, 0.36) 82%,
+      rgba(5, 11, 21, 0.54) 100%
     );
 }
 html[dir='rtl'] .nxh-mist--inner {
   background:
     linear-gradient(
       180deg,
-      rgba(246, 243, 237, 0.76) 0%,
-      rgba(246, 243, 237, 0.34) 13%,
-      rgba(246, 243, 237, 0) 28%
+      rgba(5, 11, 21, 0.78) 0%,
+      rgba(5, 11, 21, 0.38) 15%,
+      rgba(5, 11, 21, 0) 32%
+    ),
+    radial-gradient(
+      700px 420px at 86% 92%,
+      rgba(14, 105, 84, 0.24) 0%,
+      rgba(14, 105, 84, 0) 68%
     ),
     linear-gradient(
-      260deg,
-      rgba(246, 243, 237, 0.97) 0%,
-      rgba(246, 243, 237, 0.92) 42%,
-      rgba(246, 243, 237, 0.62) 62%,
-      rgba(246, 243, 237, 0.14) 84%,
-      rgba(246, 243, 237, 0) 100%
+      258deg,
+      rgba(5, 11, 21, 0.91) 0%,
+      rgba(6, 13, 24, 0.84) 40%,
+      rgba(6, 14, 26, 0.58) 62%,
+      rgba(6, 14, 26, 0.36) 82%,
+      rgba(5, 11, 21, 0.54) 100%
     );
 }
 @media (max-width: 1023px) {
-  .nxh-mist {
+  .nxh-mist,
+  .nxh-mist--inner {
     background: linear-gradient(
       180deg,
-      rgba(5, 11, 21, 0.88) 0%,
-      rgba(6, 13, 24, 0.82) 46%,
-      rgba(6, 14, 26, 0.62) 74%,
-      rgba(5, 11, 21, 0.76) 100%
+      rgba(5, 11, 21, 0.9) 0%,
+      rgba(6, 13, 24, 0.84) 48%,
+      rgba(6, 14, 26, 0.68) 76%,
+      rgba(5, 11, 21, 0.82) 100%
     );
-  }
-  .nxh-mist--inner {
-    background: rgba(246, 243, 237, 0.94);
   }
 }
 
@@ -3541,17 +3531,25 @@ html[dir='rtl'] .nxh-reel__fill {
 }
 
 /* ==========================================================================
-   100% Site-Wide Brand Consistency: Unified Sculpted Inner Heroes, Pill Buttons,
+   100% Site-Wide Brand Consistency: Unified Twilight Sculpted Inner Heroes,
+   Betterway Feature Orbit (.bfo-*), Inner Hero Showcase (.bih-*), Pill Buttons,
    Betterway Emerald & Gold Eyebrows & Framed Showcase Bands Across All 430 Pages
    ========================================================================== */
 .nxh-stage--inner {
   padding-bottom: 18px;
 }
+.nxh-stage--below-header {
+  padding-top: 14px !important;
+}
 .nxh-card--inner.bw-pagehero {
   min-height: 0;
   margin-top: 0 !important;
   padding-top: 78px !important;
-  background: #ebe6dc;
+  background: #060d18;
+  color: #ffffff;
+}
+.nxh-stage--below-header .nxh-card--inner.bw-pagehero {
+  padding-top: 12px !important;
 }
 @media (max-width: 1199px) {
   .nxh-card--inner.bw-pagehero {
@@ -3559,8 +3557,8 @@ html[dir='rtl'] .nxh-reel__fill {
   }
 }
 .nxh-card--inner.bw-pagehero:not(.nxh-card--dark)::before {
-  opacity: 0.88 !important;
-  filter: saturate(1.04) !important;
+  opacity: 0.96 !important;
+  filter: saturate(1.06) contrast(1.04) !important;
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -3574,11 +3572,435 @@ html[dir='rtl'] .nxh-reel__fill {
 .nxh-card--dark.bw-pagehero::before {
   content: none;
 }
-.nxh-card--inner .bw-capsule p:first-child {
-  color: #1f2a37;
+
+/* Unified Midnight-Navy Twilight Inner Hero Typography & High-Contrast Controls */
+.nxh-card--twilight h1 {
+  color: #ffffff;
+  text-shadow: 0 4px 26px rgba(4, 9, 18, 0.58);
 }
-.nxh-card--inner .bw-capsule p + p {
-  color: #475569;
+.nxh-card--twilight .bw-capsule p:first-child {
+  color: rgba(244, 247, 252, 0.92);
+  text-shadow: 0 2px 16px rgba(4, 9, 18, 0.56);
+}
+.nxh-card--twilight .bw-capsule p + p {
+  color: rgba(226, 232, 240, 0.68);
+}
+.nxh-card--twilight .btn-primary:not(.card .btn-primary) {
+  background: #ffffff;
+  color: #070e1a;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.55);
+}
+.nxh-card--twilight .btn-primary:not(.card .btn-primary):hover {
+  background: #fff9e6;
+  color: #070e1a;
+  border-color: rgba(250, 208, 78, 0.85);
+}
+.nxh-card--twilight .btn-ghost:not(.card .btn-ghost),
+.nxh-card--twilight .homy-btn--outline:not(.card .homy-btn--outline) {
+  background: rgba(7, 14, 26, 0.62);
+  border-color: rgba(250, 208, 78, 0.45);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.nxh-card--twilight .btn-ghost:not(.card .btn-ghost):hover,
+.nxh-card--twilight .homy-btn--outline:not(.card .homy-btn--outline):hover {
+  background: rgba(14, 105, 84, 0.85);
+  border-color: #fad04e;
+  color: #ffffff;
+}
+.nxh-card--twilight .bw-wa-btn:not(.card .bw-wa-btn) {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(7, 14, 26, 0.58);
+  color: #ffffff;
+}
+.nxh-card--twilight .bw-wa-btn:not(.card .bw-wa-btn):hover {
+  border-color: #25d366;
+  background: rgba(37, 211, 102, 0.16);
+}
+/* Protect nested light cards (e.g. /portal/login) inside twilight heroes */
+.nxh-card--twilight .card h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #070e1a;
+  text-shadow: none;
+}
+/* Display the Betterway Emerald-Gold eyebrow rule consistently in every twilight hero */
+.nxh-card--twilight .homy-tag--light {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Betterway Mortgages Hero Feature Orbit (inspired by featureorbit.framer.website)
+   Crafted in Official Logo DNA: Gloss Obsidian · Signature Emerald · Sovereign Gold
+   ========================================================================== */
+.bfo-root {
+  --bfo-stage: 424px;
+  --bfo-r: 174px;
+  --bfo-card-w: 192px;
+  --bfo-card-h: 248px;
+  --bfo-chip: 42px;
+  --bfo-ped-w: 66px;
+  --bfo-ped-h: 60px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 472px;
+  margin-inline: auto;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bfo-root:focus-visible {
+  outline: 2px solid #fad04e;
+  outline-offset: 6px;
+  border-radius: 24px;
+}
+
+.bfo-stage {
+  position: relative;
+  width: var(--bfo-stage);
+  height: var(--bfo-stage);
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.bfo-aura {
+  position: absolute;
+  inset: 8%;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 38% 32%, rgba(29, 240, 182, 0.19) 0%, transparent 56%),
+    radial-gradient(circle at 68% 68%, rgba(250, 208, 78, 0.17) 0%, transparent 58%),
+    radial-gradient(circle at 50% 50%, rgba(7, 14, 26, 0.56) 0%, transparent 72%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.bfo-ring {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.bfo-ring--outer {
+  width: calc(var(--bfo-r) * 2);
+  height: calc(var(--bfo-r) * 2);
+  border: 1px solid rgba(250, 208, 78, 0.24);
+  box-shadow:
+    inset 0 0 36px rgba(14, 158, 119, 0.14),
+    0 0 42px rgba(5, 11, 21, 0.55);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(6, 14, 26, 0.16) 0%,
+    rgba(6, 14, 26, 0.44) 68%,
+    rgba(14, 105, 84, 0.14) 100%
+  );
+}
+.bfo-ring--inner {
+  width: calc(var(--bfo-r) * 1.46);
+  height: calc(var(--bfo-r) * 1.46);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+/* Center Portrait Feature Showcase Card */
+.bfo-center {
+  position: relative;
+  z-index: 12;
+  width: var(--bfo-card-w);
+  height: var(--bfo-card-h);
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid rgba(250, 208, 78, 0.3);
+  background:
+    linear-gradient(132deg, transparent 22%, rgba(255, 243, 176, 0.08) 38%, transparent 52%),
+    linear-gradient(164deg, rgba(16, 28, 47, 0.96) 0%, rgba(7, 14, 26, 0.98) 64%, rgba(4, 27, 21, 0.96) 100%);
+  box-shadow:
+    0 28px 54px -18px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 243, 176, 0.34);
+  overflow: hidden;
+  padding: 10px 11px 11px;
+}
+.bfo-center__chrome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.bfo-center__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 6 Orbiting Interactive Nodes at 60° Symmetrical Angles */
+.bfo-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  width: var(--bfo-ped-w);
+  height: var(--bfo-ped-h);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(
+    calc(-50% + var(--bfo-cos) * var(--bfo-r)),
+    calc(-50% + var(--bfo-sin) * var(--bfo-r))
+  );
+  transition: z-index 0.15s ease;
+}
+.bfo-node:hover {
+  z-index: 26;
+}
+.bfo-node.is-active {
+  z-index: 30;
+}
+.bfo-node:focus-visible {
+  outline: none;
+}
+.bfo-node:focus-visible .bfo-node__chip {
+  outline: 2px solid #fad04e;
+  outline-offset: 3px;
+}
+
+/* Signature Feature Orbit 3D Tilted Pedestal Cushion (rotateX(22deg)) */
+.bfo-node__pedestal {
+  position: absolute;
+  inset: 0;
+  border-radius: 19px;
+  border: 1px solid rgba(250, 208, 78, 0.62);
+  background: linear-gradient(
+    155deg,
+    rgba(29, 240, 182, 0.28) 0%,
+    rgba(14, 105, 84, 0.58) 52%,
+    rgba(250, 208, 78, 0.34) 100%
+  );
+  box-shadow:
+    0 16px 30px -10px rgba(0, 0, 0, 0.72),
+    0 0 24px rgba(29, 240, 182, 0.28),
+    inset 0 1px 0 rgba(255, 243, 176, 0.56);
+  transform: perspective(520px) rotateX(22deg);
+  pointer-events: none;
+}
+
+.bfo-node__chip {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: var(--bfo-chip);
+  height: var(--bfo-chip);
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(155deg, rgba(18, 30, 50, 0.92) 0%, rgba(7, 14, 26, 0.96) 100%);
+  color: rgba(244, 247, 252, 0.92);
+  box-shadow:
+    0 10px 20px -8px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.28s var(--ease-expo), border-color 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+.bfo-node:hover .bfo-node__chip {
+  transform: scale(1.08);
+  border-color: rgba(29, 240, 182, 0.68);
+  color: #1df0b6;
+}
+.bfo-node.is-active .bfo-node__chip {
+  transform: scale(1.12);
+  border-color: #fff3b0;
+  background: linear-gradient(145deg, #fff3b0 0%, #fad04e 52%, #cc9318 100%);
+  color: #070e1a;
+  box-shadow:
+    0 12px 24px -8px rgba(0, 0, 0, 0.72),
+    0 0 18px rgba(250, 208, 78, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+/* Active Orbit Feature Readout Dock */
+.bfo-readout {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(250, 208, 78, 0.24);
+  background: linear-gradient(160deg, rgba(10, 19, 34, 0.86) 0%, rgba(6, 13, 24, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 22px 44px -22px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 243, 176, 0.18);
+}
+
+.bfo-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 27px;
+  padding-inline: 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(244, 247, 252, 0.78);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.bfo-pill:hover {
+  border-color: rgba(29, 240, 182, 0.48);
+  color: #ffffff;
+}
+.bfo-pill.is-active {
+  border-color: rgba(250, 208, 78, 0.65);
+  background: linear-gradient(135deg, rgba(14, 158, 119, 0.42) 0%, rgba(250, 208, 78, 0.24) 100%);
+  color: #fff8d6;
+}
+
+@media (max-width: 639px) {
+  .bfo-root {
+    --bfo-stage: 332px;
+    --bfo-r: 138px;
+    --bfo-card-w: 148px;
+    --bfo-card-h: 204px;
+    --bfo-chip: 34px;
+    --bfo-ped-w: 50px;
+    --bfo-ped-h: 46px;
+  }
+  .bfo-center {
+    padding: 8px 9px 9px;
+    border-radius: 15px;
+  }
+  .bfo-center__chrome {
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+  }
+  .bfo-node__pedestal {
+    border-radius: 14px;
+  }
+  .bfo-node__chip {
+    border-radius: 10px;
+  }
+  .bfo-readout {
+    padding: 12px 13px;
+  }
+}
+@media (max-width: 419px) {
+  .bfo-root {
+    --bfo-stage: 298px;
+    --bfo-r: 124px;
+    --bfo-card-w: 140px;
+    --bfo-card-h: 196px;
+    --bfo-chip: 32px;
+    --bfo-ped-w: 46px;
+    --bfo-ped-h: 44px;
+  }
+  .bfo-pill {
+    height: 25px;
+    padding-inline: 8px;
+    font-size: 10.5px;
+  }
+}
+
+/* ==========================================================================
+   Inner Hero Context-Aware Mortgage Showcase Cards (.bih-*)
+   ========================================================================== */
+.bih-card {
+  position: relative;
+  width: 100%;
+  border-radius: 22px;
+  border: 1px solid rgba(250, 208, 78, 0.26);
+  background:
+    linear-gradient(128deg, transparent 26%, rgba(255, 243, 176, 0.06) 38%, transparent 52%),
+    linear-gradient(160deg, rgba(13, 24, 41, 0.9) 0%, rgba(7, 14, 26, 0.94) 64%, rgba(5, 29, 23, 0.9) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 20px;
+  color: #ffffff;
+  box-shadow:
+    0 28px 58px -22px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 243, 176, 0.24);
+}
+.bih-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bih-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+.bih-stat {
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 7px 10px;
+}
+.bih-stat__k {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.bih-stat__v {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+}
+.bih-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding-inline: 11px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(244, 247, 252, 0.78);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.bih-tab:hover {
+  border-color: rgba(29, 240, 182, 0.5);
+  color: #ffffff;
+}
+.bih-tab.is-active {
+  border-color: rgba(250, 208, 78, 0.68);
+  background: linear-gradient(135deg, rgba(14, 158, 119, 0.45) 0%, rgba(250, 208, 78, 0.26) 100%);
+  color: #fff8d6;
+}
+@media (max-width: 639px) {
+  .bih-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
 }
 
 /* Unified Architectural Eyebrow Hairline Rule in Betterway Emerald & Gold across every section */

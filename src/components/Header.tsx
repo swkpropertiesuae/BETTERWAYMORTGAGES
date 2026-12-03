@@ -44,15 +44,7 @@ export default function Header() {
   const { locale, setLocale, currency, setCurrency, fxRates, t } = useLocaleCurrency();
 
   const isFlow = path === '/get-started';
-  const isDarkHero =
-    path === '/' ||
-    path === '/ar' ||
-    path === '/ru' ||
-    path === '/zh' ||
-    path === '/fr' ||
-    path === '/es' ||
-    path === '/edge' ||
-    path === '/hot-offers';
+  const isDarkHero = !isFlow;
   const isHomeHero = !isFlow && !scrolled && !mobile;
 
   const activeLocaleMeta = LOCALES.find((l) => l.code === locale) ?? LOCALES[0];

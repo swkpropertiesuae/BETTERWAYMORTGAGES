@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import { ArrowUpRight, Info } from 'lucide-react';
 import { SITE } from '@/data/site';
 import { WordsStagger } from '@/components/ui/words-stagger';
-import { SculptedHeroEars } from '@/components/ui';
+import { SculptedHeroEars, SectionTag } from '@/components/ui';
+import InnerHeroShowcase from '@/components/hero/InnerHeroShowcase';
 
 /** Shared chrome for /portal/* and /partners/* reference views, interconnected with Betterway OS. */
 export default function AppShell({
@@ -26,22 +27,32 @@ export default function AppShell({
   return (
     <div className="bg-transparent">
       <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
-        <div className="nxh-card nxh-card--inner bw-pagehero">
+        <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
           <SculptedHeroEars />
           <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
-          <div className="bw-ph-main wrap relative z-10 py-10 lg:py-14">
-            <h1 className="max-w-4xl" aria-label={heading}>
-              <WordsStagger text={heading} delay={0.08} />
-            </h1>
-            {sub && <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#25303d]">{sub}</p>}
-            <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-[#25303d]">
-              <a href={liveOsHref} className="btn btn-primary">
-                Launch live {isPartner ? 'Partner Hub' : 'Client Portal'} <ArrowUpRight size={15} />
-              </a>
-              <span className="inline-flex items-center gap-2">
-                <Info size={15} /> Connected with Betterway OS. The workflow guide is below.
-              </span>
-            </p>
+          <div className="wrap relative z-10 py-10 lg:py-14">
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(340px,0.88fr)] lg:items-center">
+              <div className="bw-ph-main min-w-0">
+                <div className="mb-4">
+                  <SectionTag light>{title}</SectionTag>
+                </div>
+                <h1 className="max-w-4xl !text-white" aria-label={heading}>
+                  <WordsStagger text={heading} delay={0.08} />
+                </h1>
+                {sub && <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-white/88">{sub}</p>}
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-white/80">
+                  <a href={liveOsHref} className="btn btn-primary">
+                    Launch live {isPartner ? 'Partner Hub' : 'Client Portal'} <ArrowUpRight size={15} />
+                  </a>
+                  <span className="inline-flex items-center gap-2 text-xs text-white/75">
+                    <Info size={15} className="shrink-0 text-[#fad04e]" /> Connected with Betterway OS. Workflow guide below.
+                  </span>
+                </div>
+              </div>
+              <div className="min-w-0">
+                <InnerHeroShowcase variant={isPartner ? 'partners' : 'portal'} />
+              </div>
+            </div>
           </div>
         </div>
       </section>

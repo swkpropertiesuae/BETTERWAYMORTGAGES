@@ -22,7 +22,7 @@ export default function Page() {
         title="UAE mortgage lenders: 24-bank directory, EIBOR revert margins & floor clauses"
         capsule="Most UAE residential mortgages combine an initial fixed period (commonly 1, 2, 3 or 5 years) with a variable revert rate linked to published CBUAE EIBOR plus a contractual bank margin, subject to any minimum floor rate stated in your Final Offer Letter. Compare all 24 licensed lenders below and test written quotes in the calculator."
       >
-        <Disclosure />
+        <Disclosure dark />
       </PageHero>
 
       <Section title="All 24 UAE mortgage lenders">

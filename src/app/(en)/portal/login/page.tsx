@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'BetterVault — Client & Advisor Por
 export default function Page() {
   return (
     <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
-      <div className="nxh-card nxh-card--inner bw-pagehero">
+      <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
         <SculptedHeroEars />
         <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
         <div className="wrap relative z-10 max-w-md py-16 lg:py-20">

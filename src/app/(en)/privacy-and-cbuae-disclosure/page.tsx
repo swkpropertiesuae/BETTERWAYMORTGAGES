@@ -46,7 +46,6 @@ export default function Page() {
       <PageHero
         crumbs={[{ name: 'Privacy & CBUAE disclosure', href: '/privacy-and-cbuae-disclosure' }]}
         eyebrow="Legal & compliance"
-        aside={false}
         title="CBUAE consumer protection disclosure, privacy policy & terms"
         capsule="Review the regulatory assumptions used across our calculators, our written-fee transparency policy, and how to share application documents safely. Binding mortgage terms are issued exclusively by licensed lenders in writing."
       />

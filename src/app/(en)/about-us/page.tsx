@@ -22,7 +22,7 @@ export default function Page() {
         capsule="Founded in Dubai by Managing Director Warda Kapadia with Executive Director Shabib Siraj — bringing 15+ years of world-class in-house banking experience and 8+ years advising High-Net-Worth UAE real estate investors — Betterway Mortgage Broker L.L.C operates with one clear promise: show every borrower the whole written offer before they sign."
         updated={false}
         aside={
-          <figure className="bw-photo-frame aspect-[4/3] max-lg:hidden">
+          <figure className="bw-photo-frame aspect-[4/3] border border-white/20 shadow-[0_28px_64px_-24px_rgba(0,0,0,0.62)] max-lg:hidden">
             <picture>
               <source type="image/avif" srcSet={srcSetOf(PHOTOS.aboutResidence, 'avif')} sizes="(min-width: 1024px) 40vw, 100vw" />
               <img
@@ -37,7 +37,7 @@ export default function Page() {
           </figure>
         }
       >
-        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#464c5c]">
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/82">
           We educate clients one-on-one across 24 licensed conventional and Islamic lenders, clarify CBUAE 50% DBR caps
           and 4% DLD transfer fees upfront, and manage every milestone calmly through valuation and keys.
         </p>

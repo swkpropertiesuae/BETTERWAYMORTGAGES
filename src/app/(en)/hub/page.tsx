@@ -42,22 +42,24 @@ export default function HubPage() {
   return (
     <div className="holo-canvas holo-canvas--page">
       <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
-        <div className="nxh-card nxh-card--inner bw-pagehero">
+        <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
           <SculptedHeroEars />
           <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
           <div className="wrap relative z-10 py-10 lg:py-14">
             <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div className="bw-ph-main space-y-6">
-                <SectionTag>BetterHub · For RERA Agencies</SectionTag>
-                <h1 className="holo-display-h2">
+                <SectionTag light>BetterHub · For RERA Agencies</SectionTag>
+                <h1 className="holo-display-h2 !text-white">
                   Bring financing-ready buyers to every viewing and transfer.
                 </h1>
-                <p className="holo-lead max-w-xl !text-[#1f2a37]">
+                <p className="holo-lead max-w-xl !text-white/88">
                   BetterHub connects Dubai and UAE real estate brokerages directly to our 24-bank underwriting specialists,
                   co-branded DBR calculators, and BetterCore milestone tracking.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
-                  <Cta href="/partners/register">Join BetterHub</Cta>
+                  <Cta href="/partners/register" tone="light">
+                    Join BetterHub
+                  </Cta>
                   <Cta href={SITE.osPartnerHubUrl} tone="ghost" external>
                     Open BetterHub Portal
                   </Cta>

@@ -2,11 +2,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2, FileDown, ShieldCheck } from 'lucide-react';
-import { Cta, Crumbs, JsonLd, SculptedHeroEars } from '@/components/ui';
+import { Cta, Crumbs, JsonLd, SculptedHeroEars, SectionTag } from '@/components/ui';
 import { HotOffersTrigger } from '@/components/HotOffersPopup';
+import InnerHeroShowcase, { type InnerShowcaseVariant } from '@/components/hero/InnerHeroShowcase';
 import { PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
 import { SITE } from '@/data/site';
 import { speakablePageSchema } from '@/lib/seo-schema';
+
+function topicShowcaseVariant(category: string): InnerShowcaseVariant {
+  if (category.includes('Rates')) return 'rates';
+  if (category.includes('Communities')) return 'handover';
+  if (category.includes('Non-Resident') || category.includes('Golden Visa')) return 'ltv';
+  return 'calculators';
+}
 
 export function generateStaticParams() {
   return SEO_TOPICS.map((t) => ({ slug: t.slug }));
@@ -87,27 +95,36 @@ export default async function InsightTopicPage({
   return (
     <div className="holo-canvas holo-canvas--page">
       <header className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
-        <div className="nxh-card nxh-card--inner bw-pagehero">
+        <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
           <SculptedHeroEars />
           <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
           <div className="wrap relative z-10 py-10 lg:py-14">
-            <div className="bw-ph-main max-w-[960px] space-y-6">
-              <Crumbs
-                items={[
-                  { name: 'Insights', href: '/insights' },
-                  { name: topic.h1, href: `/insights/${topic.slug}` },
-                ]}
-              />
-              <h1 className="holo-display-h2">{topic.h1}</h1>
-              <p data-aeo-answer="true" className="max-w-3xl text-[16.5px] leading-relaxed text-[#1f2a37]">
-                {topic.answerCapsule}
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Cta href={topic.primaryCalc}>{topic.primaryCalcLabel}</Cta>
-                <Cta href="/get-started" tone="ghost">
-                  Start 60s Pre-Approval
-                </Cta>
-                <HotOffersTrigger label="Hot UAE Offers" variant="dark" />
+            <Crumbs
+              items={[
+                { name: 'Insights', href: '/insights' },
+                { name: topic.h1, href: `/insights/${topic.slug}` },
+              ]}
+              dark
+            />
+            <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(340px,0.88fr)] lg:items-center">
+              <div className="bw-ph-main min-w-0 space-y-5">
+                <SectionTag light>{topic.category}</SectionTag>
+                <h1 className="holo-display-h2 !text-white">{topic.h1}</h1>
+                <p data-aeo-answer="true" className="max-w-3xl text-[16.5px] leading-relaxed text-white/88">
+                  {topic.answerCapsule}
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Cta href={topic.primaryCalc} tone="light">
+                    {topic.primaryCalcLabel}
+                  </Cta>
+                  <Cta href="/get-started" tone="ghost">
+                    Start 60s Pre-Approval
+                  </Cta>
+                  <HotOffersTrigger label="Hot UAE Offers" variant="hero" />
+                </div>
+              </div>
+              <div className="min-w-0">
+                <InnerHeroShowcase variant={topicShowcaseVariant(topic.category)} />
               </div>
             </div>
           </div>

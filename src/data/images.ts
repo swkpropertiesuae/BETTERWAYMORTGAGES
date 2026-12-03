@@ -129,14 +129,14 @@ export const PHOTOS = P({
     css: true,
   },
   pageMasthead: {
-    base: '/images/downtown-day',
+    base: '/images/page-masthead-night',
     widths: [1280, 2560, 3840, 6000],
     avif: true,
     width: 6000,
     height: 4000,
-    alt: 'Downtown Dubai skyline with the Burj Khalifa on a bright day',
+    alt: 'Illuminated night aerial panorama of Sheikh Zayed Road and DIFC skyscrapers in Dubai',
     usedIn: 'Inner-page masthead background, shared by every PageHero (.bw-pagehero in src/app/brand.css)',
-    source: 'Pexels photo 34218532 (Pexels licence)',
+    source: 'Pexels photo 35295989 (Pexels licence)',
     css: true,
   },
 });

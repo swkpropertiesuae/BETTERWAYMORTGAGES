@@ -23,7 +23,6 @@ export default function Page() {
         title="Structure your UAE mortgage with clarity."
         capsule="Book a 1-on-1 call with our underwriting specialists and compare 24 licensed UAE banks before signing Form F."
         updated={false}
-        aside={false}
       />
       <section className="py-12 lg:py-16">
         <div className="wrap">

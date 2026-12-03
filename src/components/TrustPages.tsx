@@ -40,7 +40,6 @@ export function HowWeGetPaidPage({ locale }: { locale: TrustLocale }) {
         home={homeOf(locale)}
         crumbs={[{ name: c.crumb, href: trustPath(locale, 'how-we-get-paid') }]}
         eyebrow={c.eyebrow}
-        aside={false}
         title={c.title}
         capsule={c.capsule}
         updated={false}
@@ -83,7 +82,6 @@ export function DataSecurityPage({ locale }: { locale: TrustLocale }) {
         home={homeOf(locale)}
         crumbs={[{ name: c.crumb, href: trustPath(locale, 'data-security') }]}
         eyebrow={c.eyebrow}
-        aside={false}
         title={c.title}
         capsule={c.capsule}
         updated={false}

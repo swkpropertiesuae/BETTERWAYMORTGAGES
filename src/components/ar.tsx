@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import type { ReactNode } from 'react';
-import { JsonLd, SculptedHeroEars } from './ui';
+import { JsonLd } from './ui';
+import InnerHeroShowcase from '@/components/hero/InnerHeroShowcase';
 import { SITE, waLink } from '@/data/site';
 import { AR_UI } from '@/data/ar';
 
@@ -22,26 +23,25 @@ export function ArHero({
 }) {
   const all: [string, string][] = [[AR_UI.home, '/ar'], ...crumbs];
   return (
-    <section className="nxh-stage nxh-stage--inner">
-      <div className="nxh-card nxh-card--inner bw-pagehero">
-        <SculptedHeroEars />
+    <section className="nxh-stage nxh-stage--inner nxh-stage--below-header">
+      <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
         <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
-        <div className="bw-ph-main wrap relative z-10 py-10 lg:py-14">
-          <nav aria-label="مسار التنقل" className="text-xs font-medium text-[#4a5568]">
+        <div className="wrap relative z-10 py-10 lg:py-14">
+          <nav aria-label="مسار التنقل" className="text-xs font-medium text-white/65">
             <ol className="flex flex-wrap gap-1.5">
               {all.map(([n, h], i) => (
                 <li key={h} className="flex gap-1.5">
                   {i > 0 && (
-                    <span aria-hidden="true" className="text-[#94a3b8]">
+                    <span aria-hidden="true" className="text-white/30">
                       /
                     </span>
                   )}
                   {i < all.length - 1 ? (
-                    <Link href={h} className="hover:text-[#0e6954]">
+                    <Link href={h} className="transition hover:text-[#fad04e]">
                       {n}
                     </Link>
                   ) : (
-                    <span aria-current="page" className="font-semibold text-[#070e1a]">
+                    <span aria-current="page" className="font-semibold text-white">
                       {n}
                     </span>
                   )}
@@ -61,34 +61,40 @@ export function ArHero({
               })),
             }}
           />
-          {eyebrow && (
-            <p className="nxh-eyebrow mt-5">
-              <span>{eyebrow}</span>
-              <span className="nxh-eyebrow__rule" aria-hidden="true" />
-            </p>
-          )}
-          <h1 className="mt-5 max-w-4xl [overflow-wrap:anywhere] text-[2rem] font-bold leading-snug text-[#070e1a] sm:text-[2.6rem]">{title}</h1>
-          <div
-            className="bw-capsule mt-5 max-w-3xl"
-            data-capsule
-          >
-            <p className="text-[16px] leading-loose text-[#1f2a37]">{capsule}</p>
-            <p className="mt-3 text-xs font-medium text-[#4a5568]">{AR_UI.updated}</p>
-          </div>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href={waLink('مرحباً بيترواي، أرغب في الحصول على عرض تمويل عقاري.')}
-              rel="noopener"
-              className="btn btn-primary"
-            >
-              <WhatsAppIcon size={16} /> {AR_UI.cta}
-            </a>
-            {en && (
-              <Link href={en} lang="en" className="btn btn-ghost">
-                English version
-              </Link>
-            )}
-            {children}
+          <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(340px,0.88fr)] lg:items-center">
+            <div className="bw-ph-main min-w-0">
+              {eyebrow && (
+                <p className="nxh-eyebrow">
+                  <span>{eyebrow}</span>
+                  <span className="nxh-eyebrow__rule" aria-hidden="true" />
+                </p>
+              )}
+              <h1 className="mt-4 max-w-4xl [overflow-wrap:anywhere] text-[2rem] font-bold leading-snug !text-white sm:text-[2.6rem]">
+                {title}
+              </h1>
+              <div className="bw-capsule mt-5 max-w-3xl" data-capsule>
+                <p className="text-[16px] leading-loose text-white/90">{capsule}</p>
+                <p className="mt-3 text-xs font-medium text-white/65">{AR_UI.updated}</p>
+              </div>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href={waLink('مرحباً بيترواي، أرغب في الحصول على عرض تمويل عقاري.')}
+                  rel="noopener"
+                  className="btn btn-primary"
+                >
+                  <WhatsAppIcon size={16} /> {AR_UI.cta}
+                </a>
+                {en && (
+                  <Link href={en} lang="en" className="btn btn-ghost">
+                    English version
+                  </Link>
+                )}
+                {children}
+              </div>
+            </div>
+            <div className="min-w-0">
+              <InnerHeroShowcase isAr />
+            </div>
           </div>
         </div>
       </div>
