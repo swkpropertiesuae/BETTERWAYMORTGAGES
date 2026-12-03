@@ -7,7 +7,7 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
-import HeroDashboardLaptop from '@/components/home/HeroDashboardLaptop';
+import HeroTestimonialDrawer from '@/components/home/HeroTestimonialDrawer';
 import { HeadlineRotator } from '@/components/ui/headline-rotator';
 import { HOME_COPY } from '@/data/home-copy';
 import type { LocaleCode } from '@/data/i18n';
@@ -37,7 +37,7 @@ const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
 /**
  * Home hero: NexaHome-inspired architectural rounded cinema frame with sculpted top-corner ears,
  * keeping the last deployment's rolling two-line headline ("Make UAE banks / compete for you."),
- * paired with a precision MacBook Pro Betterway Portal dashboard mockup over an 8K cinematic
+ * paired with an interactive Betterway archival oak Testimonial Drawer over an 8K cinematic
  * transition reel of Dubai's most iconic landmarks.
  */
 export default function HomeHero() {
@@ -111,7 +111,7 @@ export default function HomeHero() {
           {/* High-contrast feathered sunlit-paper atmosphere guaranteeing 100% legible text over every 8K landmark */}
           <div className="nxh-mist" aria-hidden="true" />
 
-          {/* Foreground 2-Column Editorial Hero + Precision Laptop Dashboard Mockup */}
+          {/* Foreground 2-Column Editorial Hero + Interactive Archival Testimonial Drawer */}
           <div className="holo-hero__inner nxh-inner">
             <div className="nxh-grid">
               <motion.div
@@ -167,7 +167,7 @@ export default function HomeHero() {
                 transition={{ duration: 0.72, delay: 0.1, ease: EASE_SWISS }}
                 className="nxh-visual"
               >
-                <HeroDashboardLaptop />
+                <HeroTestimonialDrawer />
               </motion.div>
             </div>
 

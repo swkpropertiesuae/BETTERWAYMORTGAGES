@@ -2547,7 +2547,7 @@ html[dir='rtl'] .nxh-mist--inner {
   }
 }
 
-/* Foreground 2-Column Editorial Hero + Precision Laptop Mockup Grid */
+/* Foreground 2-Column Editorial Hero + Interactive Archival Testimonial Drawer */
 .nxh-inner {
   position: relative;
   z-index: 10;
@@ -2555,8 +2555,8 @@ html[dir='rtl'] .nxh-mist--inner {
   flex-direction: column;
   justify-content: space-between;
   min-height: clamp(640px, calc(100svh - 32px), 860px);
-  padding-top: clamp(114px, 13vh, 148px);
-  padding-bottom: clamp(24px, 3vw, 34px);
+  padding-top: clamp(104px, 11.5vh, 134px);
+  padding-bottom: clamp(22px, 2.8vw, 32px);
   padding-inline: clamp(24px, 4.2vw, 64px);
 }
 .nxh-grid {
@@ -2567,7 +2567,7 @@ html[dir='rtl'] .nxh-mist--inner {
 }
 @media (min-width: 1024px) {
   .nxh-grid {
-    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   }
 }
 @media (max-width: 1199px) {
@@ -2578,9 +2578,9 @@ html[dir='rtl'] .nxh-mist--inner {
 }
 @media (max-width: 639px) {
   .nxh-inner {
-    padding-top: 32px;
+    padding-top: 30px;
     padding-bottom: 22px;
-    padding-inline: 18px;
+    padding-inline: 14px;
   }
 }
 
@@ -2647,89 +2647,604 @@ html[lang='ar'] .nxh-title {
   color: #1a2432;
 }
 
-/* Precision MacBook Pro Hardware Laptop Mockup inside Hero */
-.nxh-laptop {
+/* ==========================================================================
+   Betterway Archival Oak Testimonial Drawer (Hero Focal Showcase)
+   ========================================================================== */
+.btd-root {
+  --btd-tab-h: 29px;
+  --btd-card-h: 264px;
+  --btd-well-top: 303px;
+  --btd-front-h: 112px;
+  --btd-total-h: 567px;
+  --btd-rail-w: 15px;
+  --btd-well-inset: 10px;
+  --btd-card-inset: 28px;
   position: relative;
   width: 100%;
-  max-width: 590px;
+  max-width: 564px;
   margin-inline: auto;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.nxh-laptop__lid {
+.btd-root:focus-visible {
+  outline: 2px solid #7c5b37;
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+@media (max-width: 639px) {
+  .btd-root {
+    --btd-tab-h: 26px;
+    --btd-card-h: 252px;
+    --btd-well-top: 286px;
+    --btd-front-h: 98px;
+    --btd-total-h: 518px;
+    --btd-rail-w: 11px;
+    --btd-well-inset: 6px;
+    --btd-card-inset: 19px;
+  }
+}
+@media (max-width: 419px) {
+  .btd-root {
+    --btd-tab-h: 25px;
+    --btd-card-h: 256px;
+    --btd-well-top: 289px;
+    --btd-front-h: 94px;
+    --btd-total-h: 513px;
+    --btd-rail-w: 9px;
+    --btd-well-inset: 5px;
+    --btd-card-inset: 16px;
+  }
+}
+
+.btd-stage {
   position: relative;
-  padding: 9px 9px 11px;
-  border-radius: 18px 18px 8px 8px;
-  background: linear-gradient(155deg, #272d35 0%, #11161c 48%, #090d12 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 34px 72px -28px rgba(7, 14, 26, 0.56);
+  width: 100%;
+  height: var(--btd-total-h);
 }
-.nxh-laptop__notch {
+
+/* Deep shadowed oak drawer cavity */
+.btd-well {
   position: absolute;
-  top: 9px;
-  left: 50%;
-  z-index: 12;
-  width: 64px;
-  height: 10px;
-  transform: translateX(-50%);
-  border-radius: 0 0 8px 8px;
-  background: #10151b;
-}
-.nxh-laptop__screen {
-  position: relative;
+  top: var(--btd-well-top);
+  inset-inline: var(--btd-well-inset);
+  bottom: calc(var(--btd-front-h) - 16px);
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #553f2a 0%, #7a5a3c 45%, #5b422b 100%);
+  box-shadow:
+    inset 0 16px 22px -8px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 14px 32px -16px rgba(7, 14, 26, 0.34);
   overflow: hidden;
-  border-radius: 11px;
-  border: 1px solid rgba(222, 218, 208, 0.9);
-  background: #fbfaf7;
+  z-index: 0;
 }
-.nxh-laptop__chrome {
+.btd-well__lip {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 8px;
+  background: linear-gradient(180deg, #c7a885 0%, #b48d63 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* Card-layer clip: unclipped above/sides for shadows & drag, safely clipped behind opaque front oak panel */
+.btd-cards-clip {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-36px -48px 18px -48px);
+  pointer-events: none;
+}
+
+.btd-slot {
+  position: absolute;
+  top: 0;
+  inset-inline: var(--btd-card-inset);
+  height: var(--btd-card-h);
+  pointer-events: auto;
+  will-change: transform;
+  touch-action: pan-y;
+}
+.btd-slot.is-active {
+  cursor: grab;
+  touch-action: none;
+}
+
+.btd-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  box-shadow:
+    0 -4px 14px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: box-shadow 0.32s ease;
+}
+.btd-card.is-active {
+  box-shadow:
+    0 26px 52px -12px rgba(7, 14, 26, 0.28),
+    0 6px 16px -4px rgba(7, 14, 26, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btd-card--col-0 {
+  border-start-start-radius: 0;
+}
+.btd-card--col-2 {
+  border-start-end-radius: 0;
+}
+
+/* Integral die-cut staggered folder tab */
+.btd-tab {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  height: calc(var(--btd-tab-h) + 1px);
+  width: 33.8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-inline: 11px;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  box-shadow:
+    0 -2px 8px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: filter 0.18s ease;
+}
+.btd-tab:hover {
+  filter: brightness(1.03);
+}
+.btd-tab:focus-visible {
+  outline: 2px solid #070e1a;
+  outline-offset: 2px;
+  z-index: 90;
+}
+.btd-tab--col-0 {
+  inset-inline-start: 0;
+}
+.btd-tab--col-1 {
+  inset-inline-start: 33.1%;
+}
+.btd-tab--col-2 {
+  inset-inline-end: 0;
+}
+.btd-tab__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.btd-tab__num {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+}
+@media (max-width: 639px) {
+  .btd-tab {
+    width: 34.4%;
+    padding-inline: 8px;
+    gap: 4px;
+    border-radius: 9px 9px 0 0;
+  }
+  .btd-tab--col-1 {
+    inset-inline-start: 32.8%;
+  }
+  .btd-tab__name {
+    font-size: 11px;
+  }
+  .btd-tab__num {
+    font-size: 9.5px;
+  }
+}
+@media (max-width: 419px) {
+  .btd-tab {
+    padding-inline: 7px;
+  }
+  .btd-tab__name {
+    font-size: 10.5px;
+  }
+  .btd-tab__num {
+    font-size: 9px;
+  }
+}
+
+/* Inner archival card typography & layout */
+.btd-card__body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 11px 20px 16px;
+}
+@media (max-width: 639px) {
+  .btd-card__body {
+    padding: 9px 15px 13px;
+  }
+}
+
+.btd-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.btd-card__index {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  opacity: 0.74;
+}
+@media (max-width: 419px) {
+  .btd-card__index {
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
+}
+.btd-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.btd-card__quote {
+  margin-top: 11px;
+  flex: 1 1 auto;
+  font-size: 16.5px;
+  font-weight: 440;
+  line-height: 1.44;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+}
+@media (max-width: 639px) {
+  .btd-card__quote {
+    margin-top: 9px;
+    font-size: 14px;
+    line-height: 1.42;
+  }
+}
+@media (max-width: 419px) {
+  .btd-card__quote {
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+}
+
+.btd-highlight {
+  display: inline;
+  border-radius: 5px;
+  padding: 0.5px 4.5px;
+  color: inherit;
+  font-weight: 560;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.btd-highlight--light {
+  background: rgba(255, 255, 255, 0.6);
+}
+.btd-highlight--dark {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.btd-card__rule {
+  height: 1px;
+  width: 100%;
+  margin-block: 10px 11px;
+  background: currentColor;
+  opacity: 0.34;
+}
+@media (max-width: 639px) {
+  .btd-card__rule {
+    margin-block: 8px 9px;
+  }
+}
+
+.btd-card__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 14px;
-  border-bottom: 1px solid #e6e1d7;
-  background: #f1efe9;
 }
-.nxh-laptop__url {
+.btd-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.btd-avatar--light {
+  background: #171c19;
+  color: #f4e2ae;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.btd-avatar--dark {
+  background: rgba(250, 248, 242, 0.16);
+  color: #faf8f2;
+  border: 1px solid rgba(250, 248, 242, 0.34);
+}
+@media (max-width: 639px) {
+  .btd-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 11.5px;
+  }
+}
+
+.btd-author {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btd-role {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.2;
+  opacity: 0.74;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 639px) {
+  .btd-author {
+    font-size: 12.5px;
+  }
+  .btd-role {
+    font-size: 10.5px;
+  }
+}
+
+.btd-google-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-width: 0;
-  max-width: 220px;
-  padding: 3px 10px;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 5px 10px;
   border-radius: 9999px;
-  border: 1px solid #dedad0;
-  background: #fbfaf7;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  color: #334155;
+  line-height: 1;
+  transition: transform 0.2s var(--ease-expo), background-color 0.2s ease;
 }
-.nxh-laptop__base {
-  position: relative;
-  height: 14px;
-  margin-inline: -3.2%;
-  border-radius: 3px 3px 14px 14px;
-  background: linear-gradient(180deg, #d7d2c8 0%, #b5afa4 58%, #858077 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 18px 34px -12px rgba(7, 14, 26, 0.45);
+.btd-google-chip:hover {
+  transform: translateY(-1px);
 }
-.nxh-laptop__scoop {
+.btd-google-chip--light {
+  background: rgba(255, 255, 255, 0.62);
+  color: #171c19;
+  border: 1px solid rgba(23, 28, 25, 0.1);
+}
+.btd-google-chip--light:hover {
+  background: rgba(255, 255, 255, 0.86);
+}
+.btd-google-chip--dark {
+  background: rgba(255, 255, 255, 0.14);
+  color: #faf8f2;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.btd-google-chip--dark:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+@media (max-width: 419px) {
+  .btd-google-chip {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
+
+/* Beveled oak side rails framing the stacked cards */
+.btd-rail {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 78px;
-  height: 5px;
-  transform: translateX(-50%);
-  border-radius: 0 0 6px 6px;
-  background: rgba(15, 23, 35, 0.24);
-}
-.nxh-laptop__shadow {
-  height: 10px;
-  margin-inline: 6%;
-  border-radius: 9999px;
-  background: radial-gradient(ellipse at center, rgba(7, 14, 26, 0.34) 0%, transparent 72%);
+  top: var(--btd-well-top);
+  bottom: calc(var(--btd-front-h) - 12px);
+  width: var(--btd-rail-w);
+  z-index: 70;
   pointer-events: none;
+}
+.btd-rail--left {
+  left: var(--btd-well-inset);
+  border-radius: 4px 0 0 0;
+  background: linear-gradient(90deg, #c4a380 0%, #b48d63 60%, #8f6f4d 100%);
+  box-shadow: 3px 0 7px rgba(0, 0, 0, 0.2);
+}
+.btd-rail--right {
+  right: var(--btd-well-inset);
+  border-radius: 0 4px 0 0;
+  background: linear-gradient(270deg, #be9a73 0%, #b48d63 50%, #896b4b 100%);
+  box-shadow: -3px 0 7px rgba(0, 0, 0, 0.2);
+}
+
+/* Ribbed warm oak drawer front face */
+.btd-front {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--btd-front-h);
+  z-index: 80;
+  border-radius: 10px 10px 16px 16px;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(110, 70, 30, 0.085) 0px,
+      rgba(110, 70, 30, 0.085) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.075) 0px,
+      rgba(255, 255, 255, 0.075) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    linear-gradient(180deg, #cca982 0%, #bd976f 48%, #a68059 100%);
+  box-shadow:
+    0 24px 36px -18px rgba(7, 14, 26, 0.54),
+    0 -2px 0 rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.16);
+}
+.btd-front__recess {
+  position: absolute;
+  inset: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.28);
+}
+@media (max-width: 639px) {
+  .btd-front__recess {
+    inset: 7px;
+    gap: 8px;
+  }
+}
+
+/* Brushed champagne-brass nameplate holder with twin dome rivets */
+.btd-plate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f4e2ae 0%, #c7a15a 55%, #86662c 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+.btd-rivet {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 30%, #f4e2ae 0%, #c7a15a 55%, #86662c 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.36);
+}
+.btd-rivet--left {
+  left: 6px;
+}
+.btd-rivet--right {
+  right: 6px;
+}
+.btd-plate__paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5px 14px;
+  border-radius: 2px;
+  background: #f8f3e7;
+  color: #2a241e;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+  line-height: 1.18;
+}
+.btd-plate__title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #1f1a15;
+}
+.btd-plate__sub {
+  margin-top: 1px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b5d4e;
+}
+@media (max-width: 639px) {
+  .btd-plate {
+    padding: 3px 16px;
+  }
+  .btd-plate__paper {
+    padding: 2.5px 10px;
+  }
+  .btd-plate__title {
+    font-size: 10.5px;
+  }
+  .btd-plate__sub {
+    font-size: 7.5px;
+  }
+}
+
+/* Interactive brushed-brass cabinet pull handle */
+.btd-handle {
+  position: relative;
+  width: 132px;
+  height: 18px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.btd-handle:focus-visible {
+  outline: 2px solid #070e1a;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+.btd-handle__boss {
+  position: absolute;
+  top: -2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #f4e2ae 0%, #c7a15a 55%, #86662c 100%);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.36);
+}
+.btd-handle__boss--left {
+  left: -3px;
+}
+.btd-handle__boss--right {
+  right: -3px;
+}
+.btd-handle__bar {
+  position: absolute;
+  inset: 0 4px;
+  border-radius: 3px 3px 999px 999px / 3px 3px 16px 16px;
+  background: linear-gradient(180deg, #86662c 0%, #c7a15a 30%, #f4e2ae 72%, #c7a15a 100%);
+  box-shadow:
+    0 6px 8px -3px rgba(0, 0, 0, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+  transition: filter 0.18s ease, box-shadow 0.18s ease;
+}
+.btd-handle:hover .btd-handle__bar {
+  filter: brightness(1.06);
+  box-shadow:
+    0 8px 10px -3px rgba(0, 0, 0, 0.48),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+@media (max-width: 639px) {
+  .btd-handle {
+    width: 112px;
+    height: 16px;
+  }
 }
 
 /* Signature NexaHome Dark Pill CTA with Inset Pure-White Arrow Orb */
