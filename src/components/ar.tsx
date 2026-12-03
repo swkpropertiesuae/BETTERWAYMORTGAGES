@@ -34,11 +34,11 @@ export function ArHero({
                   </span>
                 )}
                 {i < all.length - 1 ? (
-                  <Link href={h} className="hover:text-[#1d3b5c]">
+                  <Link href={h} className="hover:text-[#0e6954]">
                     {n}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="font-semibold text-[#0e2238]">
+                  <span aria-current="page" className="font-semibold text-[#070e1a]">
                     {n}
                   </span>
                 )}
@@ -58,12 +58,12 @@ export function ArHero({
             })),
           }}
         />
-        <h1 className="mt-7 max-w-4xl [overflow-wrap:anywhere] text-[2rem] font-bold leading-snug text-[#0e2238] sm:text-[2.6rem]">{title}</h1>
+        <h1 className="mt-7 max-w-4xl [overflow-wrap:anywhere] text-[2rem] font-bold leading-snug text-[#070e1a] sm:text-[2.6rem]">{title}</h1>
         <div
           className="bw-capsule mt-6 max-w-3xl"
           data-capsule
         >
-          <p className="text-[16px] leading-loose text-[#14202e]">{capsule}</p>
+          <p className="text-[16px] leading-loose text-[#0b1320]">{capsule}</p>
           <p className="mt-3 text-xs text-[#4a5568]">{AR_UI.updated}</p>
         </div>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -103,7 +103,7 @@ export function ArSection({
       className="py-14 lg:py-16"
     >
       <div className="wrap">
-        <h2 className="mb-8 text-[1.75rem] font-bold text-[#0e2238] sm:text-3xl">{title}</h2>
+        <h2 className="mb-8 text-[1.75rem] font-bold text-[#070e1a] sm:text-3xl">{title}</h2>
         {children}
       </div>
     </section>
@@ -119,7 +119,7 @@ export function ArFacts({ facts }: { facts: [string, string][] }) {
           className="bw-fact max-sm:odd:last:col-span-2 sm:[&:nth-child(3n+1):last-child]:col-span-3"
         >
           <dt className="text-xs font-semibold text-[#4a5568]">{k}</dt>
-          <dd className="num mt-1.5 text-lg font-bold text-[#0e2238]" dir="ltr" style={{ textAlign: 'right' }}>
+          <dd className="num mt-1.5 text-lg font-bold text-[#070e1a]" dir="ltr" style={{ textAlign: 'right' }}>
             {v}
           </dd>
         </div>
@@ -133,7 +133,7 @@ export function ArLinks({ links }: { links: { title: string; body?: string; href
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {links.map((l) => (
         <Link key={l.href} href={l.href} className="card">
-          <span className="font-semibold text-[#0e2238]">{l.title}</span>
+          <span className="font-semibold text-[#070e1a]">{l.title}</span>
           {l.body && <span className="mt-1.5 block text-sm leading-relaxed text-[#4a5568]">{l.body}</span>}
         </Link>
       ))}

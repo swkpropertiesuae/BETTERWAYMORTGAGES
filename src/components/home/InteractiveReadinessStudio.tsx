@@ -10,7 +10,7 @@ import { principalFromEmi } from '@/lib/math';
 /**
  * Band 5 Part A: Interactive CBUAE 50% DBR & Credit-Card 5% Rule Studio.
  * Preserves exact existing formula (principalFromEmi(..., 5.75, 25)) while elevating visuals
- * onto the Midnight Navy (#0e2238 / #0a1a2c) executive band with dynamic DBR gauge thresholds.
+ * onto the Midnight Navy (#070E1A / #0C1524) executive band with dynamic DBR gauge thresholds.
  */
 export default function InteractiveReadinessStudio() {
   const { currency, formatMoney, formatCompact, ext } = useLocaleCurrency();
@@ -52,7 +52,7 @@ export default function InteractiveReadinessStudio() {
 
   // Dynamic gauge stroke aligned to existing-debt DBR vs 50% CBUAE ceiling
   const gaugeStroke =
-    metrics.usedDbrPct >= 40 ? '#f59e0b' : metrics.usedDbrPct >= 25 ? '#b8914f' : '#d3b27a';
+    metrics.usedDbrPct >= 40 ? '#f59e0b' : metrics.usedDbrPct >= 25 ? '#d7b158' : '#34dfac';
 
   return (
     <div aria-labelledby="readiness-studio-title">
@@ -69,24 +69,24 @@ export default function InteractiveReadinessStudio() {
         </div>
         <Link
           href="/calculators/dbr-borrowing-power"
-          className="inline-flex h-10 items-center rounded-[10px] border border-white/22 px-4 text-xs font-semibold text-white transition hover:border-[#b8914f] hover:text-[#efe2c6]"
+          className="inline-flex h-10 items-center rounded-[10px] border border-white/22 px-4 text-xs font-semibold text-white transition hover:border-[#d7b158] hover:text-[#fcf1b7]"
         >
           {r.fullCalcBtn} →
         </Link>
       </div>
 
       <div className="mt-9 grid items-stretch gap-6 lg:grid-cols-[1.02fr_0.98fr]">
-        {/* Left: Interactive Sliders Console (#0a1a2c Elevated Panel) */}
-        <div className="flex flex-col justify-between rounded-[20px] border border-white/12 bg-[#0a1a2c] p-6 sm:p-8">
+        {/* Left: Interactive Sliders Console (#0C1524 Elevated Panel) */}
+        <div className="flex flex-col justify-between rounded-[20px] border border-white/12 bg-[#0c1524] p-6 sm:p-8">
           <div className="space-y-6">
             {/* Slider 1: Monthly Income */}
             <div>
               <div className="flex items-center justify-between gap-3">
                 <label htmlFor="studio-income" className="inline-flex items-center gap-2 text-sm font-semibold text-white">
-                  <Wallet size={15} className="text-[#d3b27a]" />
+                  <Wallet size={15} className="text-[#34dfac]" />
                   {r.incomeLabel}
                 </label>
-                <span className="num rounded-[8px] border border-[#d3b27a]/30 bg-[#d3b27a]/10 px-3 py-1 text-sm font-bold text-[#d3b27a]">
+                <span className="num rounded-[8px] border border-[#34dfac]/30 bg-[#34dfac]/10 px-3 py-1 text-sm font-bold text-[#34dfac]">
                   {formatMoney(incomeAed)}
                 </span>
               </div>
@@ -113,10 +113,10 @@ export default function InteractiveReadinessStudio() {
             <div>
               <div className="flex items-center justify-between gap-3">
                 <label htmlFor="studio-cards" className="inline-flex items-center gap-2 text-sm font-semibold text-white">
-                  <CreditCard size={15} className="text-[#b8914f]" />
+                  <CreditCard size={15} className="text-[#d7b158]" />
                   {r.cardsLabel}
                 </label>
-                <span className="num rounded-[8px] border border-[#b8914f]/35 bg-[#b8914f]/10 px-3 py-1 text-sm font-bold text-[#efe2c6]">
+                <span className="num rounded-[8px] border border-[#d7b158]/35 bg-[#d7b158]/10 px-3 py-1 text-sm font-bold text-[#fcf1b7]">
                   {formatMoney(cardLimitsAed)}
                 </span>
               </div>
@@ -135,7 +135,7 @@ export default function InteractiveReadinessStudio() {
                   {r.cardDeduction}: {formatMoney(metrics.cardCommitment)}/mo
                 </span>
                 {metrics.lostPowerFromCards > 0 && (
-                  <span className="num font-semibold text-[#efe2c6]">
+                  <span className="num font-semibold text-[#fcf1b7]">
                     {r.reducesLoan} ~{formatCompact(metrics.lostPowerFromCards)}
                   </span>
                 )}
@@ -166,20 +166,20 @@ export default function InteractiveReadinessStudio() {
             </div>
           </div>
 
-          <div className="mt-6 flex items-start gap-2.5 rounded-[12px] border border-white/10 bg-[#0e2238] px-4 py-3 text-xs text-white/75">
-            <Sparkles size={14} className="mt-0.5 shrink-0 text-[#b8914f]" />
+          <div className="mt-6 flex items-start gap-2.5 rounded-[12px] border border-white/10 bg-[#070e1a] px-4 py-3 text-xs text-white/75">
+            <Sparkles size={14} className="mt-0.5 shrink-0 text-[#d7b158]" />
             <span>{r.tip}</span>
           </div>
         </div>
 
         {/* Right: Existing-Debt DBR Gauge & Borrowing Power Output */}
-        <div className="flex flex-col justify-between rounded-[20px] border border-[#b8914f]/28 bg-[#0a1a2c] p-6 sm:p-8">
+        <div className="flex flex-col justify-between rounded-[20px] border border-[#d7b158]/28 bg-[#0c1524] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 rounded-[8px] border border-white/14 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-white">
-              <ShieldCheck size={14} className="text-[#b8914f]" />
+              <ShieldCheck size={14} className="text-[#d7b158]" />
               {r.stressedBadge}
             </span>
-            <span className="num rounded-[8px] border border-[#b8914f]/30 bg-[#0e2238] px-2.5 py-1 text-[11px] font-semibold text-[#efe2c6]">
+            <span className="num rounded-[8px] border border-[#d7b158]/30 bg-[#070e1a] px-2.5 py-1 text-[11px] font-semibold text-[#fcf1b7]">
               {currency} · {r.banksLabel}
             </span>
           </div>
@@ -216,27 +216,27 @@ export default function InteractiveReadinessStudio() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-[14px] border border-white/12 bg-[#0e2238] p-4">
+            <div className="rounded-[14px] border border-white/12 bg-[#070e1a] p-4">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white/55">
                 {r.maxLoanLabel}
               </p>
               <p className="num mt-1 font-display text-2xl font-bold text-white">
                 {formatMoney(metrics.maxLoanAed)}
               </p>
-              <p className="num mt-1 text-[11px] text-[#d3b27a]">
+              <p className="num mt-1 text-[11px] text-[#34dfac]">
                 {r.monthlyRoom}: {formatMoney(metrics.remainingMonthlyForMortgage)}/mo
               </p>
             </div>
 
-            <div className="rounded-[14px] border border-white/12 bg-[#0e2238] p-4">
+            <div className="rounded-[14px] border border-white/12 bg-[#070e1a] p-4">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white/55">
                 {r.targetPropLabel}
               </p>
-              <p className="num mt-1 font-display text-2xl font-bold text-[#efe2c6]">
+              <p className="num mt-1 font-display text-2xl font-bold text-[#fcf1b7]">
                 {formatMoney(metrics.maxPropertyAt80Ltv)}
               </p>
               <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-white/80">
-                <Award size={12} className="text-[#b8914f]" />
+                <Award size={12} className="text-[#d7b158]" />
                 {metrics.goldenVisaReady ? r.gvPass : r.gvBelow}
               </p>
             </div>
@@ -254,7 +254,7 @@ export default function InteractiveReadinessStudio() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-[46px] items-center justify-center rounded-[10px] border border-white/22 px-4 text-xs font-semibold text-white transition hover:border-[#b8914f] hover:text-[#efe2c6]"
+              className="inline-flex h-[46px] items-center justify-center rounded-[10px] border border-white/22 px-4 text-xs font-semibold text-white transition hover:border-[#d7b158] hover:text-[#fcf1b7]"
             >
               {r.secondaryCta}
             </Link>

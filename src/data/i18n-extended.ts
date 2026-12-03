@@ -147,12 +147,12 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       viewTabs: ['Monthly EMI', '4% DLD Upfront', 'Post-Fixed Revert'],
       bullet1: 'CBUAE statutory LTV caps applied automatically',
       bullet2: 'Itemises 4% DLD transfer, 0.25% mortgage reg & trustee fee',
-      bullet3: 'Revert preview shows how payments change after the fixed period',
+      bullet3: 'Live CBUAE 3M EIBOR benchmark shown in revert preview',
       residencyCaps: ['Up to 80% LTV', 'Up to 85% LTV', 'Typical 60% LTV'],
       monthlyPayment: 'Estimated monthly payment',
       upfrontCash: 'Total upfront cash required',
       revertEst: 'Estimated post-fixed payment',
-      afterFixed: 'Estimated payment after the fixed period',
+      afterFixed: 'Based on live 3M EIBOR + 1.50% illustrative margin',
       minDownNote: 'CBUAE minimum equity applied',
     },
     suiteUi: {
@@ -290,7 +290,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       monthlyPayment: 'Ориентировочный платёж в месяц',
       upfrontCash: 'Общие первоначальные расходы',
       revertEst: 'Платёж после фиксированного периода',
-      afterFixed: 'Ориентировочный платёж после фиксированного периода',
+      afterFixed: 'На базе 3M EIBOR + 1,50% ориентировочной маржи',
       minDownNote: 'Применён минимум взноса CBUAE',
     },
     suiteUi: {
@@ -428,7 +428,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       monthlyPayment: 'Mensualité estimée',
       upfrontCash: 'Apport & frais totaux requis',
       revertEst: 'Mensualité après période fixe',
-      afterFixed: 'Mensualité estimée après la période fixe',
+      afterFixed: 'Basé sur EIBOR 3M en direct + 1,50% de marge indicative',
       minDownNote: 'Apport minimum CBUAE appliqué',
     },
     suiteUi: {
@@ -566,7 +566,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       monthlyPayment: 'Cuota mensual estimada',
       upfrontCash: 'Efectivo inicial total requerido',
       revertEst: 'Cuota estimada tras período fijo',
-      afterFixed: 'Cuota estimada tras el periodo fijo',
+      afterFixed: 'Basado en EIBOR 3M en vivo + 1,50% de margen ilustrativo',
       minDownNote: 'Entrada mínima CBUAE aplicada',
     },
     suiteUi: {
@@ -704,7 +704,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       monthlyPayment: '预计每月还款额',
       upfrontCash: '预计总计前期资金',
       revertEst: '固定期结束后预计月供',
-      afterFixed: '固定期结束后的预估月供',
+      afterFixed: '基于实时 3M EIBOR + 1.50% 参考利差测算',
       minDownNote: '已应用 CBUAE 最低首付规则',
     },
     suiteUi: {
@@ -842,7 +842,7 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       monthlyPayment: 'القسط الشهري التقديري',
       upfrontCash: 'إجمالي السيولة المطلوبة مسبقاً',
       revertEst: 'القسط التقديري بعد الفترة الثابتة',
-      afterFixed: 'القسط التقديري بعد انتهاء الفترة الثابتة',
+      afterFixed: 'بناءً على إيبور 3 أشهر + هامش توضيحي 1.50%',
       minDownNote: 'تم تطبيق الحد الأدنى للدفعة حسب المصرف المركزي',
     },
     suiteUi: {
@@ -1217,7 +1217,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C is an independent UAE mortgage advisor, not a bank. Final pricing and approvals are issued in writing by licensed lenders under CBUAE rules.',
     heroConsole: {
       heading: 'Instant Mortgage Preview',
-      rateNote: 'Illustrative estimate · 25 years',
+      rateNote: 'Illustrative 4.19% p.a. · 25y',
       residencyTabs: ['Expat Resident', 'UAE National', 'Non-Resident'],
       priceLabel: 'Property Value',
       downLabel: 'Down Payment',
@@ -1286,7 +1286,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'بيترواي للتمويل العقاري مستشار تمويل عقاري مستقل في الإمارات وليس بنكاً. تصدر الموافقات والعروض النهائية كتابياً من البنوك المرخصة وفق أنظمة المصرف المركزي.',
     heroConsole: {
       heading: 'معاينة التمويل الفورية',
-      rateNote: 'تقدير استرشادي · 25 سنة',
+      rateNote: 'معدل استرشادي 4.19% سنوياً · 25 سنة',
       residencyTabs: ['مقيم', 'مواطن إماراتي', 'غير مقيم'],
       priceLabel: 'قيمة العقار',
       downLabel: 'الدفعة الأولى',
@@ -1355,7 +1355,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C — независимый ипотечный консультант в ОАЭ, не банк. Итоговые ставки и одобрения выдаются письменно лицензированными банками по правилам CBUAE.',
     heroConsole: {
       heading: 'Мгновенный расчёт ипотеки',
-      rateNote: 'Ориентировочный расчёт · 25 лет',
+      rateNote: 'Ориентир 4.19% годовых · 25 лет',
       residencyTabs: ['Резидент ОАЭ', 'Гражданин ОАЭ', 'Нерезидент'],
       priceLabel: 'Стоимость объекта',
       downLabel: 'Первоначальный взнос',
@@ -1424,7 +1424,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C 是阿联酋独立按揭顾问机构，并非银行。最终利率与批复均由阿联酋持牌银行依据央行（CBUAE）规定书面签发。',
     heroConsole: {
       heading: '即时按揭方案预览',
-      rateNote: '参考测算 · 25年期',
+      rateNote: '参考年利率 4.19% · 25年期',
       residencyTabs: ['阿联酋居民', '阿联酋公民', '海外非居民'],
       priceLabel: '房产总价',
       downLabel: '首付比例',
@@ -1493,7 +1493,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C est un cabinet indépendant de conseil hypothécaire aux ÉAU, pas une banque. Les offres définitives sont émises par écrit par des banques agréées sous règles CBUAE.',
     heroConsole: {
       heading: 'Simulation Hypothécaire Instantanée',
-      rateNote: 'Estimation indicative · 25 ans',
+      rateNote: 'Taux indicatif 4,19 % / an · 25 ans',
       residencyTabs: ['Résident ÉAU', 'Citoyen ÉAU', 'Non-Résident'],
       priceLabel: 'Valeur du bien',
       downLabel: 'Apport initial',
@@ -1562,7 +1562,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C es un asesor hipotecario independiente en EAU, no un banco. Las ofertas finales y aprobaciones las emiten por escrito bancos con licencia bajo normas CBUAE.',
     heroConsole: {
       heading: 'Vista Previa Hipotecaria Instantánea',
-      rateNote: 'Estimación ilustrativa · 25 años',
+      rateNote: 'Tipo ilustrativo 4,19 % anual · 25 años',
       residencyTabs: ['Residente EAU', 'Ciudadano EAU', 'No Residente'],
       priceLabel: 'Valor de la propiedad',
       downLabel: 'Entrada inicial',

@@ -149,7 +149,7 @@ export default function CoPilot({
 
   const body = (
     <div className="flex flex-1 flex-col overflow-hidden">
-      <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-[#f3f4f6] p-4 text-[13px]">
+      <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-[#f7f8fa] p-4 text-[13px]">
         {msgs.map((m) => (
           <motion.div
             key={m.id}
@@ -158,15 +158,15 @@ export default function CoPilot({
             transition={{ duration: reduce ? 0 : 0.2 }}
             className={`max-w-[88%] rounded-[14px] px-3.5 py-2.5 ${
               m.from === 'bot'
-                ? 'border border-[#e2e5ea] bg-white text-[#14202e]'
-                : 'ms-auto bg-[#0e2238] text-white'
+                ? 'border border-[#e3e7ee] bg-white text-[#0b1320]'
+                : 'ms-auto bg-[#070e1a] text-white'
             }`}
           >
             <p className="leading-relaxed">{m.text}</p>
             {m.link && (
               <Link
                 href={m.link.href}
-                className="mt-2 inline-flex items-center gap-1 font-semibold text-[#1d3b5c] hover:underline"
+                className="mt-2 inline-flex items-center gap-1 font-semibold text-[#0e6954] hover:underline"
                 onClick={() => {
                   setOpen(false);
                   onNavigate?.();
@@ -179,13 +179,13 @@ export default function CoPilot({
         ))}
       </div>
 
-      <div className="border-t border-[#e2e5ea] bg-white p-3.5">
+      <div className="border-t border-[#e3e7ee] bg-white p-3.5">
         <div className="mb-3 flex flex-wrap gap-1.5">
           {intents.map((i) => (
             <button
               key={i.chip}
               type="button"
-              className="rounded-full border border-[#d6dce6] bg-[#f3f4f6] px-3 py-1.5 text-start text-[11.5px] font-medium text-[#0e2238] transition hover:border-[#0e2238] hover:bg-white cursor-pointer"
+              className="rounded-full border border-[#d6dce6] bg-[#f7f8fa] px-3 py-1.5 text-start text-[11.5px] font-medium text-[#070e1a] transition hover:border-[#070e1a] hover:bg-white cursor-pointer"
               onClick={() => ask(i)}
             >
               {i.chip}
@@ -226,9 +226,9 @@ export default function CoPilot({
             transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
             role="dialog"
             aria-label="Mortgage assistant guide"
-            className="mb-3 flex h-[min(540px,78dvh)] w-[min(392px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[20px] border border-[#e2e5ea] bg-white shadow-[0_32px_80px_-24px_rgba(14,34,56,0.42)]"
+            className="mb-3 flex h-[min(540px,78dvh)] w-[min(392px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[20px] border border-[#e3e7ee] bg-white shadow-[0_32px_80px_-24px_rgba(7,14,26,0.42)]"
           >
-            <div className="flex items-center justify-between bg-[#0e2238] px-5 py-4 text-white">
+            <div className="flex items-center justify-between bg-[#070e1a] px-5 py-4 text-white">
               <div className="flex items-center gap-2.5">
                 <img src="/brand/icon.svg" alt="" width={26} height={26} className="h-6 w-6 shrink-0 object-contain" />
                 <div>
@@ -256,7 +256,7 @@ export default function CoPilot({
         aria-expanded={open}
         className="homy-btn !h-11 !rounded-full !px-4 !text-xs shadow-lg"
       >
-        <Sparkles size={14} className="text-[#d3b27a]" />
+        <Sparkles size={14} className="text-[#34dfac]" />
         <span className="hidden sm:inline">{cp.launcher}</span>
         <span className="sm:hidden">{cp.mobileLauncher}</span>
       </button>

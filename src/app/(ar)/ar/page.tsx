@@ -35,7 +35,7 @@ export default function Page() {
       <section className="py-10">
         <div className="wrap text-sm text-[#4a5568]">
           {AR_UI.disclosure}{' '}
-          <Link href="/privacy-and-cbuae-disclosure" className="font-semibold text-[#1d3b5c] underline">
+          <Link href="/privacy-and-cbuae-disclosure" className="font-semibold text-[#0e6954] underline">
             الإفصاح الكامل
           </Link>
         </div>

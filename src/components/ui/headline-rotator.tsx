@@ -22,14 +22,14 @@ export function HeadlineRotator({ words, interval = 2800, className }: { words: 
     <span className={`pm-rotator ${className ?? ''}`} aria-hidden="true">
       {/* Invisible longest phrase reserves the width/height so the layout never jumps. */}
       <span className="pm-rotator__sizer">{words.reduce((a, b) => (b.length > a.length ? b : a), '')}</span>
-      <AnimatePresence initial={false}>
+      <AnimatePresence initial={false} mode="popLayout">
         <motion.span
           key={i}
           className="pm-rotator__word"
-          initial={reduce ? false : { y: '105%' }}
-          animate={{ y: '0%' }}
-          exit={{ y: '-105%' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduce ? false : { y: '72%', opacity: 0 }}
+          animate={{ y: '0%', opacity: 1 }}
+          exit={{ y: '-72%', opacity: 0 }}
+          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
         >
           {words[i]}
         </motion.span>

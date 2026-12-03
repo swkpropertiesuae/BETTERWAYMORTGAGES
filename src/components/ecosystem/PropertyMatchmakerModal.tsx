@@ -100,7 +100,7 @@ export default function PropertyMatchmakerModal({
           exit={{ opacity: 0 }}
           transition={{ duration: reduce ? 0 : 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0e2238]/80 p-4 backdrop-blur-lg"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#070e1a]/80 p-4 backdrop-blur-lg"
           role="dialog"
           aria-modal="true"
           aria-label="Dubai property and mortgage budget matchmaker"
@@ -111,16 +111,16 @@ export default function PropertyMatchmakerModal({
             exit={reduce ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
             transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90dvh] w-full max-w-[740px] overflow-y-auto rounded-[20px] border border-[#e2e5ea] bg-white p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[90dvh] w-full max-w-[740px] overflow-y-auto rounded-[20px] border border-[#e3e7ee] bg-white p-6 shadow-2xl sm:p-8"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#e2e5ea] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#e3e7ee] pb-4">
               <div className="flex items-center gap-3">
                 <img src="/brand/icon.svg" alt="" width={34} height={34} className="h-8 w-8 object-contain" />
                 <div>
-                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#1d3b5c]">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0e6954]">
                     Betterway Property &amp; Budget Advisory
                   </span>
-                  <h3 className="font-display text-2xl font-bold text-[#0e2238]">
+                  <h3 className="font-display text-2xl font-bold text-[#070e1a]">
                     {step === 'match'
                       ? 'Match your budget to Dubai areas & financing'
                       : step === 'contact'
@@ -133,7 +133,7 @@ export default function PropertyMatchmakerModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close matchmaker"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-[#e2e5ea] bg-[#f3f4f6] text-[#0e2238] transition hover:border-[#0e2238] cursor-pointer"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-[#e3e7ee] bg-[#f7f8fa] text-[#070e1a] transition hover:border-[#070e1a] cursor-pointer"
               >
                 <X size={17} />
               </button>
@@ -143,10 +143,10 @@ export default function PropertyMatchmakerModal({
               <div className="mt-6 space-y-6">
                 <div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <label htmlFor="mm-budget" className="text-sm font-semibold text-[#0e2238]">
+                    <label htmlFor="mm-budget" className="text-sm font-semibold text-[#070e1a]">
                       Target property budget
                     </label>
-                    <span className="num text-lg font-bold text-[#1d3b5c]">{aed(budget)}</span>
+                    <span className="num text-lg font-bold text-[#0e6954]">{aed(budget)}</span>
                   </div>
                   <input
                     id="mm-budget"
@@ -179,8 +179,8 @@ export default function PropertyMatchmakerModal({
                           onClick={() => setResidency(k)}
                           className={`rounded-[9px] px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                             residency === k
-                              ? 'bg-[#0e2238] text-white'
-                              : 'border border-[#e2e5ea] bg-[#f3f4f6] text-[#4a5568] hover:text-[#0e2238]'
+                              ? 'bg-[#070e1a] text-white'
+                              : 'border border-[#e3e7ee] bg-[#f7f8fa] text-[#4a5568] hover:text-[#070e1a]'
                           }`}
                         >
                           {lbl}
@@ -208,8 +208,8 @@ export default function PropertyMatchmakerModal({
                           onClick={() => setStock(k)}
                           className={`rounded-[9px] px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                             stock === k
-                              ? 'bg-[#0e2238] text-white'
-                              : 'border border-[#e2e5ea] bg-[#f3f4f6] text-[#4a5568] hover:text-[#0e2238]'
+                              ? 'bg-[#070e1a] text-white'
+                              : 'border border-[#e3e7ee] bg-[#f7f8fa] text-[#4a5568] hover:text-[#070e1a]'
                           }`}
                         >
                           {lbl}
@@ -219,18 +219,18 @@ export default function PropertyMatchmakerModal({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 rounded-[16px] bg-[#0e2238] p-4 text-white">
+                <div className="grid grid-cols-3 gap-3 rounded-[16px] bg-[#070e1a] p-4 text-white">
                   <div>
-                    <p className="text-[11px] text-white/60">Est. monthly · 25-year estimate</p>
+                    <p className="text-[11px] text-white/60">Est. monthly (4.19% · 25y)</p>
                     <p className="num mt-0.5 text-base font-bold sm:text-lg">{aed(monthly)}</p>
                   </div>
                   <div>
                     <p className="text-[11px] text-white/60">Upfront incl. 4% DLD</p>
-                    <p className="num mt-0.5 text-base font-bold text-[#d3b27a] sm:text-lg">{aed(ctc.total)}</p>
+                    <p className="num mt-0.5 text-base font-bold text-[#34dfac] sm:text-lg">{aed(ctc.total)}</p>
                   </div>
                   <div>
                     <p className="text-[11px] text-white/60">Max CBUAE LTV</p>
-                    <p className="num mt-0.5 text-base font-bold text-[#efe2c6] sm:text-lg">{100 - downPct}%</p>
+                    <p className="num mt-0.5 text-base font-bold text-[#fcf1b7] sm:text-lg">{100 - downPct}%</p>
                   </div>
                 </div>
 
@@ -244,16 +244,16 @@ export default function PropertyMatchmakerModal({
                         key={area.slug}
                         href={`/areas/${area.emirate}/${area.slug}`}
                         onClick={onClose}
-                        className="group flex items-center justify-between rounded-[12px] border border-[#e2e5ea] bg-[#f3f4f6] px-4 py-3 transition hover:border-[#0e2238] hover:bg-white"
+                        className="group flex items-center justify-between rounded-[12px] border border-[#e3e7ee] bg-[#f7f8fa] px-4 py-3 transition hover:border-[#070e1a] hover:bg-white"
                       >
                         <div className="min-w-0">
-                          <p className="truncate font-display text-sm font-bold text-[#0e2238] group-hover:text-[#1d3b5c]">
-                            <MapPin size={13} className="mr-1 inline -translate-y-px text-[#1d3b5c]" />
+                          <p className="truncate font-display text-sm font-bold text-[#070e1a] group-hover:text-[#0e6954]">
+                            <MapPin size={13} className="mr-1 inline -translate-y-px text-[#0e6954]" />
                             {area.name}
                           </p>
                           <p className="truncate text-xs text-[#4a5568]">{area.devs}</p>
                         </div>
-                        <ArrowRight size={14} className="shrink-0 text-[#4a5568] transition group-hover:translate-x-0.5 group-hover:text-[#1d3b5c]" />
+                        <ArrowRight size={14} className="shrink-0 text-[#4a5568] transition group-hover:translate-x-0.5 group-hover:text-[#0e6954]" />
                       </Link>
                     ))}
                   </div>
@@ -282,22 +282,22 @@ export default function PropertyMatchmakerModal({
 
             {step === 'contact' && (
               <form onSubmit={submitBrief} className="mt-6 space-y-4">
-                <div className="rounded-[12px] border border-[#1d3b5c]/20 bg-[#f3f4f6] px-4 py-3 text-xs text-[#0e2238]">
+                <div className="rounded-[12px] border border-[#0e6954]/20 bg-[#edf7f4] px-4 py-3 text-xs text-[#0a4a3e]">
                   Selected budget: <strong className="num">{aed(budget)}</strong> · {100 - downPct}% LTV · Est. Cash-to-Close{' '}
                   <strong className="num">{aed(ctc.total)}</strong>
                 </div>
                 <div className="grid gap-3.5 sm:grid-cols-2">
-                  <label className="block text-xs font-semibold text-[#0e2238]">
+                  <label className="block text-xs font-semibold text-[#070e1a]">
                     Full name
                     <input
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#0e2238] focus:outline-none"
+                      className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
                     />
                   </label>
-                  <label className="block text-xs font-semibold text-[#0e2238]">
+                  <label className="block text-xs font-semibold text-[#070e1a]">
                     Email address
                     <input
                       required
@@ -305,11 +305,11 @@ export default function PropertyMatchmakerModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#0e2238] focus:outline-none"
+                      className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
                     />
                   </label>
                 </div>
-                <label className="block text-xs font-semibold text-[#0e2238]">
+                <label className="block text-xs font-semibold text-[#070e1a]">
                   UAE or international mobile (WhatsApp preferred)
                   <input
                     required
@@ -317,7 +317,7 @@ export default function PropertyMatchmakerModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+971 50 000 0000"
-                    className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#0e2238] focus:outline-none"
+                    className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
                   />
                 </label>
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -330,16 +330,16 @@ export default function PropertyMatchmakerModal({
                   </button>
                 </div>
                 <p className="flex items-center gap-1.5 text-[11.5px] text-[#4a5568]">
-                  <ShieldCheck size={14} className="text-[#1d3b5c]" />
+                  <ShieldCheck size={14} className="text-[#0e6954]" />
                   No obligation. Betterway is an independent mortgage adviser; bank lending decisions are issued in writing.
                 </p>
               </form>
             )}
 
             {step === 'done' && (
-              <div className="mt-6 rounded-[16px] border border-[#1d3b5c]/20 bg-[#f3f4f6] p-6 text-center">
-                <CheckCircle2 size={38} className="mx-auto text-[#1d3b5c]" />
-                <h4 className="mt-3 font-display text-xl font-bold text-[#0e2238]">Brief received</h4>
+              <div className="mt-6 rounded-[16px] border border-[#0e6954]/20 bg-[#edf7f4] p-6 text-center">
+                <CheckCircle2 size={38} className="mx-auto text-[#0e6954]" />
+                <h4 className="mt-3 font-display text-xl font-bold text-[#070e1a]">Brief received</h4>
                 <p className="mx-auto mt-2 max-w-md text-sm text-[#4a5568]">
                   Our advisory desk has logged your {aed(budget)} property &amp; mortgage parameters.
                   You can also inspect your full 50% DBR dossier right now.

@@ -14,7 +14,7 @@ export default function GlobalShaderBackdrop() {
       className="pointer-events-none fixed inset-0 -z-10 h-dvh w-screen"
       colors={{
         base: '#f6f8fb',
-        accent: '#2f557d',
+        accent: '#15a681',
         ink: '#0a1424',
       }}
       intensity={0.32}

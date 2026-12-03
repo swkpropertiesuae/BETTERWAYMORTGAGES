@@ -68,8 +68,8 @@ export default function Page() {
         <div className="max-w-3xl space-y-10">
           {BLOCKS.map(([h, ps]) => (
             <div key={h}>
-              <h3 className="text-xl font-semibold text-[#0e2238]">{h}</h3>
-              <div className="mt-3 space-y-3 text-[15.5px] leading-loose text-[#14202e]">
+              <h3 className="text-xl font-semibold text-[#070e1a]">{h}</h3>
+              <div className="mt-3 space-y-3 text-[15.5px] leading-loose text-[#0b1320]">
                 {ps.map((p) => (
                   <p key={p}>{p}</p>
                 ))}

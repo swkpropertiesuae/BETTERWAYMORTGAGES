@@ -21,7 +21,7 @@ const RESIDENCY_KEYS: { key: ResidencyKey; idx: 0 | 1 | 2 }[] = [
 
 /**
  * Band 4: Swiss Private-Bank Split Financial Workbench.
- * Pure White structured inputs on the left, Midnight Navy (#0e2238) 3-tab tabular ledger on the right.
+ * Pure White structured inputs on the left, Midnight Navy (#070E1A) 3-tab tabular ledger on the right.
  */
 export default function HoloMortgageCalc() {
   const { data } = useBenchmark();
@@ -101,14 +101,14 @@ export default function HoloMortgageCalc() {
       </div>
 
       {/* Split Financial Workbench */}
-      <div className="grid overflow-hidden rounded-[20px] border border-[#e2e5ea] bg-white shadow-[0_24px_60px_-36px_rgba(14,34,56,0.18)] lg:grid-cols-[1.04fr_0.96fr]">
+      <div className="grid overflow-hidden rounded-[20px] border border-[#e3e7ee] bg-white shadow-[0_24px_60px_-36px_rgba(7,14,26,0.18)] lg:grid-cols-[1.04fr_0.96fr]">
         {/* LEFT: Pure White Structured Inputs */}
         <div className="space-y-6 p-6 sm:p-8">
           {/* Residency Tabs */}
           <div
             role="tablist"
             aria-label="Residency status"
-            className="grid grid-cols-3 gap-1 rounded-[12px] border border-[#e2e5ea] bg-[#f3f4f6] p-1"
+            className="grid grid-cols-3 gap-1 rounded-[12px] border border-[#e3e7ee] bg-[#f7f8fa] p-1"
           >
             {RESIDENCY_KEYS.map((tab) => {
               const active = residency === tab.key;
@@ -120,14 +120,14 @@ export default function HoloMortgageCalc() {
                   aria-selected={active}
                   onClick={() => switchResidency(tab.key)}
                   className={`relative rounded-[9px] px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
-                    active ? 'text-white' : 'text-[#4a5568] hover:text-[#0e2238]'
+                    active ? 'text-white' : 'text-[#4a5568] hover:text-[#070e1a]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="bw-calc-residency-tab"
                       transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
-                      className="absolute inset-0 rounded-[9px] bg-[#0e2238]"
+                      className="absolute inset-0 rounded-[9px] bg-[#070e1a]"
                     />
                   )}
                   <span className="relative z-10">{t.calc.tabs[tab.idx]}</span>
@@ -140,14 +140,14 @@ export default function HoloMortgageCalc() {
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <label htmlFor="holo-prop-price" className="text-sm font-semibold text-[#0e2238]">
+                <label htmlFor="holo-prop-price" className="text-sm font-semibold text-[#070e1a]">
                   {t.calc.priceLabel}
                 </label>
                 {currency !== 'AED' && (
-                  <p className="num text-xs font-semibold text-[#1d3b5c]">≈ {formatMoney(price)}</p>
+                  <p className="num text-xs font-semibold text-[#0e6954]">≈ {formatMoney(price)}</p>
                 )}
               </div>
-              <div className="flex items-center gap-2 rounded-[10px] border border-[#d6dce6] bg-[#f3f4f6] px-3.5 py-2">
+              <div className="flex items-center gap-2 rounded-[10px] border border-[#d6dce6] bg-[#f7f8fa] px-3.5 py-2">
                 <input
                   id="holo-prop-price"
                   type="text"
@@ -158,7 +158,7 @@ export default function HoloMortgageCalc() {
                     const num = Number(e.target.value.replace(/[^\d]/g, ''));
                     if (Number.isFinite(num) && num > 0) handlePriceChange(num);
                   }}
-                  className="num w-28 bg-transparent text-right text-[15px] font-bold text-[#0e2238] focus:outline-none"
+                  className="num w-28 bg-transparent text-right text-[15px] font-bold text-[#070e1a] focus:outline-none"
                 />
                 <span className="font-mono text-xs font-semibold text-[#4a5568]">AED</span>
               </div>
@@ -176,11 +176,11 @@ export default function HoloMortgageCalc() {
           </div>
 
           {/* Stepper Controls */}
-          <div className="grid gap-4 border-y border-[#e2e5ea] py-5">
+          <div className="grid gap-4 border-y border-[#e3e7ee] py-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-[#0e2238]">
-                  {t.calc.downLabel} <span className="num text-[#1d3b5c]">({safeDownPct}%)</span>
+                <p className="text-sm font-semibold text-[#070e1a]">
+                  {t.calc.downLabel} <span className="num text-[#0e6954]">({safeDownPct}%)</span>
                 </p>
                 <p className="text-xs text-[#4a5568]">
                   {ext.calcUi.minDownNote}: {minDown}%
@@ -194,7 +194,7 @@ export default function HoloMortgageCalc() {
                 >
                   <Minus size={14} />
                 </button>
-                <span className="num min-w-[126px] text-center text-sm font-bold text-[#0e2238]">
+                <span className="num min-w-[126px] text-center text-sm font-bold text-[#070e1a]">
                   {formatMoney(downAmount)}
                 </span>
                 <button
@@ -209,7 +209,7 @@ export default function HoloMortgageCalc() {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-[#0e2238]">{t.calc.tenureLabel}</p>
+                <p className="text-sm font-semibold text-[#070e1a]">{t.calc.tenureLabel}</p>
                 <p className="text-xs text-[#4a5568]">CBUAE max 25 {t.calc.years.toLowerCase()}</p>
               </div>
               <div className="holo-stepper">
@@ -220,7 +220,7 @@ export default function HoloMortgageCalc() {
                 >
                   <Minus size={14} />
                 </button>
-                <span className="num min-w-[126px] text-center text-sm font-bold text-[#0e2238]">
+                <span className="num min-w-[126px] text-center text-sm font-bold text-[#070e1a]">
                   {years} {t.calc.years}
                 </span>
                 <button
@@ -235,9 +235,9 @@ export default function HoloMortgageCalc() {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-[#0e2238]">{t.calc.rateLabel}</p>
+                <p className="text-sm font-semibold text-[#070e1a]">{t.calc.rateLabel}</p>
                 <p className="text-xs text-[#4a5568]">
-                  Set this to the rate in your written bank offer
+                  Live CBUAE 3M EIBOR: <strong className="num text-[#0e6954]">{calc.eibor3m.toFixed(2)}%</strong>
                 </p>
               </div>
               <div className="holo-stepper">
@@ -248,7 +248,7 @@ export default function HoloMortgageCalc() {
                 >
                   <Minus size={14} />
                 </button>
-                <span className="num min-w-[126px] text-center text-sm font-bold text-[#0e2238]">
+                <span className="num min-w-[126px] text-center text-sm font-bold text-[#070e1a]">
                   {ratePct.toFixed(2)}%
                 </span>
                 <button
@@ -266,21 +266,21 @@ export default function HoloMortgageCalc() {
             {[
               `${ext.calcUi.bullet1} (${ext.calcUi.residencyCaps[RESIDENCY_KEYS.findIndex((k) => k.key === residency)]})`,
               ext.calcUi.bullet2,
-              ext.calcUi.bullet3,
+              `${ext.calcUi.bullet3} (${calc.eibor3m.toFixed(2)}%)`,
             ].map((point) => (
               <li key={point} className="flex items-start gap-2">
-                <Check size={14} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
+                <Check size={14} className="mt-0.5 shrink-0 text-[#0e6954]" />
                 <span>{point}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* RIGHT: Midnight Navy (#0e2238) Tabular Summary Ledger */}
-        <div className="flex flex-col justify-between bg-[#0e2238] p-6 text-white sm:p-8">
+        {/* RIGHT: Midnight Navy (#070E1A) Tabular Summary Ledger */}
+        <div className="flex flex-col justify-between bg-[#070e1a] p-6 text-white sm:p-8">
           <div>
             {/* 3-Mode Ledger Tabs */}
-            <div className="grid grid-cols-3 gap-1 rounded-[12px] border border-white/12 bg-[#0a1a2c] p-1">
+            <div className="grid grid-cols-3 gap-1 rounded-[12px] border border-white/12 bg-[#0c1524] p-1">
               {(
                 [
                   ['monthly', ext.calcUi.viewTabs[0]],
@@ -295,7 +295,7 @@ export default function HoloMortgageCalc() {
                     type="button"
                     onClick={() => setView(k)}
                     className={`relative rounded-[9px] px-2 py-2 text-xs font-semibold transition cursor-pointer ${
-                      active ? 'text-[#0e2238]' : 'text-white/70 hover:text-white'
+                      active ? 'text-[#070e1a]' : 'text-white/70 hover:text-white'
                     }`}
                   >
                     {active && (
@@ -314,7 +314,7 @@ export default function HoloMortgageCalc() {
             {view === 'monthly' && (
               <div className="mt-8 space-y-6" aria-live="polite">
                 <div>
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#b8914f]">
+                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#d7b158]">
                     {t.calc.monthlyLabel}
                   </p>
                   <p className="num mt-2 text-4xl font-bold tracking-tight text-white sm:text-[42px]">
@@ -326,14 +326,14 @@ export default function HoloMortgageCalc() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-[12px] border border-white/12 bg-[#0a1a2c] p-4">
+                  <div className="rounded-[12px] border border-white/12 bg-[#0c1524] p-4">
                     <p className="text-[11px] text-white/60">{t.calc.loanAmount}</p>
                     <p className="num mt-1 text-lg font-bold text-white">{formatMoney(calc.ctc.loan)}</p>
-                    <p className="num mt-0.5 text-[11px] text-[#d3b27a]">{100 - safeDownPct}% LTV</p>
+                    <p className="num mt-0.5 text-[11px] text-[#34dfac]">{100 - safeDownPct}% LTV</p>
                   </div>
-                  <div className="rounded-[12px] border border-white/12 bg-[#0a1a2c] p-4">
+                  <div className="rounded-[12px] border border-white/12 bg-[#0c1524] p-4">
                     <p className="text-[11px] text-white/60">{t.calc.cashToClose}</p>
-                    <p className="num mt-1 text-lg font-bold text-[#efe2c6]">{formatMoney(calc.ctc.total)}</p>
+                    <p className="num mt-1 text-lg font-bold text-[#fcf1b7]">{formatMoney(calc.ctc.total)}</p>
                     <p className="num mt-0.5 text-[11px] text-white/55">Incl. {formatMoney(calc.totalFees)} fees</p>
                   </div>
                 </div>
@@ -341,16 +341,16 @@ export default function HoloMortgageCalc() {
                 {/* Proportional Upfront Bar */}
                 <div className="space-y-2">
                   <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/10">
-                    <div style={{ width: `${downShare}%` }} className="bg-[#d3b27a]" />
-                    <div style={{ width: `${dldShare}%` }} className="bg-[#b8914f]" />
+                    <div style={{ width: `${downShare}%` }} className="bg-[#34dfac]" />
+                    <div style={{ width: `${dldShare}%` }} className="bg-[#d7b158]" />
                     <div className="flex-1 bg-white/35" />
                   </div>
                   <div className="flex flex-wrap justify-between gap-2 text-[11px] text-white/60">
                     <span className="inline-flex items-center gap-1.5">
-                      <i className="h-2 w-2 rounded-full bg-[#d3b27a]" /> Deposit ({safeDownPct}%)
+                      <i className="h-2 w-2 rounded-full bg-[#34dfac]" /> Deposit ({safeDownPct}%)
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <i className="h-2 w-2 rounded-full bg-[#b8914f]" /> 4% DLD
+                      <i className="h-2 w-2 rounded-full bg-[#d7b158]" /> 4% DLD
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <i className="h-2 w-2 rounded-full bg-white/40" /> Reg / Trustee / Agency
@@ -364,7 +364,7 @@ export default function HoloMortgageCalc() {
               <div className="mt-7 space-y-3 text-sm" aria-live="polite">
                 <div className="flex justify-between border-b border-white/12 pb-3 text-base font-bold">
                   <span>{t.calc.cashToClose}</span>
-                  <span className="num text-[#d3b27a]">{formatMoney(calc.ctc.total)}</span>
+                  <span className="num text-[#34dfac]">{formatMoney(calc.ctc.total)}</span>
                 </div>
                 <div className="flex justify-between text-white/75">
                   <span>
@@ -393,9 +393,17 @@ export default function HoloMortgageCalc() {
               <div className="mt-7 space-y-3.5 text-sm" aria-live="polite">
                 <div className="flex justify-between border-b border-white/12 pb-3 text-base font-bold">
                   <span>{ext.calcUi.afterFixed}</span>
-                  <span className="num text-[#efe2c6]">{formatMoney(calc.revertMonthly)}/mo</span>
+                  <span className="num text-[#fcf1b7]">{formatMoney(calc.revertMonthly)}/mo</span>
                 </div>
-                <p className="rounded-[12px] border border-white/10 bg-[#0a1a2c] p-3.5 text-xs leading-relaxed text-white/65">
+                <div className="flex justify-between text-white/75">
+                  <span>Published CBUAE 3M EIBOR</span>
+                  <span className="num font-semibold text-[#34dfac]">{calc.eibor3m.toFixed(2)}%</span>
+                </div>
+                <div className="flex justify-between text-white/75">
+                  <span>Illustrative revert rate (+1.50% margin)</span>
+                  <span className="num font-semibold text-white">{calc.revertRate.toFixed(2)}%</span>
+                </div>
+                <p className="rounded-[12px] border border-white/10 bg-[#0c1524] p-3.5 text-xs leading-relaxed text-white/65">
                   Illustrative planning check only. Contact our Dubai desk to review written Final Offer Letter revert
                   margins and floors across 24 UAE banks.
                 </p>
@@ -415,9 +423,9 @@ export default function HoloMortgageCalc() {
             </Link>
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/55">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-[#d3b27a]" /> CBUAE-aligned statutory math · Zero AECB inquiry
+                <ShieldCheck size={13} className="text-[#34dfac]" /> CBUAE-aligned statutory math · Zero AECB inquiry
               </span>
-              <Link href="/calculators/mortgage-calculator" className="font-semibold text-[#efe2c6] hover:underline">
+              <Link href="/calculators/mortgage-calculator" className="font-semibold text-[#fcf1b7] hover:underline">
                 Full Calculator →
               </Link>
             </div>

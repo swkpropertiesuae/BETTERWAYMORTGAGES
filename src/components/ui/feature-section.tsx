@@ -141,18 +141,18 @@ export function FeatureSection({
                   onClick={() => select(i)}
                   onKeyDown={(e) => onKeyDown(e, i)}
                   className={cn(
-                    'relative cursor-pointer overflow-hidden rounded-[14px] py-3.5 ps-6 pe-4 text-start outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#1d3b5c]',
-                    isActive ? 'bg-[#ffffff] shadow-[0_14px_34px_-26px_rgba(14,34,56,0.35)]' : 'hover:bg-[#ffffff]/60',
+                    'relative cursor-pointer overflow-hidden rounded-[14px] py-3.5 ps-6 pe-4 text-start outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#0e6954]',
+                    isActive ? 'bg-[#fbfaf7] shadow-[0_14px_34px_-26px_rgba(7,14,26,0.35)]' : 'hover:bg-[#fbfaf7]/60',
                   )}
                 >
                   <span
                     aria-hidden
-                    className="absolute start-2.5 top-4 bottom-4 w-0.5 overflow-hidden rounded-full bg-[#0e2238]/10"
+                    className="absolute start-2.5 top-4 bottom-4 w-0.5 overflow-hidden rounded-full bg-[#070e1a]/10"
                   >
                     {isActive ? (
                       <motion.span
                         style={{ scaleY: autoplay && !reduce ? progress : 1 }}
-                        className="absolute inset-0 origin-top rounded-full bg-[#1d3b5c]"
+                        className="absolute inset-0 origin-top rounded-full bg-[#0e6954]"
                       />
                     ) : null}
                   </span>
@@ -161,7 +161,7 @@ export function FeatureSection({
                       <span
                         className={cn(
                           'grid size-8 shrink-0 place-items-center rounded-[9px] transition-colors duration-300 [&_svg]:size-4',
-                          isActive ? 'bg-[#0e2238] text-[#e3cb9c]' : 'bg-[#e4e0d6] text-[#4a5260]',
+                          isActive ? 'bg-[#070e1a] text-[#f3d27a]' : 'bg-[#e4e0d6] text-[#4a5260]',
                         )}
                       >
                         {feature.icon}
@@ -170,7 +170,7 @@ export function FeatureSection({
                     <span
                       className={cn(
                         'font-display text-[16px] font-semibold tracking-[-0.01em] transition-colors',
-                        isActive ? 'text-[#0e2238]' : 'text-[#4a5260]',
+                        isActive ? 'text-[#070e1a]' : 'text-[#4a5260]',
                       )}
                     >
                       {feature.title}
@@ -201,7 +201,7 @@ export function FeatureSection({
               type="button"
               onClick={() => setStopped(!stopped)}
               aria-label={stopped ? playLabel : pauseLabel}
-              className="mt-3 inline-flex h-8 cursor-pointer items-center gap-1.5 self-start rounded-full px-3 text-[12px] text-[#4a5260] outline-none hover:bg-[#ffffff] hover:text-[#0e2238] focus-visible:ring-2 focus-visible:ring-[#1d3b5c]"
+              className="mt-3 inline-flex h-8 cursor-pointer items-center gap-1.5 self-start rounded-full px-3 text-[12px] text-[#4a5260] outline-none hover:bg-[#fbfaf7] hover:text-[#070e1a] focus-visible:ring-2 focus-visible:ring-[#0e6954]"
             >
               {stopped ? <Play aria-hidden className="size-3" /> : <Pause aria-hidden className="size-3" />}
               {stopped ? playLabel : pauseLabel}
@@ -214,7 +214,7 @@ export function FeatureSection({
           role="tabpanel"
           aria-labelledby={current ? `${baseId}-tab-${current.id}` : undefined}
           className={cn(
-            'relative overflow-hidden rounded-[20px] border border-[#e2e5ea] bg-[#ffffff]',
+            'relative overflow-hidden rounded-[20px] border border-[#dedad0] bg-[#fbfaf7]',
             visualClassName ?? 'min-h-[420px]',
           )}
         >

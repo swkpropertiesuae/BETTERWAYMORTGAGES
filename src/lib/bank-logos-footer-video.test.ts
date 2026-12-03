@@ -26,10 +26,9 @@ test('every bank in BANKS has a distinct, non-empty logo asset on disk under pub
 
 test('Footer removes the oversized bw-footer__mark Betterway wordmark while keeping 4K transparent logo-horizontal-dark.png', () => {
   const ui = readFileSync(repoFile('src/components/ui.tsx'), 'utf8');
-  const footer = readFileSync(repoFile('src/components/FooterClient.tsx'), 'utf8');
   const brand = readFileSync(repoFile('src/app/brand.css'), 'utf8');
 
-  assert.match(footer, /\/brand\/logo-horizontal-dark\.svg/);
+  assert.match(ui, /\/brand\/logo-horizontal-dark\.svg/);
   assert.doesNotMatch(ui, /bw-footer__mark/);
   assert.doesNotMatch(ui, /data-reveal="mark"/);
   assert.doesNotMatch(brand, /\.bw-footer__mark\b/);

@@ -40,24 +40,24 @@ export default function Page() {
                       height={330}
                       className="h-9 w-auto"
                     />
-                    <span className="rounded-[7px] border border-[#b8914f]/50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">
+                    <span className="rounded-[7px] border border-[#d7b158]/50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">
                       Advisory Desk
                     </span>
                   </div>
 
-                  <div className="border-t border-[#e2e5ea] pt-5">
-                    <h2 className="font-display text-2xl font-bold text-[#0e2238]">What you get, free</h2>
+                  <div className="border-t border-[#e3e7ee] pt-5">
+                    <h2 className="font-display text-2xl font-bold text-[#070e1a]">What you get, free</h2>
                     <p className="mt-2 text-sm leading-relaxed text-[#4a5568]">
                       Your real borrowing limit, offers from the banks that fit your profile, and every purchase fee
                       mapped before you sign. AED 0 for our advice.
                     </p>
                   </div>
 
-                  <div className="space-y-3 border-t border-[#e2e5ea] pt-5 text-sm text-[#14202e]">
+                  <div className="space-y-3 border-t border-[#e3e7ee] pt-5 text-sm text-[#0b1320]">
                     {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p, i) => (
                       <p key={p.href} className="flex gap-2.5">
-                        <Phone className="mt-0.5 shrink-0 text-[#b8914f]" size={16} />
-                        <a href={p.href} className={`num ulink ${i === 0 ? 'font-semibold text-[#0e2238]' : ''}`} dir="ltr">
+                        <Phone className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
+                        <a href={p.href} className={`num ulink ${i === 0 ? 'font-semibold text-[#070e1a]' : ''}`} dir="ltr">
                           {p.display}
                         </a>
                         <span className="text-xs text-[#5b6675]">{i === 0 ? 'Main line · WhatsApp' : p.name}</span>
@@ -69,7 +69,7 @@ export default function Page() {
                       { addr: SITE.supportEmail, note: 'Existing clients & documents' },
                     ].map((e) => (
                       <p key={e.addr} className="flex gap-2.5">
-                        <Mail className="mt-0.5 shrink-0 text-[#b8914f]" size={16} />
+                        <Mail className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
                         <a href={`mailto:${e.addr}`} className="ulink">
                           {e.addr}
                         </a>
@@ -77,13 +77,13 @@ export default function Page() {
                       </p>
                     ))}
                     <p className="flex gap-2.5">
-                      <Clock className="mt-0.5 shrink-0 text-[#b8914f]" size={16} />
+                      <Clock className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
                       <span>{SITE.responsePromise}</span>
                     </p>
                     <address className="not-italic text-[#4a5568]">{ADDRESS.oneLine}</address>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs font-semibold">
                       {SOCIALS.map((so) => (
-                        <a key={so.name} href={so.href} target="_blank" rel="noopener me" className="ulink text-[#1d3b5c] hover:text-[#0e2238]">
+                        <a key={so.name} href={so.href} target="_blank" rel="noopener me" className="ulink text-[#0e6954] hover:text-[#070e1a]">
                           {so.name}
                         </a>
                       ))}
@@ -102,15 +102,15 @@ export default function Page() {
                       </a>
                     ))}
                     <a
-                      className="inline-flex h-10 items-center rounded-[10px] border border-[#d6dce5] px-4 text-xs font-semibold text-[#0e2238] transition hover:-translate-y-0.5 hover:border-[#a97c35]"
+                      className="inline-flex h-10 items-center rounded-[10px] border border-[#d6dce5] px-4 text-xs font-semibold text-[#070e1a] transition hover:-translate-y-0.5 hover:border-[#b08a2e]"
                       href={`mailto:${SITE.email}`}
                     >
                       Email an advisor
                     </a>
                   </div>
 
-                  <p className="flex items-start gap-2 border-t border-[#e2e5ea] pt-4 text-[11.5px] leading-relaxed text-[#5b6675]">
-                    <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
+                  <p className="flex items-start gap-2 border-t border-[#e3e7ee] pt-4 text-[11.5px] leading-relaxed text-[#5b6675]">
+                    <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#0e6954]" />
                     <span>
                       {SITE.legalName} is a licensed mortgage broker (Dubai DET licence no. {LICENCE.number}), not a
                       bank. Lending approvals and Final Offer Letters are issued directly by licensed UAE lenders.
@@ -119,14 +119,14 @@ export default function Page() {
                 </div>
               </div>
 
-              <div className="rounded-[18px] border border-[#e2e5ea] bg-white p-6">
-                <h2 className="font-display text-lg font-semibold text-[#0e2238]">Write to someone directly</h2>
+              <div className="rounded-[18px] border border-[#e3e7ee] bg-white p-6">
+                <h2 className="font-display text-lg font-semibold text-[#070e1a]">Write to someone directly</h2>
                 <ul className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
                   {ALL_TEAM_MEMBERS.map((m) => (
                     <li key={m.slug}>
-                      <span className="block font-semibold text-[#0e2238]">{m.name}</span>
+                      <span className="block font-semibold text-[#070e1a]">{m.name}</span>
                       <span className="block text-xs text-[#4a5568]">{m.designation}</span>
-                      <a href={`mailto:${m.email}`} className="ulink text-[#1d3b5c]">
+                      <a href={`mailto:${m.email}`} className="ulink text-[#0e6954]">
                         {m.email}
                       </a>
                     </li>

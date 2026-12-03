@@ -30,7 +30,7 @@ export function interpolateCount(target: number, progress: number): number {
   return Math.round(target * eased);
 }
 
-/** Native 4.1K–5.1K Dubai daylight photography used by the home hero crossfade. */
+/** Ultra-high-resolution (up to 8K / 7680px) iconic Dubai photography for the home hero cinema loop. */
 export type MorningScene = {
   id: string;
   code: string;
@@ -44,11 +44,13 @@ export type MorningScene = {
 
 // Frames come from the photo registry, so no hero frame can be reused elsewhere on the site.
 export const MORNING_SCENES: readonly MorningScene[] = [
-  { id: 'downtown-dubai', code: '01', label: 'Downtown Dubai', labelAr: 'وسط مدينة دبي', photo: PHOTOS.heroDowntown },
-  { id: 'dubai-marina', code: '02', label: 'Dubai Marina', labelAr: 'مرسى دبي', photo: PHOTOS.heroMarina },
-  { id: 'palm-jumeirah', code: '03', label: 'Palm Jumeirah', labelAr: 'نخلة جميرا', photo: PHOTOS.heroPalm },
+  { id: 'burj-al-arab', code: '01', label: 'Burj Al Arab · Jumeirah', labelAr: 'برج العرب · جميرا', photo: PHOTOS.heroBurjAlArab },
+  { id: 'downtown-dubai', code: '02', label: 'Burj Khalifa · Downtown', labelAr: 'برج خليفة · وسط مدينة دبي', photo: PHOTOS.heroDowntown },
+  { id: 'museum-future', code: '03', label: 'Museum of the Future · DIFC', labelAr: 'متحف المستقبل · مركز دبي المالي', photo: PHOTOS.heroMuseumFuture },
+  { id: 'dubai-marina', code: '04', label: 'Dubai Marina · Harbour', labelAr: 'مرسى دبي · هاربر', photo: PHOTOS.heroMarina },
+  { id: 'palm-jumeirah', code: '05', label: 'Palm Jumeirah', labelAr: 'نخلة جميرا', photo: PHOTOS.heroPalm },
 ].map(({ photo, ...s }) => ({ ...s, base: photo.base, alt: photo.alt, maxW: photo.width, maxH: photo.height }));
 
 export function buildSrcSet(scene: MorningScene, ext: 'avif' | 'webp'): string {
-  return `${scene.base}-1280.${ext} 1280w, ${scene.base}-2048.${ext} 2048w, ${scene.base}-3840.${ext} 3840w, ${scene.base}-max.${ext} ${scene.maxW}w`;
+  return `${scene.base}-1280.${ext} 1280w, ${scene.base}-2048.${ext} 2048w, ${scene.base}-3840.${ext} 3840w, ${scene.base}-7680.${ext} 7680w`;
 }

@@ -108,16 +108,16 @@ export function AnimatedAnnouncementBar({
   onWatchVideo: () => void;
 }) {
   return (
-    <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#e2e5ea] bg-white px-3.5 py-1.5 text-xs text-[#4a5568]">
+    <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#e3e7ee] bg-white px-3.5 py-1.5 text-xs text-[#4a5568]">
       <span className="bw-live-dot" aria-hidden="true" />
       <span>
-        Live CBUAE 3M EIBOR <strong className="num font-semibold text-[#0e2238]">{eiborText}</strong>
+        Live CBUAE 3M EIBOR <strong className="num font-semibold text-[#070e1a]">{eiborText}</strong>
       </span>
-      <span className="h-3.5 w-px bg-[#e2e5ea]" aria-hidden="true" />
+      <span className="h-3.5 w-px bg-[#e3e7ee]" aria-hidden="true" />
       <button
         type="button"
         onClick={onWatchVideo}
-        className="inline-flex items-center gap-1.5 font-semibold text-[#1d3b5c] transition-colors hover:text-[#0e2238] cursor-pointer"
+        className="inline-flex items-center gap-1.5 font-semibold text-[#0e6954] transition-colors hover:text-[#070e1a] cursor-pointer"
       >
         <Play size={11} fill="currentColor" />
         <span>Watch Briefing</span>
@@ -174,7 +174,7 @@ export function VideoBriefingModal({
           exit={{ opacity: 0 }}
           transition={{ duration: reduce ? 0 : 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0e2238]/82 p-4 backdrop-blur-lg sm:p-6"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#070e1a]/82 p-4 backdrop-blur-lg sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Betterway Mortgages corporate advisory briefing"
@@ -185,7 +185,7 @@ export function VideoBriefingModal({
             exit={reduce ? undefined : { opacity: 0, scale: 0.98 }}
             transition={{ duration: reduce ? 0 : 0.22, ease: EASE_SWISS }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[1020px] overflow-hidden rounded-[20px] border border-white/15 bg-[#0a1a2c] shadow-[0_48px_120px_-24px_rgba(0,0,0,0.85)]"
+            className="relative w-full max-w-[1020px] overflow-hidden rounded-[20px] border border-white/15 bg-[#0c1524] shadow-[0_48px_120px_-24px_rgba(0,0,0,0.85)]"
           >
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
               <div className="flex items-center gap-3.5">
@@ -196,7 +196,7 @@ export function VideoBriefingModal({
                   height={330}
                   className="h-8 w-auto sm:h-9"
                 />
-                <span className="hidden rounded-full border border-[#b8914f]/35 bg-white/[0.05] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#efe2c6] sm:inline-flex">
+                <span className="hidden rounded-full border border-[#d7b158]/35 bg-white/[0.05] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7] sm:inline-flex">
                   Advisory Briefing
                 </span>
               </div>
@@ -223,9 +223,9 @@ export function VideoBriefingModal({
               </video>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-[#0e2238] px-5 py-4 sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 bg-[#070e1a] px-5 py-4 sm:px-7">
               <p className="flex items-center gap-2 text-xs text-white/65">
-                <ShieldCheck size={15} className="shrink-0 text-[#b8914f]" />
+                <ShieldCheck size={15} className="shrink-0 text-[#d7b158]" />
                 <span>
                   Statutory CBUAE &amp; DLD planning overview across 24 UAE lenders. Final offers are issued in writing by the bank.
                 </span>
@@ -288,7 +288,7 @@ export function VideoBriefingShowcase() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Play Betterway Mortgages advisory briefing"
-            className="group relative aspect-video w-full overflow-hidden rounded-[16px] border border-white/15 bg-[#0e2238] text-left shadow-[0_28px_60px_-24px_rgba(0,0,0,0.7)] cursor-pointer"
+            className="group relative aspect-video w-full overflow-hidden rounded-[16px] border border-white/15 bg-[#070e1a] text-left shadow-[0_28px_60px_-24px_rgba(0,0,0,0.7)] cursor-pointer"
           >
             <img
               src="/video/betterway-explainer.jpg"
@@ -299,18 +299,18 @@ export function VideoBriefingShowcase() {
               decoding="async"
               className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0e2238]/75 via-[#0e2238]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070e1a]/75 via-[#070e1a]/20 to-transparent" />
             <div className="absolute inset-0 grid place-items-center">
               <span className="bw-play-orb">
                 <Play size={24} fill="currentColor" className="translate-x-0.5" />
               </span>
             </div>
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0e2238]/80 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#070e1a]/80 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
                 <img src="/brand/icon.svg" alt="" width={16} height={16} className="h-4 w-4 object-contain" />
                 Betterway Mortgages · Advisory Briefing
               </span>
-              <span className="rounded-[8px] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0e2238]">
+              <span className="rounded-[8px] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#070e1a]">
                 Play
               </span>
             </div>

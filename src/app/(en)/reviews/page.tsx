@@ -21,7 +21,7 @@ const CASES = [
   {
     tags: ['Buyout'],
     title: 'Evaluating a refinance under the statutory exit-fee cap',
-    body: `Illustrative calculation on an AED 1.5M balance with 20 years remaining: moving to a lower written rate from another bank lowers monthly repayments in this example by ${aed(bo.monthly)}/mo against ${aed(bo.switchCost)} in statutory exit and registration allowances.`,
+    body: `Illustrative calculation on an AED 1.5M balance with 20 years remaining: moving from an assumed 6.00% variable rate to an assumed 4.25% rate lowers monthly repayments by ${aed(bo.monthly)}/mo against ${aed(bo.switchCost)} in statutory exit and registration allowances.`,
     href: '/calculators/buyout-refinance-savings',
   },
   {

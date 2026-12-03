@@ -92,13 +92,10 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   const homeExp = readFileSync(repo('src/components/home/HomeExperience.tsx'), 'utf8');
   const aboutPage = readFileSync(repo('src/app/(en)/about-us/page.tsx'), 'utf8');
   const dock = readFileSync(repo('src/components/ExecutiveConciergeDock.tsx'), 'utf8');
-  const journey = readFileSync(repo('src/components/home/MortgageJourney.tsx'), 'utf8');
 
   assert.doesNotMatch(enLayout, /<GlobalShaderBackdrop\b/);
   assert.doesNotMatch(arLayout, /<GlobalShaderBackdrop\b/);
-  // The aurora wash was retired (Nov 2026); the only backdrop is the CSS-only BrandBackdrop glow (Dec 2026).
-  assert.match(enLayout, /<BrandBackdrop \/>/);
-  assert.match(arLayout, /<BrandBackdrop \/>/);
+  // The aurora wash was retired for a calm paper canvas (Nov 2026): no ambient backdrop on either layout.
   assert.doesNotMatch(enLayout, /<AmbientBackdrop \/>/);
   assert.doesNotMatch(arLayout, /<AmbientBackdrop \/>/);
   assert.match(enLayout, /<ExecutiveConciergeDock\b/);
@@ -107,19 +104,14 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.match(dock, /OsLiveChat/);
   assert.match(dock, /CoPilot/);
 
-  // Hero shows the client's mortgage journey (find a home through to disbursal), not device mockups.
-  assert.match(homeHero, /<MortgageJourney \/>/);
-  assert.doesNotMatch(homeHero, /FloatingDeviceMockups|HeroPanel/);
-  assert.ok(!existsSync(repo('src/components/home/FloatingDeviceMockups.tsx')), 'Hero device mockups must stay removed');
-  assert.match(journey, /Speak to a broker/);
-  assert.match(journey, /DBR/);
-  assert.match(journey, /Pre-approval/);
-  assert.match(journey, /Transfer & disbursal/);
+  assert.match(homeHero, /HeadlineRotator/);
+  assert.match(homeHero, /MORNING_SCENES/);
+  assert.match(homeHero, /nxh-card/);
   assert.doesNotMatch(homeHero, /PhoneMockupBasic/);
   assert.doesNotMatch(homeHero, /MorningHeroCarousel/);
 
   assert.match(brandCss, /\.holo-canvas--page/);
-  assert.doesNotMatch(readFileSync(repo('public/favicon.svg'), 'utf8'), /fill="#0e2238"/);
+  assert.doesNotMatch(readFileSync(repo('public/favicon.svg'), 'utf8'), /fill="#070E1A"/);
   assert.match(homeExp, /HOME_COPY/);
   assert.doesNotMatch(homeExp, /InteractiveReadinessStudio|FEATURED_PDFS/);
   assert.match(homeExp, /final-cta-title/);

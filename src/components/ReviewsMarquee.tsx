@@ -35,10 +35,10 @@ function Card({ r }: { r: Review }) {
         “{r.text}”
       </blockquote>
       <figcaption className="mt-4 flex items-center gap-2.5">
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-[#0e2238] text-[12px] font-bold text-[#efe2c6]">
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-[#070e1a] text-[12px] font-bold text-[#fcf1b7]">
           {r.name.charAt(0)}
         </span>
-        <span dir="auto" className="text-[13px] font-semibold text-[#0e2238]">
+        <span dir="auto" className="text-[13px] font-semibold text-[#070e1a]">
           {r.name}
         </span>
       </figcaption>

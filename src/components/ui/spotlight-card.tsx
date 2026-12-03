@@ -7,7 +7,7 @@ import { useRef, type ReactNode } from 'react';
 export function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(184, 145, 79, 0.16)',
+  spotlightColor = 'rgba(215, 177, 88, 0.16)',
 }: {
   children: ReactNode;
   className?: string;

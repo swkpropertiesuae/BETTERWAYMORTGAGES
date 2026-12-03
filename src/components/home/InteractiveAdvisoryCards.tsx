@@ -19,7 +19,7 @@ const BUYER_PROFILES = [
 ] as const;
 
 /**
- * Band 3 (Architectural Stone #f3f4f6):
+ * Band 3 (Architectural Stone #F7F8FA):
  * Part A — 4-Mandate Swiss Hairline Spotlight Bento Grid (100% localized across 6 languages).
  * Part B — Preserved Interactive 2-Column Institutional Workbench:
  *   Card 1: Conventional vs Islamic 24-Bank Switcher & Logo Pagination
@@ -80,19 +80,19 @@ export default function InteractiveAdvisoryCards() {
             <SwissSpotlightCard key={item.href} className="flex h-full flex-col justify-between p-6">
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-[7px] bg-[#f3f4f6] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#1d3b5c]">
+                  <span className="rounded-[7px] bg-[#edf7f4] px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#0e6954]">
                     {item.badge}
                   </span>
                   <span className="num text-[11px] font-semibold text-[#4a5568]">0{idx + 1}</span>
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#0e2238]">
+                <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#070e1a]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-[#4a5568]">{item.body}</p>
               </div>
               <Link
                 href={item.href}
-                className="relative z-10 mt-5 inline-flex items-center gap-1.5 border-t border-[#e2e5ea] pt-4 text-xs font-semibold text-[#0e2238] transition hover:text-[#1d3b5c]"
+                className="relative z-10 mt-5 inline-flex items-center gap-1.5 border-t border-[#e3e7ee] pt-4 text-xs font-semibold text-[#070e1a] transition hover:text-[#0e6954]"
               >
                 <span>{item.cta}</span>
                 <ArrowRight size={13} className="rtl:rotate-180" />
@@ -115,7 +115,7 @@ export default function InteractiveAdvisoryCards() {
                 <div
                   role="tablist"
                   aria-label="Lender structure"
-                  className="inline-flex rounded-[10px] border border-white/15 bg-[#0e2238] p-1"
+                  className="inline-flex rounded-[10px] border border-white/15 bg-[#070e1a] p-1"
                 >
                   {(['Conventional', 'Islamic'] as const).map((track) => {
                     const active = bankTrack === track;
@@ -130,7 +130,7 @@ export default function InteractiveAdvisoryCards() {
                           setBankPage(0);
                         }}
                         className={`relative rounded-[7px] px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                          active ? 'text-[#0e2238]' : 'text-white/75 hover:text-white'
+                          active ? 'text-[#070e1a]' : 'text-white/75 hover:text-white'
                         }`}
                       >
                         {active && (
@@ -154,7 +154,7 @@ export default function InteractiveAdvisoryCards() {
                   <Link
                     key={bank.key}
                     href={`/rates/${bank.slug}`}
-                    className="flex flex-col items-center justify-between rounded-[12px] border border-white/12 bg-white p-3 text-center transition hover:border-[#b8914f]"
+                    className="flex flex-col items-center justify-between rounded-[12px] border border-white/12 bg-white p-3 text-center transition hover:border-[#d7b158]"
                   >
                     <div className="flex h-9 w-full items-center justify-center">
                       <img
@@ -165,7 +165,7 @@ export default function InteractiveAdvisoryCards() {
                         className="h-6 w-[96px] object-contain"
                       />
                     </div>
-                    <span className="mt-2 truncate w-full text-[11px] font-semibold text-[#0e2238]">
+                    <span className="mt-2 truncate w-full text-[11px] font-semibold text-[#070e1a]">
                       {bank.name}
                     </span>
                   </Link>
@@ -174,7 +174,7 @@ export default function InteractiveAdvisoryCards() {
 
               <div className="relative z-10 mt-4 flex items-center justify-between text-[11px] text-white/68">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck size={13} className="text-[#d3b27a]" />
+                  <ShieldCheck size={13} className="text-[#34dfac]" />
                   {ext.cardsUi.writtenFol}
                 </span>
                 <div className="inline-flex items-center gap-1">
@@ -200,12 +200,12 @@ export default function InteractiveAdvisoryCards() {
 
             <div className="relative z-10 flex flex-1 flex-col justify-between bg-white p-6 sm:p-7">
               <div>
-                <h3 className="font-display text-xl font-bold leading-snug text-[#0e2238]">
+                <h3 className="font-display text-xl font-bold leading-snug text-[#070e1a]">
                   {t.twoCards.card1Title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#4a5568]">{t.twoCards.card1Desc}</p>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e2e5ea] pt-5">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e3e7ee] pt-5">
                 <Link href="/get-started" className="homy-btn bw-btn--sm">
                   <span>{t.twoCards.card1Cta}</span>
                   <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">
@@ -227,14 +227,14 @@ export default function InteractiveAdvisoryCards() {
             <div className="bw-fintech-stage !rounded-none !border-0 !border-b !border-white/10 p-6">
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold text-white">
-                  <Building2 size={14} className="text-[#b8914f]" />
+                  <Building2 size={14} className="text-[#d7b158]" />
                   {t.twoCards.card2Badge}
                 </span>
 
                 <div
                   role="tablist"
                   aria-label="Buyer profile"
-                  className="inline-flex rounded-[10px] border border-white/15 bg-[#0e2238] p-1"
+                  className="inline-flex rounded-[10px] border border-white/15 bg-[#070e1a] p-1"
                 >
                   {BUYER_PROFILES.map((prof, idx) => {
                     const active = profileIdx === idx;
@@ -246,7 +246,7 @@ export default function InteractiveAdvisoryCards() {
                         aria-selected={active}
                         onClick={() => setProfileIdx(idx)}
                         className={`relative rounded-[7px] px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                          active ? 'text-[#0e2238]' : 'text-white/75 hover:text-white'
+                          active ? 'text-[#070e1a]' : 'text-white/75 hover:text-white'
                         }`}
                       >
                         {active && (
@@ -264,23 +264,23 @@ export default function InteractiveAdvisoryCards() {
               </div>
 
               <div className="relative z-10 mt-5 grid grid-cols-3 gap-2.5">
-                <div className="rounded-[12px] border border-white/12 bg-[#0e2238] p-3">
+                <div className="rounded-[12px] border border-white/12 bg-[#070e1a] p-3">
                   <p className="text-[10.5px] text-white/58">{ext.cardsUi.propertyWord}</p>
                   <p className="num mt-1 text-sm font-bold text-white">{formatMoney(activeProfile.samplePrice)}</p>
                 </div>
-                <div className="rounded-[12px] border border-white/12 bg-[#0e2238] p-3">
+                <div className="rounded-[12px] border border-white/12 bg-[#070e1a] p-3">
                   <p className="text-[10.5px] text-white/58">{ext.cardsUi.dldTitle}</p>
-                  <p className="num mt-1 text-sm font-bold text-[#d3b27a]">{formatMoney(closing.dld)}</p>
+                  <p className="num mt-1 text-sm font-bold text-[#34dfac]">{formatMoney(closing.dld)}</p>
                 </div>
-                <div className="rounded-[12px] border border-white/12 bg-[#0e2238] p-3">
+                <div className="rounded-[12px] border border-white/12 bg-[#070e1a] p-3">
                   <p className="text-[10.5px] text-white/58">{ext.cardsUi.maxLtvWord}</p>
-                  <p className="num mt-1 text-sm font-bold text-[#efe2c6]">{activeProfile.ltv}% LTV</p>
+                  <p className="num mt-1 text-sm font-bold text-[#fcf1b7]">{activeProfile.ltv}% LTV</p>
                 </div>
               </div>
 
               <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/70">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={13} className="text-[#d3b27a]" />
+                  <CheckCircle2 size={13} className="text-[#34dfac]" />
                   {ext.cardsUi.buyerNotes[activeProfile.idx]}
                 </span>
                 <span className="num font-semibold text-white">
@@ -291,12 +291,12 @@ export default function InteractiveAdvisoryCards() {
 
             <div className="relative z-10 flex flex-1 flex-col justify-between bg-white p-6 sm:p-7">
               <div>
-                <h3 className="font-display text-xl font-bold leading-snug text-[#0e2238]">
+                <h3 className="font-display text-xl font-bold leading-snug text-[#070e1a]">
                   {t.twoCards.card2Title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#4a5568]">{t.twoCards.card2Desc}</p>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e2e5ea] pt-5">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e3e7ee] pt-5">
                 <Link href="/concierge" className="homy-btn bw-btn--sm">
                   <span>{t.twoCards.card2Cta}</span>
                   <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">

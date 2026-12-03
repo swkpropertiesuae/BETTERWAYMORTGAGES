@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import '../startup.css';
 import '../brand.css';
-import '../premium.css';
 import Header from '@/components/Header';
-import BrandBackdrop from '@/components/ui/BrandBackdrop';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import ResumeJourneyToast from '@/components/ecosystem/ResumeJourneyToast';
 import HotOffersPopup from '@/components/HotOffersPopup';
@@ -61,7 +59,7 @@ export const metadata: Metadata = {
     ],
     shortcut: [{ url: '/favicon.ico' }],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
-    other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#1d3b5c' }],
+    other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#0E6954' }],
   },
   manifest: '/site.webmanifest',
   // Search Console / Bing Webmaster / Yandex ownership tokens, set per environment in Vercel.
@@ -89,7 +87,7 @@ export const metadata: Metadata = {
     title: 'Betterway Mortgages — Dubai Home Mortgages & 24 UAE Banks Compared',
     description:
       'Compare 24 licensed UAE conventional & Islamic lenders, live CBUAE EIBOR fixings, 50% DBR headroom, and 4% DLD upfront fees across 6 languages & live currencies.',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages: make UAE banks compete for you' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages — Dubai Home Mortgages & UAE Advisory' }],
     locale: 'en_AE',
     alternateLocale: ['ar_AE', 'ru_RU', 'zh_CN', 'fr_FR', 'es_ES'],
   },
@@ -113,13 +111,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: '#0e2238', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#070E1A', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr">
       <body className="relative min-h-screen bg-transparent text-ink">
-        <BrandBackdrop />
         <LocaleCurrencyProvider initialLocale="en">
           <a
             href="#main"

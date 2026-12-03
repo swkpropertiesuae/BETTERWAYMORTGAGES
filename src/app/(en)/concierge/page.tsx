@@ -88,8 +88,8 @@ export default function ConciergePage() {
           {PILLARS.map((p) => {
             const Icon = p.icon;
             return (
-            <SpotlightCard key={p.title} className="rounded-[22px] border border-[#e2e5ea] bg-white/92 p-7 backdrop-blur-md">
-              <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-[#080b0f] text-[#d3b27a]">
+            <SpotlightCard key={p.title} className="rounded-[22px] border border-[#dce7e2] bg-white/92 p-7 backdrop-blur-md">
+              <span className="grid h-12 w-12 place-items-center rounded-[14px] bg-[#080b0f] text-[#00d69a]">
                 <Icon size={22} />
               </span>
               <h3 className="mt-5 font-display text-xl font-bold text-[#080b0f]">{p.title}</h3>
@@ -127,15 +127,15 @@ export default function ConciergePage() {
             <Link
               key={area.slug}
               href={`/areas/${area.emirate}/${area.slug}`}
-              className="group flex flex-col justify-between rounded-[18px] border border-[#dce0e5] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#2f557d] hover:shadow-md"
+              className="group flex flex-col justify-between rounded-[18px] border border-[#dce5e1] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#179373] hover:shadow-md"
             >
               <div>
-                <p className="flex items-center gap-1.5 font-display text-base font-bold text-[#121217] group-hover:text-[#1d3b5c]">
-                  <MapPin size={14} className="text-[#2f557d]" /> {area.name}
+                <p className="flex items-center gap-1.5 font-display text-base font-bold text-[#121217] group-hover:text-[#0e6954]">
+                  <MapPin size={14} className="text-[#179373]" /> {area.name}
                 </p>
                 <p className="mt-1.5 text-xs text-[#6c6c89]">{area.devs}</p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#1d3b5c]">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0e6954]">
                 Community mortgage guide <ArrowRight size={13} />
               </span>
             </Link>

@@ -53,15 +53,15 @@ export default function Page() {
       <ArSection tone="mist" title="ثلاثة أمور يجب أن تعرفها">
         <ol className="grid gap-4 md:grid-cols-3">
           {STEPS.map(([h, p]) => (
-            <li key={h} className="rounded-[16px] border border-[#e2e5ea] bg-white p-6">
-              <h3 className="text-lg font-semibold text-[#0e2238]">{h}</h3>
+            <li key={h} className="rounded-[16px] border border-[#e3e7ee] bg-white p-6">
+              <h3 className="text-lg font-semibold text-[#070e1a]">{h}</h3>
               <p className="mt-2 text-sm leading-loose text-[#4a5568]">{p}</p>
             </li>
           ))}
         </ol>
       </ArSection>
       <ArSection title="كيف نمنع العمولة من توجيه نصيحتنا">
-        <div className="max-w-3xl space-y-4 text-[15.5px] leading-loose text-[#14202e]">
+        <div className="max-w-3xl space-y-4 text-[15.5px] leading-loose text-[#0b1320]">
           <p>
             الوسيط الذي تدفع له البنوك يواجه إغراءً واضحاً: أن يدفع العميل نحو البنك الذي يدفع أكثر. نحن نُبعد هذا
             الإغراء بثلاث طرق.

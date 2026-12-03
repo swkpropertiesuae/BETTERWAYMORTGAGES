@@ -63,7 +63,7 @@ export default function PdfLibraryBrowser() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search 52 free guides (DBR 5% trap, Form F, EIBOR, Golden Visa)..."
               aria-label="Search free UAE mortgage PDF guides"
-              className="h-12 w-full rounded-full border border-[#d6dce2] bg-white pe-11 ps-11 text-sm font-medium text-[#080b0f] outline-none transition placeholder:text-[#64748b] focus:border-[#1d3b5c] focus:ring-2 focus:ring-[#1d3b5c]/15"
+              className="h-12 w-full rounded-full border border-[#d6e2dd] bg-white pe-11 ps-11 text-sm font-medium text-[#080b0f] outline-none transition placeholder:text-[#64748b] focus:border-[#0e6954] focus:ring-2 focus:ring-[#0e6954]/15"
             />
             {query && (
               <button
@@ -78,11 +78,11 @@ export default function PdfLibraryBrowser() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#334155]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080b0f] px-3.5 py-2 font-bold text-[#e3cb9c]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080b0f] px-3.5 py-2 font-bold text-[#f1d57e]">
               <Sparkles size={13} />
               Showing {filtered.length} of {PDF_LIBRARY.length} Free PDFs
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e5ea] bg-[#f3f4f6] px-3.5 py-2 font-bold text-[#1d3b5c]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cce5dc] bg-[#edf7f4] px-3.5 py-2 font-bold text-[#0e6954]">
               Zero Email Gate · A4 Print Ready
             </span>
           </div>
@@ -92,7 +92,7 @@ export default function PdfLibraryBrowser() {
         <div
           role="tablist"
           aria-label="Filter PDF guides by UAE mortgage category"
-          className="mt-5 flex flex-wrap gap-2 border-t border-[#ebedf0] pt-4"
+          className="mt-5 flex flex-wrap gap-2 border-t border-[#ebf0ee] pt-4"
         >
           {(['All', ...PDF_CATEGORIES] as const).map((cat) => {
             const active = activeCategory === cat;
@@ -104,7 +104,7 @@ export default function PdfLibraryBrowser() {
                 aria-selected={active}
                 onClick={() => setActiveCategory(cat)}
                 className={`relative rounded-full px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
-                  active ? 'text-white' : 'bg-[#f4f5f7] text-[#334155] hover:bg-[#e6eaef] hover:text-[#080b0f]'
+                  active ? 'text-white' : 'bg-[#f4f7f6] text-[#334155] hover:bg-[#e6efec] hover:text-[#080b0f]'
                 }`}
               >
                 {active && (
@@ -118,7 +118,7 @@ export default function PdfLibraryBrowser() {
                   <span>{cat === 'All' ? 'All Categories' : cat}</span>
                   <span
                     className={`num rounded-full px-1.5 py-0.5 text-[10px] ${
-                      active ? 'bg-white/15 text-[#e3cb9c]' : 'bg-white text-[#64748b]'
+                      active ? 'bg-white/15 text-[#f1d57e]' : 'bg-white text-[#64748b]'
                     }`}
                   >
                     {countsByCategory[cat]}
@@ -156,11 +156,11 @@ export default function PdfLibraryBrowser() {
           {filtered.map((pdf) => (
             <article
               key={pdf.id}
-              className="bw-beam-box group flex flex-col justify-between !rounded-[24px] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#b8914f]"
+              className="bw-beam-box group flex flex-col justify-between !rounded-[24px] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#d7b158]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080b0f] px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#e3cb9c]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080b0f] px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#f1d57e]">
                     <FileText size={11} />
                     {pdf.category}
                   </span>
@@ -169,7 +169,7 @@ export default function PdfLibraryBrowser() {
                   </span>
                 </div>
 
-                <h2 className="mt-4 min-h-[54px] font-display text-[18px] font-bold leading-snug text-[#080b0f] transition-colors group-hover:text-[#1d3b5c]">
+                <h2 className="mt-4 min-h-[54px] font-display text-[18px] font-bold leading-snug text-[#080b0f] transition-colors group-hover:text-[#0e6954]">
                   {pdf.title}
                 </h2>
                 <p className="mt-2 min-h-[60px] text-[13.5px] leading-relaxed text-[#4f596b]">
@@ -189,7 +189,7 @@ export default function PdfLibraryBrowser() {
                 <ul className="mt-4 space-y-1.5">
                   {pdf.keyTakeaways.map((point) => (
                     <li key={point} className="flex items-start gap-2 text-[12px] leading-snug text-[#334155]">
-                      <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#1d3b5c]" />
+                      <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[#0e6954]" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -220,7 +220,7 @@ export default function PdfLibraryBrowser() {
                   title={`Open ${pdf.title} in new tab`}
                   aria-label={`Open ${pdf.title} in new tab`}
                   onClick={() => trackEvent('pdf_guide_preview', { guide_id: pdf.id, category: pdf.category })}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[#dce4ea] bg-white text-[#080b0f] transition hover:border-[#1d3b5c] hover:text-[#1d3b5c]"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[#dce4ea] bg-white text-[#080b0f] transition hover:border-[#0e6954] hover:text-[#0e6954]"
                 >
                   <ExternalLink size={15} />
                 </a>
