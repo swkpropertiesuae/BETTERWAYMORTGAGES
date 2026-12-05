@@ -48,11 +48,11 @@ export const LICENCE = {
 } as const;
 
 export const ADDRESS = {
-  street: 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building',
-  locality: 'Umm Hurair 2',
+  street: '',
+  locality: 'Dubai',
   region: 'Dubai',
   country: 'AE',
-  oneLine: 'Office 603, B1, Umm Hurair 2, Dubai, UAE',
+  oneLine: 'Dubai, UAE',
 } as const;
 
 export const SOCIALS = [

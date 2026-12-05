@@ -76,7 +76,6 @@ export function enhancedOrgSchema() {
     sameAs: [...SAME_AS],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: ADDRESS.street,
       addressLocality: ADDRESS.locality,
       addressRegion: ADDRESS.region,
       addressCountry: ADDRESS.country,

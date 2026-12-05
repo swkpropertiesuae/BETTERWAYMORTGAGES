@@ -141,6 +141,7 @@ export default function Page() {
               <LeadForm topic="Pre-approval request" />
             </div>
           </div>
+          <p className="mt-8 text-center text-xs text-[#5b6675]">Near Gift Tower, Oud Metha, Dubai</p>
         </div>
       </section>
     </div>
