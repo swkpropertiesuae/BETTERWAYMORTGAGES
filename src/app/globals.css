@@ -26,6 +26,43 @@
     to { background-position: 350% 50%, 350% 50%; }
   }
 }
+/* shadcn semantic tokens -> Tailwind utilities (bg-card, border-border, text-muted-foreground, outline-ring ...). */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+/* Betterway palette for the StepsPath journey widget (light + dark). */
+[data-theme='betterway'] {
+  --background: #fbfaf7;
+  --foreground: #070e1a;
+  --card: #ffffff;
+  --primary: #0e6954;
+  --primary-foreground: #ffffff;
+  --muted: #eff2f5;
+  --muted-foreground: #4a5568;
+  --border: #e3e7ee;
+  --ring: #0e6954;
+}
+[data-theme='betterway'].dark {
+  --background: rgb(7 14 26 / 0.72);
+  --foreground: #f6f4ee;
+  --card: #0c1524;
+  --primary: #0f7a61;
+  --primary-foreground: #ffffff;
+  --muted: #16213a;
+  --muted-foreground: #aeb8c7;
+  --border: rgb(255 255 255 / 0.13);
+  --ring: #34dfac;
+}
+
 :root {
   --white: #ffffff;
   --black: #000000;
@@ -82,6 +119,8 @@
     --border: #e3e7ee;
     --muted-foreground: #4a5568;
     --ring: #070e1a;
+    --card: #fbfaf7;
+    --muted: #eff2f5;
     --bw-dark-line: rgba(255, 255, 255, 0.12);
   }
   html {
