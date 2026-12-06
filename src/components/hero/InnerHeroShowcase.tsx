@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useBenchmark } from '@/components/StartupExperience';
 import HeroTestimonialDrawer from '@/components/home/HeroTestimonialDrawer';
+import CalcPreviewCard, { hasCalcPreview } from '@/components/hero/CalcPreviewCard';
 import { LICENCE } from '@/data/site';
 
 export type InnerShowcaseVariant =
@@ -681,7 +682,12 @@ export default function InnerHeroShowcase({
   }
   if (resolved === 'ltv') return <LtvCompassCard isAr={isAr} />;
   if (resolved === 'rates') return <EiborPulseCard isAr={isAr} />;
-  if (resolved === 'calculators') return <DbrMeterCard isAr={isAr} />;
+  if (resolved === 'calculators') {
+    // Each calculator page previews its own result; the index and affordability pages keep the DBR meter.
+    const m = /^\/(?:ar\/)?(?:calculators|tools)\/([a-z0-9-]+)/.exec(pathname);
+    if (m && hasCalcPreview(m[1])) return <CalcPreviewCard key={m[1]} slug={m[1]} isAr={isAr} />;
+    return <DbrMeterCard isAr={isAr} />;
+  }
   if (resolved === 'handover') return <HandoverRailCard isAr={isAr} />;
   if (resolved === 'partners') return <AdvisoryProtocolCard mode="partners" />;
   if (resolved === 'portal') return <AdvisoryProtocolCard mode="portal" />;

@@ -17,7 +17,7 @@ export default function ToolPage({ t }: { t: ToolMeta }) {
         title={t.title}
         capsule={t.capsule}
       />
-      <section className="py-12">
+      <section id="calculator" className="py-12">
         <div className="wrap">
           <div className="bw-surface p-2 sm:p-4">
             <Calculator slug={t.slug} />

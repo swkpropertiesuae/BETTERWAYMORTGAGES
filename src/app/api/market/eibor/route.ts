@@ -1,14 +1,12 @@
-import { EIBOR_ENDPOINT, EIBOR_SOURCE, parseEibor } from '@/lib/eibor';
+import { EIBOR_SOURCE, fetchEiborHistory } from '@/lib/eibor';
 import snapshot from '@/data/eibor-snapshot.json';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 20;
 export async function GET() {
   try {
-    const upstream = await fetch(EIBOR_ENDPOINT, { signal:AbortSignal.timeout(12000), next:{ revalidate:3600 }, headers:{ Accept:'text/html' } });
-    if (!upstream.ok) throw new Error('Source unavailable');
-    const history = parseEibor(await upstream.text());
+    // Data endpoint first, then the public rates page (same payload) if the endpoint refuses.
+    const history = await fetchEiborHistory({ next: { revalidate: 3600 } }, 8000);
     const latest = history[history.length - 1];
-    if (Date.parse(latest.date) > Date.now() + 86400000) throw new Error('Future fixing date');
     const stale = Date.now() - Date.parse(latest.date) > 7 * 86400000;
     return Response.json({ status:stale?'stale':'current', source:EIBOR_SOURCE, retrievedAt:new Date().toISOString(), latest, history }, { headers:{ 'Cache-Control':'public, s-maxage=300, stale-while-revalidate=3600', 'X-Content-Type-Options':'nosniff' } });
   } catch {
