@@ -94,9 +94,46 @@ export function BrandMaterials() {
   return <div className="materials-grid"><div><h2 className="h2 mt-4">One Betterway.<br/>Every touchpoint.</h2><p className="mt-5 max-w-md text-slate leading-relaxed">A clear mortgage conversation, from the first introduction to the next step. Explore the brand across desktop, mobile and shareable materials.</p><div className="material-tabs" role="group" aria-label="Brand material format">{['banner','flyer'].map(t=><button type="button" key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t==='banner'?'Digital banner':'Campaign flyer'}</button>)}</div><a href={`/brand/materials/betterway-${tab}.png`} download className="btn btn-ghost mt-5">Download {tab} (PNG) <ArrowUpRight size={14}/></a><a className="ml-4 text-xs text-teal underline underline-offset-4" href="/brand/materials/betterway-master-brand-kit.zip" download>Master brand kit (ZIP)</a></div><div className={`material-display ${tab}`}><img key={tab} src={`/brand/materials/betterway-${tab}.png`} alt={`Betterway ${tab} brand application`} width={tab==='banner'?1600:900} height={tab==='banner'?900:1200} loading="lazy"/></div></div>;
 }
 
+const fmtDay=(d:string)=>{const t=new Date(`${d}T00:00:00Z`);return Number.isNaN(t.getTime())?d:t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});};
+
 export function BenchmarkHistory() {
-  const {data}=useBenchmark();const [tenor,setTenor]=useState<'oneMonth'|'threeMonth'|'sixMonth'>('threeMonth');
-  const rows=data.history.slice(-30),values=rows.map(r=>r[tenor]),low=Math.min(...values)-.05,high=Math.max(...values)+.05;
-  const path=rows.map((r,i)=>`${i?'L':'M'}${40+i*680/Math.max(1,rows.length-1)},${210-(r[tenor]-low)/(high-low)*170}`).join(' ');
-  return <div className="bw-surface p-5 sm:p-8"><LiveBenchmark/><div className="my-6 flex flex-wrap gap-2" role="group" aria-label="EIBOR chart tenor">{([['oneMonth','1M'],['threeMonth','3M'],['sixMonth','6M']] as const).map(([key,label])=><button type="button" className={`chip ${tenor===key?'chip-on':''}`} aria-pressed={tenor===key} key={key} onClick={()=>setTenor(key)}>{label} EIBOR</button>)}</div><svg viewBox="0 0 760 250" role="img" aria-label={`Published ${tenor==='threeMonth'?'3M':tenor==='oneMonth'?'1M':'6M'} EIBOR history to ${data.latest.date}`} className="w-full h-auto"><defs><linearGradient id="history-area" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#d7b04e" stopOpacity=".32"/><stop offset="1" stopColor="#d7b04e" stopOpacity="0"/></linearGradient></defs>{[0,.5,1].map(p=><g key={p}><line x1="40" x2="720" y1={210-p*170} y2={210-p*170} stroke="#e5e0d5"/><text x="2" y={214-p*170} fill="#5b6675" fontSize="9">{(low+p*(high-low)).toFixed(2)}</text></g>)}<path d={`${path} L720,210 L40,210 Z`} fill="url(#history-area)"/><path d={path} fill="none" stroke="#a67c21" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><text x="40" y="238" fill="#5b6675" fontSize="10">{rows[0]?.date}</text><text x="720" y="238" textAnchor="end" fill="#5b6675" fontSize="10">{data.latest.date}</text></svg><p className="text-xs text-slate mt-3">Published daily fixings from CBUAE. Value dates can differ from publication dates. {data.status==='cached'?'Source refresh unavailable; showing the dated snapshot.':''}</p></div>;
+  const {data}=useBenchmark();
+  const [tenor,setTenor]=useState<'oneMonth'|'threeMonth'|'sixMonth'>('threeMonth');
+  const [hover,setHover]=useState<number|null>(null);
+  const rows=data.history.slice(-30),values=rows.map(r=>r[tenor]);
+  const low=Math.min(...values)-.05,high=Math.max(...values)+.05;
+  const W=760,H=240,PL=8,PR=8,PT=16,PB=16;
+  const xs=(i:number)=>PL+i*(W-PL-PR)/Math.max(1,rows.length-1);
+  const ys=(v:number)=>PT+(1-(v-low)/(high-low))*(H-PT-PB);
+  const path=rows.map((r,i)=>`${i?'L':'M'}${xs(i).toFixed(1)},${ys(r[tenor]).toFixed(1)}`).join(' ');
+  const idx=hover??rows.length-1,pt=rows[idx];
+  const label=tenor==='threeMonth'?'3M':tenor==='oneMonth'?'1M':'6M';
+  const change=values.length>1?values[values.length-1]-values[0]:0;
+  const pick=(e:React.PointerEvent<SVGSVGElement>)=>{const b=e.currentTarget.getBoundingClientRect();const r=(e.clientX-b.left)/b.width*W;setHover(Math.max(0,Math.min(rows.length-1,Math.round((r-PL)/((W-PL-PR)/Math.max(1,rows.length-1))))));};
+  const key=(e:React.KeyboardEvent)=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setHover(Math.max(0,Math.min(rows.length-1,idx+(e.key==='ArrowRight'?1:-1))));}};
+  return <div className="bw-surface p-5 sm:p-8"><LiveBenchmark/>
+    <div className="my-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="EIBOR chart tenor">{([['oneMonth','1M'],['threeMonth','3M'],['sixMonth','6M']] as const).map(([k,l])=><button type="button" className={`chip ${tenor===k?'chip-on':''}`} aria-pressed={tenor===k} key={k} onClick={()=>{setTenor(k);setHover(null);}}>{l} EIBOR</button>)}</div>
+      <p className="text-[13px] text-slate">Last {rows.length} fixings · <span className={`num font-semibold ${change>0?'text-[#b45309]':'text-teal'}`}>{change>0?'+':''}{(change*100).toFixed(0)} bp</span></p>
+    </div>
+    <div className="flex items-baseline justify-between gap-3" aria-live="polite">
+      <p className="num text-[28px] font-semibold tracking-tight text-navy">{pt?.[tenor].toFixed(2)}<span className="ms-0.5 text-[15px] text-slate">%</span></p>
+      <p className="text-[13px] text-slate">{label} EIBOR · {pt?fmtDay(pt.date):''}</p>
+    </div>
+    <div className="mt-3 grid grid-cols-[auto_1fr] gap-3">
+      <div className="num flex flex-col justify-between py-2 text-end text-[11px] text-slate" aria-hidden="true">{[1,.5,0].map(p=><span key={p}>{(low+p*(high-low)).toFixed(2)}</span>)}</div>
+      <div className="relative min-w-0">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" tabIndex={0} onKeyDown={key} onPointerMove={pick} onPointerLeave={()=>setHover(null)} role="img" aria-label={`Published ${label} EIBOR history, ${fmtDay(rows[0]?.date??'')} to ${fmtDay(data.latest.date)}. Use arrow keys to read each fixing.`} className="block h-[200px] w-full cursor-crosshair overflow-visible rounded-[10px] sm:h-[260px]">
+        <defs><linearGradient id="history-area" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#d7b04e" stopOpacity=".3"/><stop offset="1" stopColor="#d7b04e" stopOpacity="0"/></linearGradient></defs>
+        {[0,.5,1].map(p=><line key={p} x1={PL} x2={W-PR} y1={ys(low+p*(high-low))} y2={ys(low+p*(high-low))} stroke="#e5e0d5" vectorEffect="non-scaling-stroke"/>)}
+        <path d={`${path} L${xs(rows.length-1)},${H-PB} L${PL},${H-PB} Z`} fill="url(#history-area)"/>
+        <path d={path} fill="none" stroke="#a67c21" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
+        {pt&&<line x1={xs(idx)} x2={xs(idx)} y1={PT} y2={H-PB} stroke="#070e1a" strokeOpacity=".25" strokeDasharray="3 4" vectorEffect="non-scaling-stroke"/>}
+      </svg>
+      {pt&&<span aria-hidden="true" className="pointer-events-none absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#a67c21] shadow-[0_0_0_4px_rgba(215,176,78,.25)]" style={{left:`${(xs(idx)/W*100).toFixed(2)}%`,top:`${(ys(pt[tenor])/H*100).toFixed(2)}%`}}/>}
+      </div>
+    </div>
+    <div className="num mt-2 flex justify-between ps-12 text-[11px] text-slate" aria-hidden="true"><span>{fmtDay(rows[0]?.date??'')}</span><span>{fmtDay(data.latest.date)}</span></div>
+    <p className="text-xs text-slate mt-4">Published daily fixings from CBUAE. Value dates can differ from publication dates. {data.status==='cached'?'Source refresh unavailable; showing the dated snapshot.':''}</p>
+  </div>;
 }

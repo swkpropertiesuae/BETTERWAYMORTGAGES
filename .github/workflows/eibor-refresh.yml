@@ -1,0 +1,37 @@
+name: Refresh EIBOR snapshot
+
+# CBUAE publishes EIBOR on UAE business days. This keeps the site's dated fallback no more than a day old,
+# so visitors see recent fixings even when the live request from the hosting edge is refused.
+on:
+  schedule:
+    - cron: '17 11 * * 1-5' # 15:17 Dubai time, after the daily fixing
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eibor-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch latest CBUAE fixings
+        run: npm run eibor:refresh
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- src/data/eibor-snapshot.json; then
+            echo "No new fixing."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/eibor-snapshot.json
+          git commit -m "chore(eibor): refresh CBUAE snapshot"
+          git push

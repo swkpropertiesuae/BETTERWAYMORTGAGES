@@ -3,15 +3,24 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, ClipboardCheck, FileSignature, KeyRound, Landmark, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
-import HeroFeatureOrbit from '@/components/home/HeroFeatureOrbit';
+import { StepsPath, type PathStep } from '@/components/ui/cd-steps-path';
+import { HOME_JOURNEY, type JourneyIconKey } from '@/data/home-journey';
 import { HeadlineRotator } from '@/components/ui/headline-rotator';
 import { HOME_COPY } from '@/data/home-copy';
 import type { LocaleCode } from '@/data/i18n';
 import { buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase';
+
+const JOURNEY_ICONS: Record<JourneyIconKey, typeof Landmark> = {
+  check: ClipboardCheck,
+  compare: Landmark,
+  approve: BadgeCheck,
+  offer: FileSignature,
+  keys: KeyRound,
+};
 
 // Silky cinematic hold + long overlapping dissolve across 5 iconic 8K Dubai scenes.
 const SCENE_HOLD_MS = 8500;
@@ -37,7 +46,7 @@ const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
 /**
  * Home hero: NexaHome-inspired architectural rounded cinema frame with sculpted top-corner ears,
  * keeping the last deployment's rolling two-line headline ("Make UAE banks / compete for you."),
- * paired with our bespoke Betterway Mortgages Feature Orbit over an 8K cinematic
+ * paired with the interactive Betterway journey (StepsPath: eligibility to keys) over an 8K cinematic
  * sunset & night transition reel of Dubai's most iconic landmarks.
  */
 export default function HomeHero() {
@@ -66,6 +75,11 @@ export default function HomeHero() {
   };
 
   const current = MORNING_SCENES[scene];
+  const journey = HOME_JOURNEY[locale];
+  const journeySteps: PathStep[] = journey.steps.map((st) => {
+    const Icon = JOURNEY_ICONS[st.id];
+    return { ...st, icon: <Icon className="size-5" aria-hidden /> };
+  });
 
   return (
     <>
@@ -165,9 +179,20 @@ export default function HomeHero() {
                 initial={reduce ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.72, delay: 0.1, ease: EASE_SWISS }}
-                className="nxh-visual"
+                className="nxh-visual flex justify-center lg:justify-end"
               >
-                <HeroFeatureOrbit />
+                <StepsPath
+                  key={locale}
+                  steps={journeySteps}
+                  title={journey.title}
+                  labels={journey.labels}
+                  theme="dark"
+                  hideThemeToggle
+                  accentColor="#d7b158"
+                  autoPlay={!reduce}
+                  autoPlayInterval={4200}
+                  className="nxh-steps backdrop-blur-xl"
+                />
               </motion.div>
             </div>
 

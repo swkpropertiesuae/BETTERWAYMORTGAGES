@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useBenchmark } from '@/components/StartupExperience';
 import HeroTestimonialDrawer from '@/components/home/HeroTestimonialDrawer';
+import CalcPreviewCard, { hasCalcPreview } from '@/components/hero/CalcPreviewCard';
 import { LICENCE } from '@/data/site';
 
 export type InnerShowcaseVariant =
@@ -31,7 +32,7 @@ export type InnerShowcaseVariant =
 
 function inferVariant(pathname: string): InnerShowcaseVariant {
   if (pathname.startsWith('/reviews')) return 'reviews';
-  if (pathname.startsWith('/rates') || pathname.startsWith('/hot-offers')) return 'rates';
+  if (pathname.startsWith('/rates') || pathname.startsWith('/ar/rates') || pathname.startsWith('/hot-offers')) return 'rates';
   if (
     pathname.startsWith('/calculators') ||
     pathname.startsWith('/tools') ||
@@ -233,22 +234,56 @@ const RATE_TRACKS = [
   },
 ] as const;
 
-function EiborPulseCard() {
+const RATE_TRACKS_AR = [
+  {
+    key: 'fixed',
+    label: 'ثابت 1–5 سنوات',
+    head: 'تدقيق هامش ما بعد الفترة الثابتة',
+    items: [
+      ['الفترة الثابتة', 'قسط ثابت لسنة أو 3 أو 5 سنوات'],
+      ['بعد انتهاء التثبيت', 'إيبور لـ3 أشهر + الهامش التعاقدي والحد الأدنى'],
+      ['التكلفة الإجمالية', 'محسوبة على مدة احتفاظك بالعقار'],
+    ],
+  },
+  {
+    key: 'islamic',
+    label: 'إجارة إسلامية',
+    head: 'تمويل سكني متوافق مع الشريعة',
+    items: [
+      ['الهياكل', 'إجارة ومرابحة لدى البنوك الإسلامية'],
+      ['معدل الربح', 'مقارنة على أساس التكلفة الإجمالية'],
+      ['التكافل', 'مراجعة شروط تكافل العقار والحياة'],
+    ],
+  },
+  {
+    key: 'buyout',
+    label: 'سقف نقل التمويل',
+    head: 'حماية السداد المبكر من المصرف المركزي',
+    items: [
+      ['سقف رسوم الخروج', '1% من الرصيد أو 10,000 درهم (أيهما أقل)'],
+      ['خطاب المديونية', 'تنسيق مباشر بين البنكين'],
+      ['رسوم الوساطة', '0 درهم عليك'],
+    ],
+  },
+] as const;
+
+function EiborPulseCard({ isAr }: { isAr?: boolean }) {
   const { data } = useBenchmark();
   const [tab, setTab] = useState(0);
-  const current = RATE_TRACKS[tab];
+  const tracks = isAr ? RATE_TRACKS_AR : RATE_TRACKS;
+  const current = tracks[tab];
   const eibor3m = `${(Number.isFinite(data.latest.threeMonth) ? data.latest.threeMonth : 4.21).toFixed(2)}%`;
 
   return (
-    <div className="bih-card">
+    <div className="bih-card" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="bih-card__head">
         <span className="bih-badge">
           <Landmark size={14} className="text-[#1df0b6]" aria-hidden="true" />
-          <span>24-Bank KFS Radar</span>
+          <span>{isAr ? 'رادار عروض 24 بنكاً' : '24-Bank KFS Radar'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1df0b6]/30 bg-[#065e49]/40 px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
           <span className="h-1.5 w-1.5 rounded-full bg-[#1df0b6]" aria-hidden="true" />
-          <span>3M EIBOR</span>
+          <span>{isAr ? 'إيبور 3 أشهر' : '3M EIBOR'}</span>
           <strong className="num text-[#fad04e]">{eibor3m}</strong>
         </span>
       </div>
@@ -267,8 +302,8 @@ function EiborPulseCard() {
         ))}
       </div>
 
-      <div className="mt-3.5 flex flex-wrap gap-1.5" role="tablist" aria-label="Select rate structure">
-        {RATE_TRACKS.map((t, i) => (
+      <div className="mt-3.5 flex flex-wrap gap-1.5" role="tablist" aria-label={isAr ? 'اختر هيكل السعر' : 'Select rate structure'}>
+        {tracks.map((t, i) => (
           <button
             key={t.key}
             type="button"
@@ -288,21 +323,22 @@ function EiborPulseCard() {
 /* --------------------------------------------------------------------------
    3. Interactive 50% DBR & 5% Card-Limit Stress Meter (/calculators/*, /tools/*, /affordability/*)
    -------------------------------------------------------------------------- */
-function DbrMeterCard() {
+function DbrMeterCard({ isAr }: { isAr?: boolean }) {
+  const T = (en: string, ar: string) => (isAr ? ar : en);
   const [cardsOpen, setCardsOpen] = useState(true);
   const dbrPct = cardsOpen ? 46 : 33;
   const mortgageRoom = cardsOpen ? 31 : 44;
   const cardShare = cardsOpen ? 15 : 2;
 
   return (
-    <div className="bih-card">
+    <div className="bih-card" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="bih-card__head">
         <span className="bih-badge">
           <TrendingDown size={14} className="text-[#fad04e]" aria-hidden="true" />
-          <span>CBUAE 50% DBR Simulator</span>
+          <span>{T('CBUAE 50% DBR Simulator', 'محاكي نسبة عبء الدين 50%')}</span>
         </span>
         <span className="num rounded-full border border-[#fad04e]/30 bg-[#fad04e]/12 px-2 py-0.5 text-[10px] font-bold text-[#fad04e]">
-          5% Card Rule
+          {T('5% Card Rule', 'قاعدة البطاقات 5%')}
         </span>
       </div>
 
@@ -310,14 +346,14 @@ function DbrMeterCard() {
         <div className="flex items-end justify-between gap-2">
           <div>
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/65">
-              Illustrative DBR Utilization
+              {T('Illustrative DBR Utilization', 'استخدام توضيحي لعبء الدين')}
             </p>
             <p className="num mt-0.5 font-display text-[28px] font-extrabold leading-none text-white">
-              {dbrPct}% <span className="text-[13px] font-semibold text-white/55">/ 50% cap</span>
+              <bdi>{dbrPct}%</bdi> <span className="text-[13px] font-semibold text-white/55">{T('/ 50% cap', '/ الحد 50%')}</span>
             </p>
           </div>
           <span className="rounded-full bg-[#0e9e77]/25 px-2.5 py-1 text-[10.5px] font-bold text-[#1df0b6]">
-            {50 - dbrPct}% headroom
+            {isAr ? `هامش ${50 - dbrPct}%` : `${50 - dbrPct}% headroom`}
           </span>
         </div>
 
@@ -339,10 +375,10 @@ function DbrMeterCard() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-white/80">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#1df0b6]" /> Mortgage capacity
+            <span className="h-2 w-2 rounded-full bg-[#1df0b6]" /> {T('Mortgage capacity', 'قدرة التمويل')}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#fad04e]" /> 5% credit-card limit load
+            <span className="h-2 w-2 rounded-full bg-[#fad04e]" /> {T('5% credit-card limit load', 'عبء 5% من حدود البطاقات')}
           </span>
         </div>
 
@@ -354,7 +390,7 @@ function DbrMeterCard() {
             aria-pressed={cardsOpen}
             className={`bih-tab justify-center ${cardsOpen ? 'is-active' : ''}`}
           >
-            <CreditCard size={12} aria-hidden="true" /> Unused Cards Open
+            <CreditCard size={12} aria-hidden="true" /> {T('Unused Cards Open', 'بطاقات غير مستخدمة مفتوحة')}
           </button>
           <button
             type="button"
@@ -362,7 +398,7 @@ function DbrMeterCard() {
             aria-pressed={!cardsOpen}
             className={`bih-tab justify-center ${!cardsOpen ? 'is-active' : ''}`}
           >
-            <Sparkles size={12} aria-hidden="true" /> Limits Reduced
+            <Sparkles size={12} aria-hidden="true" /> {T('Limits Reduced', 'تخفيض الحدود')}
           </button>
         </div>
       </div>
@@ -380,23 +416,31 @@ const HANDOVER_STAGES = [
   { code: '04', title: 'DLD Trustee Keys', badge: 'Title Deed', detail: 'Manager’s cheques released to developer or seller; Title Deed issued on transfer day.' },
 ] as const;
 
-function HandoverRailCard() {
+const HANDOVER_STAGES_AR = [
+  { code: '01', title: 'قبل 8–12 أسبوعاً', badge: 'موافقة مبدئية', detail: 'ثبّت أهليتك لدى 24 بنكاً قبل وصول إشعار الإنجاز من المطوّر.' },
+  { code: '02', title: 'قائمة المشاريع المعتمدة', badge: 'من 50% إلى 80%', detail: 'نتحقق من إدراج البرج في قوائم المشاريع المعتمدة لدى البنوك مع اقتراب التسليم.' },
+  { code: '03', title: 'تقييم جديد', badge: 'القيمة السوقية', detail: 'تقييم مستقل من البنك يحدد نسبة التمويل النهائية وأي زيادة في حقوق الملكية.' },
+  { code: '04', title: 'مفاتيح أمين التسجيل', badge: 'سند الملكية', detail: 'تُسلَّم الشيكات المصرفية للمطوّر أو البائع ويصدر سند الملكية يوم النقل.' },
+] as const;
+
+function HandoverRailCard({ isAr }: { isAr?: boolean }) {
   const [step, setStep] = useState(0);
   const reduce = useReducedMotion();
-  const s = HANDOVER_STAGES[step];
+  const stages = isAr ? HANDOVER_STAGES_AR : HANDOVER_STAGES;
+  const s = stages[step];
 
   return (
-    <div className="bih-card">
+    <div className="bih-card" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="bih-card__head">
         <span className="bih-badge">
           <KeyRound size={14} className="text-[#fad04e]" aria-hidden="true" />
-          <span>Handover &amp; DLD Rail</span>
+          <span>{isAr ? 'مسار التسليم ودائرة الأراضي' : 'Handover & DLD Rail'}</span>
         </span>
-        <span className="num text-[11px] font-semibold text-[#1df0b6]">7 Emirates</span>
+        <span className="num text-[11px] font-semibold text-[#1df0b6]">{isAr ? '7 إمارات' : '7 Emirates'}</span>
       </div>
 
-      <div className="mt-3.5 grid grid-cols-4 gap-1.5" role="tablist" aria-label="Select transfer milestone">
-        {HANDOVER_STAGES.map((st, i) => (
+      <div className="mt-3.5 grid grid-cols-4 gap-1.5" role="tablist" aria-label={isAr ? 'اختر مرحلة النقل' : 'Select transfer milestone'}>
+        {stages.map((st, i) => (
           <button
             key={st.code}
             type="button"
@@ -528,13 +572,47 @@ const PROTOCOL_SETS: Record<'advisory' | 'partners' | 'portal', {
   },
 };
 
-function AdvisoryProtocolCard({ mode }: { mode: 'advisory' | 'partners' | 'portal' }) {
-  const cfg = PROTOCOL_SETS[mode];
+const ADVISORY_AR: (typeof PROTOCOL_SETS)['advisory'] = {
+  title: 'بروتوكول بيترواي الاستشاري',
+  pill: `ترخيص ${LICENCE.number}`,
+  tabs: [
+    {
+      label: 'مستقل',
+      headline: 'لوحة تغطي السوق الإماراتي كاملاً',
+      points: [
+        'مقارنة 24 بنكاً تقليدياً وإسلامياً مرخصاً جنباً إلى جنب',
+        'رسوم وساطة 0 درهم على المشتري، يدفعها البنك عند الإتمام',
+        'مستشار واحد في دبي من الفحص الأولي حتى سند الملكية',
+      ],
+    },
+    {
+      label: 'الامتثال',
+      headline: 'ضمانات المصرف المركزي ودائرة الأراضي',
+      points: [
+        'التحقق من نسبة عبء الدين 50% وقاعدة البطاقات 5% قبل أي استعلام ائتماني',
+        'مراجعة بيان الحقائق الأساسية والهامش والحد الأدنى بنداً بنداً',
+        'صياغة بنود حماية التمويل والتقييم في النموذج F مسبقاً',
+      ],
+    },
+    {
+      label: 'الأمان',
+      headline: 'خزنة مستندات مشفرة',
+      points: [
+        'ملف واحد مشفر يُستخدم لدى البنوك المختارة فقط',
+        'سرية تامة لبيانات الدخل والهوية وفق قانون حماية البيانات الاتحادي',
+        'لا مشاركة مع أطراف ثالثة ولا استعلامات ائتمانية غير ضرورية',
+      ],
+    },
+  ],
+};
+
+function AdvisoryProtocolCard({ mode, isAr }: { mode: 'advisory' | 'partners' | 'portal'; isAr?: boolean }) {
+  const cfg = isAr && mode === 'advisory' ? ADVISORY_AR : PROTOCOL_SETS[mode];
   const [idx, setIdx] = useState(0);
   const current = cfg.tabs[idx] ?? cfg.tabs[0];
 
   return (
-    <div className="bih-card">
+    <div className="bih-card" dir={isAr && mode === 'advisory' ? 'rtl' : 'ltr'}>
       <div className="bih-card__head">
         <span className="bih-badge">
           {mode === 'portal' ? (
@@ -603,10 +681,15 @@ export default function InnerHeroShowcase({
     );
   }
   if (resolved === 'ltv') return <LtvCompassCard isAr={isAr} />;
-  if (resolved === 'rates') return <EiborPulseCard />;
-  if (resolved === 'calculators') return <DbrMeterCard />;
-  if (resolved === 'handover') return <HandoverRailCard />;
+  if (resolved === 'rates') return <EiborPulseCard isAr={isAr} />;
+  if (resolved === 'calculators') {
+    // Each calculator page previews its own result; the index and affordability pages keep the DBR meter.
+    const m = /^\/(?:ar\/)?(?:calculators|tools)\/([a-z0-9-]+)/.exec(pathname);
+    if (m && hasCalcPreview(m[1])) return <CalcPreviewCard key={m[1]} slug={m[1]} isAr={isAr} />;
+    return <DbrMeterCard isAr={isAr} />;
+  }
+  if (resolved === 'handover') return <HandoverRailCard isAr={isAr} />;
   if (resolved === 'partners') return <AdvisoryProtocolCard mode="partners" />;
   if (resolved === 'portal') return <AdvisoryProtocolCard mode="portal" />;
-  return <AdvisoryProtocolCard mode="advisory" />;
+  return <AdvisoryProtocolCard mode="advisory" isAr={isAr} />;
 }

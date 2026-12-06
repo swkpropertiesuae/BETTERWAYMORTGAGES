@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import type { ReactNode } from 'react';
 import { JsonLd } from './ui';
@@ -146,11 +147,16 @@ export function ArFacts({ facts }: { facts: [string, string][] }) {
 
 export function ArLinks({ links }: { links: { title: string; body?: string; href: string }[] }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {links.map((l) => (
-        <Link key={l.href} href={l.href} className="card">
-          <span className="font-semibold text-[#070e1a]">{l.title}</span>
-          {l.body && <span className="mt-1.5 block text-sm leading-relaxed text-[#4a5568]">{l.body}</span>}
+        <Link key={l.href} href={l.href} className="bw-tile bw-tile--row group">
+          <span className="min-w-0">
+            <span className="block font-semibold leading-snug text-[#070e1a]">{l.title}</span>
+            {l.body && <span className="mt-1.5 block text-sm leading-relaxed text-[#4a5568]">{l.body}</span>}
+          </span>
+          <span className="bw-tile__go shrink-0" aria-hidden="true">
+            <ArrowLeft size={16} />
+          </span>
         </Link>
       ))}
     </div>
