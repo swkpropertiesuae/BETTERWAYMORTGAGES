@@ -4114,3 +4114,61 @@ html[dir='rtl'] .nxh-reel__fill {
 .nxh-steps {
   box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
+
+/* LinkGrid compact variants: title-only rows and logo tiles without an empty footer */
+.bw-tile--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px 18px 22px;
+  border-radius: 16px;
+}
+.bw-tile--logo {
+  justify-content: flex-start;
+  gap: 0;
+  padding: 20px 22px 22px;
+}
+
+/* Calculators: filled slider track + exact-value entry */
+.calc .range {
+  background: linear-gradient(to right, #0e6954 0 var(--p, 0%), #e3e7ee var(--p, 0%) 100%);
+}
+.calc[dir='rtl'] .range {
+  background: linear-gradient(to left, #0e6954 0 var(--p, 0%), #e3e7ee var(--p, 0%) 100%);
+}
+.calc-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #dedad0;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: #070e1a;
+  align-items: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.calc-num:hover { border-color: rgba(7, 14, 26, 0.3); }
+.calc-num:focus-within {
+  border-color: #0e6954;
+  box-shadow: 0 0 0 3px rgba(14, 105, 84, 0.16);
+}
+.calc-num input {
+  min-width: 3ch;
+  max-width: 14ch;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  text-align: end;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+}
+.calc-num__unit {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4a5568;
+}

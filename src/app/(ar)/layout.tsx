@@ -8,7 +8,7 @@ import LiveAnnouncementBar from '@/components/LiveAnnouncementBar';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
-import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
+import { LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { AR_UI } from '@/data/ar';
 
@@ -124,7 +124,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                   <span dir="ltr">{SITE.supportEmail}</span>
                 </a>
               </div>
-              <p className="text-xs text-white/60">نرد خلال 30 دقيقة، من الاثنين إلى السبت 09:00–19:00 بتوقيت الخليج · {ADDRESS.oneLine}</p>
+              <p className="text-xs text-white/60">نرد خلال 30 دقيقة، من الاثنين إلى السبت 09:00–19:00 بتوقيت الخليج · دبي، الإمارات العربية المتحدة</p>
               <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/75" aria-label="تابعنا">
                 {SOCIALS.map((so) => (
                   <li key={so.name}>

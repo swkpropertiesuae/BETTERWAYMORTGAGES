@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { Copy, Check } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Copy, Check } from 'lucide-react';
 import { CALCS, type Row, type Chart, type Step } from './registry';
 
 type Lang = 'en' | 'ar';
@@ -17,6 +18,42 @@ export function fmt(r: Row, lang: Lang = 'en') {
     case 'raw': return String(r.v);
     default: return aed(r.v);
   }
+}
+
+const unitText = (unit: string | undefined, n: number, lang: Lang) =>
+  unit === '%' ? '%' : unit === 'yrs' ? (lang === 'ar' ? 'سنة' : 'yrs') : unit === 'mo' ? (lang === 'ar' ? arMonths(n) : n === 1 ? 'month' : 'months') : unit === 'AED' ? 'AED' : '';
+
+/** Exact-value entry beside each slider: shows grouped digits, accepts typing, clamps and snaps on commit. */
+function NumField({ id, value, min, max, step, unit, lang, label, onCommit }: { id: string; value: number; min: number; max: number; step: number; unit?: string; lang: Lang; label: string; onCommit: (n: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown = draft ?? (unit === 'AED' ? Math.round(value).toLocaleString('en-US') : String(value));
+  const commit = () => {
+    if (draft === null) return;
+    const n = Number(draft.replace(/[^0-9.]/g, ''));
+    setDraft(null);
+    if (!Number.isFinite(n) || draft.trim() === '') return;
+    const snapped = Math.round((Math.min(max, Math.max(min, n)) - min) / step) * step + min;
+    onCommit(Number(snapped.toFixed(4)));
+  };
+  const u = unitText(unit, value, lang);
+  return (
+    <span className="calc-num" dir="ltr">
+      {unit === 'AED' && <span className="calc-num__unit">{u}</span>}
+      <input
+        id={id}
+        inputMode="decimal"
+        aria-label={label}
+        value={shown}
+        onFocus={(e) => { setDraft(String(value)); requestAnimationFrame(() => e.target.select()); }}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') { setDraft(null); (e.target as HTMLInputElement).blur(); } }}
+        className="num"
+        style={{ width: `${Math.max(3, shown.length + 1)}ch` }}
+      />
+      {unit !== 'AED' && u && <span className="calc-num__unit">{u}</span>}
+    </span>
+  );
 }
 
 export default function Calculator({ slug, lang = 'en', compact = false, initial }: { slug: string; lang?: Lang; compact?: boolean; initial?: Record<string, number> }) {
@@ -51,9 +88,9 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
             <div className="mb-2 flex items-baseline justify-between gap-3">
               <label htmlFor={`${slug}-${i.k}`} className="text-sm font-medium text-ink">{i.label[lang]}</label>
               {!i.options && (
-                <span className="num text-sm font-semibold text-navy">
-                  {i.unit === 'AED' ? aed(v[i.k]) : `${v[i.k]}${i.unit === '%' ? '%' : i.unit === 'yrs' ? (lang === 'ar' ? ' سنة' : ' yrs') : i.unit === 'mo' ? (lang === 'ar' ? ` ${arMonths(v[i.k])}` : v[i.k] === 1 ? ' month' : ' months') : ''}`}
-                </span>
+                <NumField id={`${slug}-${i.k}-n`} value={v[i.k]} min={i.min!} max={i.max!} step={i.step!} unit={i.unit} lang={lang}
+                  label={`${i.label[lang]} (${lang === 'ar' ? 'أدخل القيمة' : 'type a value'})`}
+                  onCommit={(n) => setV((s) => ({ ...s, [i.k]: n }))} />
               )}
             </div>
             {i.options ? (
@@ -66,7 +103,8 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
               </div>
             ) : (
               <input id={`${slug}-${i.k}`} type="range" min={i.min} max={i.max} step={i.step} value={v[i.k]}
-                onChange={(e) => setV((s) => ({ ...s, [i.k]: Number(e.target.value) }))} className="range w-full" />
+                onChange={(e) => setV((s) => ({ ...s, [i.k]: Number(e.target.value) }))} className="range w-full"
+                style={{ '--p': `${((v[i.k] - i.min!) / (i.max! - i.min! || 1)) * 100}%` } as React.CSSProperties} />
             )}
           </div>
         ))}
@@ -94,6 +132,15 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
           </div>
         )}
         {out.note && <p className="mt-4 text-xs text-white/60">{out.note[lang]}</p>}
+        {!compact && (
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+            <Link href="/get-started" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-navy transition hover:bg-brass-200">
+              {lang === 'ar' ? 'احصل على عروض مكتوبة من 24 بنكاً' : 'Get written offers from 24 banks'}
+              <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
+            </Link>
+            <span className="text-xs text-white/60">{lang === 'ar' ? 'مجاناً · دون استعلام ائتماني' : 'Free · no credit check'}</span>
+          </div>
+        )}
         {partnerRef && (
           <p className="mt-3 rounded-xl border border-brass/35 bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] text-brass-200">
             {lang === 'ar' ? 'مرجع الشريك:' : 'Partner reference:'} {partnerRef}

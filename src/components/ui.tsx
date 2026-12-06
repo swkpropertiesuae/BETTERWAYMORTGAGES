@@ -361,33 +361,49 @@ export function LinkGrid({
   const c = cols === 4 ? 'lg:grid-cols-4' : cols === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3';
   return (
     <div className={`grid gap-4 sm:grid-cols-2 ${c}`}>
-      {links.map((l) => (
-        <Link key={l.href} href={l.href} className="bw-tile group">
-          <div>
-            {l.logo && (
-              <span className="mb-4 inline-flex h-11 w-[132px] items-center justify-start rounded-[10px] border border-[#dedad0] bg-white px-3 py-1.5">
-                <img
-                  src={l.logo}
-                  alt=""
-                  width={108}
-                  height={26}
-                  className="h-6 w-[108px] object-contain object-left"
-                  loading="eager"
-                  decoding="sync"
-                />
-              </span>
-            )}
-            {l.tag && <span className="tag mb-3 self-start">{l.tag}</span>}
-            <span className="block font-display text-[18px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">
-              {l.title}
-            </span>
-            {l.body && <span className="mt-2.5 block text-[14.5px] leading-relaxed text-[#4a5260]">{l.body}</span>}
-          </div>
-          <span className="bw-tile__go self-end" aria-hidden="true">
+      {links.map((l) => {
+        const go = (
+          <span className="bw-tile__go shrink-0" aria-hidden="true">
             <ArrowRight size={16} className="rtl:rotate-180" />
           </span>
-        </Link>
-      ))}
+        );
+        // Title-only tiles: one compact row, no empty card body.
+        if (!l.body && !l.logo && !l.tag)
+          return (
+            <Link key={l.href} href={l.href} className="bw-tile bw-tile--row group">
+              <span className="font-display text-[16.5px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">{l.title}</span>
+              {go}
+            </Link>
+          );
+        return (
+          <Link key={l.href} href={l.href} className={`bw-tile group ${l.logo ? 'bw-tile--logo' : ''}`}>
+            <div>
+              {l.logo && (
+                <span className="mb-4 flex items-center justify-between gap-3">
+                  <span className="inline-flex h-11 w-[132px] items-center justify-start rounded-[10px] border border-[#dedad0] bg-white px-3 py-1.5">
+                    <img
+                      src={l.logo}
+                      alt=""
+                      width={108}
+                      height={26}
+                      className="h-6 w-[108px] object-contain object-left"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  {go}
+                </span>
+              )}
+              {l.tag && <span className="tag mb-3 self-start">{l.tag}</span>}
+              <span className="block font-display text-[18px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">
+                {l.title}
+              </span>
+              {l.body && <span className="mt-2.5 block text-[14.5px] leading-relaxed text-[#4a5260]">{l.body}</span>}
+            </div>
+            {!l.logo && <span className="self-end">{go}</span>}
+          </Link>
+        );
+      })}
     </div>
   );
 }

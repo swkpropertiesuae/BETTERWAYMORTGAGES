@@ -62,7 +62,7 @@ function Head({ eyebrow, title, sub, id, light }: { eyebrow: string; title: stri
  * Home: competitor-grade broker narrative. Promise -> 24-bank panel -> why us -> us vs direct ->
  * services -> how it works -> estimate -> partners -> FAQ -> CTA. Names the panel, never per-bank pricing.
  */
-export default function HomeExperience() {
+export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.ReactNode } = {}) {
   const { t, ext, locale } = useLocaleCurrency();
   const c = HOME_COPY[locale];
   const hubIcons = [Smartphone, ShieldCheck, Building2, CheckCircle2] as const;
@@ -661,6 +661,8 @@ export default function HomeExperience() {
           </div>
         </div>
       </section>
+
+      {beforeFinal}
 
       {/* Final CTA: 21st.dev dark gradient background, full-bleed, rotating hook */}
       <section aria-labelledby="final-cta-title" className="bw-final-cta">

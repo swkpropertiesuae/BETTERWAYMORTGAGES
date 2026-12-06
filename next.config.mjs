@@ -43,6 +43,10 @@ export default {
   trailingSlash: false,
   poweredByHeader: false,
   images: { unoptimized: true },
+  async redirects() {
+    // /rates/compare has no index page; the 15 comparisons are listed on /rates.
+    return [{ source: '/rates/compare', destination: '/rates#compare', permanent: true }];
+  },
   async headers() {
     const prodHeaders =
       process.env.NODE_ENV === 'development'

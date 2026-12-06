@@ -29,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
           [AR_UI.rates, '/ar#rates'],
           [b.ar, `/ar/rates/${b.slug}`],
         ]}
-        eyebrow={`${AR_TYPE[b.type]} · ${b.name}`}
+        eyebrow={`${AR_TYPE[b.type]} · ${b.ar}`}
         title={`تريد تمويلاً من ${b.ar}؟ احصل عليه عبرنا.`}
         capsule={`${b.ar} واحد من 24 بنكاً مرخصاً ضمن شبكتنا. قدّم عبر بيترواي ونقارن ملفك مع كل البنوك الأخرى أيضاً — البنك نفسه إن كان الأفضل، أو بنك أفضل إن لم يكن. رسوم استشارة 0 درهم.`}
         en={`/rates/${b.slug}`}

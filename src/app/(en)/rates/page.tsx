@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
-import LogoMarquee from '@/components/LogoMarquee';
 import { BANKS } from '@/data/banks';
 import { COMPARISONS } from '@/data/compare';
 
@@ -39,13 +38,6 @@ export default function Page() {
         />
       </Section>
       <Section tone="mist" title="24 UAE mortgage lenders">
-        <div className="mb-10 border-y border-[#0a1424]/[0.08] py-6">
-          <LogoMarquee
-            label="24 licensed UAE conventional and Islamic banks"
-            items={BANKS.map((b) => ({ id: b.key, label: b.name, logo: b.logo, href: `/rates/${b.slug}` }))}
-            speed={64}
-          />
-        </div>
         <LinkGrid
           cols={4}
           links={BANKS.map((b) => ({
