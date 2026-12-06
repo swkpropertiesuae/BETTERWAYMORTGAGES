@@ -64,6 +64,9 @@ test('official Betterway leadership (Warda Kapadia & Shabib Siraj) and all 8 eye
   assert.match(clientSrc, /submitWebsiteLeadToOs/);
   assert.match(clientSrc, /partnerMode/);
   assert.match(clientSrc, /syncedToOs/);
-  assert.match(portalLoginSrc, /osPortalUrl|osLoginUrl/);
+  assert.match(portalLoginSrc, /PortalSignIn/);
+  const signInSrc = readFileSync(path.resolve(process.cwd(), 'src/components/portal/PortalSignIn.tsx'), 'utf8');
+  assert.match(signInSrc, /\/api\/portal\/auth/);
+  assert.match(signInSrc, /osLoginUrl/);
   assert.match(underwritersSrc, /TeamPortfolio/);
 });

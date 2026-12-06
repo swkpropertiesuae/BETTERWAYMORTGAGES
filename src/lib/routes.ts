@@ -16,7 +16,7 @@ const r = (path: string, silo: number, wave: 1 | 2 | 3, title: string, map: Rout
 export const ROUTES: Route[] = [
   // Silo 01 (10)
   r('/', 1, 1, 'Home', 'core'), r('/about-us', 1, 1, 'About us', 'core'), r('/why-betterway-vs-direct-bank', 1, 1, 'Betterway vs direct bank', 'core'),
-  r('/our-underwriters', 1, 1, 'Our underwriters', 'core'), r('/reviews', 1, 1, 'Reviews', 'core'), r('/contact', 1, 1, 'Contact', 'core'), r('/careers', 1, 1, 'Careers', 'core'),
+  r('/our-underwriters', 1, 1, 'Our underwriters', 'core'), r('/reviews', 1, 1, 'Reviews', 'core'), r('/contact', 1, 1, 'Contact', 'core'), r('/apply', 1, 1, 'Apply online', 'core'), r('/services', 1, 1, 'Services', 'core'), r('/careers', 1, 1, 'Careers', 'core'),
   r('/privacy-and-cbuae-disclosure', 1, 1, 'Privacy & CBUAE disclosure', 'core'), r('/how-we-get-paid', 1, 1, 'How we get paid', 'core'), r('/data-security', 1, 1, 'Data security & PDPL', 'core'),
   ...['ru', 'zh', 'fr', 'es'].flatMap((l) => [r(`/${l}/how-we-get-paid`, 1, 1, `How we get paid (${l})`, 'core'), r(`/${l}/data-security`, 1, 1, `Data security (${l})`, 'core')]), r('/llms.txt', 1, 1, 'llms.txt', 'core'), r('/llms-full.txt', 1, 1, 'llms-full.txt', 'core'),
   // Silo 02 (14)
@@ -41,7 +41,7 @@ export const ROUTES: Route[] = [
   ...GUIDES.map((g) => r(`/guides/${g.slug}`, 10, 1, g.title, 'core')),
   // Silo 11 (10) — app views, excluded from XML sitemaps
   ...['login', 'dashboard', 'vault', 'closing-pack', 'homeowner-radar'].map((s) => r(`/portal/${s}`, 11, 2, `Portal: ${s}`, 'core')),
-  r('/partners', 11, 2, 'Partner Hub', 'core'), ...['register', 'dashboard', 'co-branded-tools', 'payouts'].map((s) => r(`/partners/${s}`, 11, 2, `Partners: ${s}`, 'core')),
+  r('/partners', 11, 2, 'Partner Hub', 'core'), ...['register', 'login', 'dashboard', 'co-branded-tools', 'payouts'].map((s) => r(`/partners/${s}`, 11, 2, `Partners: ${s}`, 'core')),
   // Silo 12 (60)
   r('/ar', 12, 3, 'العربية', 'ar'), r('/ar/how-we-get-paid', 12, 3, 'كيف نتقاضى أجرنا', 'ar'), r('/ar/data-security', 12, 3, 'أمن البيانات', 'ar'),
   ...Object.keys(AR_PRODUCTS).map((s) => r(`/ar/mortgages/${s}`, 12, 3, s, 'ar')),

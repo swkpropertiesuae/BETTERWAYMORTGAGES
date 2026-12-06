@@ -1,14 +1,24 @@
 import type { Metadata } from 'next';
 import AppShell, { HUB_NAV } from '@/components/AppShell';
-import { LeadForm } from '@/components/client';
+import { PartnerRegisterForm } from '@/components/portal/PartnerForms';
 
-export const metadata: Metadata = { title: 'Partner Programme Enquiry', robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: 'Become a Mortgage Referral Partner',
+  description: 'RERA-registered agents: apply for a Betterway partner account to refer buyers, follow each case and track your referral payouts.',
+  alternates: { canonical: '/partners/register' },
+};
 
 export default function Page() {
   return (
-    <AppShell heading="Enquire about our real estate partner programme" sub="Share your brokerage name, RERA registration details and contact information. Our team will respond with onboarding requirements and written introducer terms." title="Partner Hub" nav={HUB_NAV} active="/partners/register">
-      <div className="max-w-xl">
-        <LeadForm topic="Partner Hub enquiry (RERA brokerage onboarding)" partnerMode />
+    <AppShell
+      heading="Apply for a partner account"
+      sub="For RERA-registered agents and agencies. We check your details and send our introducer agreement; once approved you refer clients and follow each case online."
+      title="Partner Hub"
+      nav={HUB_NAV}
+      active="/partners/register"
+    >
+      <div className="max-w-2xl">
+        <PartnerRegisterForm />
       </div>
     </AppShell>
   );
