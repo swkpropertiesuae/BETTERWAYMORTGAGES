@@ -1,39 +1,13 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import AppShell, { PORTAL_NAV } from '@/components/AppShell';
+import ClientDashboard from '@/components/portal/ClientDashboard';
 
-export const metadata: Metadata = { title: 'UAE Mortgage Transaction Workflow', robots: { index: false, follow: false } };
-
-const STAGES = [
-  ['Stage 1', 'Budget & DBR review', 'Verify gross monthly income, existing loan repayments and credit card limits against the statutory 50% CBUAE Debt Burden Ratio cap.'],
-  ['Stage 2', 'Bank pre-approval', 'Compile identity, income and AECB credit consent documents for formal underwriting before committing to a property purchase contract.'],
-  ['Stage 3', 'Form F & property valuation', 'Include written valuation and Final Offer Letter protection clauses in Contract F (MOU), then instruct the bank’s independent valuation panel.'],
-  ['Stage 4', 'Final Offer Letter & NOC', 'Review the binding fixed rate, EIBOR revert margin, floor rate and fees in the bank’s Final Offer Letter, and obtain the developer NOC (and seller liability letter if mortgaged).'],
-  ['Stage 5', 'Trustee transfer & Title Deed', 'Coordinate manager’s cheques for the seller, seller’s bank, Dubai Land Department and trustee office to register the transfer and first-degree mortgage.'],
-] as const;
+export const metadata: Metadata = { title: 'My Application', robots: { index: false, follow: false } };
 
 export default function Page() {
   return (
-    <AppShell heading="Standard UAE mortgage progression stages" sub="Reference roadmap from initial affordability planning through Dubai Land Department trustee completion. Timelines depend on document readiness, lender underwriting, developer NOC procedures and seller mortgage clearance." title="Transaction guide" nav={PORTAL_NAV} active="/portal/dashboard">
-      <div className="card">
-        <ol className="mt-6 space-y-4">
-          {STAGES.map(([step, title, desc]) => (
-            <li key={step} className="bw-callout p-4">
-              <span className="eyebrow">{step}</span>
-              <h2 className="mt-1 font-display text-lg font-semibold text-navy">{title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate">{desc}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/portal/vault" className="btn btn-ghost">
-            View document checklist
-          </Link>
-          <Link href="/contact" className="btn btn-primary">
-            Speak with an advisor
-          </Link>
-        </div>
-      </div>
+    <AppShell live title="Client portal" heading="Your mortgage application" sub="Upload documents, follow each step and message your advisor." nav={PORTAL_NAV} active="/portal/dashboard">
+      <ClientDashboard />
     </AppShell>
   );
 }

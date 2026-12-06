@@ -248,8 +248,8 @@ export function LeadForm({
         <div className="flex flex-wrap gap-3 pt-1">
           {synced.syncedToOs ? (
             <>
-              <a href={synced.osPortalUrl} className="btn btn-primary">
-                Open Betterway OS Portal <ArrowRight size={15} />
+              <a href="/apply" className="btn btn-primary">
+                Complete your application <ArrowRight size={15} />
               </a>
               <a
                 href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${effectiveTopic} (${synced.referenceCode})`)}&body=${encodeURIComponent(msg)}`}

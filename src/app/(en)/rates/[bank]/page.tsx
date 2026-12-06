@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid } from '@/components/ui';
+import { RateRequestCard } from '@/components/portal/RequestForms';
 import { BANKS } from '@/data/banks';
 
 export const dynamicParams = false;
@@ -45,14 +46,20 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
           <img src={b.logo} alt={`${b.name} logo`} className="h-8 w-auto max-w-[180px] object-contain" />
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/get-started" className="btn btn-primary">
-            Get my {b.short} offer
-          </Link>
+          <a href="#rate-request" className="btn btn-primary">
+            Get my {b.short} rate
+          </a>
           <Link href="/contact" className="btn btn-ghost">
             Talk to an expert
           </Link>
         </div>
       </PageHero>
+
+      <section className="wrap py-10 lg:py-14">
+        <div className="max-w-3xl">
+          <RateRequestCard bank={b.name} />
+        </div>
+      </section>
 
       <Section title={`Why apply to ${b.short} through Betterway`}>
         <div className="grid gap-4 md:grid-cols-3">
@@ -84,7 +91,7 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
             faqs={[
               {
                 q: `What rate will ${b.name} offer me?`,
-                a: `It depends on you — salary, residency, loan size and property all move the number. Share your profile and we will get ${b.short}'s real offer, plus how it compares with 23 other banks.`,
+                a: `It depends on you — salary, residency, loan size and property all move the number. We do not publish rates because a public rate is rarely the one you get. Share your profile above and your advisor sends ${b.short}'s real rate in writing, plus how it compares with 23 other banks.`,
               },
               {
                 q: `Is it cheaper to go to ${b.short} directly?`,

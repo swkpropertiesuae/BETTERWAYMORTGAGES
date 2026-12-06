@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArHero, ArSection, ArFacts, ArLinks } from '@/components/ar';
 import Calculator from '@/components/calc/Calculator';
+import { RateRequestCard } from '@/components/portal/RequestForms';
 import { AR_UI, AR_TYPE } from '@/data/ar';
 import { BANKS } from '@/data/banks';
 
@@ -34,6 +35,11 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
         capsule={`${b.ar} واحد من 24 بنكاً مرخصاً ضمن شبكتنا. قدّم عبر بيترواي ونقارن ملفك مع كل البنوك الأخرى أيضاً — البنك نفسه إن كان الأفضل، أو بنك أفضل إن لم يكن. رسوم استشارة 0 درهم.`}
         en={`/rates/${b.slug}`}
       />
+      <section className="wrap py-10 lg:py-14" dir="rtl">
+        <div className="max-w-3xl">
+          <RateRequestCard bank={b.ar} lang="ar" />
+        </div>
+      </section>
       <ArSection title="الإطار التنظيمي وضوابط المصرف المركزي">
         <ArFacts
           facts={[

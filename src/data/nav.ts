@@ -18,6 +18,7 @@ export const NAV: NavItem[] = [
         title: 'Mortgages & Financing',
         links: [
           { label: 'BetterDesk · Priority Offers', href: '/hot-offers', desc: '24-bank advisory' },
+          { label: 'Apply Online', href: '/apply', desc: '5 minutes, upload documents' },
           { label: 'Pre-Approval Eligibility Check', href: '/get-started', desc: '60s DBR & DLD brief' },
           { label: 'UAE Resident Mortgages', href: '/mortgages/uae-residents', desc: 'Up to 80% LTV' },
           { label: 'UAE National Mortgages', href: '/mortgages/uae-nationals', desc: 'Up to 85% LTV' },
@@ -33,6 +34,7 @@ export const NAV: NavItem[] = [
           { label: 'Off-Plan & Handover Finance', href: '/handover/dubai-off-plan-handover-mortgage-guide', desc: '80+ projects' },
           { label: 'Commercial Property Finance', href: '/advisory/commercial-property-finance' },
           { label: 'RERA Conveyancing Services', href: '/advisory/rera-conveyancing-services' },
+          { label: 'Book Valuation, Transfer & Insurance', href: '/services', desc: 'Quote first' },
           { label: 'Golden Visa Mortgages', href: '/mortgages/golden-visa-mortgage', desc: 'AED 2M+ path' },
         ],
       },
@@ -62,16 +64,16 @@ export const NAV: NavItem[] = [
         title: 'BetterHub · RERA Agencies',
         links: [
           { label: 'BetterHub Agent Portal', href: '/hub', desc: 'RERA referral & buyer desk' },
-          { label: 'Join BetterHub', href: '/partners', desc: 'RERA agency onboarding' },
+          { label: 'Join BetterHub', href: '/partners/register', desc: 'RERA agent sign-up' },
           { label: 'Co-Branded Calculators', href: '/partners/co-branded-tools', desc: 'Share with buyers' },
-          { label: 'Live Case Dashboard', href: '/partners/dashboard', desc: 'Track milestones' },
+          { label: 'Partner Sign-In', href: '/partners/login', desc: 'Referrals & payouts' },
         ],
       },
       {
         title: 'BetterCore & BetterVault',
         links: [
           { label: 'BetterCore Platform', href: '/edge', desc: 'Practice infrastructure' },
-          { label: 'BetterVault Sign-In', href: '/portal/login', desc: 'Client & staff access' },
+          { label: 'Client Portal Sign-In', href: '/portal/login', desc: 'Documents & progress' },
           { label: 'Conveyancing Desk', href: '/advisory/rera-conveyancing-services', desc: 'Trustee execution' },
         ],
       },

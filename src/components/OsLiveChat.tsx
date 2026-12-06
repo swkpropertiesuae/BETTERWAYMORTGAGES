@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, Headphones, MessageSquareText, Send, UserCheck, X } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
-import { SITE, waLink } from '@/data/site';
+import { waLink } from '@/data/site';
 import { trackEvent } from '@/lib/analytics';
 
 type ChatMessage = {
@@ -303,8 +303,8 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
             </div>
             {chatBody}
             <div className="flex items-center justify-between border-t border-[#e3e7ee] bg-[#f7f8fa] px-4 py-1.5 text-[10.5px] font-medium text-[#4a5568]">
-              <a href={SITE.osPortalUrl} rel="noopener" className="hover:text-[#070e1a] hover:underline">
-                Betterway OS ↗
+              <a href="/portal/login" className="hover:text-[#070e1a] hover:underline">
+                Client portal
               </a>
               <a href={waLink('Hi Betterway Mortgages, continuing from Website Live Chat.')} rel="noopener" className="font-semibold text-[#0e6954] hover:underline">
                 WhatsApp ↗

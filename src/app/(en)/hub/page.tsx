@@ -6,7 +6,6 @@ import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import LogoMarquee from '@/components/LogoMarquee';
 import FlagshipCta from '@/components/ui/FlagshipCta';
 import { BANKS } from '@/data/banks';
-import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'BetterHub — RERA Real Estate Agency Mortgage Portal | Betterway Mortgages',
@@ -60,8 +59,8 @@ export default function HubPage() {
                   <Cta href="/partners/register" tone="light">
                     Join BetterHub
                   </Cta>
-                  <Cta href={SITE.osPartnerHubUrl} tone="ghost" external>
-                    Open BetterHub Portal
+                  <Cta href="/partners/login" tone="ghost">
+                    Partner sign-in
                   </Cta>
                 </div>
               </div>

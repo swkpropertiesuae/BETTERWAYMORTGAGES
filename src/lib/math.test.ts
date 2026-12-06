@@ -65,10 +65,10 @@ test('overpayment saves interest', () => {
   assert.ok(r.saved > 0 && r.months < 300);
 });
 
-test('blueprint inventory has exactly 372 unique URLs', async () => {
+test('blueprint inventory has exactly 375 unique URLs', async () => {
   const { ROUTES } = await import('./routes.ts');
-  assert.equal(ROUTES.length, 372);
-  assert.equal(new Set(ROUTES.map((r) => r.path)).size, 372);
+  assert.equal(ROUTES.length, 375);
+  assert.equal(new Set(ROUTES.map((r) => r.path)).size, 375);
 });
 
 test('valuation shortfall: buyer funds the LTV gap when the bank values below price', () => {

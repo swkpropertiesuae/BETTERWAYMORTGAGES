@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
+import { RateRequestCard } from '@/components/portal/RequestForms';
 import { BANKS } from '@/data/banks';
 import { COMPARISONS } from '@/data/compare';
 
@@ -18,6 +19,11 @@ export default function Page() {
         title="24 banks. We make them compete for you."
         capsule="Conventional and Islamic, every major UAE lender. Each bank prices your profile differently — so instead of guessing, send us one application and we will bring back the offers that fit you. AED 0 advisory fee."
       />
+      <section className="wrap py-10 lg:py-14">
+        <div className="max-w-3xl">
+          <RateRequestCard />
+        </div>
+      </section>
       <Section title="Benchmarks & lender directory">
         <LinkGrid
           cols={2}
