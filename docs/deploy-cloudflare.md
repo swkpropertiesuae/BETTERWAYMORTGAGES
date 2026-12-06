@@ -12,7 +12,18 @@ Everything below fits Cloudflare's free tiers.
 
 Workers Queues is a paid product, so revalidation uses the in-memory queue.
 
-## One-time setup
+## Current setup (Git-connected Worker)
+
+The `betterway-mortgages` Worker is connected to this repository through Workers Builds:
+
+- **Trigger:** every push to `main` runs `npx opennextjs-cloudflare build` then `npx opennextjs-cloudflare deploy` (Node 22, build cache on).
+- **Storage:** R2 bucket `betterway-mortgages-cache` and D1 database `betterway-mortgages-tags` exist; the D1 id is in `wrangler.jsonc`. The deploy step creates the `revalidations` table itself.
+- **URL before a custom domain:** https://betterway-mortgages.swkpropertiesuae88.workers.dev
+- Build logs: Workers & Pages → betterway-mortgages → Deployments.
+
+Still to do by hand: the secrets in step 4 below, and any `NEXT_PUBLIC_*` values (Workers & Pages → betterway-mortgages → Settings → Build → Variables, because they are read at build time).
+
+## One-time setup (manual alternative)
 
 1. Log in: `npx wrangler login` (or set `CLOUDFLARE_API_TOKEN`).
 2. Turn on R2 in the dashboard (R2 asks for a card on file even on the free tier; nothing is charged inside the free allowance).
