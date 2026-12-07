@@ -57,6 +57,7 @@ To roll back: remove the custom domains and re-create the two deleted records wi
 | `BW_INTAKE_HMAC_SECRET` | Signs every request to Betterway OS. Same value on the OS. |
 | `BW_OS_INTERNAL_URL` | Server-side Betterway OS address |
 | `BW_CMS_REVALIDATE_SECRET` | Lets Betterway OS refresh cached pages. Same value on the OS. |
+| `BW_CLOUDFLARE_EDGE_SECRET` | Sent on every call to Betterway OS, which refuses requests without it. Same value on the OS. |
 | `BW_LEAD_FALLBACK_WEBHOOK_URL` | Optional: where leads go if the OS cannot be reached |
 | `META_CAPI_ACCESS_TOKEN` | Optional: Meta Conversions API |
 
@@ -79,12 +80,13 @@ Only needed for a new Cloudflare account:
 ```bash
 npx wrangler login
 npx wrangler r2 bucket create betterway-mortgages-cache
-npx wrangler d1 create betterway-mortgages-tags   # put the printed database_id into wrangler.jsonc
 npx wrangler secret put BW_INTAKE_HMAC_SECRET
 npx wrangler secret put BW_OS_INTERNAL_URL
 npx wrangler secret put BW_CMS_REVALIDATE_SECRET
+npx wrangler secret put BW_CLOUDFLARE_EDGE_SECRET
 npm run cf:deploy
 ```
 
 R2 must be switched on once in the dashboard. It asks for a card even on the free tier; nothing is charged within the
-allowance. The deploy step creates the D1 `revalidations` table itself.
+allowance. The deploy step creates the D1 database `betterway-mortgages-tags` (found by name, so `wrangler.jsonc` holds no
+database ID) and its `revalidations` table itself.

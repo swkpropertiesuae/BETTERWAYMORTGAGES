@@ -1,6 +1,6 @@
 // Single source of truth for corporate details and statutory CBUAE / DLD mortgage rules.
 
-const OS_BASE_URL = process.env.NEXT_PUBLIC_OS_URL || 'https://betterwayos.vercel.app';
+const OS_BASE_URL = process.env.NEXT_PUBLIC_OS_URL || 'https://os.betterwaymortgages.com';
 
 export const SITE = {
   name: 'Betterway Mortgages',

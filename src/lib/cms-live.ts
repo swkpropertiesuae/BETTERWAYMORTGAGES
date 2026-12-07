@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { SITE } from '@/data/site';
+import { osEdgeHeader } from '@/lib/os-relay';
 
 export interface LiveCmsOffer {
   id: string;
@@ -96,6 +97,7 @@ export async function fetchLiveCms(): Promise<LiveCmsPayload | null> {
   if (!url) return null;
   try {
     const res = await fetch(url, {
+      headers: osEdgeHeader(),
       next: { revalidate: 60, tags: ['betterway-cms'] },
       signal: AbortSignal.timeout(2500),
     });
