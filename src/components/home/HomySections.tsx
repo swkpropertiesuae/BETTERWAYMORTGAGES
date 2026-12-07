@@ -238,7 +238,7 @@ export function HomyAdvisorsCarousel() {
 
               <div className="flex flex-col overflow-y-auto p-7 sm:p-9">
                 <span className="inline-flex w-fit items-center rounded-[7px] bg-[#edf7f4] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0e6954]">
-                  Betterway Mortgages
+                  {selected.department}
                 </span>
                 <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#070e1a]">
                   {selected.name}
@@ -266,7 +266,7 @@ export function HomyAdvisorsCarousel() {
                     onClick={() => setSelected(null)}
                     className="homy-btn flex-1 justify-between"
                   >
-                    <span>Book with our {selected.name}</span>
+                    <span>Book with {selected.name.split(' ')[0]}</span>
                     <span className="homy-btn__disc" aria-hidden="true">
                       <ArrowRight size={14} strokeWidth={2.2} />
                     </span>

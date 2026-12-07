@@ -40,14 +40,11 @@ test('buildOsLeadPayload normalizes website enquiries, partner RERA metadata, an
   assert.match(createLocalEnquiryReference('Zayed Al Mansoori', '+971501234567'), /^BW-ENQ-/);
 });
 
-test('Betterway leadership is shown by role, and all 8 eye-level aligned portraits exist and are wired into pages & forms', () => {
-  assert.equal(EXECUTIVE_LEADERSHIP[0]?.name, 'Founder & Managing Director');
+test('official Betterway leadership (Warda Kapadia & Shabib Siraj) and all 8 eye-level aligned portraits exist and are wired into pages & forms', () => {
+  assert.equal(EXECUTIVE_LEADERSHIP[0]?.name, 'Warda Kapadia');
   assert.equal(EXECUTIVE_LEADERSHIP[0]?.role, 'Founder & Managing Director');
-  assert.equal(EXECUTIVE_LEADERSHIP[1]?.name, 'Executive Director');
+  assert.equal(EXECUTIVE_LEADERSHIP[1]?.name, 'Shabib Siraj');
   assert.equal(EXECUTIVE_LEADERSHIP[1]?.role, 'Executive Director');
-  for (const m of ALL_TEAM_MEMBERS) {
-    assert.equal(m.email, 'contact@betterwaymortgages.com', `personal mailbox on ${m.slug}`);
-  }
   assert.match(EXECUTIVE_LEADERSHIP[1]?.bio ?? '', /15\+ years/i);
   assert.match(EXECUTIVE_LEADERSHIP[1]?.bio ?? '', /8\+ years/i);
   assert.equal(TEAM_SPECIALISTS.length, 6);

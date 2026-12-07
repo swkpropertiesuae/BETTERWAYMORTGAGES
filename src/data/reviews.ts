@@ -23,7 +23,7 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Elmas T.',
-    text: '[Our founder] is a legend, she is the person you didn’t know you needed and more… Couldn’t have done it without her.',
+    text: 'Warda is a legend, she is the person you didn’t know you needed and more… Couldn’t have done it without her.',
   },
   {
     name: 'Danish A.',

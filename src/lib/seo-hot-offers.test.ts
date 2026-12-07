@@ -32,8 +32,8 @@ test('SEO_TOPICS provides 36 unique high-intent UAE/Dubai guides pushing total b
 
 test('HotOffersPopup features official female advisors, refined hairline frame, GA4 tracking, and zero auto-popup timer ambush', () => {
   const src = readFileSync(repo('src/components/HotOffersPopup.tsx'), 'utf8');
-  assert.match(src, /mortgage-advisor-2/);
-  assert.match(src, /hr-manager/);
+  assert.match(src, /reshma-rajan/);
+  assert.match(src, /rahaba-azeez/);
   assert.match(src, /bw-hot-beam-shell/);
   assert.match(src, /trackEvent/);
   assert.match(src, /Betterway-UAE-Mortgage-Buyer-Guide-2026\.pdf/);

@@ -79,9 +79,9 @@ How the site and Betterway OS connect, and how that connection is secured, is in
 | [docs/os-on-aws/README.md](docs/os-on-aws/README.md) | Optional: run Betterway OS on one AWS server behind a Cloudflare Tunnel |
 
 **Keeping documents current:** a change that alters behaviour, a route, a variable or a deployment step updates the
-matching document in the same pull request, and adds a line to `docs/HISTORY.md`. The site and its documents name roles
-("advisor", "office admin"), never people; `src/lib/docs-hygiene.test.ts` fails CI if a team member's name appears
-anywhere in the code, public files or documents, or a personal path appears in a document.
+matching document in the same pull request, and adds a line to `docs/HISTORY.md`. GitHub documents name roles
+("advisor", "office admin"), never people; `src/lib/docs-hygiene.test.ts` fails CI if a team member's name or a
+personal path appears in them.
 
 ## Before and after launch
 

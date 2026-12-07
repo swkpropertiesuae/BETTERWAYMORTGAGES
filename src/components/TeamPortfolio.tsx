@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Award, CheckCircle2, Expand, Mail, ShieldCheck, X } from 'lucide-react';
+import { ArrowUpRight, Award, Briefcase, CheckCircle2, Expand, Mail, ShieldCheck, X } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { SITE, waLink } from '@/data/site';
 import { EASE_SWISS, SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
@@ -106,7 +106,7 @@ export function TeamPortfolio({
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <span className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#d7b158]/55 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7a5a14]">
-                            <Award size={11} /> Leadership
+                            <Award size={11} /> {exec.tier}
                           </span>
                           <span className="font-mono text-xs text-[#6b7686]" lang="ar">
                             {exec.nameAr}
@@ -114,7 +114,7 @@ export function TeamPortfolio({
                         </div>
 
                         <h3 className="mt-3 font-display text-2xl font-bold text-[#070e1a]">{exec.name}</h3>
-                        <p className="text-sm font-medium text-[#7a5a14]">{exec.department}</p>
+                        <p className="text-sm font-medium text-[#7a5a14]">{exec.role}</p>
 
                         <p className="mt-3.5 text-sm leading-relaxed text-[#4a5568]">{exec.bio}</p>
 
@@ -146,11 +146,11 @@ export function TeamPortfolio({
                           LinkedIn <ArrowUpRight size={13} />
                         </a>
                         <a
-                          href={waLink(`Hi, I found Betterway's ${exec.name} on the website and would like to discuss my mortgage.`, exec.phone.whatsapp)}
+                          href={waLink(`Hi ${exec.name.split(' ')[0]}, I found you on the Betterway website and would like to discuss my mortgage.`, exec.phone.whatsapp)}
                           rel="noopener"
                           className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#0e6954] px-3 py-1.5 font-semibold text-white transition hover:bg-[#179373]"
                         >
-                          <WhatsAppIcon size={13} /> WhatsApp
+                          <WhatsAppIcon size={13} /> WhatsApp {exec.name.split(' ')[0]}
                         </a>
                       </div>
                       <p className="mt-2 text-[11px] text-[#5b6675]">
@@ -269,7 +269,10 @@ export function TeamPortfolio({
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="line-clamp-3 text-xs leading-relaxed text-[#4a5568]">{member.summary}</p>
+                  <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0e6954]">
+                    <Briefcase size={11} /> {member.department}
+                  </p>
+                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#4a5568]">{member.summary}</p>
 
                   <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#e3e7ee] pt-4">
                     <button
@@ -351,7 +354,7 @@ export function TeamPortfolio({
 
                   <div className="flex flex-col overflow-y-auto p-7 sm:p-9">
                     <span className="inline-flex w-fit items-center rounded-[7px] bg-[#edf7f4] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0e6954]">
-                      Betterway Mortgages
+                      {selected.department}
                     </span>
                     <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#070e1a]">
                       {selected.name}
@@ -391,7 +394,7 @@ export function TeamPortfolio({
                         onClick={() => setSelected(null)}
                         className="btn btn-primary flex-1"
                       >
-                        Speak 1-on-1 with our {selected.name} <ArrowUpRight size={15} className="text-[#d7b158]" />
+                        Speak 1-on-1 with {selected.name.split(' ')[0]} <ArrowUpRight size={15} className="text-[#d7b158]" />
                       </Link>
                       <a href={`mailto:${selected.email}`} className="btn btn-ghost">
                         <Mail size={15} /> Email
