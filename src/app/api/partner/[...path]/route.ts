@@ -3,7 +3,7 @@ import { relayToOs } from '@/lib/os-relay';
 
 export const dynamic = 'force-dynamic';
 
-// Partner (agent) portal on betterwaymortgages.com, served by Betterway OS (/api/v1/partner-portal/*).
+// Partner (agent) portal on the website, served by Betterway OS (/api/v1/partner-portal/*).
 // Registration is signed by this server so only the website can create partner applications.
 const GET_PATHS = new Set(['me']);
 const POST_PATHS = new Set(['register', 'auth', 'referrals']);

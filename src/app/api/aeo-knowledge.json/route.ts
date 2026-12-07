@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 
 export const GET = () => {
   const payload = {
-    schema: 'https://betterwaymortgages.com/schemas/aeo-knowledge-v1',
+    schema: `${SITE.url}/schemas/aeo-knowledge-v1`,
     updatedAt: SITE.asOfISO,
     entity: {
       name: SITE.name,

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero, Section } from '@/components/ui';
 import { ROUTES } from '@/lib/routes';
+import { SITE } from '@/data/site';
 
 export const metadata: Metadata = { title: 'Sitemap', alternates: { canonical: '/sitemap' } };
 
@@ -10,7 +11,7 @@ const SILOS = ['Core & AI endpoints', 'Mortgage products', 'Calculators & tools'
 export default function Page() {
   return (
     <>
-      <PageHero crumbs={[{ name: 'Sitemap', href: '/sitemap' }]} title="Sitemap" aside={false} capsule={`All ${ROUTES.length} pages of betterwaymortgages.com across 12 sections.`} updated={false} />
+      <PageHero crumbs={[{ name: 'Sitemap', href: '/sitemap' }]} title="Sitemap" aside={false} capsule={`All ${ROUTES.length} pages of ${new URL(SITE.url).host} across 12 sections.`} updated={false} />
       {SILOS.map((s, i) => (
         <Section key={s} tone={i % 2 ? 'mist' : 'white'} title={`${s} (${ROUTES.filter((r) => r.silo === i + 1).length})`}>
           <ul className="columns-1 gap-8 text-sm sm:columns-2 lg:columns-3">

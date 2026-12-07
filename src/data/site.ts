@@ -1,11 +1,16 @@
 // Single source of truth for corporate details and statutory CBUAE / DLD mortgage rules.
 
+// The site answers on both domains; SITE_URL picks the canonical one (links, sitemap, structured data).
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://betterwaymortgages.ae';
+
 const OS_BASE_URL = process.env.NEXT_PUBLIC_OS_URL || 'https://os.betterwaymortgages.com';
 
 export const SITE = {
   name: 'Betterway Mortgages',
   legalName: 'Betterway Mortgage Broker L.L.C',
-  url: 'https://betterwaymortgages.com',
+  url: SITE_URL,
+  /** Every domain the website is served on. Email stays on betterwaymortgages.com. */
+  domains: ['betterwaymortgages.ae', 'betterwaymortgages.com'],
   osUrl: OS_BASE_URL,
   osPortalUrl: `${OS_BASE_URL}/portal`,
   osPartnerHubUrl: `${OS_BASE_URL}/partners`,

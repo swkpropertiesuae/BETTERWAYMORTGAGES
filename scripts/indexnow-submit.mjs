@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Push every URL in the live sitemaps to IndexNow (Bing, Yandex, Seznam, Naver) after a deploy.
-// Usage: INDEXNOW_KEY=<same key as production> node scripts/indexnow-submit.mjs [https://betterwaymortgages.com]
-const site = (process.argv[2] || 'https://betterwaymortgages.com').replace(/\/$/, '');
+// Usage: INDEXNOW_KEY=<same key as production> node scripts/indexnow-submit.mjs [https://betterwaymortgages.ae]
+const site = (process.argv[2] || 'https://betterwaymortgages.ae').replace(/\/$/, '');
 const key = process.env.INDEXNOW_KEY;
 if (!key) {
   console.error('Set INDEXNOW_KEY (must match the key served at /indexnow-key.txt).');

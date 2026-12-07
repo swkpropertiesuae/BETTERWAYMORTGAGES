@@ -5,6 +5,9 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **betterwaymortgages.ae is the main address.** The site is served on `betterwaymortgages.ae` and also accepts
+  `betterwaymortgages.com`. Canonical links, the sitemap and structured data use `NEXT_PUBLIC_SITE_URL`
+  (default `https://betterwaymortgages.ae`); forms accept posts from both domains. Email addresses stay on `.com`.
 - **Betterway OS moves to AWS behind Cloudflare.** Every call to the OS (applications, portals, leads, live chat,
   CMS feed) now sends `BW_CLOUDFLARE_EDGE_SECRET`, which the OS requires. The default OS address is
   `https://os.betterwaymortgages.com`. `wrangler.jsonc` finds the D1 tag cache by name instead of a fixed ID, so a
