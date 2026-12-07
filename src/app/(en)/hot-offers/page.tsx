@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/hot-offers' },
 };
 
-const ADVISORS = TEAM_SPECIALISTS.filter((m) => m.slug === 'reshma-rajan' || m.slug === 'rahaba-azeez');
+const ADVISORS = TEAM_SPECIALISTS.filter((m) => m.slug === 'mortgage-advisor-2' || m.slug === 'hr-manager');
 
 export default async function HotOffersPage() {
   const liveCms = await fetchLiveCms();

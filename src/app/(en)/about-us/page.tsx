@@ -19,7 +19,7 @@ export default function Page() {
       <PageHero
         crumbs={[{ name: 'About us', href: '/about-us' }]}
         title="Independent mortgage advice, grounded in written bank terms"
-        capsule="Founded in Dubai by Managing Director Warda Kapadia with Executive Director Shabib Siraj — bringing 15+ years of world-class in-house banking experience and 8+ years advising High-Net-Worth UAE real estate investors — Betterway Mortgage Broker L.L.C operates with one clear promise: show every borrower the whole written offer before they sign."
+        capsule="Founded in Dubai by our Founder & Managing Director with our Executive Director — bringing 15+ years of world-class in-house banking experience and 8+ years advising High-Net-Worth UAE real estate investors — Betterway Mortgage Broker L.L.C operates with one clear promise: show every borrower the whole written offer before they sign."
         updated={false}
         aside={
           <figure className="bw-photo-frame aspect-[4/3] border border-white/20 shadow-[0_28px_64px_-24px_rgba(0,0,0,0.62)] max-lg:hidden">
@@ -82,7 +82,7 @@ export default function Page() {
         tone="mist"
         eyebrow="Leadership & Team"
         title="The people behind Betterway"
-        intro="Led by Founder & Managing Director Warda Kapadia and Executive Director Shabib Siraj, our eight-person Dubai team guides every client 1-on-1 from initial discovery to DLD keys."
+        intro="Led by our Founder & Managing Director and Executive Director, our eight-person Dubai team guides every client 1-on-1 from initial discovery to DLD keys."
         action={{ label: 'Full team portfolio', href: '/our-underwriters' }}
       >
         <TeamPortfolio showLeadership />

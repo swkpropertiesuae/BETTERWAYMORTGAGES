@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
-import { PageHero, Section, CtaBand, JsonLd } from '@/components/ui';
+import { PageHero, Section, CtaBand } from '@/components/ui';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
-import { EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '@/data/team';
-import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Our Leadership & Mortgage Specialists | Betterway Mortgages Dubai',
@@ -46,26 +44,6 @@ const DESKS = [
 ] as const;
 
 export default function Page() {
-  const personSchemas = [
-    ...EXECUTIVE_LEADERSHIP.map((e) => ({
-      '@type': 'Person',
-      name: e.name,
-      jobTitle: e.role,
-      email: e.email,
-      image: `${SITE.url}${e.portrait}`,
-      description: e.bio,
-      worksFor: { '@id': `${SITE.url}/#org` },
-    })),
-    ...TEAM_SPECIALISTS.map((s) => ({
-      '@type': 'Person',
-      name: s.name,
-      jobTitle: s.designation,
-      email: s.email,
-      image: `${SITE.url}${s.portrait}`,
-      worksFor: { '@id': `${SITE.url}/#org` },
-    })),
-  ];
-
   return (
     <>
       <PageHero
@@ -116,7 +94,6 @@ export default function Page() {
       </Section>
 
       <CtaBand title="Speak to the right specialist *first time.*" />
-      <JsonLd data={{ '@context': 'https://schema.org', '@graph': personSchemas }} />
     </>
   );
 }
