@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Journey timeline in the home hero.** The hero's step widget is replaced by a milestone timeline
+  (`HeroJourneyTimeline`): five journey steps on a rail with a sliding brass pill, ribbon and marker, and a card with a
+  photo, the step's copy and a link to its page. It autoplays, pauses on hover or focus, supports arrow keys, mirrors
+  for Arabic and respects reduced motion.
 - **Lint in CI.** ESLint (Next.js rules) checks `src` and `scripts` with `npm run lint`, now part of CI; the EIBOR
   alert link uses Next.js `Link`.
 - **betterwaymortgages.ae is the main address.** The site is served on `betterwaymortgages.ae` and also accepts
