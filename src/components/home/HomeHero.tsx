@@ -7,8 +7,9 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives';
 import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
-import HeroJourneyTimeline from '@/components/home/HeroJourneyTimeline';
-import { HOME_JOURNEY } from '@/data/home-journey';
+import HeroOfferDesk from '@/components/home/HeroOfferDesk';
+import { REVIEWS, GOOGLE_REVIEWS_URL } from '@/data/reviews';
+import { LICENCE } from '@/data/site';
 import { HeadlineRotator } from '@/components/ui/headline-rotator';
 import { HOME_COPY } from '@/data/home-copy';
 import type { LocaleCode } from '@/data/i18n';
@@ -26,6 +27,17 @@ const HERO_EYEBROW: Record<LocaleCode, string> = {
   es: 'Más que hipotecas · 24 bancos en EAU',
 };
 
+/** Proof under the CTAs and along the bottom rail: only facts we can show in writing. */
+const PROOF: Record<LocaleCode, { review: string; facts: [string, string][]; licence: string }> = {
+  en: { review: 'Google review', facts: [['AED 0', 'broker fee'], ['24', 'licensed banks'], ['Islamic', '& conventional']], licence: 'Licensed mortgage broker' },
+  ar: { review: 'مراجعة Google', facts: [['0 درهم', 'رسوم وساطة'], ['24', 'بنكاً مرخصاً'], ['إسلامي', 'وتقليدي']], licence: 'وسيط تمويل عقاري مرخّص' },
+  ru: { review: 'Отзыв Google', facts: [['0 AED', 'комиссия'], ['24', 'банка ОАЭ'], ['Исламское', 'и классическое']], licence: 'Лицензированный брокер' },
+  zh: { review: 'Google 评价', facts: [['0 迪拉姆', '咨询费'], ['24', '家持牌银行'], ['伊斯兰', '与传统融资']], licence: '持牌按揭经纪' },
+  fr: { review: 'Avis Google', facts: [['0 AED', 'de frais'], ['24', 'banques agréées'], ['Islamique', '& conventionnel']], licence: 'Courtier agréé' },
+  es: { review: 'Reseña de Google', facts: [['0 AED', 'de comisión'], ['24', 'bancos licenciados'], ['Islámica', 'y convencional']], licence: 'Bróker con licencia' },
+};
+const HERO_QUOTE = REVIEWS[0];
+
 const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
   en: 'Independent Dubai mortgage advisory comparing written offers across 24 licensed UAE banks — AED 0 broker fee.',
   ar: 'وساطة تمويل عقاري مستقلة في دبي تقارن العروض المكتوبة من 24 بنكاً مرخصاً في الإمارات — برسوم وساطة 0 درهم.',
@@ -38,8 +50,8 @@ const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
 /**
  * Home hero: NexaHome-inspired architectural rounded cinema frame with sculpted top-corner ears,
  * keeping the last deployment's rolling two-line headline ("Make UAE banks / compete for you."),
- * paired with the Contour-style Betterway journey timeline (eligibility to keys) over an 8K cinematic
- * sunset & night transition reel of Dubai's most iconic landmarks.
+ * paired with an interactive offer desk (live CBUAE EIBOR, CBUAE loan caps, monthly payment and cash to close),
+ * a verbatim Google review and a proof rail, over a cinematic reel of Dubai landmarks.
  */
 export default function HomeHero() {
   const { locale, t } = useLocaleCurrency();
@@ -67,7 +79,7 @@ export default function HomeHero() {
   };
 
   const current = MORNING_SCENES[scene];
-  const journey = HOME_JOURNEY[locale];
+  const proof = PROOF[locale];
 
   return (
     <>
@@ -161,6 +173,14 @@ export default function HomeHero() {
                     <Play size={13} fill="currentColor" aria-hidden="true" />
                   </button>
                 </div>
+
+                <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="nxh-quote">
+                  <span className="nxh-quote__mark" aria-hidden="true">“</span>
+                  <span className="nxh-quote__text" lang="en" dir="ltr">…secured a much better rate than my own bank offered.</span>
+                  <span className="nxh-quote__by">
+                    {HERO_QUOTE.name} · {proof.review}
+                  </span>
+                </a>
               </motion.div>
 
               <motion.div
@@ -169,10 +189,23 @@ export default function HomeHero() {
                 transition={{ duration: 0.72, delay: 0.1, ease: EASE_SWISS }}
                 className="nxh-visual flex justify-center lg:justify-end"
               >
-                <HeroJourneyTimeline key={locale} journey={journey} locale={locale} autoPlay={!reduce} interval={4800} />
+                <HeroOfferDesk key={locale} locale={locale} />
               </motion.div>
             </div>
 
+            <div className="nxh-rail">
+            <ul className="nxh-facts">
+              {proof.facts.map(([k, v]) => (
+                <li key={k}>
+                  <strong>{k}</strong>
+                  <span>{v}</span>
+                </li>
+              ))}
+              <li>
+                <strong className="num">DET {LICENCE.number}</strong>
+                <span>{proof.licence}</span>
+              </li>
+            </ul>
             {/* Discreet 8K Iconic Dubai Landmark Switcher */}
             <div className="nxh-reel" role="region" aria-label="Dubai landmark showcase">
               <span className="nxh-reel__label">
@@ -202,6 +235,8 @@ export default function HomeHero() {
                   );
                 })}
               </div>
+            </div>
+
             </div>
           </div>
         </div>
