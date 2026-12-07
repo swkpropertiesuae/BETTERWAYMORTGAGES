@@ -3,7 +3,7 @@ import { relayToOs } from '@/lib/os-relay';
 
 export const dynamic = 'force-dynamic';
 
-// Client portal on betterwaymortgages.com, served by Betterway OS (/api/v1/portal/*). Only these paths are relayed.
+// Client portal on the website, served by Betterway OS (/api/v1/portal/*). Only these paths are relayed.
 const GET_PATHS = new Set(['me']);
 const POST_JSON_PATHS = new Set(['auth', 'notes']);
 const POST_FILE_PATHS = new Set(['documents/file']);

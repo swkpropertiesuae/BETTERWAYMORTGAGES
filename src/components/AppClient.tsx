@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Check, Copy, FileText } from 'lucide-react';
+import { SITE } from '@/data/site';
 
 const CHECKLIST: Record<string, [string, string, string][]> = {
   'Salaried resident': [
@@ -62,7 +63,7 @@ export function CoBrandLink() {
   const [copied, setCopied] = useState(false);
   const slug = (name.trim() || 'advisor').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const brnClean = brn.replace(/\D/g, '');
-  const url = `https://betterwaymortgages.com/calculators/mortgage-calculator?ref=${encodeURIComponent(slug)}${brnClean ? `-brn${encodeURIComponent(brnClean)}` : ''}`;
+  const url = `${SITE.url}/calculators/mortgage-calculator?ref=${encodeURIComponent(slug)}${brnClean ? `-brn${encodeURIComponent(brnClean)}` : ''}`;
   const field = 'mt-1.5 w-full rounded-btn border border-line bg-white px-3.5 py-3 text-[15px] outline-none focus:border-teal';
   return (
     <div className="card grid grid-cols-[minmax(0,1fr)] gap-4">

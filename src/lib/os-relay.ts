@@ -1,5 +1,5 @@
 // Server-only relay from the website to Betterway OS for the client portal, partner portal and online applications.
-// Visitors only ever talk to betterwaymortgages.com; the OS stays the single place data is stored and checked.
+// Visitors only ever talk to the website; the OS stays the single place data is stored and checked.
 import { createHmac } from 'node:crypto';
 import { SITE } from '@/data/site';
 import { clientIp } from '@/lib/api-guard';

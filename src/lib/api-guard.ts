@@ -33,7 +33,7 @@ export function createRateLimiter(max: number, windowMs: number, maxKeys = 5000)
   };
 }
 
-const ALLOWED_HOSTS = new Set([new URL(SITE.url).host, `www.${new URL(SITE.url).host}`, 'localhost:3000']);
+const ALLOWED_HOSTS = new Set([...SITE.domains.flatMap((d) => [d, `www.${d}`]), 'localhost:3000']);
 
 /**
  * Blocks cross-site form posts: browsers always send Origin on POST, so a foreign Origin means

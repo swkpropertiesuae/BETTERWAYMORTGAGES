@@ -66,6 +66,9 @@ Plain-text variables added in the dashboard are replaced on the next Git deploy,
 **Build variables** (Settings → Build → Variables and secrets). `NEXT_PUBLIC_*` values are read while building, so a
 change needs a new deploy:
 
+- `NEXT_PUBLIC_SITE_URL`: the canonical website address, `https://betterwaymortgages.ae` by default. The site
+  also answers on `betterwaymortgages.com` (both are listed in `SITE.domains`); attach whichever domains are in
+  the account as custom domains. Email stays on `betterwaymortgages.com`.
 - `NEXT_PUBLIC_OS_URL`: the live Betterway OS address
 - analytics and verification IDs: see `.env.example` and [DIGITAL_MARKETING_SETUP.md](DIGITAL_MARKETING_SETUP.md)
 
