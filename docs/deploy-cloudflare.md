@@ -43,7 +43,7 @@ A Worker can only use a domain that sits in the same Cloudflare account. If the 
 
 1. In the zone's **DNS → Records**, delete only the apex `A` record and the `www` CNAME.
 2. **Workers & Pages → betterway-mortgages → Settings → Domains & Routes → Add → Custom domain**: add
-   `betterwaymortgages.com`, then `www.betterwaymortgages.com`. Cloudflare creates the records and certificates.
+   `betterwaymortgages.ae`, then `www.betterwaymortgages.ae`. Cloudflare creates the records and certificates.
 3. Open both addresses and check the padlock.
 
 To roll back: remove the custom domains and re-create the two deleted records with their old values.

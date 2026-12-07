@@ -1,6 +1,6 @@
 /** Institutional UAE mortgage advisory platform with live CBUAE EIBOR feed, Betterway OS lead intake proxy, and hardened security headers. */
 // The OS origin follows the same env var the site uses for its OS links (src/data/site.ts).
-const OS_ORIGIN = new URL(process.env.NEXT_PUBLIC_OS_URL || 'https://os.betterwaymortgages.com').origin;
+const OS_ORIGIN = new URL(process.env.NEXT_PUBLIC_OS_URL || 'https://os.betterwaymortgages.ae').origin;
 
 // Marketing pixels: each one's hosts join the policy only when its ID is configured, so the
 // CSP never allows a third party the site is not actually using.

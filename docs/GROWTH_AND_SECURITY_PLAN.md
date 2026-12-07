@@ -24,7 +24,7 @@ What is already in the site, what you must switch on outside the code, and what 
 
 Do these in order.
 
-1. **Google Search Console** — add a *Domain* property for `betterwaymortgages.com`. Copy the HTML-tag token into the Worker build variable `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, verify. Submit `https://betterwaymortgages.com/sitemap.xml`.
+1. **Google Search Console** — add a *Domain* property for `betterwaymortgages.ae`. Copy the HTML-tag token into the Worker build variable `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, verify. Submit `https://betterwaymortgages.ae/sitemap.xml`.
 2. **Bing Webmaster Tools** — import from Search Console (one click), or put the token in `NEXT_PUBLIC_BING_VERIFICATION`. Bing also feeds ChatGPT search and Copilot.
 3. **Yandex Webmaster** (Russian-speaking buyers) — token in `NEXT_PUBLIC_YANDEX_VERIFICATION`.
 4. **Google Business Profile** — category “Mortgage broker”, the office address exactly as on the trade licence, phone `+971 55 155 4680`, website, hours Mon–Sat 09:00–19:00. Upload the team photos. This drives the map pack for “mortgage broker near me”.

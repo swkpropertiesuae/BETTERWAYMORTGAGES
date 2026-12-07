@@ -110,7 +110,7 @@ the case so referrals and payouts are tracked in Betterway OS. Older `?agent=<BR
    category "Mortgage broker". Add hours, phone, website and UTM link `?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
    Then embed the reviews widget on `/reviews`.
 2. **Search Console + Bing Webmaster:** put the tokens in `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and
-   `NEXT_PUBLIC_BING_VERIFICATION`, then submit `https://betterwaymortgages.com/sitemap.xml`.
+   `NEXT_PUBLIC_BING_VERIFICATION`, then submit `https://betterwaymortgages.ae/sitemap.xml`.
 3. **Meta Business Manager:** set the domain verification token in `NEXT_PUBLIC_FACEBOOK_DOMAIN_VERIFICATION`.
 4. **E-mail (Google Workspace):** keep `info@`, `contact@` and `support@` as Workspace mailboxes or aliases. The
    domain's SPF record must include `_spf.google.com`; turn on DKIM in the Workspace admin console (it gives a
