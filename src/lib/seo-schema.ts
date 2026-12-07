@@ -1,5 +1,4 @@
 import { SITE, BENCH, LICENCE, ADDRESS, SAME_AS } from '@/data/site';
-import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { PDF_RESOURCES } from '@/data/seo-topics';
 
 export const TRENDING_UAE_KEYWORDS: string[] = [
@@ -125,18 +124,6 @@ export function enhancedOrgSchema() {
         },
       ],
     },
-    founder: { '@id': `${SITE.url}/about-us#${EXECUTIVE_LEADERSHIP[0].slug}` },
-    employee: EXECUTIVE_LEADERSHIP.map((p) => ({
-      '@type': 'Person',
-      '@id': `${SITE.url}/about-us#${p.slug}`,
-      name: p.name,
-      jobTitle: p.role,
-      email: p.email,
-      telephone: p.phone.href.replace('tel:', ''),
-      image: `${SITE.url}${p.portrait1080}`,
-      sameAs: [p.linkedin],
-      worksFor: { '@id': `${SITE.url}/#org` },
-    })),
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.legalName}, ${ADDRESS.oneLine}`)}`,
     contactPoint: [
       ...[SITE.phone, ...SITE.altPhones.map((p) => p.display)].map((telephone, i) => ({

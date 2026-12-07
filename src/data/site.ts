@@ -19,7 +19,7 @@ export const SITE = {
   whatsapp: '971551554680',
   /** Additional advisory lines, shown wherever the main number appears. */
   altPhones: [
-    { display: '+971 58 585 7900', href: 'tel:+971585857900', name: 'Warda Kapadia' },
+    { display: '+971 58 585 7900', href: 'tel:+971585857900', name: 'Founder & Managing Director' },
   ],
   /** General enquiries — shown in the footer with support. */
   infoEmail: 'info@betterwaymortgages.com',

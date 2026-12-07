@@ -9,7 +9,7 @@ One page. If something is not covered here, choose the quieter option.
 - Licence: Dubai DET licence no. 1193921 (DUL CC5804), activity “Mortgage Broker”
 - Location shown on the site: Dubai, UAE (`ADDRESS` in `src/data/site.ts`)
 - General: info@betterwaymortgages.com · New cases: contact@betterwaymortgages.com · Existing clients: support@betterwaymortgages.com
-- Staff email: firstname@betterwaymortgages.com
+- The site names no staff member. Team members appear by role ("Founder & Managing Director", "Mortgage Advisor"), with portraits in `public/staff/` named by role, and are reached through contact@betterwaymortgages.com.
 
 Source of truth in code: `src/data/site.ts` (`SITE`, `LICENCE`, `ADDRESS`, `SOCIALS`) and `src/data/team.ts`.
 

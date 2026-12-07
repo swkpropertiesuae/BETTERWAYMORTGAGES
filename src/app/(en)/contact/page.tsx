@@ -94,10 +94,10 @@ export default function Page() {
                       <a
                         key={p.slug}
                         className="homy-btn bw-btn--sm"
-                        href={waLink(`Hi ${p.name.split(' ')[0]}, I would like to discuss my mortgage.`, p.phone.whatsapp)}
+                        href={waLink(`Hi, I would like to discuss my mortgage with your ${p.name}.`, p.phone.whatsapp)}
                         rel="noopener"
                       >
-                        <WhatsAppIcon size={14} /> WhatsApp {p.name.split(' ')[0]}
+                        <WhatsAppIcon size={14} /> WhatsApp our {p.name}
                       </a>
                     ))}
                     <a
@@ -119,14 +119,14 @@ export default function Page() {
               </div>
 
               <div className="rounded-[18px] border border-[#e3e7ee] bg-white p-6">
-                <h2 className="font-display text-lg font-semibold text-[#070e1a]">Write to someone directly</h2>
+                <h2 className="font-display text-lg font-semibold text-[#070e1a]">Write to a specific desk</h2>
                 <ul className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
                   {ALL_TEAM_MEMBERS.map((m) => (
                     <li key={m.slug}>
                       <span className="block font-semibold text-[#070e1a]">{m.name}</span>
                       <span className="block text-xs text-[#4a5568]">{m.designation}</span>
-                      <a href={`mailto:${m.email}`} className="ulink text-[#0e6954]">
-                        {m.email}
+                      <a href={`mailto:${m.email}?subject=${encodeURIComponent(`For our ${m.name}`)}`} className="ulink text-[#0e6954]">
+                        Email
                       </a>
                     </li>
                   ))}

@@ -1267,7 +1267,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     leadershipBanner: {
       eyebrow: 'Dubai Executive Advisory Desk',
       heading: 'Led by senior UAE underwriting & banking specialists.',
-      sub: 'Meet Founder Warda Kapadia, Co-Founder Shabib Siraj, and our 8-specialist Dubai mortgage advisory team.',
+      sub: 'Meet our founder, our executive director and our 8-specialist Dubai mortgage advisory team.',
       cta: 'Meet All 8 Specialists',
     },
     concierge: {
@@ -1336,7 +1336,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     leadershipBanner: {
       eyebrow: 'مكتب الاستشارات التنفيذي في دبي',
       heading: 'بإشراف قيادات متخصصة في التمويل العقاري والائتمان في الإمارات.',
-      sub: 'تعرّف على المؤسسة وردة كباديا والشريك المؤسس شبيب سراج وفريق المستشارين الثمانية.',
+      sub: 'تعرّف على مؤسستنا ومديرنا التنفيذي وفريق المستشارين الثمانية.',
       cta: 'تعرّف على الفريق',
     },
     concierge: {
@@ -1405,7 +1405,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     leadershipBanner: {
       eyebrow: 'Исполнительный ипотечный деск в Дубае',
       heading: 'Под руководством экспертов по андеррайтингу и банкам ОАЭ.',
-      sub: 'Познакомьтесь с основателями Вардой Кападиа, Шабибом Сираджем и 8 специалистами Betterway.',
+      sub: 'Познакомьтесь с нашим основателем, исполнительным директором и 8 специалистами Betterway.',
       cta: 'Все 8 специалистов',
     },
     concierge: {
@@ -1474,7 +1474,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     leadershipBanner: {
       eyebrow: '迪拜资深按揭顾问管理团队',
       heading: '由资深阿联酋银行与风控专家领衔服务。',
-      sub: '认识创始人 Warda Kapadia、联合创始人 Shabib Siraj 及 8 位迪拜专属按揭专家。',
+      sub: '认识我们的创始人、执行董事及 8 位迪拜专属按揭专家。',
       cta: '认识全部 8 位专家',
     },
     concierge: {
@@ -1543,7 +1543,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     leadershipBanner: {
       eyebrow: 'Direction & Conseil Hypothécaire à Dubaï',
       heading: 'Dirigé par des spécialistes bancaires et crédit aux Émirats.',
-      sub: 'Découvrez Warda Kapadia, Shabib Siraj et nos 8 spécialistes du financement immobilier à Dubaï.',
+      sub: 'Découvrez notre fondatrice, notre directeur exécutif et nos 8 spécialistes du financement immobilier à Dubaï.',
       cta: 'Rencontrer nos 8 experts',
     },
     concierge: {
@@ -1612,7 +1612,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     leadershipBanner: {
       eyebrow: 'Mesa Ejecutiva de Asesoría en Dubái',
       heading: 'Dirigida por especialistas senior en banca y riesgo en EAU.',
-      sub: 'Conozca a la fundadora Warda Kapadia, al cofundador Shabib Siraj y a nuestros 8 especialistas.',
+      sub: 'Conozca a nuestra fundadora, a nuestro director ejecutivo y a nuestros 8 especialistas.',
       cta: 'Conocer a los 8 especialistas',
     },
     concierge: {
