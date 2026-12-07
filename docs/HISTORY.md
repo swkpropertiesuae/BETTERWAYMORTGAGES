@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Betterway OS moves to AWS behind Cloudflare.** Every call to the OS (applications, portals, leads, live chat,
+  CMS feed) now sends `BW_CLOUDFLARE_EDGE_SECRET`, which the OS requires. The default OS address is
+  `https://os.betterwaymortgages.com`. `wrangler.jsonc` finds the D1 tag cache by name instead of a fixed ID, so a
+  deploy into a new Cloudflare account creates it.
 - **Team names stay on the site, out of the documents.** The team page, contact page, offers desk and structured data
   show each team member by name again, as before. Only the repository's documents (README, `docs/`, pull request
   template) leave names out; `src/lib/docs-hygiene.test.ts` checks those, using hashed name parts so the test itself
