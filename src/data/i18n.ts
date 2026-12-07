@@ -309,7 +309,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
     team: {
       eyebrow: 'Our UAE Mortgage Team',
       heading: 'Real people advising you 1-on-1 from start to keys.',
-      sub: 'Led by our Founder & Managing Director and our Executive Director, our Dubai specialists handle every lender negotiation personally.',
+      sub: 'Led by Founder & Managing Director Warda Kapadia and Executive Director Shabib Siraj, our Dubai specialists handle every lender negotiation personally.',
       cta: 'Meet Full Leadership & Team',
     },
     faq: {
@@ -464,7 +464,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
     team: {
       eyebrow: 'فريق التمويل العقاري لدينا',
       heading: 'خبراء حقيقيون يرافقونك شخصياً حتى استلام المفتاح.',
-      sub: 'بقيادة المؤسِّسة والمديرة الإدارية والمدير التنفيذي، يدير فريقنا في دبي ملفك التمويلي باحترافية.',
+      sub: 'بقيادة المؤسِّسة والمديرة الإدارية وردة كاباديا والمدير التنفيذي شبيب سراج، يدير فريقنا في دبي ملفك التمويلي باحترافية.',
       cta: 'تعرّف على القيادة والفريق الكامل',
     },
     faq: {
@@ -619,7 +619,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
     team: {
       eyebrow: 'Наша команда ипотечных экспертов',
       heading: 'Команда экспертов, ведущая вашу сделку лично.',
-      sub: 'Под руководством основателя и управляющего директора и исполнительного директора.',
+      sub: 'Под руководством основателя и управляющего директора Варды Кападиа и исполнительного директора Шабиба Сираджа.',
       cta: 'Познакомиться со всей командой',
     },
     faq: {
@@ -772,7 +772,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
     team: {
       eyebrow: '我们的阿联酋按揭团队',
       heading: '迪拜真人专家团队，一对一全程护航。',
-      sub: '由创始人兼董事总经理与执行董事领衔，团队亲自为您对接银行审批。',
+      sub: '由创始人兼董事总经理 Warda Kapadia 与执行董事 Shabib Siraj 领衔，团队亲自为您对接银行审批。',
       cta: '查看完整管理层与团队',
     },
     faq: {
@@ -927,7 +927,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
     team: {
       eyebrow: 'Notre équipe hypothécaire',
       heading: 'Une équipe humaine dédiée du premier appel aux clés.',
-      sub: 'Dirigée par notre fondatrice et notre directeur exécutif, notre équipe pilote chaque négociation bancaire.',
+      sub: 'Dirigée par la fondatrice Warda Kapadia et le directeur exécutif Shabib Siraj, notre équipe pilote chaque négociation bancaire.',
       cta: 'Rencontrer toute l’équipe',
     },
     faq: {
@@ -1082,7 +1082,7 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
     team: {
       eyebrow: 'Nuestro equipo hipotecario',
       heading: 'Personas reales guiándote 1-a-1 hasta la entrega de llaves.',
-      sub: 'Liderados por nuestra fundadora y directora general y nuestro director ejecutivo.',
+      sub: 'Liderados por la fundadora y directora general Warda Kapadia y el director ejecutivo Shabib Siraj.',
       cta: 'Conocer al equipo completo',
     },
     faq: {

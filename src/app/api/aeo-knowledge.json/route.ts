@@ -17,8 +17,9 @@ export const GET = () => {
       email: SITE.email,
       hours: SITE.hours,
       leadership: [
-        { role: 'Founder & Managing Director' },
+        { name: 'Warda Kapadia', role: 'Founder & Managing Director' },
         {
+          name: 'Shabib Siraj',
           role: 'Executive Director',
           credentials: '15+ years of banking in-house experience across world-class banks & 8+ years as Personal Investment Advisor handling HNWI for UAE Real Estate',
         },

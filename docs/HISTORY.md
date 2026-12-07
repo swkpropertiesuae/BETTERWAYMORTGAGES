@@ -5,11 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
-- **No staff names on the website.** Team cards, the contact page, the offers desk, the About page, translations,
-  the AI-crawler feeds and structured data show roles instead of names. Personal mailboxes and LinkedIn links were
-  replaced by contact@betterwaymortgages.com and the company page, Person schema was removed, and portrait files were
-  renamed by role. `src/lib/docs-hygiene.test.ts` now checks all code, public files and documents, using hashed name
-  parts so the test itself names no one.
+- **Team names stay on the site, out of the documents.** The team page, contact page, offers desk and structured data
+  show each team member by name again, as before. Only the repository's documents (README, `docs/`, pull request
+  template) leave names out; `src/lib/docs-hygiene.test.ts` checks those, using hashed name parts so the test itself
+  names no one.
 - **Documents brought up to date.** The README, deployment, portals, marketing, growth and brand documents describe
   the site as it runs now. Superseded design plans and refresh notes were folded into this file. A test keeps team
   names and personal paths out of GitHub documents.

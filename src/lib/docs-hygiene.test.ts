@@ -4,8 +4,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
-// The website and its documents describe roles, never people. Team members' name parts are kept here only as
-// SHA-256 prefixes, so this guard does not itself publish them. Add a new person's name parts the same way:
+// The website shows the team by name, but the repository's documents (README, docs, pull request template) describe
+// roles, never people. Team members' name parts are kept here only as SHA-256 prefixes, so this guard does not itself
+// publish them. Add a new person's name parts the same way:
 //   node -e "console.log(require('crypto').createHash('sha256').update('name'.toLowerCase()).digest('hex').slice(0,16))"
 const NAME_HASHES = new Set([
   'fe5cb28787292b3c', '589a580f86a8cdd4', '70aa540496e51218', '1237d3c52dbcb5d4', 'bd3dae5fb91f88a4',
@@ -36,17 +37,12 @@ function namesIn(text: string): string[] {
   return [...new Set(text.match(/[\p{L}]+/gu) ?? [])].filter((w) => NAME_HASHES.has(hash(w)));
 }
 
-test('website code, public files and documents contain no team member names', () => {
-  const files = [
-    ...walk(repo('src')),
-    ...walk(repo('docs')),
-    ...walk(repo('.github')),
-    ...walk(repo('scripts')),
-    ...walk(repo('public')),
-    repo('README.md'),
-    repo('.env.example'),
-  ].filter((f) => existsSync(f));
-  assert.ok(files.length > 100, 'expected the repository to be scanned');
+test('GitHub documents contain no team member names', () => {
+  const rootDocs = readdirSync(process.cwd()).filter((f) => f.endsWith('.md')).map(repo);
+  const files = [...walk(repo('docs')), ...walk(repo('.github')), ...rootDocs, repo('.env.example')].filter((f) =>
+    existsSync(f),
+  );
+  assert.ok(files.length > 5, 'expected the documents to be scanned');
   for (const file of files) {
     const rel = path.relative(process.cwd(), file);
     assert.deepEqual(namesIn(rel), [], `team member name in file path ${rel}`);

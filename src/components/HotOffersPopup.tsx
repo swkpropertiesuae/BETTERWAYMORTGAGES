@@ -71,7 +71,7 @@ const HOT_OFFERS = [
 ] as const;
 
 const FEMALE_ADVISORS = TEAM_SPECIALISTS.filter(
-  (m) => m.slug === 'mortgage-advisor-2' || m.slug === 'hr-manager',
+  (m) => m.slug === 'reshma-rajan' || m.slug === 'rahaba-azeez',
 );
 
 /** Manual trigger button that dispatches the global open event for the Priority Offers Desk modal. */
@@ -114,7 +114,7 @@ export function HotOffersTrigger({
 
 /**
  * Swiss / DIFC Institutional Priority Offers Desk Modal (strictly manual-trigger — zero popup ambush).
- * Features Betterway's female advisors (slugs mortgage-advisor-2 and hr-manager), live CMS offers from
+ * Features Betterway's official female advisors (Reshma Rajan & Rahaba Azeez), live CMS offers from
  * Betterway OS v3, instant callback capture, GA4 tracking, and free 2026 UAE Mortgage PDF download.
  */
 export default function HotOffersPopup() {
@@ -295,7 +295,7 @@ export default function HotOffersPopup() {
                           height={18}
                           className="h-[18px] w-[18px] rounded-full object-cover object-top"
                         />
-                        <span>{m.name}</span>
+                        <span>{m.name.split(' ')[0]}</span>
                       </button>
                     ))}
                   </div>
@@ -392,7 +392,7 @@ export default function HotOffersPopup() {
 
                   {sent ? (
                     <div className="mt-5 rounded-[14px] border border-[#0e6954]/30 bg-[#edf7f4] p-4 text-sm text-[#0a4a3e]">
-                      <p className="font-semibold">Priority callback booked with our {advisor.name}.</p>
+                      <p className="font-semibold">Priority callback booked with {advisor.name}.</p>
                       <p className="mt-1 text-xs text-[#4a5568]">
                         Your enquiry has been routed into Betterway OS. Download our free 2026 UAE Mortgage Buyer Guide
                         PDF below.
@@ -401,7 +401,7 @@ export default function HotOffersPopup() {
                   ) : (
                     <form onSubmit={submitQuickDesk} className="mt-5 space-y-2.5">
                       <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#4a5568]">
-                        Request a 24-Bank Offer Sheet with our {advisor.name}
+                        Request a 24-Bank Offer Sheet with {advisor.name.split(' ')[0]}
                       </p>
                       <div className="grid gap-2.5 sm:grid-cols-2">
                         <input
@@ -461,7 +461,7 @@ export default function HotOffersPopup() {
                       <span>Free 2026 PDF Guide</span>
                     </a>
                     <a
-                      href={waLink(`Hi, I saw the ${offer.tab} track on Betterway Mortgages and would like to speak to your ${advisor.name}.`)}
+                      href={waLink(`Hi ${advisor.name}, I saw the ${offer.tab} track on Betterway Mortgages.`)}
                       rel="noopener"
                       onClick={() => trackEvent('hot_offers_whatsapp', { offer: offer.id })}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4a5568] underline-offset-2 hover:text-[#070e1a] hover:underline"
