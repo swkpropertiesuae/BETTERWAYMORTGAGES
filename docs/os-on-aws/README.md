@@ -1,6 +1,7 @@
 # Betterway OS on AWS + Cloudflare, $0 for the first months
 
-Copy this folder into the `BETTERWAYOS` repo (or run it from here); nothing in it is specific to the website.
+An optional way to host Betterway OS: one small AWS server reached only through a Cloudflare Tunnel. Use it if the OS
+is not already running elsewhere. Nothing in this folder is specific to the website.
 
 ## Why this costs $0
 
@@ -23,19 +24,21 @@ When the credits run out, either upgrade and pay for the instance, or move to Li
    - Security group: **no inbound rules** (the tunnel is outbound). Use EC2 Instance Connect or Session Manager to log in.
 3. **Tunnel.** Cloudflare dashboard → Zero Trust → Networks → Tunnels → Create tunnel (cloudflared).
    Public hostname `os.betterwaymortgages.com` → service `http://localhost:3001`. Copy the tunnel token.
-4. **On the instance**, put three files in one folder: `bootstrap.sh`, `os.env` (the OS's production variables from
-   Vercel, plus `CRON_SECRET=<long random>` and `BW_TRUST_CLOUDFLARE=true`, and `NEXT_PUBLIC_APP_URL=https://os.betterwaymortgages.com`),
-   and `tunnel.token`. Then:
+4. **On the instance**, put three files in one folder: `bootstrap.sh`, `os.env` (the OS's production variables,
+   including `BW_INTAKE_HMAC_SECRET`, `BW_CMS_REVALIDATE_SECRET` and `SUPABASE_SERVICE_ROLE_KEY`, plus
+   `CRON_SECRET=<long random>`, `BW_TRUST_CLOUDFLARE=true` and `NEXT_PUBLIC_APP_URL=https://os.betterwaymortgages.com`),
+   and `tunnel.token`. Create a read-only deploy token for the OS repository, then:
 
    ```bash
-   sudo bash bootstrap.sh
+   sudo OS_REPO_URL=https://<token>@github.com/<org>/BETTERWAYOS bash bootstrap.sh
    ```
 
    It adds swap, installs Docker and cloudflared, builds and starts the OS with the repo's own `docker-compose.yml`,
-   connects the tunnel, and replaces the Vercel cron with a systemd timer that calls the daily backup at 00:00 Dubai.
+   connects the tunnel, and adds a systemd timer that calls the daily backup at 00:00 Dubai.
 5. **Point the website at it.** On the website's Cloudflare Worker set
    `NEXT_PUBLIC_OS_URL=https://os.betterwaymortgages.com` (build time) and the secret
-   `BW_OS_INTERNAL_URL=https://os.betterwaymortgages.com`, then redeploy. The website's security policy follows the same variable.
+   `BW_OS_INTERNAL_URL=https://os.betterwaymortgages.com`, then redeploy. The website's security policy follows the same variable. See
+   [../deploy-cloudflare.md](../deploy-cloudflare.md).
 
 ## Updates
 

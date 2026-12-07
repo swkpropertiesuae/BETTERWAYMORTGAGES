@@ -1,4 +1,4 @@
-# Betterway Mortgages — Brand System
+# Betterway Mortgages: brand system
 
 One page. If something is not covered here, choose the quieter option.
 
@@ -7,13 +7,16 @@ One page. If something is not covered here, choose the quieter option.
 - Legal name: Betterway Mortgage Broker L.L.C
 - Trading name: Betterway Mortgages
 - Licence: Dubai DET licence no. 1193921 (DUL CC5804), activity “Mortgage Broker”
-- Office: Office 603, B1, Umm Hurair 2, Dubai
-- Main contact: contact@betterwaymortgages.com · Support: support@betterwaymortgages.com
+- Location shown on the site: Dubai, UAE (`ADDRESS` in `src/data/site.ts`)
+- General: info@betterwaymortgages.com · New cases: contact@betterwaymortgages.com · Existing clients: support@betterwaymortgages.com
 - Staff email: firstname@betterwaymortgages.com
 
 Source of truth in code: `src/data/site.ts` (`SITE`, `LICENCE`, `ADDRESS`, `SOCIALS`) and `src/data/team.ts`.
 
 ## Logo
+
+![Corporate brand identity board](brand-identity-board.png)
+
 
 - Files: `public/brand/` (horizontal for headers, stacked for square spaces, icon for avatars).
 - Dark backgrounds: `logo-horizontal-dark`. Light backgrounds: `logo-horizontal-light`.

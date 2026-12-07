@@ -1,6 +1,6 @@
 # Lead pipeline, SEO/AEO/GEO and digital marketing setup
 
-1 December 2026 · Dubai
+Kept current with the code. Last reviewed 7 December 2026.
 
 ## 1. Every form → Betterway OS
 
@@ -14,6 +14,9 @@ All website forms post through one client function, `sendLeadToOs()` in `src/lib
 | 6-step pre-approval wizard (`/get-started`) | `pre-approval-wizard` |
 | Property & budget matchmaker | `property-matchmaker` |
 | Careers expression of interest (`/careers`) | `careers-interest`: `source: "careers"`, topic `Careers application — <role>`, **not** counted as an ad conversion |
+| Private rate request (`RateRequestCard` on `/rates`, bank pages, Arabic bank pages) | `rate-request` |
+| Service booking (`/services`: valuation, conveyancing and transfer, life and home insurance) | `service-booking` |
+| Online application (`/apply`) | `online-application`: separate route, `/api/apply`, opens a case and portal login (see [PORTALS_AND_OS.md](PORTALS_AND_OS.md)) |
 | Website live chat | separate route, `/api/os/live-chat` |
 
 `POST /api/os/leads` validates and allow-lists the fields, signs them with `BW_INTAKE_HMAC_SECRET`
@@ -81,7 +84,9 @@ lets you import offline conversions (mortgage approved or disbursed) later.
 `utm_source` = google | meta | tiktok | snapchat | linkedin | bing | newsletter | partner
 `utm_medium` = cpc | paid_social | email | referral | organic_social
 `utm_campaign` = `<market>-<product>-<yyyymm>`, e.g. `dxb-firsttimebuyer-202612`, `uk-nonresident-202612`
-Partner and agent links: `?agent=<BRN>`, which reaches the OS as `attribution.*.params.agent`.
+Partner and agent links: approved partners share `/apply?ref=BWP-XXXXX` from their dashboard; the code is attached to
+the case so referrals and payouts are tracked in Betterway OS. Older `?agent=<BRN>` links still reach the OS as
+`attribution.*.params.agent`.
 
 ## 4. SEO / AEO / AIO / GEO: what's in place
 
@@ -100,15 +105,18 @@ Partner and agent links: `?agent=<BRN>`, which reaches the OS as `attribution.*.
   release:
   `INDEXNOW_KEY=… node scripts/indexnow-submit.mjs`
 
-### Off-site actions (owner)
-1. **Google Business Profile:** claim or verify "Betterway Mortgage Broker L.L.C" at the Umm Hurair 2 address,
+### Off-site actions (business)
+1. **Google Business Profile:** claim or verify "Betterway Mortgage Broker L.L.C" at the licensed office address,
    category "Mortgage broker". Add hours, phone, website and UTM link `?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
    Then embed the reviews widget on `/reviews`.
 2. **Search Console + Bing Webmaster:** put the tokens in `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and
    `NEXT_PUBLIC_BING_VERIFICATION`, then submit `https://betterwaymortgages.com/sitemap.xml`.
 3. **Meta Business Manager:** set the domain verification token in `NEXT_PUBLIC_FACEBOOK_DOMAIN_VERIFICATION`.
-4. **E-mail:** create the `info@`, `contact@` and `support@` mailboxes or aliases, and set SPF, DKIM and DMARC on the
-   domain so replies to leads don't land in spam.
+4. **E-mail (Google Workspace):** keep `info@`, `contact@` and `support@` as Workspace mailboxes or aliases. The
+   domain's SPF record must include `_spf.google.com`; turn on DKIM in the Workspace admin console (it gives a
+   `google._domainkey` TXT record to add in Cloudflare DNS); then add a DMARC record such as
+   `_dmarc  TXT  "v=DMARC1; p=none; rua=mailto:info@betterwaymortgages.com"`, so replies to leads don't land in spam.
+   Never change the MX records when working on the website.
 5. **Citations / NAP consistency:** keep the same name, address and phone on Bayut, Property Finder, Dubizzle,
    LinkedIn, Yellow Pages UAE and Connect.ae.
 

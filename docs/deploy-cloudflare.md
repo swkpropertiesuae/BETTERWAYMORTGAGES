@@ -1,60 +1,90 @@
-# Deploying the website on Cloudflare Workers (free plan)
+# Deploying the website on Cloudflare
 
-The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare).
-Everything below fits Cloudflare's free tiers.
+The site runs on a Cloudflare Worker through [OpenNext](https://opennext.js.org/cloudflare). Everything below fits
+Cloudflare's free tiers.
 
 | Piece | Cloudflare product | Free allowance | This site |
 |---|---|---|---|
-| Pages, API routes | Workers | 100,000 requests/day, 64 MiB script | ~10 MiB script |
-| Images, PDFs, JS | Workers static assets | Free, unlimited requests | 116 MB, ~420 files |
-| 60-second page cache (hot offers, CMS feed) | R2 | 10 GB storage, 1M writes/month | a few MB |
-| `revalidateTag` from the CMS webhook | D1 | 5 GB, 100k writes/day | a few rows |
+| Pages and API routes | Workers | 100,000 requests a day, 64 MiB script | about 10 MiB |
+| Images, PDFs, scripts | Workers static assets | Unlimited requests | about 120 MB |
+| 60-second page cache (offers, CMS feed) | R2 bucket `betterway-mortgages-cache` | 10 GB, 1M writes a month | a few MB |
+| Cache tags for CMS updates | D1 database `betterway-mortgages-tags` | 5 GB, 100k writes a day | a few rows |
 
-Workers Queues is a paid product, so revalidation uses the in-memory queue.
+## How deploys happen
 
-## Current setup (Git-connected Worker)
+The Worker `betterway-mortgages` is connected to this repository through Workers Builds. Every push to `main` runs
+`npx opennextjs-cloudflare build` and then `npx opennextjs-cloudflare deploy` on Node 22. Build logs are under
+**Workers & Pages → betterway-mortgages → Deployments**. A failed build leaves the previous version live.
 
-The `betterway-mortgages` Worker is connected to this repository through Workers Builds:
+To deploy by hand instead: `npx wrangler login`, then `npm run cf:deploy`. To try the Workers build locally first:
+`npm run cf:preview` (http://localhost:8787).
 
-- **Trigger:** every push to `main` runs `npx opennextjs-cloudflare build` then `npx opennextjs-cloudflare deploy` (Node 22, build cache on).
-- **Storage:** R2 bucket `betterway-mortgages-cache` and D1 database `betterway-mortgages-tags` exist; the D1 id is in `wrangler.jsonc`. The deploy step creates the `revalidations` table itself.
-- **URL before a custom domain:** https://betterway-mortgages.swkpropertiesuae88.workers.dev
-- Build logs: Workers & Pages → betterway-mortgages → Deployments.
+## Domain: move it without touching email
 
-Still to do by hand: the secrets in step 4 below, and any `NEXT_PUBLIC_*` values (Workers & Pages → betterway-mortgages → Settings → Build → Variables, because they are read at build time).
+The domain's email runs on Google Workspace. The records below must stay exactly as they are during and after the move:
 
-## One-time setup (manual alternative)
+- the five MX records (`aspmx.l.google.com` with priority 1, `alt1` and `alt2` with priority 5, `alt3` and `alt4` with priority 10)
+- the TXT records: SPF (`v=spf1 …`) and `google-site-verification=…`
+- the `_autodiscover._tcp` SRV record, `_domainconnect`, and the `mail`, `email`, `webmail`, `cpanel`, `webdisk`
+  and `whm` records
 
-1. Log in: `npx wrangler login` (or set `CLOUDFLARE_API_TOKEN`).
-2. Turn on R2 in the dashboard (R2 asks for a card on file even on the free tier; nothing is charged inside the free allowance).
-3. Create the storage:
+Only two records belong to the website: the apex `A` record and the `www` CNAME.
 
-   ```bash
-   npx wrangler r2 bucket create betterway-mortgages-cache
-   npx wrangler d1 create betterway-mortgages-tags
-   ```
+A Worker can only use a domain that sits in the same Cloudflare account. If the domain is in another account:
 
-   Put the D1 `database_id` it prints into `wrangler.jsonc` (replace `REPLACE_WITH_D1_ID`).
-4. Secrets (same values as on Vercel):
+1. **Back up.** In the account that has the domain now: **DNS → Records → Import and Export → Export**.
+2. **Add the domain** in the Worker's account: **Add a domain**, Free plan, enter DNS records manually.
+3. **Import** the exported file (**DNS → Records → Import and Export → Import**). Check the record count matches,
+   with every MX and TXT record present.
+4. **Change the nameservers** at the registrar to the two Cloudflare shows for the new zone.
+5. **Wait until the zone shows Active**, then send and receive a test email.
 
-   ```bash
-   npx wrangler secret put BW_INTAKE_HMAC_SECRET
-   npx wrangler secret put BW_CMS_REVALIDATE_SECRET
-   npx wrangler secret put BW_OS_INTERNAL_URL
-   ```
+## Attach the Worker
 
-   Public values (`NEXT_PUBLIC_*`) are read at build time: export them in the shell before `npm run cf:deploy`.
+1. In the zone's **DNS → Records**, delete only the apex `A` record and the `www` CNAME.
+2. **Workers & Pages → betterway-mortgages → Settings → Domains & Routes → Add → Custom domain**: add
+   `betterwaymortgages.com`, then `www.betterwaymortgages.com`. Cloudflare creates the records and certificates.
+3. Open both addresses and check the padlock.
 
-## Deploy
+To roll back: remove the custom domains and re-create the two deleted records with their old values.
+
+## Variables and secrets
+
+**Secrets** (Settings → Variables and Secrets, type *Secret*). These survive Git deploys:
+
+| Name | Purpose |
+|---|---|
+| `BW_INTAKE_HMAC_SECRET` | Signs every request to Betterway OS. Same value on the OS. |
+| `BW_OS_INTERNAL_URL` | Server-side Betterway OS address |
+| `BW_CMS_REVALIDATE_SECRET` | Lets Betterway OS refresh cached pages. Same value on the OS. |
+| `BW_LEAD_FALLBACK_WEBHOOK_URL` | Optional: where leads go if the OS cannot be reached |
+| `META_CAPI_ACCESS_TOKEN` | Optional: Meta Conversions API |
+
+Plain-text variables added in the dashboard are replaced on the next Git deploy, so store server values as secrets.
+
+**Build variables** (Settings → Build → Variables and secrets). `NEXT_PUBLIC_*` values are read while building, so a
+change needs a new deploy:
+
+- `NEXT_PUBLIC_OS_URL`: the live Betterway OS address
+- analytics and verification IDs: see `.env.example` and [DIGITAL_MARKETING_SETUP.md](DIGITAL_MARKETING_SETUP.md)
+
+A long random secret can be made with `openssl rand -hex 32`, a password manager (64 letters and numbers), or the
+browser console:
+`[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('')`.
+
+## Setting up from nothing
+
+Only needed for a new Cloudflare account:
 
 ```bash
+npx wrangler login
+npx wrangler r2 bucket create betterway-mortgages-cache
+npx wrangler d1 create betterway-mortgages-tags   # put the printed database_id into wrangler.jsonc
+npx wrangler secret put BW_INTAKE_HMAC_SECRET
+npx wrangler secret put BW_OS_INTERNAL_URL
+npx wrangler secret put BW_CMS_REVALIDATE_SECRET
 npm run cf:deploy
 ```
 
-Test locally in the Workers runtime first with `npm run cf:preview` (http://localhost:8787).
-
-## Domain
-
-Add `betterwaymortgages.com` to Cloudflare (free plan), change the nameservers at the registrar,
-then attach the domain to the `betterway-mortgages` Worker under Workers → Settings → Domains & Routes.
-Keep Vercel running until the Cloudflare URL is checked, then switch DNS.
+R2 must be switched on once in the dashboard. It asks for a card even on the free tier; nothing is charged within the
+allowance. The deploy step creates the D1 `revalidations` table itself.

@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # Betterway OS on one EC2 instance (Amazon Linux 2023, arm64 t4g.small), served only through a Cloudflare Tunnel.
-# Run once as root on a fresh instance:  sudo bash bootstrap.sh
+# Run once as root on a fresh instance (see README.md in this folder).
+# Set OS_REPO_URL to the Betterway OS clone URL (a private repo needs a read-only deploy token in the URL), e.g.
+#   sudo OS_REPO_URL=https://<token>@github.com/<org>/BETTERWAYOS bash bootstrap.sh
 # Needs two files next to it (never commit them):
-#   os.env           -> the OS's production environment (same keys as on Vercel), plus CRON_SECRET and BW_TRUST_CLOUDFLARE=true
+#   os.env           -> the OS's production environment, plus CRON_SECRET and BW_TRUST_CLOUDFLARE=true
 #   tunnel.token     -> the Cloudflare Tunnel token from Zero Trust -> Networks -> Tunnels
 set -euo pipefail
 KIT="$(cd "$(dirname "$0")" && pwd)"
 cd "$KIT"
 [ -s os.env ] || { echo "missing os.env"; exit 1; }
 [ -s tunnel.token ] || { echo "missing tunnel.token"; exit 1; }
+[ -n "${OS_REPO_URL:-}" ] || [ -d /opt/betterwayos/.git ] || { echo "set OS_REPO_URL"; exit 1; }
 
 # 2 GB swap: next build needs more than the 2 GB of RAM on a t4g.small.
 if ! swapon --show | grep -q /swapfile; then
@@ -25,7 +28,7 @@ chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
 
 # App
 if [ ! -d /opt/betterwayos/.git ]; then
-  git clone --depth 1 https://github.com/swkpropertiesuae/BETTERWAYOS /opt/betterwayos
+  git clone --depth 1 "$OS_REPO_URL" /opt/betterwayos
 fi
 install -m 600 os.env /opt/betterwayos/.env.local
 cd /opt/betterwayos
@@ -36,7 +39,7 @@ curl -fsSL "https://github.com/cloudflare/cloudflared/releases/latest/download/c
 dnf -y install /tmp/cloudflared.rpm
 cloudflared service install "$(cat "$KIT/tunnel.token")"
 
-# Daily backup at 00:00 Dubai (20:00 UTC), replacing the Vercel cron.
+# Daily backup at 00:00 Dubai (20:00 UTC).
 cat > /etc/systemd/system/betterway-backup.service <<'UNIT'
 [Unit]
 Description=Betterway OS daily backup
