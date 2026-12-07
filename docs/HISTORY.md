@@ -5,6 +5,8 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Lint in CI.** ESLint (Next.js rules) checks `src` and `scripts` with `npm run lint`, now part of CI; the EIBOR
+  alert link uses Next.js `Link`.
 - **betterwaymortgages.ae is the main address.** The site is served on `betterwaymortgages.ae` and also accepts
   `betterwaymortgages.com`. Canonical links, the sitemap and structured data use `NEXT_PUBLIC_SITE_URL`
   (default `https://betterwaymortgages.ae`); forms accept posts from both domains. Email addresses stay on `.com`.
