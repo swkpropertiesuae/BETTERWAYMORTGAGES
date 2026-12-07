@@ -5,6 +5,11 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Offer desk in the home hero.** The journey timeline card is replaced by `HeroOfferDesk`: pick UAE resident,
+  UAE national or non-resident and a price, and it applies the CBUAE first-home LTV caps to show an illustrative
+  monthly payment (4.25% over 25 years, the calculator default) and itemised cash to close, next to the latest 3M
+  EIBOR fixing from `/api/market/eibor`. The hero also gains a verbatim Google review line and a proof rail
+  (AED 0 fee, 24 banks, Islamic and conventional, DET licence). `HeroJourneyTimeline` is kept but no longer used.
 - **Journey timeline in the home hero.** The hero's step widget is replaced by a milestone timeline
   (`HeroJourneyTimeline`): five journey steps on a rail with a sliding brass pill, ribbon and marker, and a card with a
   photo, the step's copy and a link to its page. It autoplays, pauses on hover or focus, supports arrow keys, mirrors
