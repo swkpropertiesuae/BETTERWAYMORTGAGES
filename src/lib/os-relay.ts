@@ -7,6 +7,12 @@ import { clientIp } from '@/lib/api-guard';
 /** Session cookies the OS sets for clients and partners. Only these are passed through, in either direction. */
 export const OS_SESSION_COOKIES = ['bw_client_portal_session', 'bw_partner_session'] as const;
 
+/** The OS refuses requests that skip Cloudflare unless they carry this shared secret (BW_CLOUDFLARE_EDGE_SECRET on both sides). */
+export function osEdgeHeader(): Record<string, string> {
+  const secret = process.env.BW_CLOUDFLARE_EDGE_SECRET?.trim();
+  return secret ? { 'x-betterway-edge-secret': secret } : {};
+}
+
 export function osBaseUrl(): string {
   return (process.env.BW_OS_INTERNAL_URL || SITE.osUrl).replace(/\/$/, '');
 }
@@ -28,7 +34,7 @@ export function osCookieHeader(req: Request): string {
 
 /** Headers that let the OS apply rate limits and lockouts per visitor (signed, so the OS can trust them). */
 export function relayHeaders(req: Request, body?: string): Record<string, string> {
-  const headers: Record<string, string> = { Accept: 'application/json' };
+  const headers: Record<string, string> = { Accept: 'application/json', ...osEdgeHeader() };
   const ip = clientIp(req);
   const ts = String(Date.now());
   const ipSig = /^[0-9a-fA-F:.]+$/.test(ip) ? sign(`${ip}|${ts}`) : null;

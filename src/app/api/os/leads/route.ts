@@ -4,6 +4,7 @@ import { SITE } from '@/data/site';
 import { clientIp, createRateLimiter, isAllowedOrigin, tooLarge } from '@/lib/api-guard';
 import { createLocalEnquiryReference } from '@/lib/os-interconnect';
 import { forwardToFallback, sendMetaLeadEvent } from '@/lib/lead-forwarding';
+import { osEdgeHeader } from '@/lib/os-relay';
 
 const MAX_BODY_BYTES = 16_384;
 const RATE_WINDOW_MS = 60_000;
@@ -156,7 +157,7 @@ export async function POST(req: Request) {
     };
 
     const rawBody = JSON.stringify(sanitized);
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    const headers: Record<string, string> = { 'Content-Type': 'application/json', ...osEdgeHeader() };
     const hmacSecret = process.env.BW_INTAKE_HMAC_SECRET;
     if (hmacSecret) {
       headers['x-betterway-signature'] = `sha256=${createHmac('sha256', hmacSecret).update(rawBody).digest('hex')}`;
