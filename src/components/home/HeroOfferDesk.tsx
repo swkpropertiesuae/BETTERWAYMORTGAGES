@@ -19,6 +19,9 @@ const PRESETS = [1_500_000, 2_500_000, 4_000_000, 7_500_000];
 
 type Profile = 'expat' | 'national' | 'nonres';
 
+/** The /get-started wizard's residency keys, so the visitor's choice carries over. */
+const RESIDENCY: Record<Profile, string> = { expat: 'resident', national: 'national', nonres: 'non-resident' };
+
 /** CBUAE first-home caps (src/data/site.ts LTV_RULES). Non-residents follow lender policy; 50% is the cautious end. */
 function ltvFor(profile: Profile, price: number) {
   if (profile === 'nonres') return 50;
@@ -299,7 +302,7 @@ export default function HeroOfferDesk({ locale }: { locale: LocaleCode }) {
         </div>
       </div>
 
-      <Link href={`/get-started?price=${price}&profile=${profile}`} className="hod-cta">
+      <Link href={`/get-started?price=${price}&residency=${RESIDENCY[profile]}&down=${100 - ltv}&years=${YEARS}&rate=${RATE}`} className="hod-cta">
         <span className="hod-logos" aria-hidden="true">
           {PANEL.map((f) => (
             <span key={f}>

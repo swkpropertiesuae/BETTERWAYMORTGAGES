@@ -4820,3 +4820,29 @@ html[dir='rtl'] .hod-price input[type='range']::-moz-range-track {
     transition: none;
   }
 }
+
+/* Hero claim eyebrow: sentence case, serif italic, gold */
+.nxh-eyebrow--claim {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang='ar'] .nxh-eyebrow--claim {
+  font-family: inherit;
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 600;
+}
+.nxh-cta-wa {
+  gap: 9px;
+}
+.nxh-reel__live {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #18c998;
+  box-shadow: 0 0 0 3px rgba(24, 201, 152, 0.22);
+}

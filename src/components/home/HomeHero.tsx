@@ -6,10 +6,13 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives';
-import PropertyMatchmakerModal from '@/components/ecosystem/PropertyMatchmakerModal';
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
+import { trackEvent } from '@/lib/analytics';
+import { RECENT_APPROVALS } from '@/data/recent-approvals';
+import { bankBy } from '@/data/banks';
 import HeroOfferDesk from '@/components/home/HeroOfferDesk';
 import { REVIEWS, GOOGLE_REVIEWS_URL } from '@/data/reviews';
-import { LICENCE } from '@/data/site';
+import { LICENCE, waLink } from '@/data/site';
 import { HeadlineRotator } from '@/components/ui/headline-rotator';
 import { HOME_COPY } from '@/data/home-copy';
 import type { LocaleCode } from '@/data/i18n';
@@ -18,13 +21,32 @@ import { buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase
 // Silky cinematic hold + long overlapping dissolve across 5 iconic 8K Dubai scenes.
 const SCENE_HOLD_MS = 8500;
 
+// Backed by our lender agreements: the rate offered through us is the same as, or better than, walking in.
 const HERO_EYEBROW: Record<LocaleCode, string> = {
-  en: 'More than mortgages · 24 UAE banks',
-  ar: 'أكثر من مجرد تمويل · 24 بنكاً في الإمارات',
-  ru: 'Больше чем ипотека · 24 банка ОАЭ',
-  zh: '不止于按揭 · 24家阿联酋持牌银行',
-  fr: 'Bien plus qu’un prêt · 24 banques EAU',
-  es: 'Más que hipotecas · 24 bancos en EAU',
+  en: 'Same rate as the branch. Or better. In writing.',
+  ar: 'نفس سعر الفرع أو أفضل. وبعرض مكتوب.',
+  ru: 'Ставка как в отделении. Или лучше. Письменно.',
+  zh: '与银行柜台同价，或更低。白纸黑字。',
+  fr: 'Le taux de l’agence. Ou mieux. Par écrit.',
+  es: 'La tasa de la sucursal. O mejor. Por escrito.',
+};
+
+const WHATSAPP: Record<LocaleCode, string> = {
+  en: 'WhatsApp an adviser',
+  ar: 'تحدث مع مستشار عبر واتساب',
+  ru: 'Написать в WhatsApp',
+  zh: 'WhatsApp 咨询顾问',
+  fr: 'Écrire sur WhatsApp',
+  es: 'Escríbenos por WhatsApp',
+};
+
+const APPROVED: Record<LocaleCode, { label: string; days: (n: number) => string }> = {
+  en: { label: 'Recently approved', days: (n) => `${n} days` },
+  ar: { label: 'موافقة حديثة', days: (n) => `${n} أيام` },
+  ru: { label: 'Недавно одобрено', days: (n) => `${n} дн.` },
+  zh: { label: '近期获批', days: (n) => `${n} 天` },
+  fr: { label: 'Approuvé récemment', days: (n) => `${n} jours` },
+  es: { label: 'Aprobado recientemente', days: (n) => `${n} días` },
 };
 
 /** Proof under the CTAs and along the bottom rail: only facts we can show in writing. */
@@ -58,7 +80,6 @@ export default function HomeHero() {
   const c = HOME_COPY[locale].hero;
   const reduce = useReducedMotion();
   const [videoOpen, setVideoOpen] = useState(false);
-  const [matchmakerOpen, setMatchmakerOpen] = useState(false);
   const [scene, setScene] = useState(0);
   const [mounted, setMounted] = useState(1);
 
@@ -80,6 +101,8 @@ export default function HomeHero() {
 
   const current = MORNING_SCENES[scene];
   const proof = PROOF[locale];
+  // One real approval per landmark frame; falls back to the landmark caption while the list is empty.
+  const approval = RECENT_APPROVALS.length ? RECENT_APPROVALS[scene % RECENT_APPROVALS.length] : null;
 
   return (
     <>
@@ -134,7 +157,7 @@ export default function HomeHero() {
                 transition={{ duration: 0.6, ease: EASE_SWISS }}
                 className="nxh-copy"
               >
-                <p className="nxh-eyebrow">
+                <p className="nxh-eyebrow nxh-eyebrow--claim">
                   <span>{HERO_EYEBROW[locale]}</span>
                   <span className="nxh-eyebrow__rule" aria-hidden="true" />
                 </p>
@@ -155,13 +178,16 @@ export default function HomeHero() {
                     </span>
                   </Link>
 
-                  <button
-                    type="button"
-                    onClick={() => setMatchmakerOpen(true)}
-                    className="nxh-cta-ghost"
+<a
+                    href={waLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { location: 'home_hero' })}
+                    className="nxh-cta-ghost nxh-cta-wa"
                   >
-                    {c.ctaSecondary}
-                  </button>
+                    <WhatsAppIcon size={17} brand />
+                    <span>{WHATSAPP[locale]}</span>
+                  </a>
 
                   <button
                     type="button"
@@ -209,9 +235,24 @@ export default function HomeHero() {
             {/* Discreet 8K Iconic Dubai Landmark Switcher */}
             <div className="nxh-reel" role="region" aria-label="Dubai landmark showcase">
               <span className="nxh-reel__label">
-                <span className="num font-semibold text-[#fad04e]">{current.code}</span>
-                <span className="opacity-40" aria-hidden="true">/</span>
-                <span>{locale === 'ar' ? current.labelAr : current.label}</span>
+{approval ? (
+                  <>
+                    <span className="nxh-reel__live" aria-hidden="true" />
+                    <span className="font-semibold text-[#fad04e]">{APPROVED[locale].label}</span>
+                    <span className="opacity-40" aria-hidden="true">·</span>
+                    <span>{bankBy(approval.bank)?.short ?? approval.bank}</span>
+                    <span className="opacity-40" aria-hidden="true">·</span>
+                    <span>{locale === 'ar' && approval.areaAr ? approval.areaAr : approval.area}</span>
+                    <span className="opacity-40" aria-hidden="true">·</span>
+                    <span className="num">{APPROVED[locale].days(approval.days)}</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="num font-semibold text-[#fad04e]">{current.code}</span>
+                    <span className="opacity-40" aria-hidden="true">/</span>
+                    <span>{locale === 'ar' ? current.labelAr : current.label}</span>
+                  </>
+                )}
               </span>
               <div className="nxh-reel__dots" role="tablist" aria-label="Select Dubai landmark">
                 {MORNING_SCENES.map((s, idx) => {
@@ -243,7 +284,6 @@ export default function HomeHero() {
       </section>
 
       <VideoBriefingModal open={videoOpen} onClose={() => setVideoOpen(false)} />
-      <PropertyMatchmakerModal open={matchmakerOpen} onClose={() => setMatchmakerOpen(false)} />
     </>
   );
 }

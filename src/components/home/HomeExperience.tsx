@@ -93,20 +93,19 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
       <HomeHero />
 
       {/* 24-bank panel */}
-      <section aria-labelledby="banks-title" className="py-14 lg:py-16">
+      <section aria-labelledby="banks-title" className="pb-14 pt-4 lg:pb-16 lg:pt-6">
         <div className="wrap">
-          <div className="mx-auto max-w-2xl text-center">
+          {/* The lender panel sits directly under the hero, ahead of the section copy. */}
+          <LogoMarquee
+            label="24 licensed UAE banks on the Betterway Mortgages panel"
+            items={BANKS.map((b) => ({ id: b.key, label: b.name, logo: b.logo, href: '/get-started' }))}
+            speed={64}
+          />
+          <div className="mx-auto mt-10 max-w-2xl text-center">
             <h2 id="banks-title" className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#070e1a]">
               {c.banks.title}
             </h2>
             <p className="mt-3 text-[15.5px] leading-relaxed text-[#4a5568]">{c.banks.sub}</p>
-          </div>
-          <div className="mt-9">
-            <LogoMarquee
-              label="24 licensed UAE banks on the Betterway Mortgages panel"
-              items={BANKS.map((b) => ({ id: b.key, label: b.name, logo: b.logo, href: '/get-started' }))}
-              speed={64}
-            />
           </div>
           <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#dedad0] bg-[#dedad0] lg:grid-cols-4">
             {(
