@@ -1,11 +1,11 @@
 # Applications, portals and Betterway OS
 
 Clients and partner agents use the website; the office uses Betterway OS. The browser only ever talks to
-`betterwaymortgages.com`. The site's server relays each request to Betterway OS, so the OS address, the shared
+`betterwaymortgages.ae`. The site's server relays each request to Betterway OS, so the OS address, the shared
 secret and staff screens are never exposed.
 
 ```
-Browser ──► betterwaymortgages.com/api/{apply,portal,partner,os}   (Cloudflare Worker)
+Browser ──► betterwaymortgages.ae/api/{apply,portal,partner,os}   (Cloudflare Worker)
                  │  origin check · size limit · signed body · signed visitor IP · no caching
                  ▼
            Betterway OS /api/v1/{intake,portal,partner-portal}     (case, documents, partners)

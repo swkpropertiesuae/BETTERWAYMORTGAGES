@@ -1,4 +1,4 @@
-# Betterway Mortgages: betterwaymortgages.com
+# Betterway Mortgages: betterwaymortgages.ae
 
 The public website of Betterway Mortgages, a licensed mortgage broker in Dubai. It is built with Next.js 15 (App Router),
 React 19 and Tailwind v4. It runs on a Cloudflare Worker through OpenNext and is connected to **Betterway OS**, the
@@ -6,7 +6,7 @@ back-office system that holds leads, cases, client documents and partner account
 
 | | |
 |---|---|
-| Live site | https://betterwaymortgages.com |
+| Live site | https://betterwaymortgages.ae |
 | Hosting | Cloudflare Workers (`betterway-mortgages`), deployed on every push to `main`: see [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md) |
 | Back office | Betterway OS (separate repository). The site talks to it only from the server, never from the browser |
 | CI | GitHub Actions `CI`: type check, tests, production build, internal link check |
@@ -85,7 +85,7 @@ personal path appears in them.
 
 ## Before and after launch
 
-1. **Domain:** move `betterwaymortgages.com` into the Cloudflare account that holds the Worker, then attach it
+1. **Domain:** move `betterwaymortgages.ae` into the Cloudflare account that holds the Worker, then attach it
    (steps in [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md)).
 2. **Secrets:** set `BW_INTAKE_HMAC_SECRET` (the same value on the site and on Betterway OS), `BW_OS_INTERNAL_URL`
    and `BW_CMS_REVALIDATE_SECRET` on the Worker, and `NEXT_PUBLIC_OS_URL` as a build variable.

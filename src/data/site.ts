@@ -3,7 +3,7 @@
 // The site answers on both domains; SITE_URL picks the canonical one (links, sitemap, structured data).
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://betterwaymortgages.ae';
 
-const OS_BASE_URL = process.env.NEXT_PUBLIC_OS_URL || 'https://os.betterwaymortgages.com';
+const OS_BASE_URL = process.env.NEXT_PUBLIC_OS_URL || 'https://os.betterwaymortgages.ae';
 
 export const SITE = {
   name: 'Betterway Mortgages',
@@ -16,8 +16,8 @@ export const SITE = {
   osPartnerHubUrl: `${OS_BASE_URL}/partners`,
   osLoginUrl: `${OS_BASE_URL}/login`,
   osLeadIntakeUrl: `${OS_BASE_URL}/api/v1/intake/leads`,
-  portalUrl: 'https://portal.betterwaymortgages.com',
-  hubUrl: 'https://hub.betterwaymortgages.com',
+  portalUrl: 'https://portal.betterwaymortgages.ae',
+  hubUrl: 'https://hub.betterwaymortgages.ae',
   /** Main line: calls and WhatsApp. */
   phone: '+971 55 155 4680',
   phoneHref: 'tel:+971551554680',
