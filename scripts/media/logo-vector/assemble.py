@@ -9,7 +9,7 @@ def f(v):
 
 def mark(house='dark', prefix='bw'):
     """Return (defs, body) for the brandmark in master coordinates (2000 space)."""
-    hc = '#FFFFFF'  # house is always white: a dark house read as a black hole on dark backgrounds
+    hc = S['dark']  # house is always black (#060E19), in every variant
     grads = ''.join(g.replace('id="bw', f'id="{prefix}') for g in S['grads'])
     kx, ky, kr = S['knob']
     u = lambda n: f'url(#{prefix}{n})'
