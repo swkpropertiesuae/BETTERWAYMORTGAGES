@@ -40,6 +40,7 @@ export type MorningScene = {
   maxH: number;
   base: string;
   alt: string;
+  widths: readonly number[];
 };
 
 // Golden-hour frames only: the hero is graded warm and cinematic, never night.
@@ -47,8 +48,11 @@ export type MorningScene = {
 export const MORNING_SCENES: readonly MorningScene[] = [
   { id: 'burj-twilight', code: '01', label: 'Burj Khalifa · Golden Hour', labelAr: 'برج خليفة · الساعة الذهبية', photo: PHOTOS.heroBurjTwilight },
   { id: 'marina-sunset', code: '02', label: 'Dubai Marina · Sunset', labelAr: 'مرسى دبي · الغروب', photo: PHOTOS.heroMarinaSunset },
-].map(({ photo, ...s }) => ({ ...s, base: photo.base, alt: photo.alt, maxW: photo.width, maxH: photo.height }));
+  { id: 'marina-golden', code: '03', label: 'Dubai Marina · Golden Hour', labelAr: 'مرسى دبي · الساعة الذهبية', photo: PHOTOS.heroMarinaGolden },
+  { id: 'burj-silhouette', code: '04', label: 'Burj Khalifa · Sunset', labelAr: 'برج خليفة · الغروب', photo: PHOTOS.heroBurjSilhouette },
+  { id: 'skyline-reflection', code: '05', label: 'Downtown Dubai · Sunset', labelAr: 'وسط مدينة دبي · الغروب', photo: PHOTOS.heroSkylineReflection },
+].map(({ photo, ...s }) => ({ ...s, base: photo.base, alt: photo.alt, maxW: photo.width, maxH: photo.height, widths: photo.widths }));
 
 export function buildSrcSet(scene: MorningScene, ext: 'avif' | 'webp'): string {
-  return `${scene.base}-1280.${ext} 1280w, ${scene.base}-2048.${ext} 2048w, ${scene.base}-3840.${ext} 3840w, ${scene.base}-7680.${ext} 7680w`;
+  return scene.widths.map((w) => `${scene.base}-${w}.${ext} ${w}w`).join(', ');
 }

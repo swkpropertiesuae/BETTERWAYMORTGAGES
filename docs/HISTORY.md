@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **White house in the logo, five golden-hour hero frames.** The house inside the logo mark is white in every variant
+  (it read as a dark hole on dark backgrounds). The home hero gains three Pexels frames: Dubai Marina at golden hour,
+  a Burj Khalifa sunset silhouette and the Downtown skyline reflected at sunset. Hero source sets now follow each
+  photo's own widths in the registry.
 - **Crisp vector logo and a golden-hour hero.** Every logo, icon and favicon in `public/brand` and `public/` is
   rebuilt as a true vector traced from the master artwork, with sharp PNG, WebP and ICO renders up to 4K; the build
   scripts live in `scripts/media/logo-vector`. File names are unchanged. The home hero drops its three night frames

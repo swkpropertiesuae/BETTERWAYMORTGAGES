@@ -2416,9 +2416,9 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
 /* Tailored focal framing per iconic Dubai landmark */
 .nxh-frame[data-i='0'] img { object-position: 64% 52%; transform-origin: 72% 48%; }
 .nxh-frame[data-i='1'] img { object-position: 64% 44%; animation-name: nxh-kenburns-b; animation-duration: 36s; transform-origin: 62% 38%; }
-.nxh-frame[data-i='2'] img { object-position: 68% 48%; animation-duration: 34s; transform-origin: 76% 46%; }
-.nxh-frame[data-i='3'] img { object-position: 62% 52%; animation-name: nxh-kenburns-b; animation-duration: 38s; transform-origin: 42% 55%; }
-.nxh-frame[data-i='4'] img { object-position: 56% 52%; animation-duration: 35s; transform-origin: 68% 50%; }
+.nxh-frame[data-i='2'] img { object-position: 46% 58%; animation-duration: 34s; transform-origin: 76% 46%; }
+.nxh-frame[data-i='3'] img { object-position: 50% 62%; animation-name: nxh-kenburns-b; animation-duration: 38s; transform-origin: 42% 55%; }
+.nxh-frame[data-i='4'] img { object-position: 52% 62%; animation-duration: 35s; transform-origin: 68% 50%; }
 
 @keyframes nxh-kenburns-a {
   from { transform: scale(1.02) translate3d(0, 0, 0); }
