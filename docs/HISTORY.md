@@ -5,6 +5,12 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Crisp vector logo and a golden-hour hero.** Every logo, icon and favicon in `public/brand` and `public/` is
+  rebuilt as a true vector traced from the master artwork, with sharp PNG, WebP and ICO renders up to 4K; the build
+  scripts live in `scripts/media/logo-vector`. File names are unchanged. The home hero drops its three night frames
+  (still in the photo registry, marked not in use) and the navy scrim for golden-hour Burj Khalifa and Marina frames
+  with a warm/teal grade, an amber light streak, film grain, a vignette and a focus-in on the headline. The effects
+  stop for reduced motion; inner-page headers are unchanged.
 - **Home hero, second pass.** The eyebrow now states the rate promise ("Same rate as the branch. Or better. In
   writing."). "Help me find a property" is replaced by a WhatsApp button (tracked as `whatsapp_click`). The bottom
   caption shows real recent approvals from `src/data/recent-approvals.ts` (bank, community, days) and falls back to

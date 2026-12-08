@@ -42,13 +42,11 @@ export type MorningScene = {
   alt: string;
 };
 
+// Golden-hour frames only: the hero is graded warm and cinematic, never night.
 // Frames come from the photo registry, so no hero frame can be reused elsewhere on the site.
 export const MORNING_SCENES: readonly MorningScene[] = [
-  { id: 'burj-twilight', code: '01', label: 'Burj Khalifa · Twilight', labelAr: 'برج خليفة · الغسق', photo: PHOTOS.heroBurjTwilight },
+  { id: 'burj-twilight', code: '01', label: 'Burj Khalifa · Golden Hour', labelAr: 'برج خليفة · الساعة الذهبية', photo: PHOTOS.heroBurjTwilight },
   { id: 'marina-sunset', code: '02', label: 'Dubai Marina · Sunset', labelAr: 'مرسى دبي · الغروب', photo: PHOTOS.heroMarinaSunset },
-  { id: 'downtown-night', code: '03', label: 'Sheikh Zayed Rd · Night', labelAr: 'شارع الشيخ زايد · ليل', photo: PHOTOS.heroDowntownNight },
-  { id: 'museum-night', code: '04', label: 'Museum of the Future · DIFC', labelAr: 'متحف المستقبل · مركز دبي المالي', photo: PHOTOS.heroMuseumNight },
-  { id: 'harbour-night', code: '05', label: 'Dubai Harbour · Blue Hour', labelAr: 'دبي هاربر · المساء', photo: PHOTOS.heroHarbourNight },
 ].map(({ photo, ...s }) => ({ ...s, base: photo.base, alt: photo.alt, maxW: photo.width, maxH: photo.height }));
 
 export function buildSrcSet(scene: MorningScene, ext: 'avif' | 'webp'): string {
