@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Playwright is loaded from the preinstalled CommonJS build. */
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
