@@ -35,7 +35,7 @@ export const PHOTOS = P({
     width: 7680,
     height: 4320,
     alt: 'Aerial twilight drone panorama of Downtown Dubai and Burj Khalifa glowing in golden dusk light under a cobalt sky',
-    usedIn: 'Home hero, frame 1 — Burj Khalifa & Downtown Twilight (src/components/home/HomeHero.tsx)',
+    usedIn: 'Home hero, frame 1 — Burj Khalifa & Downtown Golden Hour (src/components/home/HomeHero.tsx)',
     source: 'Pexels photo 33687833 (Pexels licence)',
   },
   heroMarinaSunset: {
@@ -55,7 +55,7 @@ export const PHOTOS = P({
     width: 7680,
     height: 4320,
     alt: 'Night aerial drone view of Sheikh Zayed Road golden light trails and Downtown Dubai illuminated skyline',
-    usedIn: 'Home hero, frame 3 — Sheikh Zayed Road Night Aerial',
+    usedIn: 'Not in use — retired night frame (Sheikh Zayed Road), kept for future use',
     source: 'Pexels photo 31356410 (Pexels licence)',
   },
   heroMuseumNight: {
@@ -65,7 +65,7 @@ export const PHOTOS = P({
     width: 7680,
     height: 4320,
     alt: 'Museum of the Future illuminated Arabic calligraphy and Emirates Towers against the night sky along DIFC',
-    usedIn: 'Home hero, frame 4 — Museum of the Future & DIFC Night',
+    usedIn: 'Not in use — retired night frame (Museum of the Future), kept for future use',
     source: 'Pexels photo 14292166 (Pexels licence)',
   },
   heroHarbourNight: {
@@ -75,7 +75,7 @@ export const PHOTOS = P({
     width: 7680,
     height: 4320,
     alt: 'Blue-hour night aerial view over Dubai Marina harbour yachts and illuminated coastal skyline',
-    usedIn: 'Home hero, frame 5 — Dubai Harbour Blue Hour',
+    usedIn: 'Not in use — retired night frame (Dubai Harbour), kept for future use',
     source: 'Pexels photo 13398528 (Pexels licence)',
   },
   aboutResidence: {

@@ -145,16 +145,19 @@ export default function HomeHero() {
             ))}
           </div>
 
-          {/* Midnight-navy & emerald twilight atmosphere guaranteeing 100% legible text over every 8K landmark */}
-          <div className="nxh-mist" aria-hidden="true" />
+          {/* Hollywood golden-hour grade: warm/teal colour grade, anamorphic flare, film grain and a soft legibility scrim */}
+          <div className="nxh-grade" aria-hidden="true" />
+          <div className="nxh-flare" aria-hidden="true" />
+          <div className="nxh-mist nxh-mist--cine" aria-hidden="true" />
+          <div className="nxh-grain" aria-hidden="true" />
 
           {/* Foreground 2-Column Editorial Hero + Interactive Betterway Feature Orbit */}
           <div className="holo-hero__inner nxh-inner">
             <div className="nxh-grid">
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EASE_SWISS }}
+                initial={reduce ? false : { opacity: 0, y: 16, filter: 'blur(10px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 1.1, ease: EASE_SWISS }}
                 className="nxh-copy"
               >
                 <p className="nxh-eyebrow nxh-eyebrow--claim">
