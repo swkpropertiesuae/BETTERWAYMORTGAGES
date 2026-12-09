@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   title: {
     default: 'Betterway Mortgages — Dubai Home Mortgages, 24 UAE Banks & DLD Calculator',
-    template: '%s | Betterway Mortgages UAE',
+    template: '%s | Betterway Mortgages',
   },
   description:
     'Independent Dubai & UAE mortgage advisory comparing 24 licensed conventional & Islamic banks in 6 languages and live currencies. CBUAE EIBOR tracker, 50% DBR check, 4% DLD calculator, and 1-on-1 advisory.',

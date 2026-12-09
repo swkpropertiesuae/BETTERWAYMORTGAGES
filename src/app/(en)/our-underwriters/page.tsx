@@ -6,7 +6,7 @@ import { EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '@/data/team';
 import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Our Leadership & Mortgage Specialists | Betterway Mortgages Dubai',
+  title: 'Leadership & Mortgage Specialists, Dubai',
   description:
     'Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.',
   alternates: { canonical: '/our-underwriters' },
