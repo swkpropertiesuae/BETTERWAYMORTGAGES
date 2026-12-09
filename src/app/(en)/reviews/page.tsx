@@ -5,12 +5,12 @@ import { Filter } from '@/components/client';
 import { buyoutSavings, borrowingPower, cashToClose } from '@/lib/math';
 import ReviewsMarquee from '@/components/ReviewsMarquee';
 import { GOOGLE_REVIEWS_URL } from '@/data/reviews';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('Client Reviews & Worked UAE Mortgage Scenarios'),
   description: fitDescription('Illustrative UAE mortgage planning scenarios applying statutory CBUAE 50% DBR, LTV and early-settlement rules.'),
-  alternates: { canonical: '/reviews' },
+  alternates: { canonical: '/reviews' }, openGraph: pageOg(fitTitle('Client Reviews & Worked UAE Mortgage Scenarios'), fitDescription('Illustrative UAE mortgage planning scenarios applying statutory CBUAE 50% DBR, LTV and early-settlement rules.'), '/reviews'),
 };
 
 const bo = buyoutSavings({ balance: 1_500_000, currentRate: 6.0, newRate: 4.25, yearsLeft: 20 });

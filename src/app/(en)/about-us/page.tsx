@@ -5,13 +5,13 @@ import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import LogoMarquee from '@/components/LogoMarquee';
 import { BANKS } from '@/data/banks';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('About Betterway Mortgages — Dubai & UAE'),
   description:
     fitDescription('Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgage Broker L.L.C team and see how we structure UAE finance transparently.'),
-  alternates: { canonical: '/about-us' },
+  alternates: { canonical: '/about-us' }, openGraph: pageOg(fitTitle('About Betterway Mortgages — Dubai & UAE'), fitDescription('Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgage Broker L.L.C team and see how we structure UAE finance transparently.'), '/about-us'),
 };
 
 const ABOUT_FAQS = [

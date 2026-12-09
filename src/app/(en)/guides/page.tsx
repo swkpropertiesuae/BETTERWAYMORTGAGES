@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
 import { GUIDES } from '@/data/content';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: fitTitle('UAE Mortgage Regulatory & Underwriting Playbooks'), description: fitDescription('Form F clauses, credit-card DBR, liability letters, clawbacks, income assessment, AECB scores, joint mortgages and transfer day.'), alternates: { canonical: '/guides' } };
+export const metadata: Metadata = { title: fitTitle('UAE Mortgage Regulatory & Underwriting Playbooks'), description: fitDescription('Form F clauses, credit-card DBR, liability letters, clawbacks, income assessment, AECB scores, joint mortgages and transfer day.'), alternates: { canonical: '/guides' }, openGraph: pageOg(fitTitle('UAE Mortgage Regulatory & Underwriting Playbooks'), fitDescription('Form F clauses, credit-card DBR, liability letters, clawbacks, income assessment, AECB scores, joint mortgages and transfer day.'), '/guides') };
 
 export default function Page() {
   return (

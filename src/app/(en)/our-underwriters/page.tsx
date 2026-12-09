@@ -4,13 +4,13 @@ import { PageHero, Section, CtaBand, FaqList, JsonLd } from '@/components/ui';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import { EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '@/data/team';
 import { SITE } from '@/data/site';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('Leadership & Mortgage Specialists, Dubai'),
   description:
     fitDescription('Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.'),
-  alternates: { canonical: '/our-underwriters' },
+  alternates: { canonical: '/our-underwriters' }, openGraph: pageOg(fitTitle('Leadership & Mortgage Specialists, Dubai'), fitDescription('Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.'), '/our-underwriters'),
 };
 
 const DESKS = [

@@ -6,13 +6,13 @@ import LogoMarquee from '@/components/LogoMarquee';
 import FlagshipCta from '@/components/ui/FlagshipCta';
 import { BANKS } from '@/data/banks';
 import { SITE } from '@/data/site';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('BetterCore — UAE Mortgage Operating Infrastructure | Betterway Mortgages'),
   description:
     fitDescription('Operate your UAE mortgage practice on BetterCore: 24-bank policy matrices, CBUAE KFS & DBR workflows, BetterVault client rooms, and 6-language digital tools.'),
-  alternates: { canonical: '/edge' },
+  alternates: { canonical: '/edge' }, openGraph: pageOg(fitTitle('BetterCore — UAE Mortgage Operating Infrastructure | Betterway Mortgages'), fitDescription('Operate your UAE mortgage practice on BetterCore: 24-bank policy matrices, CBUAE KFS & DBR workflows, BetterVault client rooms, and 6-language digital tools.'), '/edge'),
 };
 
 const TIERS = [

@@ -90,3 +90,33 @@ export function fitDescription(input: string | null | undefined): string | undef
   const space = cut.lastIndexOf(' ');
   return cut.slice(0, space > 100 ? space : cut.length).replace(/[\s,;:—–-]+$/, '') + '…';
 }
+
+// Open Graph for one page. Next.js replaces (does not merge) the layout's
+// openGraph when a page sets its own, so this repeats the shared defaults and
+// points og:url at the page's canonical address instead of the home page.
+const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages' };
+
+export function pageOg(title: TitleOutput | string, description: string | undefined, canonical: string) {
+  const plain = typeof title === 'string' ? title : title?.absolute;
+  const arabic = canonical === '/ar' || canonical.startsWith('/ar/');
+  return {
+    type: 'website' as const,
+    siteName: 'Betterway Mortgages',
+    url: canonical,
+    title: plain,
+    description,
+    images: [OG_IMAGE],
+    locale: arabic ? 'ar_AE' : 'en_AE',
+  };
+}
+
+// hreflang: Google needs every language version to list itself and the others,
+// plus an x-default (the English page) for visitors whose language isn't listed.
+const LANG_PREFIX: [string, string][] = [['/ar', 'ar-AE'], ['/ru', 'ru'], ['/zh', 'zh-Hans'], ['/fr', 'fr'], ['/es', 'es']];
+
+export function hreflang(canonical: string, languages: Record<string, string> = {}): Record<string, string> {
+  const self = LANG_PREFIX.find(([p]) => canonical === p || canonical.startsWith(p + '/'))?.[1] ?? 'en-AE';
+  const out: Record<string, string> = { ...languages, [self]: canonical };
+  if (!out['x-default'] && out['en-AE']) out['x-default'] = out['en-AE'];
+  return out;
+}

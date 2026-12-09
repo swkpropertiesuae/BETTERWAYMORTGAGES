@@ -3,13 +3,13 @@ import { ArHero, ArSection } from '@/components/ar';
 import { FaqList } from '@/components/ui';
 import { trustAlternates } from '@/data/trust-pages';
 import { SITE } from '@/data/site';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('أمن البيانات وقانون حماية البيانات الشخصية — كيف نتعامل مع مستنداتك'),
   description:
     fitDescription('جواز السفر وشهادة الراتب وكشوف الحساب مستندات حساسة. كيف تجمعها بيترواي، ومن يطّلع عليها، ومتى تُحذف، وما هي حقوقك بموجب قانون حماية البيانات الشخصية في الإمارات.'),
-  alternates: { canonical: '/ar/data-security', languages: trustAlternates('data-security') },
+  alternates: { canonical: '/ar/data-security', languages: hreflang('/ar/data-security', trustAlternates('data-security')) }, openGraph: pageOg(fitTitle('أمن البيانات وقانون حماية البيانات الشخصية — كيف نتعامل مع مستنداتك'), fitDescription('جواز السفر وشهادة الراتب وكشوف الحساب مستندات حساسة. كيف تجمعها بيترواي، ومن يطّلع عليها، ومتى تُحذف، وما هي حقوقك بموجب قانون حماية البيانات الشخصية في الإمارات.'), '/ar/data-security'),
 };
 
 const BLOCKS: [string, string[]][] = [

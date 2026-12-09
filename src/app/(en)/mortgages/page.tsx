@@ -4,12 +4,12 @@ import LogoMarquee from '@/components/LogoMarquee';
 import { BANKS } from '@/data/banks';
 import { PRODUCTS } from '@/data/products';
 import { COUNTRIES } from '@/data/countries';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('UAE Mortgage Products & Non-Resident Country Documentation Guides'),
   description: fitDescription('All 14 UAE mortgage product guides with CBUAE statutory LTV & DBR rules, plus 25 non-resident country documentation checklists.'),
-  alternates: { canonical: '/mortgages' },
+  alternates: { canonical: '/mortgages' }, openGraph: pageOg(fitTitle('UAE Mortgage Products & Non-Resident Country Documentation Guides'), fitDescription('All 14 UAE mortgage product guides with CBUAE statutory LTV & DBR rules, plus 25 non-resident country documentation checklists.'), '/mortgages'),
 };
 
 export default function Page() {

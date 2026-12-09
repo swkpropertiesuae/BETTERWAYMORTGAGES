@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
 import { AFFORD } from '@/data/content';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: fitTitle('How Much Mortgage Can I Afford in Dubai?'), description: fitDescription('Mortgage affordability by monthly salary and by property price, under CBUAE 50% DBR and LTV rules.'), alternates: { canonical: '/affordability' } };
+export const metadata: Metadata = { title: fitTitle('How Much Mortgage Can I Afford in Dubai?'), description: fitDescription('Mortgage affordability by monthly salary and by property price, under CBUAE 50% DBR and LTV rules.'), alternates: { canonical: '/affordability' }, openGraph: pageOg(fitTitle('How Much Mortgage Can I Afford in Dubai?'), fitDescription('Mortgage affordability by monthly salary and by property price, under CBUAE 50% DBR and LTV rules.'), '/affordability') };
 
 export default function Page() {
   return (

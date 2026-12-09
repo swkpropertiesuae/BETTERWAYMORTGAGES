@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid } from '@/components/ui';
 import { RateRequestCard } from '@/components/portal/RequestForms';
 import { BANKS } from '@/data/banks';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => BANKS.map((b) => ({ bank: b.slug }));
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ bank: str
     ? {
         title: fitTitle(`${b.name} Mortgage — Get Your Offer Through Betterway`),
         description: fitDescription(`Apply for a ${b.name} home loan through Betterway and see how it stacks up against 23 other UAE banks first. One application, AED 0 advisory fee.`),
-        alternates: { canonical: `/rates/${b.slug}`, languages: { 'ar-AE': `/ar/rates/${b.slug}` } },
+        alternates: { canonical: `/rates/${b.slug}`, languages: hreflang(`/rates/${b.slug}`, { 'ar-AE': `/ar/rates/${b.slug}` }) }, openGraph: pageOg(fitTitle(`${b.name} Mortgage — Get Your Offer Through Betterway`), fitDescription(`Apply for a ${b.name} home loan through Betterway and see how it stacks up against 23 other UAE banks first. One application, AED 0 advisory fee.`), `/rates/${b.slug}`),
       }
     : {};
 }

@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 import { PageHero, Section, FaqList, CtaBand, LinkGrid } from '@/components/ui';
 import { LeadForm } from '@/components/client';
 import { ADVISORY } from '@/data/content';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => ADVISORY.map((a) => ({ slug: a.slug }));
@@ -12,7 +12,7 @@ const find = (s: string) => ADVISORY.find((a) => a.slug === s);
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = find((await params).slug);
-  return a ? { title: fitTitle(a.title), description: fitDescription(a.capsule), alternates: { canonical: `/advisory/${a.slug}` } } : {};
+  return a ? { title: fitTitle(a.title), description: fitDescription(a.capsule), alternates: { canonical: `/advisory/${a.slug}` }, openGraph: pageOg(fitTitle(a.title), fitDescription(a.capsule), `/advisory/${a.slug}`) } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

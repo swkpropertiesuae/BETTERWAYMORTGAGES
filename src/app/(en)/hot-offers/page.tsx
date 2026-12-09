@@ -7,7 +7,7 @@ import { TEAM_SPECIALISTS } from '@/data/team';
 import { BANKS } from '@/data/banks';
 import { speakablePageSchema } from '@/lib/seo-schema';
 import { fetchLiveCms } from '@/lib/cms-live';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const revalidate = 60;
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     '24 UAE banks mortgage comparison',
     'Dubai mortgage refinance offer',
   ],
-  alternates: { canonical: '/hot-offers' },
+  alternates: { canonical: '/hot-offers' }, openGraph: pageOg(fitTitle('Priority UAE Mortgage Offers & Dubai Advisory Desk (2026–2027)'), fitDescription('Access Betterway’s live UAE mortgage comparison desk across 24 licensed conventional and Islamic banks: up to 80%/85% CBUAE LTV, buyout audits under the 1%/AED 10k cap, and AED 2M Golden Visa financing.'), '/hot-offers'),
 };
 
 const ADVISORS = TEAM_SPECIALISTS.filter((m) => m.slug === 'reshma-rajan' || m.slug === 'rahaba-azeez');

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHero, Section, CtaBand } from '@/components/ui';
 import { COMMUNITIES, EMIRATES, type Emirate } from '@/data/communities';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => (Object.keys(EMIRATES) as Emirate[]).map((emirate) => ({ emirate }));
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ emirate: 
     ? {
         title: fitTitle(`${e.name} Freehold Communities — Land Registry & Mortgage Guide`),
         description: fitDescription(`Directory of ${e.name} freehold communities registered under ${e.regulator}, including property types, master developers and CBUAE mortgage rules.`),
-        alternates: { canonical: `/areas/${key}` },
+        alternates: { canonical: `/areas/${key}` }, openGraph: pageOg(fitTitle(`${e.name} Freehold Communities — Land Registry & Mortgage Guide`), fitDescription(`Directory of ${e.name} freehold communities registered under ${e.regulator}, including property types, master developers and CBUAE mortgage rules.`), `/areas/${key}`),
       }
     : {};
 }

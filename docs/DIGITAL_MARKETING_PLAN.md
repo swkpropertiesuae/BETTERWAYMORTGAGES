@@ -21,6 +21,7 @@ Fixed on 10 Dec 2026 (second pass, all 433 built pages):
 - `/why-betterway-vs-direct-bank`: from under 250 words to about 1,000, with a summary, a comparison table, "how to compare offers" and 5 FAQs.
 - About, Specialists and Reviews: 40–60 word summaries at the top, FAQs, and a results table on Reviews. Specialists now carries the figures (15+ years, 24 banks, six desks).
 - 28 images below the fold now load lazily.
+- Third pass (after the first full crawl): `og:url` now matches the canonical address on every page (was the home page on 81 pages), Open Graph image and type are set everywhere, and hreflang is self-referencing, reciprocal and has an `x-default` on all 136 multilingual pages.
 
 Still open:
 - **Street address:** `ADDRESS.street` in `src/data/site.ts` is empty, so the LocalBusiness schema has no `streetAddress`. Add the office address (and postcode/PO box), matching Google Business Profile exactly.

@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, CtaBand } from '@/components/ui';
 import ServicesGrid from '@/components/portal/ServicesGrid';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('Valuation, Conveyancing & Mortgage Insurance in Dubai'),
   description:
     fitDescription('Book your property valuation, conveyancing and transfer management, mortgage life insurance and home insurance with Betterway Mortgages. Quote first, no obligation.'),
-  alternates: { canonical: '/services' },
+  alternates: { canonical: '/services' }, openGraph: pageOg(fitTitle('Valuation, Conveyancing & Mortgage Insurance in Dubai'), fitDescription('Book your property valuation, conveyancing and transfer management, mortgage life insurance and home insurance with Betterway Mortgages. Quote first, no obligation.'), '/services'),
 };
 
 export default function Page() {

@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, CtaBand, FaqList } from '@/components/ui';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('Mortgage Broker vs Bank in Dubai'),
   description: fitDescription(
     'Should you use a Dubai mortgage broker or go direct to a UAE bank? Compare lender choice, rates, fees, paperwork and approval time side by side.',
   ),
-  alternates: { canonical: '/why-betterway-vs-direct-bank' },
+  alternates: { canonical: '/why-betterway-vs-direct-bank' }, openGraph: pageOg(fitTitle('Mortgage Broker vs Bank in Dubai'), fitDescription(
+    'Should you use a Dubai mortgage broker or go direct to a UAE bank? Compare lender choice, rates, fees, paperwork and approval time side by side.',
+  ), '/why-betterway-vs-direct-bank'),
 };
 
 const ROWS: [string, string, string][] = [
