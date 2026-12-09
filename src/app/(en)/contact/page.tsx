@@ -6,11 +6,12 @@ import { contactPageSchema } from '@/lib/seo-schema';
 import { SlotPicker, LeadForm } from '@/components/client';
 import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP } from '@/data/team';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Contact Betterway Mortgages — Book a UAE Mortgage Consultation',
+  title: fitTitle('Contact Betterway Mortgages — Book a UAE Mortgage Consultation'),
   description:
-    'Book a consultation slot, message an advisor on WhatsApp or email Betterway Mortgages about your UAE mortgage.',
+    fitDescription('Book a consultation slot, message an advisor on WhatsApp or email Betterway Mortgages about your UAE mortgage.'),
   alternates: { canonical: '/contact' },
 };
 

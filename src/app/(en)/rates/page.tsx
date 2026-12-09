@@ -3,10 +3,11 @@ import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
 import { RateRequestCard } from '@/components/portal/RequestForms';
 import { BANKS } from '@/data/banks';
 import { COMPARISONS } from '@/data/compare';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Our 24-Bank UAE Mortgage Panel | Betterway Mortgages',
-  description: 'Betterway works with 24 licensed UAE banks, conventional and Islamic. One application, every lender, AED 0 advisory fee.',
+  title: fitTitle('Our 24-Bank UAE Mortgage Panel | Betterway Mortgages'),
+  description: fitDescription('Betterway works with 24 licensed UAE banks, conventional and Islamic. One application, every lender, AED 0 advisory fee.'),
   alternates: { canonical: '/rates' },
 };
 

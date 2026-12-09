@@ -26,7 +26,7 @@ export default function FlagshipCta() {
           <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.14fr_0.86fr]">
             <div className="space-y-6">
               <div className="flex flex-wrap items-center gap-4">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/brand/logo-horizontal-dark.svg"
                   alt="Betterway Mortgages"
                   width={1120}

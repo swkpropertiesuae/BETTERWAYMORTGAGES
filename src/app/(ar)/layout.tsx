@@ -11,12 +11,13 @@ import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
 import { LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { AR_UI } from '@/data/ar';
+import { fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   robots: { index: true, follow: true },
   title: { default: 'بيترواي للتمويل العقاري — قارن 24 بنكاً في الإمارات', template: '%s | بيترواي للتمويل العقاري' },
-  description: 'استشارات تمويل عقاري مستقلة في الإمارات. قارن خيارات التمويل وافهم التكاليف قبل التقديم.',
+  description: fitDescription('استشارات تمويل عقاري مستقلة في الإمارات. قارن خيارات التمويل وافهم التكاليف قبل التقديم.'),
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -101,7 +102,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
               className="h-px w-full bg-gradient-to-r from-transparent via-[#d7b158]/50 to-transparent"
             />
             <div className="wrap space-y-5 py-14 text-sm">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/logo-horizontal-dark.svg"
                 alt="Betterway Mortgages"
                 width={1120}

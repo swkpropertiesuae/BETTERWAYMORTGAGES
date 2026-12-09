@@ -6,10 +6,11 @@ import { PRODUCTS } from '@/data/products';
 import { BANKS } from '@/data/banks';
 import { TOOLS, AR_CALCS } from '@/data/tools';
 import { COMMUNITIES, AR_COMMUNITIES } from '@/data/communities';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'منظومة التمويل وشراء العقار في دبي والإمارات | بيترواي',
-  description: 'وسيط تمويل عقاري مستقل في دبي: قارن عروض 24 بنكاً إماراتياً تقليدياً وإسلامياً، واحصل على موافقة مبدئية مع رسوم وساطة 0 درهم.',
+  title: fitTitle('منظومة التمويل وشراء العقار في دبي والإمارات | بيترواي'),
+  description: fitDescription('وسيط تمويل عقاري مستقل في دبي: قارن عروض 24 بنكاً إماراتياً تقليدياً وإسلامياً، واحصل على موافقة مبدئية مع رسوم وساطة 0 درهم.'),
   alternates: { canonical: '/ar', languages: { 'en-AE': '/' } },
 };
 

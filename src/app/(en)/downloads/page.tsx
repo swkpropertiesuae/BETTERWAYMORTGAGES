@@ -10,11 +10,12 @@ import FlagshipCta from '@/components/ui/FlagshipCta';
 import { BANKS } from '@/data/banks';
 import { PDF_CATEGORIES, PDF_RESOURCES } from '@/data/seo-topics';
 import { pdfCatalogSchema, speakablePageSchema } from '@/lib/seo-schema';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: '52 Free UAE Mortgage PDF Guides, DLD Checklists & Neglected Policy Playbooks',
+  title: fitTitle('52 Free UAE Mortgage PDF Guides, DLD Checklists & Neglected Policy Playbooks'),
   description:
-    'Download 52 free executive PDF guides from Betterway Mortgages Dubai with zero email gate: CBUAE 5% credit card DBR trap, Form F valuation addenda, EIBOR floor audits, off-plan handover roadmaps, self-employed add-backs, Islamic finance, and AED 2M Golden Visa playbooks.',
+    fitDescription('Download 52 free executive PDF guides from Betterway Mortgages Dubai with zero email gate: CBUAE 5% credit card DBR trap, Form F valuation addenda, EIBOR floor audits, off-plan handover roadmaps, self-employed add-backs, Islamic finance, and AED 2M Golden Visa playbooks.'),
   keywords: [
     'Dubai mortgage PDF guides',
     'UAE home loan checklists PDF',

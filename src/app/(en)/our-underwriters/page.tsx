@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
-import { PageHero, Section, CtaBand, JsonLd } from '@/components/ui';
+import { PageHero, Section, CtaBand, FaqList, JsonLd } from '@/components/ui';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import { EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '@/data/team';
 import { SITE } from '@/data/site';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Leadership & Mortgage Specialists, Dubai',
+  title: fitTitle('Leadership & Mortgage Specialists, Dubai'),
   description:
-    'Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.',
+    fitDescription('Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.'),
   alternates: { canonical: '/our-underwriters' },
 };
 
@@ -44,6 +45,21 @@ const DESKS = [
     ['Relationship pricing', 'Property valuation', 'SPV structures'],
   ],
 ] as const;
+
+const TEAM_FAQS = [
+  {
+    q: 'Which specialist will handle my mortgage?',
+    a: 'Your file goes to the desk that matches your case: salary-transfer pricing, overseas buyers closing by video power of attorney, self-employed audited accounts, off-plan approved-project checks, Islamic finance with Takaful, or relationship pricing for larger loans. One advisor stays your contact from pre-approval to transfer.',
+  },
+  {
+    q: 'Do Betterway advisors approve mortgages?',
+    a: 'No. Our advisors check your eligibility against the 50% debt burden ratio and loan-to-value caps, prepare your file and negotiate with the banks. The licensed bank makes the lending decision and sets the final terms.',
+  },
+  {
+    q: 'Can I meet an advisor in person in Dubai?',
+    a: 'Yes. Book a consultation at our Dubai office, by video call or on WhatsApp. We advise in English, Arabic, Russian, Chinese, French and Spanish.',
+  },
+];
 
 export default function Page() {
   const personSchemas = [
@@ -84,7 +100,7 @@ export default function Page() {
             className="bw-window aspect-[16/10] w-full object-cover"
           />
         }
-        capsule="Meet the leadership and specialist desks at Betterway Mortgage Broker L.L.C in Dubai. Our advisors help you compare terms, structure documentation, and coordinate valuation and transfer; lending decisions rest solely with the licensed bank."
+        capsule="Meet the leadership team and six specialist desks at Betterway Mortgage Broker L.L.C in Dubai. Led by advisors with 15+ years of in-house banking and 8+ years advising high-net-worth property investors, we compare offers from 24 UAE banks, prepare your documents and coordinate valuation and transfer. The licensed bank makes every lending decision."
       />
 
       <Section
@@ -115,6 +131,11 @@ export default function Page() {
         </div>
       </Section>
 
+      <Section tone="mist" title="Working with our specialists">
+        <div className="max-w-3xl">
+          <FaqList faqs={TEAM_FAQS} />
+        </div>
+      </Section>
       <CtaBand title="Speak to the right specialist *first time.*" />
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': personSchemas }} />
     </>

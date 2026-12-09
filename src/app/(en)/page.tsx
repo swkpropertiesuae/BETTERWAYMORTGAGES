@@ -3,11 +3,12 @@ import HomeExperience from '@/components/home/HomeExperience';
 import { JsonLd } from '@/components/ui';
 import { HOME_COPY } from '@/data/home-copy';
 import { TRENDING_UAE_KEYWORDS, pdfCatalogSchema, speakablePageSchema } from '@/lib/seo-schema';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Mortgage Broker Dubai & UAE | 24 Banks | Betterway Mortgages' },
+  title: fitTitle({ absolute: 'Mortgage Broker Dubai & UAE | 24 Banks | Betterway Mortgages' }),
   description:
-    'Independent mortgage broker in Dubai. Compare home loans and Islamic home finance from 24 UAE banks, get pre-approved and see every fee before you sign. No broker fee to you.',
+    fitDescription('Independent mortgage broker in Dubai. Compare home loans and Islamic home finance from 24 UAE banks, get pre-approved and see every fee before you sign. No broker fee to you.'),
   keywords: TRENDING_UAE_KEYWORDS,
   alternates: {
     canonical: '/',

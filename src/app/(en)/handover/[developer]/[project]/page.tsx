@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid } from '@/components/ui';
 import Calculator from '@/components/calc/Calculator';
 import { PROJECTS, devBy, projectsOf } from '@/data/handover';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => PROJECTS.map((p) => ({ developer: p.dev, project: p.slug }));
@@ -15,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ developer
   const d = devBy(developer);
   return p && d
     ? {
-        title: `${p.name} Handover Mortgage Guide — ${d.name} (${p.community})`,
-        description: `Handover mortgage planning for ${p.name} by ${d.name} in ${p.community}: CBUAE completion LTV caps, Approved Project List verification and handover calculator.`,
+        title: fitTitle(`${p.name} Handover Mortgage Guide — ${d.name} (${p.community})`),
+        description: fitDescription(`Handover mortgage planning for ${p.name} by ${d.name} in ${p.community}: CBUAE completion LTV caps, Approved Project List verification and handover calculator.`),
         alternates: { canonical: `/handover/${developer}/${project}` },
       }
     : {};

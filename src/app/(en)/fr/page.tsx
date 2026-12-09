@@ -3,11 +3,12 @@ import HomeExperience from '@/components/home/HomeExperience';
 import { JsonLd } from '@/components/ui';
 import { HOME_COPY } from '@/data/home-copy';
 import { speakablePageSchema } from '@/lib/seo-schema';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Prêt Immobilier Dubaï & Émirats — 24 Banques Comparées | Betterway Mortgages',
+  title: fitTitle('Prêt Immobilier Dubaï & Émirats — 24 Banques Comparées | Betterway Mortgages'),
   description:
-    'Courtier hypothécaire indépendant à Dubaï : comparez 24 banques agréées aux EAU, calculez vos frais DLD 4 % et simulez en EUR, GBP, USD ou AED.',
+    fitDescription('Courtier hypothécaire indépendant à Dubaï : comparez 24 banques agréées aux EAU, calculez vos frais DLD 4 % et simulez en EUR, GBP, USD ou AED.'),
   alternates: {
     canonical: '/fr',
     languages: { 'en-AE': '/', 'ar-AE': '/ar', ru: '/ru', 'zh-Hans': '/zh', fr: '/fr', es: '/es', 'x-default': '/' },

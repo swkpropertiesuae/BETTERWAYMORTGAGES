@@ -14,15 +14,21 @@ Fixed in this change:
 - `www.` answered 200 → now 301 to the bare domain (same file). The same cleanup runs on `.com`.
 - Titles over 60 characters: the template suffix is now `| Betterway Mortgages`; the home and specialists titles are shortened.
 
-Still open (low severity, next content pass):
-- Meta descriptions over 160 characters on about 3 of 5 pages checked: trim them.
-- `/why-betterway-vs-direct-bank` has under 250 words: expand it with a comparison table and 3 FAQs.
-- Add a 40–60 word answer summary at the top of inner pages, and question-style H2s with the answer right below (AEO).
-- Lazy-load images below the fold; the home page has about 2,150 DOM elements, so trim it.
+Fixed on 10 Dec 2026 (second pass, all 433 built pages):
+- `src/lib/seo-meta.ts`: `fitTitle()` and `fitDescription()` wrap every page's metadata. Titles over 60 went from 410 to 0, descriptions over 160 from 154 to 0.
+  Page headings keep their full wording; `SHORT_TITLES` holds hand-written short titles for the few that can't be trimmed automatically.
+- FAQ questions are now real `<h3>` headings (site-wide `FaqList`), so answer engines can read them as questions.
+- `/why-betterway-vs-direct-bank`: from under 250 words to about 1,000, with a summary, a comparison table, "how to compare offers" and 5 FAQs.
+- About, Specialists and Reviews: 40–60 word summaries at the top, FAQs, and a results table on Reviews. Specialists now carries the figures (15+ years, 24 banks, six desks).
+- 28 images below the fold now load lazily.
+
+Still open:
+- **Street address:** `ADDRESS.street` in `src/data/site.ts` is empty, so the LocalBusiness schema has no `streetAddress`. Add the office address (and postcode/PO box), matching Google Business Profile exactly.
+- Home page DOM size (about 2,150 elements) is large but not blocking. Revisit only if Core Web Vitals in Search Console flag it.
 
 ## 1. Search Console and Bing (owner action, about 10 minutes)
 
-1. **Google Search Console** → add a *Domain property* `betterwaymortgages.ae` and verify it with the DNS TXT record in Cloudflare.
+1. ✅ **Google Search Console** Domain property `sc-domain:betterwaymortgages.ae` created (10 Dec 2026).
    Add `betterwaymortgages.com` as well so you can see any leftover traffic there.
 2. Submit `https://betterwaymortgages.ae/sitemap.xml`.
 3. Link Search Console ↔ GA4 ↔ Google Ads (GA4 Admin → Product links).

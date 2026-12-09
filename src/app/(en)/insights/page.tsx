@@ -6,11 +6,12 @@ import { HotOffersTrigger } from '@/components/HotOffersPopup';
 import InnerHeroShowcase from '@/components/hero/InnerHeroShowcase';
 import { FEATURED_PDFS, PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
 import { speakablePageSchema, pdfCatalogSchema } from '@/lib/seo-schema';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Dubai & UAE Mortgage Insights, Trending 2026 Rules & Guides',
+  title: fitTitle('Dubai & UAE Mortgage Insights, Trending 2026 Rules & Guides'),
   description:
-    '36 in-depth Dubai & UAE mortgage intelligence guides covering 2026 EIBOR rates, CBUAE 50% DBR caps, 4% DLD fees, Islamic finance, non-resident buyers, Golden Visa AED 2M rules, and top freehold communities.',
+    fitDescription('36 in-depth Dubai & UAE mortgage intelligence guides covering 2026 EIBOR rates, CBUAE 50% DBR caps, 4% DLD fees, Islamic finance, non-resident buyers, Golden Visa AED 2M rules, and top freehold communities.'),
   keywords: [
     'Dubai mortgage guide 2026',
     'UAE home loan rules',

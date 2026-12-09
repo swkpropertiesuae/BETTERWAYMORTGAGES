@@ -230,7 +230,7 @@ export default function CoPilot({
           >
             <div className="flex items-center justify-between bg-[#070e1a] px-5 py-4 text-white">
               <div className="flex items-center gap-2.5">
-                <img src="/brand/icon.svg" alt="" width={26} height={26} className="h-6 w-6 shrink-0 object-contain" />
+                <img loading="lazy" decoding="async" src="/brand/icon.svg" alt="" width={26} height={26} className="h-6 w-6 shrink-0 object-contain" />
                 <div>
                   <p className="font-display text-sm font-semibold leading-tight text-white">{cp.title}</p>
                   <p className="text-[11px] text-white/60">{cp.subtitle}</p>

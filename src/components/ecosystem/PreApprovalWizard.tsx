@@ -696,7 +696,7 @@ export default function PreApprovalWizard() {
                             className="flex items-center gap-3 rounded-[14px] border border-[#eef0f3] bg-[#f8f9fa] p-3 transition hover:border-[#179373] hover:bg-white"
                           >
                             <span className="grid h-10 w-16 shrink-0 place-items-center rounded-[10px] bg-white p-1.5 border border-[#eef0f3]">
-                              <img src={b.logo} alt={b.name} className="max-h-7 max-w-full object-contain" />
+                              <img loading="lazy" decoding="async" src={b.logo} alt={b.name} className="max-h-7 max-w-full object-contain" />
                             </span>
                             <div className="min-w-0">
                               <p className="truncate text-xs font-bold text-[#121217]">{b.name}</p>

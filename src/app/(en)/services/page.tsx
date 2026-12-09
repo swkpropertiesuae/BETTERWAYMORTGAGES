@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, CtaBand } from '@/components/ui';
 import ServicesGrid from '@/components/portal/ServicesGrid';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Valuation, Conveyancing & Mortgage Insurance in Dubai',
+  title: fitTitle('Valuation, Conveyancing & Mortgage Insurance in Dubai'),
   description:
-    'Book your property valuation, conveyancing and transfer management, mortgage life insurance and home insurance with Betterway Mortgages. Quote first, no obligation.',
+    fitDescription('Book your property valuation, conveyancing and transfer management, mortgage life insurance and home insurance with Betterway Mortgages. Quote first, no obligation.'),
   alternates: { canonical: '/services' },
 };
 

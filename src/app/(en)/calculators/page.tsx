@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
 import { TOOLS, toolHref } from '@/data/tools';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'UAE Mortgage Calculators & Closing Planning Tools',
-  description: 'Twelve ungated UAE mortgage calculators built on statutory CBUAE and DLD rules: monthly repayments, upfront fees, 50% DBR, fixed-to-revert, buyout and handover.',
+  title: fitTitle('UAE Mortgage Calculators & Closing Planning Tools'),
+  description: fitDescription('Twelve ungated UAE mortgage calculators built on statutory CBUAE and DLD rules: monthly repayments, upfront fees, 50% DBR, fixed-to-revert, buyout and handover.'),
   alternates: { canonical: '/calculators' },
 };
 

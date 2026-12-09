@@ -189,7 +189,7 @@ export function VideoBriefingModal({
           >
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
               <div className="flex items-center gap-3.5">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/brand/logo-horizontal-dark.svg"
                   alt="Betterway Mortgages"
                   width={1120}
@@ -307,7 +307,7 @@ export function VideoBriefingShowcase() {
             </div>
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#070e1a]/80 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
-                <img src="/brand/icon.svg" alt="" width={16} height={16} className="h-4 w-4 object-contain" />
+                <img loading="lazy" decoding="async" src="/brand/icon.svg" alt="" width={16} height={16} className="h-4 w-4 object-contain" />
                 Betterway Mortgages · Advisory Briefing
               </span>
               <span className="rounded-[8px] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#070e1a]">

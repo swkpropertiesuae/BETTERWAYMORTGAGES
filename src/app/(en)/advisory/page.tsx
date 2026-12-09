@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
 import { ADVISORY } from '@/data/content';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Private Client, Conveyancing & Commercial Property Advisory Desk',
-  description: 'Commercial property finance, SME lending, RERA conveyancing, DIFC wills coordination, life insurance assignment, FX planning, PoA closings and valuation reviews.',
+  title: fitTitle('Private Client, Conveyancing & Commercial Property Advisory Desk'),
+  description: fitDescription('Commercial property finance, SME lending, RERA conveyancing, DIFC wills coordination, life insurance assignment, FX planning, PoA closings and valuation reviews.'),
   alternates: { canonical: '/advisory' },
 };
 

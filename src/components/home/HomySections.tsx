@@ -220,7 +220,7 @@ export function HomyAdvisorsCarousel() {
               </button>
 
               <div className="relative aspect-[3/4] bg-[#070e1a] md:aspect-auto md:min-h-[520px]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={view8k ? selected.portrait8k : selected.portrait}
                   alt={`${selected.name} studio portrait`}
                   className="h-full w-full object-cover object-center"

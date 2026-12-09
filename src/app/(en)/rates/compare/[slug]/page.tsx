@@ -6,6 +6,7 @@ import RateTable from '@/components/RateTable';
 import Calculator from '@/components/calc/Calculator';
 import { COMPARISONS, type Comparison } from '@/data/compare';
 import { BANKS, bankBy } from '@/data/banks';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COMPARISONS.map((c) => ({ slug: c.slug }));
@@ -15,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = find((await params).slug);
   return c
     ? {
-        title: `${c.title} — UAE Mortgage Structure Comparison`,
-        description: `${c.title}: compare financing structure, statutory CBUAE rules, and written Final Offer Letter clauses side by side.`,
+        title: fitTitle(`${c.title} — UAE Mortgage Structure Comparison`),
+        description: fitDescription(`${c.title}: compare financing structure, statutory CBUAE rules, and written Final Offer Letter clauses side by side.`),
         alternates: { canonical: `/rates/compare/${c.slug}` },
       }
     : {};
@@ -62,7 +63,7 @@ function BankPair({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: 
               href={`/rates/${x.slug}`}
               className="inline-flex h-14 items-center rounded-2xl border border-line bg-white px-5 shadow-sm"
             >
-              <img src={x.logo} alt={`${x.name} logo`} className="h-8 w-auto max-w-[160px] object-contain" />
+              <img loading="lazy" decoding="async" src={x.logo} alt={`${x.name} logo`} className="h-8 w-auto max-w-[160px] object-contain" />
             </Link>
           ))}
         </div>

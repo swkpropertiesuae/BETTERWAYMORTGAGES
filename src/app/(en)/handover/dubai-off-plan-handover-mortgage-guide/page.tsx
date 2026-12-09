@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid } from '@/components/ui';
 import Calculator from '@/components/calc/Calculator';
 import { DEVELOPERS, PROJECTS } from '@/data/handover';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Dubai Off-Plan Handover Mortgage Guide — CBUAE 50% vs 80% LTV Rules',
-  description: 'How CBUAE’s 50% under-construction LTV cap transitions to completed-property LTV at handover, Oqood-to-Title-Deed registration fees and APL checks.',
+  title: fitTitle('Dubai Off-Plan Handover Mortgage Guide — CBUAE 50% vs 80% LTV Rules'),
+  description: fitDescription('How CBUAE’s 50% under-construction LTV cap transitions to completed-property LTV at handover, Oqood-to-Title-Deed registration fees and APL checks.'),
   alternates: { canonical: '/handover/dubai-off-plan-handover-mortgage-guide' },
 };
 

@@ -6,6 +6,7 @@ import Calculator from '@/components/calc/Calculator';
 import { AR_PRODUCTS, AR_UI } from '@/data/ar';
 import { PRODUCTS } from '@/data/products';
 import { AR_CALCS } from '@/data/tools';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(AR_PRODUCTS).map((slug) => ({ slug }));
@@ -13,7 +14,7 @@ export const generateStaticParams = () => Object.keys(AR_PRODUCTS).map((slug) =>
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const a = AR_PRODUCTS[slug];
-  return a ? { title: a.title, description: a.capsule.slice(0, 150), alternates: { canonical: `/ar/mortgages/${slug}`, languages: { 'en-AE': `/mortgages/${slug}` } } } : {};
+  return a ? { title: fitTitle(a.title), description: fitDescription(a.capsule), alternates: { canonical: `/ar/mortgages/${slug}`, languages: { 'en-AE': `/mortgages/${slug}` } } } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

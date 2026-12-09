@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 import { CtaBand, FaqList, PageHero, Section } from '@/components/ui';
 import {
   PAID,
@@ -15,8 +16,8 @@ const homeOf = (l: TrustLocale) => ({ name: TRUST_LABELS[l].home, href: l === 'e
 export function paidMetadata(l: TrustLocale): Metadata {
   const c = PAID[l];
   return {
-    title: c.metaTitle,
-    description: c.metaDescription,
+    title: fitTitle(c.metaTitle),
+    description: fitDescription(c.metaDescription),
     alternates: { canonical: trustPath(l, 'how-we-get-paid'), languages: trustAlternates('how-we-get-paid') },
     openGraph: { locale: OG_LOCALE[l], url: trustPath(l, 'how-we-get-paid') },
   };
@@ -25,8 +26,8 @@ export function paidMetadata(l: TrustLocale): Metadata {
 export function securityMetadata(l: TrustLocale): Metadata {
   const c = SECURITY[l];
   return {
-    title: c.metaTitle,
-    description: c.metaDescription,
+    title: fitTitle(c.metaTitle),
+    description: fitDescription(c.metaDescription),
     alternates: { canonical: trustPath(l, 'data-security'), languages: trustAlternates('data-security') },
     openGraph: { locale: OG_LOCALE[l], url: trustPath(l, 'data-security') },
   };

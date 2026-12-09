@@ -4,6 +4,7 @@ import { ArHero, ArSection, ArFacts, ArLinks } from '@/components/ar';
 import Calculator from '@/components/calc/Calculator';
 import { AR_UI, AR_STOCK } from '@/data/ar';
 import { COMMUNITIES, AR_COMMUNITIES, EMIRATES, communityBy } from '@/data/communities';
+import { fitTitle } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ emirate: 
   const c = communityBy(emirate, community);
   return c
     ? {
-        title: `دليل التمويل العقاري في ${c.ar ?? c.name} — ضوابط التملك الحر والتكاليف`,
+        title: fitTitle(`دليل التمويل العقاري في ${c.ar ?? c.name} — ضوابط التملك الحر والتكاليف`),
         alternates: { canonical: `/ar/areas/${emirate}/${community}`, languages: { 'en-AE': `/areas/${emirate}/${community}` } },
       }
     : {};

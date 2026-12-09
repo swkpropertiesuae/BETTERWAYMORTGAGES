@@ -5,6 +5,7 @@ import Calculator from '@/components/calc/Calculator';
 import { RateRequestCard } from '@/components/portal/RequestForms';
 import { AR_UI, AR_TYPE } from '@/data/ar';
 import { BANKS } from '@/data/banks';
+import { fitTitle } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => BANKS.map((b) => ({ bank: b.slug }));
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ bank: str
   const b = find((await params).bank);
   return b
     ? {
-        title: `تمويل عقاري من ${b.ar} — احصل على عرضك عبر بيترواي`,
+        title: fitTitle(`تمويل عقاري من ${b.ar} — احصل على عرضك عبر بيترواي`),
         alternates: { canonical: `/ar/rates/${b.slug}`, languages: { 'en-AE': `/rates/${b.slug}` } },
       }
     : {};
