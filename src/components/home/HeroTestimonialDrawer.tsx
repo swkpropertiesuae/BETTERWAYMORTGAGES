@@ -546,7 +546,7 @@ export default function HeroTestimonialDrawer() {
               <span className="btd-rivet btd-rivet--left" aria-hidden="true" />
               <span className="btd-rivet btd-rivet--right" aria-hidden="true" />
               <div className="btd-plate__medallion">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/brand/icon.svg"
                   alt=""
                   width={22}

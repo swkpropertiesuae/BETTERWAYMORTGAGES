@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero, Section, CtaBand } from '@/components/ui';
 import { DEVELOPERS, PROJECTS } from '@/data/handover';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'UAE Off-Plan Handover Projects & Developer Mortgage Guides',
-  description: '80 UAE off-plan developments and 14 master-developer hubs with CBUAE handover LTV rules, escrow structure and Approved Project List (APL) checklists.',
+  title: fitTitle('UAE Off-Plan Handover Projects & Developer Mortgage Guides'),
+  description: fitDescription('80 UAE off-plan developments and 14 master-developer hubs with CBUAE handover LTV rules, escrow structure and Approved Project List (APL) checklists.'),
   alternates: { canonical: '/handover' },
 };
 

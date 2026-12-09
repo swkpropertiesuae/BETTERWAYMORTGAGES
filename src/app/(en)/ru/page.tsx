@@ -3,11 +3,12 @@ import HomeExperience from '@/components/home/HomeExperience';
 import { JsonLd } from '@/components/ui';
 import { HOME_COPY } from '@/data/home-copy';
 import { speakablePageSchema } from '@/lib/seo-schema';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Ипотека в Дубае и ОАЭ — Сравнение 24 банков | Betterway Mortgages',
+  title: fitTitle('Ипотека в Дубае и ОАЭ — Сравнение 24 банков | Betterway Mortgages'),
   description:
-    'Независимый ипотечный консалтинг в Дубае: сравнение 24 лицензированных банков ОАЭ, расчёт 50% DBR и 4% DLD в USD, RUB, EUR, GBP и AED.',
+    fitDescription('Независимый ипотечный консалтинг в Дубае: сравнение 24 лицензированных банков ОАЭ, расчёт 50% DBR и 4% DLD в USD, RUB, EUR, GBP и AED.'),
   alternates: {
     canonical: '/ru',
     languages: { 'en-AE': '/', 'ar-AE': '/ar', ru: '/ru', 'zh-Hans': '/zh', fr: '/fr', es: '/es', 'x-default': '/' },

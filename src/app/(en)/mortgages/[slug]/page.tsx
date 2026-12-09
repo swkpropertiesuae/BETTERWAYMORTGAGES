@@ -9,6 +9,7 @@ import { COUNTRIES } from '@/data/countries';
 import { BANKS } from '@/data/banks';
 import { toolBy } from '@/data/tools';
 import { SITE } from '@/data/site';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 const NR = 'non-resident-';
@@ -23,12 +24,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = countryOf(slug);
   if (c)
     return {
-      title: `Dubai Mortgage for ${c.demonym} Non-Residents — Documents & Credit Bureau Guide`,
-      description: `UAE mortgage documentation guide for ${c.demonym} buyers residing in ${c.name}: ${c.currency} income records, ${c.bureau} credit report and freehold closing steps.`,
+      title: fitTitle(`Dubai Mortgage for ${c.demonym} Non-Residents — Documents & Credit Bureau Guide`),
+      description: fitDescription(`UAE mortgage documentation guide for ${c.demonym} buyers residing in ${c.name}: ${c.currency} income records, ${c.bureau} credit report and freehold closing steps.`),
       alternates: { canonical: `/mortgages/${slug}` },
     };
   const p = productBy(slug);
-  return p ? { title: p.title, description: p.capsule.slice(0, 158), alternates: { canonical: `/mortgages/${slug}`, languages: { 'ar-AE': `/ar/mortgages/${slug}` } } } : {};
+  return p ? { title: fitTitle(p.title), description: fitDescription(p.capsule), alternates: { canonical: `/mortgages/${slug}`, languages: { 'ar-AE': `/ar/mortgages/${slug}` } } } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

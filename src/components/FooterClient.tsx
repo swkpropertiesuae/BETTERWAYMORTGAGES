@@ -43,7 +43,7 @@ export default function FooterClient() {
           {/* Column 1: Brand Identity & Governance */}
           <div className="space-y-5">
             <Link href="/" aria-label="Betterway Mortgages home" className="inline-block">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/logo-horizontal-dark.svg"
                 alt="Betterway Mortgages"
                 width={1120}

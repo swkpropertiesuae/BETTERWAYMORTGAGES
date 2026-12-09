@@ -13,16 +13,17 @@ import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { Footer, JsonLd } from '@/components/ui';
 import { SITE } from '@/data/site';
 import { TRENDING_UAE_KEYWORDS, enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
+import { fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   applicationName: SITE.name,
   title: {
-    default: 'Betterway Mortgages — Dubai Home Mortgages, 24 UAE Banks & DLD Calculator',
-    template: '%s | Betterway Mortgages UAE',
+    default: 'Betterway Mortgages — Dubai Mortgage Broker, 24 UAE Banks',
+    template: '%s | Betterway Mortgages',
   },
   description:
-    'Independent Dubai & UAE mortgage advisory comparing 24 licensed conventional & Islamic banks in 6 languages and live currencies. CBUAE EIBOR tracker, 50% DBR check, 4% DLD calculator, and 1-on-1 advisory.',
+    fitDescription('Independent Dubai & UAE mortgage advisory comparing 24 licensed conventional & Islamic banks in 6 languages and live currencies. CBUAE EIBOR tracker, 50% DBR check, 4% DLD calculator, and 1-on-1 advisory.'),
   keywords: TRENDING_UAE_KEYWORDS,
   authors: [{ name: SITE.legalName, url: SITE.url }],
   creator: SITE.legalName,

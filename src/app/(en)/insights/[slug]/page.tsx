@@ -8,6 +8,7 @@ import InnerHeroShowcase, { type InnerShowcaseVariant } from '@/components/hero/
 import { PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
 import { SITE } from '@/data/site';
 import { speakablePageSchema } from '@/lib/seo-schema';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 function topicShowcaseVariant(category: string): InnerShowcaseVariant {
   if (category.includes('Rates')) return 'rates';
@@ -29,8 +30,8 @@ export async function generateMetadata({
   const topic = SEO_TOPICS.find((t) => t.slug === slug);
   if (!topic) return {};
   return {
-    title: topic.h1,
-    description: topic.description,
+    title: fitTitle(topic.h1),
+    description: fitDescription(topic.description),
     keywords: topic.keywords,
     alternates: { canonical: `/insights/${topic.slug}` },
     openGraph: {

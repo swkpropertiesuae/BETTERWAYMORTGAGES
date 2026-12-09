@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import AppShell, { HUB_NAV } from '@/components/AppShell';
+import { fitTitle } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: 'Partner Commercial & Settlement Terms', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: fitTitle('Partner Commercial & Settlement Terms'), robots: { index: false, follow: false } };
 
 const TERMS = [
   ['Written introducer agreement', 'Any referral fee share, eligibility criteria and settlement schedule are governed strictly by a signed written agreement between Betterway and the licensed brokerage or introducer.'],

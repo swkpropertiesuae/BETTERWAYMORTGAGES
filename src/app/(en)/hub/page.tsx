@@ -6,11 +6,12 @@ import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import LogoMarquee from '@/components/LogoMarquee';
 import FlagshipCta from '@/components/ui/FlagshipCta';
 import { BANKS } from '@/data/banks';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'BetterHub — RERA Real Estate Agency Mortgage Portal | Betterway Mortgages',
+  title: fitTitle('BetterHub — RERA Real Estate Agency Mortgage Portal | Betterway Mortgages'),
   description:
-    'BetterHub for Dubai & UAE real estate brokerages: co-branded mortgage calculators, verified buyer DBR readiness, live milestone tracking, and RERA partner onboarding.',
+    fitDescription('BetterHub for Dubai & UAE real estate brokerages: co-branded mortgage calculators, verified buyer DBR readiness, live milestone tracking, and RERA partner onboarding.'),
   alternates: { canonical: '/hub' },
 };
 

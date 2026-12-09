@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import AppShell, { PORTAL_NAV } from '@/components/AppShell';
 import Calculator from '@/components/calc/Calculator';
+import { fitTitle } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: 'Refinance & Revert-Date Review Guide', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: fitTitle('Refinance & Revert-Date Review Guide'), robots: { index: false, follow: false } };
 
 export default function Page() {
   return (

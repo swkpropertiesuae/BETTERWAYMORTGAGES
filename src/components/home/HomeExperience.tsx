@@ -227,7 +227,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
           <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
             <SpotlightCard className="p-8">
               <p className="flex items-center gap-2.5 font-display text-lg font-bold text-[#070e1a]">
-                <img src="/brand/icon.svg" alt="" width={28} height={28} className="h-7 w-7" />
+                <img loading="lazy" decoding="async" src="/brand/icon.svg" alt="" width={28} height={28} className="h-7 w-7" />
                 {c.vs.us}
               </p>
               <ul className="mt-6 space-y-3.5">
@@ -667,7 +667,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
       <section aria-labelledby="final-cta-title" className="bw-final-cta">
         <GradientBackground className="!min-h-0">
           <div className="wrap pb-40 pt-24 text-center lg:pb-52 lg:pt-32">
-            <img src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1120} height={330} className="mx-auto h-12 w-auto" />
+            <img loading="lazy" decoding="async" src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1120} height={330} className="mx-auto h-12 w-auto" />
             <h2 id="final-cta-title" className="mx-auto mt-9 max-w-3xl font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
               <span className="block">{c.final.lead}</span>
               <TextWordFlip words={c.final.words} className="block min-h-[1.15em] text-[#f3d27a]" />

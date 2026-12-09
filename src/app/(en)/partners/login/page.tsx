@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { SculptedHeroEars } from '@/components/ui';
 import { PartnerSignIn } from '@/components/portal/PartnerForms';
+import { fitTitle } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: 'Partner Sign-In', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: fitTitle('Partner Sign-In'), robots: { index: false, follow: false } };
 
 export default function Page() {
   return (

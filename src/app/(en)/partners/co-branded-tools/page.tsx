@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import AppShell, { HUB_NAV } from '@/components/AppShell';
 import { CoBrandLink } from '@/components/AppClient';
+import { fitTitle } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: 'Shareable Buyer Calculator Links', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: fitTitle('Shareable Buyer Calculator Links'), robots: { index: false, follow: false } };
 
 export default function Page() {
   return (

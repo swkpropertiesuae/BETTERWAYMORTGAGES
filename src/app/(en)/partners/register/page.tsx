@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import AppShell, { HUB_NAV } from '@/components/AppShell';
 import { PartnerRegisterForm } from '@/components/portal/PartnerForms';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'Become a Mortgage Referral Partner',
-  description: 'RERA-registered agents: apply for a Betterway partner account to refer buyers, follow each case and track your referral payouts.',
+  title: fitTitle('Become a Mortgage Referral Partner'),
+  description: fitDescription('RERA-registered agents: apply for a Betterway partner account to refer buyers, follow each case and track your referral payouts.'),
   alternates: { canonical: '/partners/register' },
 };
 

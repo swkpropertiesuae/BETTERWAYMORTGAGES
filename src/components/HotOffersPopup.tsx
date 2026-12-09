@@ -261,7 +261,7 @@ export default function HotOffersPopup() {
 
               {/* LEFT: Official Female Advisors Studio Showcase */}
               <div className="relative flex min-h-[300px] flex-col justify-between overflow-hidden bg-[#070e1a] p-6 text-white lg:min-h-[560px]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={advisor.portrait}
                   alt={`${advisor.name} — ${advisor.designation} at Betterway Mortgages Dubai`}
                   width={900}
@@ -288,7 +288,7 @@ export default function HotOffersPopup() {
                           i === advisorIdx ? 'bg-white text-[#070e1a]' : 'text-white/80 hover:text-white'
                         }`}
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={m.avatarWebp}
                           alt=""
                           width={18}
@@ -328,7 +328,7 @@ export default function HotOffersPopup() {
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:overflow-y-auto">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 pr-10">
-                    <img src="/brand/icon.svg" alt="" width={22} height={22} className="h-5 w-5 shrink-0 object-contain" />
+                    <img loading="lazy" decoding="async" src="/brand/icon.svg" alt="" width={22} height={22} className="h-5 w-5 shrink-0 object-contain" />
                     <span className="rounded-[7px] bg-[#070e1a] px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7]">
                       Priority Bank Desk
                     </span>

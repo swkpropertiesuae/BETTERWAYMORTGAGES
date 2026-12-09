@@ -3,11 +3,12 @@ import { ArHero, ArSection } from '@/components/ar';
 import { FaqList } from '@/components/ui';
 import { trustAlternates } from '@/data/trust-pages';
 import { BENCH, LICENCE, SITE } from '@/data/site';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'كيف نتقاضى أجرنا — رسوم وسيط الرهن العقاري في دبي',
+  title: fitTitle('كيف نتقاضى أجرنا — رسوم وسيط الرهن العقاري في دبي'),
   description:
-    'لا نتقاضى منك أي رسوم استشارة. البنك الذي تختاره يدفع لنا عمولتنا عند صرف التمويل. هذه الصفحة توضح كيف يتم ذلك، وكيف نمنع العمولة من التأثير على نصيحتنا.',
+    fitDescription('لا نتقاضى منك أي رسوم استشارة. البنك الذي تختاره يدفع لنا عمولتنا عند صرف التمويل. هذه الصفحة توضح كيف يتم ذلك، وكيف نمنع العمولة من التأثير على نصيحتنا.'),
   alternates: { canonical: '/ar/how-we-get-paid', languages: trustAlternates('how-we-get-paid') },
 };
 

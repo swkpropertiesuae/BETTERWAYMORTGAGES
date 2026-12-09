@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
 import { COMMUNITIES, EMIRATES, type Emirate } from '@/data/communities';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'UAE Freehold Community Mortgage Guides — Dubai, Abu Dhabi, RAK & Sharjah',
-  description: '60 freehold residential communities across Dubai, Abu Dhabi, Ras Al Khaimah and Sharjah with land-registry rules, property types and mortgage planning tools.',
+  title: fitTitle('UAE Freehold Community Mortgage Guides — Dubai, Abu Dhabi, RAK & Sharjah'),
+  description: fitDescription('60 freehold residential communities across Dubai, Abu Dhabi, Ras Al Khaimah and Sharjah with land-registry rules, property types and mortgage planning tools.'),
   alternates: { canonical: '/areas' },
 };
 

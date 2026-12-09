@@ -4,13 +4,14 @@ import { ArHero, ArSection, ArLinks } from '@/components/ar';
 import Calculator from '@/components/calc/Calculator';
 import { AR_CALC_CAPSULE, AR_UI } from '@/data/ar';
 import { TOOLS, AR_CALCS, toolBy } from '@/data/tools';
+import { fitTitle } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => AR_CALCS.map((slug) => ({ slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const t = toolBy((await params).slug);
-  return t ? { title: t.ar, alternates: { canonical: `/ar/calculators/${t.slug}`, languages: { 'en-AE': `/calculators/${t.slug}` } } } : {};
+  return t ? { title: fitTitle(t.ar), alternates: { canonical: `/ar/calculators/${t.slug}`, languages: { 'en-AE': `/calculators/${t.slug}` } } } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

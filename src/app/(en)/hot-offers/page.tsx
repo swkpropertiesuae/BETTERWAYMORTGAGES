@@ -7,13 +7,14 @@ import { TEAM_SPECIALISTS } from '@/data/team';
 import { BANKS } from '@/data/banks';
 import { speakablePageSchema } from '@/lib/seo-schema';
 import { fetchLiveCms } from '@/lib/cms-live';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Priority UAE Mortgage Offers & Dubai Advisory Desk (2026–2027)',
+  title: fitTitle('Priority UAE Mortgage Offers & Dubai Advisory Desk (2026–2027)'),
   description:
-    'Access Betterway’s live UAE mortgage comparison desk across 24 licensed conventional and Islamic banks: up to 80%/85% CBUAE LTV, buyout audits under the 1%/AED 10k cap, and AED 2M Golden Visa financing.',
+    fitDescription('Access Betterway’s live UAE mortgage comparison desk across 24 licensed conventional and Islamic banks: up to 80%/85% CBUAE LTV, buyout audits under the 1%/AED 10k cap, and AED 2M Golden Visa financing.'),
   keywords: [
     'Dubai mortgage offers 2026',
     'UAE home loan deals',
@@ -102,7 +103,7 @@ export default async function HotOffersPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 {ADVISORS.map((m) => (
                   <div key={m.slug} className="overflow-hidden rounded-[18px] border border-white/14 bg-[#0c1524]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={m.portrait}
                       alt={`${m.name} — ${m.designation}`}
                       width={900}

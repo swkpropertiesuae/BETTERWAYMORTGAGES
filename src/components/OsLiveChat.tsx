@@ -286,7 +286,7 @@ export default function OsLiveChat({ embedded = false }: { embedded?: boolean })
           >
             <div className="flex items-center justify-between gap-3 bg-[#070e1a] px-5 py-4 text-white">
               <div className="flex items-center gap-3">
-                <img src="/brand/icon.svg" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
+                <img loading="lazy" decoding="async" src="/brand/icon.svg" alt="" width={24} height={24} className="h-6 w-6 object-contain" />
                 <div>
                   <p className="font-display text-sm font-semibold leading-tight text-white">{c.title}</p>
                   <p className="mt-0.5 text-[11px] text-[#fcf1b7]">{c.status}</p>

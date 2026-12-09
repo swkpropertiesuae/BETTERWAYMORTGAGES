@@ -1,17 +1,33 @@
 import type { Metadata } from 'next';
 import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
-import { Section, CtaBand, LinkGrid, PageHero } from '@/components/ui';
+import { Section, CtaBand, FaqList, LinkGrid, PageHero } from '@/components/ui';
 import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import LogoMarquee from '@/components/LogoMarquee';
 import { BANKS } from '@/data/banks';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'About Betterway Mortgages — Dubai & UAE',
+  title: fitTitle('About Betterway Mortgages — Dubai & UAE'),
   description:
-    'Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgage Broker L.L.C team and see how we structure UAE finance transparently.',
+    fitDescription('Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgage Broker L.L.C team and see how we structure UAE finance transparently.'),
   alternates: { canonical: '/about-us' },
 };
+
+const ABOUT_FAQS = [
+  {
+    q: 'Who owns and runs Betterway Mortgages?',
+    a: 'Betterway Mortgage Broker L.L.C is a Dubai mortgage brokerage led by Managing Director Warda Kapadia and Executive Director Shabib Siraj, with more than 15 years of in-house banking experience between the team.',
+  },
+  {
+    q: 'How many banks does Betterway compare?',
+    a: `We compare ${BANKS.length} licensed UAE banks, conventional and Islamic, and show you each written offer side by side before you choose.`,
+  },
+  {
+    q: 'What does Betterway charge?',
+    a: 'There is no fee to apply. The lender that funds your mortgage pays our commission; the How we get paid page explains exactly how.',
+  },
+];
 
 export default function Page() {
   return (
@@ -98,6 +114,11 @@ export default function Page() {
         />
       </Section>
 
+      <Section title="About Betterway: common questions">
+        <div className="max-w-3xl">
+          <FaqList faqs={ABOUT_FAQS} />
+        </div>
+      </Section>
       <CtaBand />
     </div>
   );

@@ -5,6 +5,7 @@ import Calculator from '@/components/calc/Calculator';
 import { COMMUNITIES, EMIRATES, AR_COMMUNITIES, communityBy } from '@/data/communities';
 import { PROJECTS } from '@/data/handover';
 import { communityFramework } from '@/lib/derive';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COMMUNITIES.map((c) => ({ emirate: c.emirate, community: c.slug }));
@@ -14,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ emirate: 
   const c = communityBy(emirate, community);
   return c
     ? {
-        title: `${c.name} Mortgage Guide — ${EMIRATES[c.emirate].name} Freehold Financing & Closing Costs`,
-        description: `Buying in ${c.name} (${EMIRATES[c.emirate].name}) with a UAE mortgage: CBUAE LTV limits, ${EMIRATES[c.emirate].regulator} transfer rules, developers and budget calculator.`,
+        title: fitTitle(`${c.name} Mortgage Guide — ${EMIRATES[c.emirate].name} Freehold Financing & Closing Costs`),
+        description: fitDescription(`Buying in ${c.name} (${EMIRATES[c.emirate].name}) with a UAE mortgage: CBUAE LTV limits, ${EMIRATES[c.emirate].regulator} transfer rules, developers and budget calculator.`),
         alternates: {
           canonical: `/areas/${emirate}/${community}`,
           ...(AR_COMMUNITIES.includes(c.slug) ? { languages: { 'ar-AE': `/ar/areas/${emirate}/${community}` } } : {}),

@@ -115,7 +115,7 @@ export default function PropertyMatchmakerModal({
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#e3e7ee] pb-4">
               <div className="flex items-center gap-3">
-                <img src="/brand/icon.svg" alt="" width={34} height={34} className="h-8 w-8 object-contain" />
+                <img loading="lazy" decoding="async" src="/brand/icon.svg" alt="" width={34} height={34} className="h-8 w-8 object-contain" />
                 <div>
                   <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0e6954]">
                     Betterway Property &amp; Budget Advisory

@@ -3,10 +3,11 @@ import { PageHero, Section, CtaBand, FaqList, Disclosure } from '@/components/ui
 import RateTable from '@/components/RateTable';
 import Calculator from '@/components/calc/Calculator';
 import { CostBars } from '@/components/Charts';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'UAE 24-Bank Mortgage Lender Directory, EIBOR Revert & Floor Guide',
-  description: 'Directory of all 24 UAE mortgage banks with original logos, plus how introductory fixed periods, 3M EIBOR revert margins and minimum floor clauses work.',
+  title: fitTitle('UAE 24-Bank Mortgage Lender Directory, EIBOR Revert & Floor Guide'),
+  description: fitDescription('Directory of all 24 UAE mortgage banks with original logos, plus how introductory fixed periods, 3M EIBOR revert margins and minimum floor clauses work.'),
   alternates: { canonical: '/rates/uae-mortgage-rates-eibor-revert-bible' },
 };
 

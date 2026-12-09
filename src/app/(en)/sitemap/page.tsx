@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { PageHero, Section } from '@/components/ui';
 import { ROUTES } from '@/lib/routes';
 import { SITE } from '@/data/site';
+import { fitTitle } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: 'Sitemap', alternates: { canonical: '/sitemap' } };
+export const metadata: Metadata = { title: fitTitle('Sitemap'), alternates: { canonical: '/sitemap' } };
 
 const SILOS = ['Core & AI endpoints', 'Mortgage products', 'Calculators & tools', 'Rates & comparisons', 'Off-plan handover', 'Communities', 'Non-resident countries', 'Affordability', 'Advisory', 'Guides', 'Client portal & partner hub', 'العربية'];
 

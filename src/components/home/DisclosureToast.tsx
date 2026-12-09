@@ -55,7 +55,7 @@ export default function DisclosureToast() {
           role="note"
           aria-label="Regulatory notice"
         >
-          <img
+          <img loading="lazy" decoding="async"
             src="/brand/icon.svg"
             alt=""
             width={24}

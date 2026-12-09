@@ -327,7 +327,7 @@ export function FaqList({ faqs }: { faqs: FaqT[] }) {
         {faqs.map((f, i) => (
           <details key={f.q} open={i === 0} className="homy-faq-item group">
             <summary className="homy-faq-btn list-none">
-              <span>{f.q}</span>
+              <h3 style={{ font: 'inherit', margin: 0 }}>{f.q}</h3>
               <span className="homy-faq-icon bg-[#f7f8fa] transition group-open:rotate-45" aria-hidden="true">
                 +
               </span>
@@ -428,7 +428,7 @@ export function CtaBand({
       <GradientBackground className="!min-h-0">
         <div className="wrap pb-36 pt-20 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:pb-44 lg:pt-24">
           <div className="max-w-2xl">
-            <img src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1120} height={330} className="h-10 w-auto" />
+            <img loading="lazy" decoding="async" src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1120} height={330} className="h-10 w-auto" />
             <h2 className="homy-h2 mt-6 !text-white">
               <Rich text={title} />
             </h2>

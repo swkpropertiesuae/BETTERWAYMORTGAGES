@@ -336,7 +336,7 @@ export function TeamPortfolio({
                   </button>
 
                   <div className="relative aspect-[3/4] bg-[#070e1a] md:aspect-auto md:min-h-[540px]">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={selected.main ? `${selected.main}-lg.webp` : view8k ? selected.portrait8k : selected.portrait}
                       alt={`${selected.name} studio portrait`}
                       className="h-full w-full object-cover object-top"

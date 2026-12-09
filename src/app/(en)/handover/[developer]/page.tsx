@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { PageHero, Section, Facts, CtaBand, LinkGrid } from '@/components/ui';
 import Calculator from '@/components/calc/Calculator';
 import { DEVELOPERS, devBy, projectsOf } from '@/data/handover';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => DEVELOPERS.filter((d) => d.hub).map((d) => ({ developer: d.slug }));
@@ -11,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ developer
   const d = devBy((await params).developer);
   return d
     ? {
-        title: `${d.name} Handover Mortgages — CBUAE Rules, Escrow & Developments`,
-        description: `Handover mortgage guide for ${d.name} developments: CBUAE LTV rules, ${d.escrow} process, Approved Project List checks and tracked communities.`,
+        title: fitTitle(`${d.name} Handover Mortgages — CBUAE Rules, Escrow & Developments`),
+        description: fitDescription(`Handover mortgage guide for ${d.name} developments: CBUAE LTV rules, ${d.escrow} process, Approved Project List checks and tracked communities.`),
         alternates: { canonical: `/handover/${d.slug}` },
       }
     : {};

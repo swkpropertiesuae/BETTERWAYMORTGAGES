@@ -7,11 +7,12 @@ import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import LogoMarquee from '@/components/LogoMarquee';
 import { BANKS } from '@/data/banks';
 import { COMMUNITIES } from '@/data/communities';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: 'BetterClose — Property Budget, Form F & Transfer Advisory Dubai | Betterway',
+  title: fitTitle('BetterClose — Property Budget, Form F & Transfer Advisory Dubai | Betterway'),
   description:
-    'BetterClose aligns your Dubai property purchase with verified bank pre-approval, Form F valuation protection clauses, independent valuation coordination, and DLD trustee conveyancing.',
+    fitDescription('BetterClose aligns your Dubai property purchase with verified bank pre-approval, Form F valuation protection clauses, independent valuation coordination, and DLD trustee conveyancing.'),
   alternates: { canonical: '/concierge' },
 };
 

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid } from '@/components/ui';
 import { RateRequestCard } from '@/components/portal/RequestForms';
 import { BANKS } from '@/data/banks';
+import { fitTitle, fitDescription } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => BANKS.map((b) => ({ bank: b.slug }));
@@ -13,8 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ bank: str
   const b = find((await params).bank);
   return b
     ? {
-        title: `${b.name} Mortgage — Get Your Offer Through Betterway`,
-        description: `Apply for a ${b.name} home loan through Betterway and see how it stacks up against 23 other UAE banks first. One application, AED 0 advisory fee.`,
+        title: fitTitle(`${b.name} Mortgage — Get Your Offer Through Betterway`),
+        description: fitDescription(`Apply for a ${b.name} home loan through Betterway and see how it stacks up against 23 other UAE banks first. One application, AED 0 advisory fee.`),
         alternates: { canonical: `/rates/${b.slug}`, languages: { 'ar-AE': `/ar/rates/${b.slug}` } },
       }
     : {};
@@ -43,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
         capsule={`${b.name} is one of 24 licensed UAE banks on our panel. Apply through Betterway and we check your profile against every other lender too — same bank if it wins, a better one if it doesn't. AED 0 advisory fee.`}
       >
         <div className="mt-6 inline-flex h-14 items-center rounded-2xl border border-line bg-white px-5 shadow-sm">
-          <img src={b.logo} alt={`${b.name} logo`} className="h-8 w-auto max-w-[180px] object-contain" />
+          <img loading="lazy" decoding="async" src={b.logo} alt={`${b.name} logo`} className="h-8 w-auto max-w-[180px] object-contain" />
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#rate-request" className="btn btn-primary">
