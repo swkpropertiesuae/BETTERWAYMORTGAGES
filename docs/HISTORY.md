@@ -5,6 +5,11 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **SEO clean-up and marketing plan.** `src/middleware.ts` sends `http://` and `www.` to `https://` on the bare
+  domain with a 301. Every title and meta description goes through `fitTitle()` / `fitDescription()`
+  (`src/lib/seo-meta.ts`), so none runs past 60 or 160 characters. FAQ questions render as `<h3>`; the broker-vs-bank,
+  About, Specialists and Reviews pages gain summaries, tables and FAQs; images below the fold load lazily. Plan in
+  `docs/DIGITAL_MARKETING_PLAN.md`.
 - **Black house in the logo.** The house inside the logo mark is black (#060E19) in every variant, on dark and
   light backgrounds alike, matching the master artwork.
 - **White house in the logo, five golden-hour hero frames.** The house inside the logo mark is white in every variant
