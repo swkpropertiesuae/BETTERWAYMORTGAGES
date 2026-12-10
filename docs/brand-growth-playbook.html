@@ -3,54 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Betterway Mortgages brand and growth playbook</title>
-<meta name="claude:search" content="A brand and growth playbook for a Dubai mortgage broker: a step-by-step roadmap to build a premium digital brand, a business plan for every staff role with daily routines, targets and KPIs, and a social media and digital presence plan. Navy and brass document with a growth flywheel diagram, role tabs, channel tables and a weekly content calendar. Also a sales playbook, marketing plan or team operating manual.">
+<title>Betterway Mortgages six-month brand report</title>
+<meta name="claude:search" content="A six-month brand and growth report for a Dubai mortgage broker, January to June 2027: a month-by-month plan to become a leading brand, an individual report for the owners and every staff role with monthly targets, routines and social media duties, and a social media plan with content themes, channels and a weekly calendar. Navy and brass document with a rising six-step timeline, role tabs and tables. Also a business plan, sales targets sheet or team operating manual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a senior banker's operating manual: calm, specific, plain.
-   IDEA: the bound strategy book a private bank hands its relationship managers.
-   PICTURE: the Betterway growth flywheel, six stages around one engine.
+   IDEA: the bound six-month plan a private bank gives each relationship manager.
+   PICTURE: six steps rising from January to June, each with its milestone.
    COLOUR and TYPE: midnight navy fields, brass hairlines, white pages; Instrument Sans.
-   LAYOUT: navy masthead with flywheel, sticky section links, role tabs, tables that stack on phones. */
+   LAYOUT: navy masthead with the staircase, sticky section links, month cards, role tabs, stacking tables. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0a1220);--ink:light-dark(#0b1424,#e9edf3);--mute:light-dark(#4a5568,#a9b4c4);
---navy:#070e1a;--navy2:#0f1c33;--brass:#c9a24f;--brass2:light-dark(#9a7a33,#d9b866);
+--navy:#070e1a;--brass:#c9a24f;--brass2:light-dark(#8a6c2a,#d9b866);
 --panel:light-dark(#f5f6f8,#111c2e);--line:light-dark(#e2e5ea,#22304a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
 h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em;font-weight:600}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px;line-height:1.3}
 p{margin:0 0 1em;max-width:70ch}
 .mast{background:var(--navy);color:#eef1f6;border-bottom:1px solid var(--brass)}
-.mast .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 .mast p{color:#c4ccd8;font-size:18px}
 .mark{display:inline-flex;gap:10px;align-items:center;color:var(--brass);font-weight:600;margin-bottom:22px}
 .mark i{width:28px;height:1px;background:var(--brass)}
 .kpis{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
 .kpis div{border-left:1px solid var(--brass);padding-left:12px}
 .kpis b{display:block;font-size:24px;color:#fff;white-space:nowrap}.kpis span{font-size:13.5px;color:#aab5c5}
-.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-nav.scroll{position:static;display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:400px}
+.stair{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.stair .lab{font-size:13px;color:#c4ccd8;line-height:1.3;margin-bottom:8px;min-height:3.9em;display:flex;align-items:flex-end}
+.stair .blk{background:linear-gradient(180deg,#1b2d4d,#0f1c33);border:1px solid #2b3f63;border-top:2px solid var(--brass);border-radius:8px 8px 0 0;display:flex;flex-direction:column;justify-content:flex-start;padding:10px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.stair .blk b{color:#fff;font-size:15px}.stair .blk span{color:var(--brass);font-size:12.5px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--panel);outline:none}
 .alt{background:var(--panel)}
 .lead{font-size:18px;color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:15.5px}
-th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{font-weight:600;font-size:14px;color:var(--mute)}
 td.n,th.n{text-align:right;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
-.alt .card{background:var(--bg)}
-.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
-.step .wk{font-weight:600;color:var(--brass2);font-size:14px}
-.step ul,.card ul{margin:.3em 0 0;padding-left:1.1em}.step li,.card li{margin:.25em 0}
+.card ul{margin:.3em 0 0;padding-left:1.1em}.card li{margin:.25em 0}
+.month{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.month .when{font-weight:600;color:var(--brass2)}.month .when b{display:block;font-size:22px;color:var(--ink)}
+.month .goal{background:var(--navy);color:#eef1f6;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:15.5px}
+.month .goal b{color:var(--brass)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.cols h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.cols ul{margin:0;padding-left:1.1em;font-size:15.5px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
 .tabs button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -62,269 +70,232 @@ td.n,th.n{text-align:right;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.role.on{animation:none}}
 .rolehead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-bottom:18px}
 .target{background:var(--navy);color:#eef1f6;border-radius:14px;padding:20px}
-.target b{font-size:22px;color:#fff}.target small{display:block;color:#aab5c5;font-size:13.5px;margin-top:4px}
+.target b{font-size:22px;color:#fff}.target small{display:block;color:#aab5c5;font-size:13.5px;margin-bottom:4px}
+.sub{margin:26px 0 10px}
 .note{font-size:14px;color:var(--mute);border-left:2px solid var(--brass);padding-left:12px;margin-top:14px}
-.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin:2px 4px 2px 0}
-.check li{list-style:none;position:relative;padding-left:26px}.check{padding-left:0!important}
+.check{padding-left:0!important}.check li{list-style:none;position:relative;padding-left:26px}
 .check li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2px solid var(--brass2);border-bottom:2px solid var(--brass2);transform:rotate(-45deg)}
 footer{background:var(--navy);color:#aab5c5;font-size:14px}
-@media(max-width:860px){.mast .wrap,.rolehead{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:860px){.mast .wrap,.rolehead{grid-template-columns:minmax(0,1fr)}.stairs{height:330px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.month{grid-template-columns:minmax(0,1fr);gap:8px}.stairs{gap:4px;height:300px}.stair .lab{font-size:11px}.stair .blk{padding:8px 4px}.stair .blk b{font-size:13px}.stair .blk span{font-size:11px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 
 <header class="mast band"><div class="wrap">
   <div>
-    <div class="mark"><i></i>Betterway Mortgages · brand and growth playbook · December 2026</div>
-    <h1>Become the mortgage brand Dubai trusts first, then let every team member feed it</h1>
-    <p>Huspy and Holo did not win on rates. They won on one clear promise, a product people can use without calling anyone, and a partner network that sends deals every week. Betterway already has the harder part: senior advisors with 15+ years and access to 24 banks. This plan turns that into a brand, a lead engine and a scorecard for each role.</p>
+    <div class="mark"><i></i>Betterway Mortgages · six-month report · January to June 2027</div>
+    <h1>Six months to become the mortgage name Dubai trusts first</h1>
+    <p>Betterway already has what a leading brand needs underneath: senior advisors with 15+ years and access to 24 banks. This report sets out what we do each month to make that visible, and what each owner and staff member contributes every day, every week and on social media.</p>
     <div class="kpis">
-      <div><b>6 phases</b><span>over 12 months</span></div>
-      <div><b>8 roles</b><span>each with targets</span></div>
-      <div><b>7 channels</b><span>one weekly calendar</span></div>
+      <div><b>6 months</b><span>one goal each month</span></div>
+      <div><b>8 individual reports</b><span>owners and every role</span></div>
+      <div><b>150 leads a week</b><span>target by June</span></div>
     </div>
   </div>
-  <div class="fig" aria-label="Growth flywheel: Promise, Content, Leads, Advice, Disbursal, Reviews and referrals, around the Betterway OS"><svg id="wheel" role="img"></svg></div>
+  <div class="stairs" id="stairs" aria-label="Six monthly milestones rising from January to June"></div>
 </div></header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#lessons">Lessons</a><a href="#roadmap">Step by step</a><a href="#team">Staff plans</a><a href="#engine">Lead engine</a><a href="#social">Social and digital</a><a href="#calendar">Weekly calendar</a><a href="#scorecard">Scorecard</a><a href="#first30">First 30 days</a>
+  <a href="#promise">The brand</a><a href="#months">Month by month</a><a href="#people">Individual reports</a><a href="#social">Social media</a><a href="#calendar">Weekly calendar</a><a href="#scorecard">Scorecard</a><a href="#review">How we review</a>
 </nav>
 
-<section class="band" id="lessons"><div class="wrap">
-  <h2>What Huspy and Holo do that we will copy, and where we beat them</h2>
-  <p class="lead">Copy the system, not the look. Our edge is seniority and a human advisor from first call to keys.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>What they do</th><th>Why it works</th><th>The Betterway version</th></tr></thead>
-    <tbody id="lessonRows"></tbody>
-  </table></div>
+<section class="band" id="promise"><div class="wrap">
+  <h2>What the brand stands for</h2>
+  <p class="lead">Everyone uses the same words. Every post, call, email signature and business card says the same promise.</p>
+  <div class="grid">
+    <div class="card"><h3>The promise</h3><p style="margin:0;font-size:19px">“24 banks compete for you. One senior advisor. No fee to you.”</p></div>
+    <div class="card"><h3>Three proof points</h3><ul><li>15+ years of senior mortgage experience</li><li>Access to 24 UAE banks</li><li>The bank pays us; the client pays no broker fee</li></ul></div>
+    <div class="card"><h3>How we sound</h3><p style="margin:0;color:var(--mute)">A senior banker who is on your side: calm, specific, plain. Name the fee, the rule, the date. No “best”, “#1” or “guaranteed”.</p></div>
+    <div class="card"><h3>How we look</h3><p style="margin:0;color:var(--mute)">The fixed logo, navy and brass, Instrument Sans, real people in real Dubai. No stock handshakes or AI faces.</p></div>
+  </div>
 </div></section>
 
-<section class="band alt" id="roadmap"><div class="wrap">
-  <h2>Step by step: six phases from broker to brand</h2>
-  <p class="lead">Each phase has one owner and ends with something you can check. Don't start the next phase until the current one's checkpoint is met.</p>
-  <div id="steps"></div>
+<section class="band alt" id="months"><div class="wrap">
+  <h2>Month by month: January to June 2027</h2>
+  <p class="lead">Each month has one goal, the work for each team and a checkpoint the owners review on the last Monday of the month.</p>
+  <div id="monthList"></div>
 </div></section>
 
-<section class="band" id="team"><div class="wrap">
-  <h2>A business plan for every role</h2>
-  <p class="lead">Pick a role to see its targets, daily routine, weekly rhythm, where its business comes from and what it's measured on. Every lead, call and case is logged in Betterway OS. If it isn't logged, it didn't happen.</p>
+<section class="band" id="people"><div class="wrap">
+  <h2>Individual reports: owners and every staff role</h2>
+  <p class="lead">Choose a role. Each report gives the main target, monthly targets for all six months, the daily and weekly routine, social media duties and the Friday report that person sends. Everything is logged in Betterway OS; if it isn't logged, it didn't happen.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="roles"></div>
-  <p class="note">The targets are starting points for an experienced team. Set each person's own numbers in the first month from their actual pipeline in the OS, then review them every quarter.</p>
+  <p class="note">These targets are starting points. In January, set each person's own numbers from their real pipeline in the OS, then adjust them at the end of March.</p>
 </div></section>
 
-<section class="band alt" id="engine"><div class="wrap">
-  <h2>The lead engine: ten sources, each with an owner</h2>
-  <p class="lead">Huspy's growth came mainly from agents and partners, and Holo's from search and content. We run both, with referrals from past clients on top.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>Source</th><th>Owner</th><th>How it works</th><th class="n">Share of leads, month 6</th></tr></thead>
-    <tbody id="srcRows"></tbody>
-  </table></div>
-  <p class="note">Response rule for every source: first contact within 5 minutes in working hours, by call, then WhatsApp. A lead left for an hour is worth much less.</p>
-</div></section>
-
-<section class="band" id="social"><div class="wrap">
-  <h2>Social media and digital presence</h2>
-  <p class="lead">One voice everywhere: a senior banker who is on your side. Calm, specific, plain. Every post names a real figure, a bank rule or a date, never a superlative.</p>
-  <h3 style="margin-top:8px">Five content pillars</h3>
+<section class="band alt" id="social"><div class="wrap">
+  <h2>Social media for the next six months</h2>
+  <p class="lead">The brand is built by real faces. The marketing lead runs the channels, but every owner and advisor appears on camera and posts on LinkedIn every week.</p>
+  <h3>Five content themes</h3>
   <div class="grid" id="pillars" style="margin:14px 0 34px"></div>
-  <h3>Channel by channel</h3>
+  <h3>Growth targets by month</h3>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Channel</th><th>Who it reaches</th><th>Cadence</th><th>Content</th><th>Owner</th></tr></thead>
+    <thead><tr><th>Channel</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th></tr></thead>
+    <tbody id="socRows"></tbody>
+  </table></div>
+  <h3 style="margin-top:34px">Channel by channel</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Channel</th><th>Who it reaches</th><th>How often</th><th>What we post</th><th>Owner</th></tr></thead>
     <tbody id="chanRows"></tbody>
   </table></div>
-  <h3 style="margin-top:34px">Digital foundations, in order</h3>
-  <div class="grid" id="found" style="margin-top:14px"></div>
+  <h3 style="margin-top:34px">Rules for everyone posting</h3>
+  <div class="card"><ul class="check" id="rules"></ul></div>
 </div></section>
 
-<section class="band alt" id="calendar"><div class="wrap">
-  <h2>One week of content</h2>
-  <p class="lead">Repeat this every week. Film the whole week in one 2-hour session on Monday; the marketing lead edits and schedules.</p>
+<section class="band" id="calendar"><div class="wrap">
+  <h2>One week of content, repeated every week</h2>
+  <p class="lead">Film the whole week on Monday in one 2-hour session; the marketing lead edits and schedules.</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Day</th><th>Instagram and TikTok</th><th>LinkedIn</th><th>Website, email and WhatsApp</th></tr></thead>
     <tbody id="calRows"></tbody>
   </table></div>
 </div></section>
 
-<section class="band" id="scorecard"><div class="wrap">
-  <h2>The weekly scorecard</h2>
-  <p class="lead">Reviewed by the managing director every Monday at 9:00, 30 minutes, straight from the OS and GA4. Red numbers get one named action each.</p>
+<section class="band alt" id="scorecard"><div class="wrap">
+  <h2>Company scorecard</h2>
+  <p class="lead">The goal for the end of each month. Reviewed every Monday at 9:00 from the OS, GA4 and the social platforms.</p>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Metric</th><th>Where it comes from</th><th class="n">Month 3 goal</th><th class="n">Month 12 goal</th></tr></thead>
+    <thead><tr><th>Metric</th><th class="n">Jan</th><th class="n">Feb</th><th class="n">Mar</th><th class="n">Apr</th><th class="n">May</th><th class="n">Jun</th></tr></thead>
     <tbody id="kpiRows"></tbody>
   </table></div>
-  <p class="note">Advertising financial products in the UAE: show representative rates and fees where you quote them, follow CBUAE consumer-protection rules and Meta and Google financial-services policies, and have compliance approve ad copy before launch. Never publish rates, volumes or approval odds you can't back up in writing.</p>
+  <p class="note">Advertising mortgages in the UAE: show representative rates and fees where you quote them, follow CBUAE consumer-protection rules and Meta and Google financial-services policies, and have compliance approve ad copy before launch. Never publish rates, volumes or approval odds we can't back up in writing.</p>
 </div></section>
 
-<section class="band alt" id="first30"><div class="wrap">
-  <h2>The first 30 days</h2>
-  <div class="grid" id="weeks"></div>
+<section class="band" id="review"><div class="wrap">
+  <h2>How we review progress</h2>
+  <div class="grid" id="rhythm"></div>
 </div></section>
 
-<footer class="band"><div class="wrap">Betterway Mortgages · internal playbook · prepared 10 December 2026. Channel budgets, keywords and tracking are in the repository's DIGITAL_MARKETING_PLAN.md and DIGITAL_MARKETING_SETUP.md.</div></footer>
+<footer class="band"><div class="wrap">Betterway Mortgages · internal report · prepared 10 December 2026. Ad budgets, keywords and tracking are in DIGITAL_MARKETING_PLAN.md and DIGITAL_MARKETING_SETUP.md in the website repository.</div></footer>
 
 <script>{
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const M=['Jan','Feb','Mar','Apr','May','Jun'];
 
-const lessons=[
-["One promise, said the same way everywhere","People remember one sentence, not a list of services","\"24 banks compete for you. One senior advisor. No fee to you.\" On the site, every profile, email signature and business card"],
-["An app-like journey: check eligibility, apply and upload documents online","Buyers want to start at 11pm without calling anyone","The site already has calculators, /apply and the client portal. Push them in every ad and reply, and show case progress in the portal"],
-["A partner programme for real estate agents","Agents meet buyers before brokers do; one agent can send 2 to 4 deals a month","A Betterway Partner programme: fast pre-approvals for the agent's buyers, a monthly rate sheet, deal status updates and a quarterly partner evening"],
-["Content that answers real questions","Search and AI answers send buyers who are already ready to act","Two plain-English guides a week, each answering one client question in the first 60 words, with current EIBOR, LTV and fees, written by a named advisor"],
-["Founders and advisors who are visible","People trust people, not logos","The managing director and senior advisors post on LinkedIn and appear on camera every week. Real faces, real office, no stock photos"],
-["Reviews everywhere","A Google rating is the first thing a buyer checks","Ask every disbursed client for a Google review and a short video. Goal: 100 reviews at 4.9 within 12 months"]];
-$('#lessonRows').innerHTML=lessons.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+const stairs=[["Jan","Foundations","Every profile matches"],["Feb","Lead engine","5-minute response"],["Mar","Content","Daily posting"],["Apr","Partners","50 active agencies"],["May","Authority","Press and events"],["Jun","Leading brand","150 leads a week"]];
+$('#stairs').innerHTML=stairs.map((s,i)=>'<div class="stair"><div class="lab">'+esc(s[2])+'</div><div class="blk" style="height:'+(22+i*13)+'%"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div></div>').join('');
 
-const steps=[
-["Weeks 1–2","Fix the foundations","Managing director",["Write the brand promise, the one-line bio and the three proof points (15+ years, 24 banks, no fee to you)","Same logo, photo, bio and link on Instagram, TikTok, LinkedIn, Facebook, YouTube and Google Business Profile","Professional team portraits and office photos in one session","Every staff member gets a branded WhatsApp Business profile, email signature and digital business card"],"Every profile matches; every staff member is set up in the OS"],
-["Weeks 3–6","Switch on the lead engine","Head of sales",["Five-minute response rule live, with a shared WhatsApp inbox and call routing","Google Search brand and core campaigns live; Meta lead ads live (budgets in DIGITAL_MARKETING_PLAN.md)","Partner programme launched with the first 20 agencies","Review request sent automatically at disbursal"],"Leads arrive every day from at least four sources"],
-["Weeks 5–10","Start the content machine","Marketing lead",["Monday filming day: 6 short videos a week","Two website guides a week; monthly EIBOR and rates newsletter","Advisors post on LinkedIn twice a week","Arabic versions of the top 10 money pages"],"Four weeks in a row with every planned post published"],
-["Months 3–4","Build the partner network","Partnerships manager",["50 active agencies, 5 developers, 2 relocation or HR firms","Monthly rate sheet and broker-of-the-month update to every partner","First quarterly partner evening","Co-branded pre-approval certificate for agents' buyers"],"Partners send 30% of all leads"],
-["Months 5–8","Become the authority","Managing director",["Pitch an \"EIBOR outlook\" data piece to Gulf News, Khaleej Times and The National","Monthly LinkedIn Live or Instagram Live Q&A with a senior advisor","Speak at two property events or developer launches","YouTube: one 8–12 minute explainer a month"],"Named in press twice; branded searches growing month on month"],
-["Months 9–12","Scale what works","Whole team",["Move budget to channels under AED 400 per qualified lead","Hire to match: one advisor for every 25 to 30 new qualified leads a month","Client referral programme with a thank-you gift after disbursal","Annual brand review: what people say about us, in their words"],"Cost per disbursal falling; 30% of deals from referrals and repeat partners"]];
-$('#steps').innerHTML=steps.map((s,i)=>'<div class="step"><div class="wk">'+esc(s[0])+'</div><div><h3>'+(i+1)+'. '+esc(s[1])+' <span class="tag">Owner: '+esc(s[2])+'</span></h3>'+li(s[3])+'<p class="note" style="margin-top:10px">Checkpoint: '+esc(s[4])+'</p></div></div>').join('');
+const months=[
+{m:"January",n:"Month 1",goal:"Look like one brand everywhere",
+ owners:["Approve the promise, bio and proof points","Book the team photo and video shoot","Set each person's six-month targets from the OS"],
+ sales:["Every staff member set up in the OS with targets","Call scripts and objection answers written","Past-client list cleaned for referral calls"],
+ partners:["List of 80 target agencies and 15 developers","Partner pack: rate sheet, pre-approval process, contacts"],
+ marketing:["Same logo, photo, bio and link on every profile and Google Business Profile","Brand kit and Canva templates","Branded WhatsApp, email signature and digital card for each person"],
+ check:"Every profile matches; all staff have targets in the OS"},
+{m:"February",n:"Month 2",goal:"Answer every lead within 5 minutes",
+ owners:["Approve February ad budget and copy with compliance","First monthly owners' review"],
+ sales:["5-minute response rule live with lead routing","Shared WhatsApp inbox","Review and referral request sent at every disbursal"],
+ partners:["Partner programme launched with the first 20 agencies","Weekly rate sheet every Monday"],
+ marketing:["Google brand and core search campaigns live","Meta lead ads live","First Monday filming session"],
+ check:"Average first response under 10 minutes; leads every day from at least four sources"},
+{m:"March",n:"Month 3",goal:"Publish every day",
+ owners:["Owners appear in one video and two LinkedIn posts every week","Quarter review: reset individual targets"],
+ sales:["Advisors film one video a week and post twice on LinkedIn","35 Google reviews in total"],
+ partners:["30 active partners","First lunch-and-learn at agency offices"],
+ marketing:["6 short videos and 2 website guides every week","First monthly rates newsletter","Arabic versions of the top 10 pages"],
+ check:"Four weeks in a row with every planned post published"},
+{m:"April",n:"Month 4",goal:"Grow the partner network",
+ owners:["Meet three developers' sales heads","Host the first quarterly partner evening"],
+ sales:["Each advisor has 10 active agent partners","Refinance calls to clients whose fixed rate ends within 6 months"],
+ partners:["50 active agencies, 5 developers, 2 relocation or HR firms","Co-branded pre-approval certificate for agents' buyers"],
+ marketing:["Partner spotlight posts every week","Remarketing to calculator users who didn't apply"],
+ check:"Partners and referrals bring 30% of all leads"},
+{m:"May",n:"Month 5",goal:"Become the voice of the market",
+ owners:["Pitch a rates-outlook data piece to UAE business press","Speak at one property event or developer launch"],
+ sales:["Monthly live Q&A with a senior advisor","Video testimonials from three clients (with written consent)"],
+ partners:["Advisor desk days at two developer sales centres"],
+ marketing:["First YouTube explainer; Shorts from every reel","Move budget to channels under AED 450 per qualified lead"],
+ check:"At least one press mention; branded searches up month on month"},
+{m:"June",n:"Month 6",goal:"Scale what works",
+ owners:["Six-month review against this report","Decide hires: one advisor per 25–30 extra qualified leads a month"],
+ sales:["Client referral programme with a thank-you gift","100% of disbursed clients asked for a review"],
+ partners:["Second partner evening; top-partner awards"],
+ marketing:["Scale winning campaigns by 20% a week","Plan July to December from the data"],
+ check:"150 qualified leads a week; 40% of leads from partners and referrals"}];
+$('#monthList').innerHTML=months.map(x=>'<div class="month"><div class="when">'+esc(x.n)+'<b>'+esc(x.m)+' 2027</b></div><div><div class="goal"><b>Goal:</b> '+esc(x.goal)+'</div><div class="cols"><div><h4>Owners</h4>'+ul(x.owners)+'</div><div><h4>Sales and advisors</h4>'+ul(x.sales)+'</div><div><h4>Partnerships</h4>'+ul(x.partners)+'</div><div><h4>Marketing and social</h4>'+ul(x.marketing)+'</div></div><p class="note">Checkpoint: '+esc(x.check)+'</p></div></div>').join('');
 
 const roles=[
-{id:"md",name:"Managing director",target:"The brand's face and its scorecard",sub:"Owns revenue, partners at the top and the weekly review",
- day:["30 min: review yesterday's leads, cases and stuck files in the OS","Call two partners or developers","Record or approve one piece of content"],
- week:["Monday 9:00 scorecard meeting","One LinkedIn post with a market view","One meeting with a bank relationship manager","Approve ad copy with compliance"],
- src:["Developers and large agencies","Bank relationship managers","Press, events and LinkedIn"],
- kpi:["Monthly disbursed volume","Cost per disbursal","Google rating and review count","Branded search growth"]},
-{id:"hos",name:"Head of sales",target:"Team conversion from qualified lead to disbursal",sub:"Owns lead routing, the 5-minute rule and coaching",
+{id:"own",name:"Owners and managing director",target:"The brand's face and its results",sub:"Owns revenue, senior partners, the budget and the monthly review",
+ t:[["Disbursed deals (company)","10","14","18","24","28","32"],["Developer and bank meetings","4","4","5","6","6","6"],["LinkedIn posts (each owner)","4","6","8","8","8","8"],["Videos on camera","2","4","4","4","4","4"]],
+ day:["30 minutes in the OS: yesterday's leads, cases and stuck files","Call two partners, developers or bank contacts","Approve or record one piece of content"],
+ week:["Monday 9:00 scorecard meeting (30 minutes)","One meeting with a bank relationship manager","Approve ad copy with compliance","Thank the week's top performer in front of the team"],
+ soc:["Two LinkedIn posts a week: a market view and a team or client story","One video a week from the Monday filming session","Comment on partners' posts; share every advisor's best post"],
+ rep:["Disbursed volume against target","Partners met and what they promised","Biggest blocker for the team and the fix"]},
+{id:"hos",name:"Head of sales",target:"Lead-to-disbursal conversion",sub:"Owns lead routing, the 5-minute rule and coaching",
+ t:[["Average first response (minutes)","10","5","5","5","5","5"],["Lead to application","18%","20%","22%","25%","27%","30%"],["Calls reviewed with feedback","20","40","40","40","40","40"],["Own disbursals","3","3","4","4","4","4"]],
  day:["9:00 huddle, 15 minutes: yesterday's numbers, today's priorities","Route every new lead within 5 minutes","Listen to three calls and give feedback","Clear any case stuck more than 3 days"],
- week:["One-to-one with every advisor","Pipeline review stage by stage","Lost-deal review: why, and what we change","Update scripts and objection answers"],
- src:["All inbound leads (routing)","Their own senior client book"],
- kpi:["Lead-to-application rate","Application-to-pre-approval rate","Average days to pre-approval","Team volume against target"]},
-{id:"adv",name:"Mortgage advisor",target:"6–8 disbursals a month",sub:"Starting target for a senior advisor; set in month one from the OS",
- day:["Call every new lead within 5 minutes, then WhatsApp a short summary","Follow up open applications before 11:00","Five calls to past clients or partners: check-in, referral, renewal","Update every case in the OS before leaving"],
- week:["Visit two agency offices with the rate sheet","Two LinkedIn posts: one market fact, one anonymised client win","Film one short video on Monday","Ask every disbursed client for a review and a referral"],
- src:["Routed inbound leads","Their own agent partners (aim for 10 active)","Past clients: refinance, buyout, second property","Referrals from disbursed clients"],
- kpi:["Disbursals and volume","Lead-to-application rate","Response time","Reviews collected","Self-sourced leads share (aim 30%)"]},
-{id:"sdr",name:"Lead qualifier (telesales)",target:"40–60 calls a day, 25 qualified leads a week",sub:"Turns raw enquiries into booked advisor calls",
- day:["Call every new web, ad and WhatsApp lead within 5 minutes","Qualify: salary, employer, nationality, property, timeline, existing loans","Book a call with an advisor in the OS calendar","Re-contact non-converted leads from 7, 30 and 90 days ago"],
- week:["Clean up leads with no answer after five attempts","Share the three most common objections with the head of sales","Revive old leads with the monthly rate update"],
- src:["Website forms, calculators and /apply","Meta, Google and Snapchat lead ads","WhatsApp click-to-chat","Old leads in the OS"],
- kpi:["Speed to first call","Contact rate","Qualified leads per week","Booked advisor calls that happen"]},
-{id:"bd",name:"Partnerships manager",target:"10 new active partners a month",sub:"Agents, developers, relocation firms and HR teams",
- day:["Four agency or developer visits, or six calls","Send deal-status updates to partners whose buyers are in progress","Log every partner and every referred lead in the OS"],
- week:["Send the rate sheet to every partner on Monday","Attend one developer launch or open house","Run a 20-minute lunch-and-learn at one agency: how to get buyers pre-approved fast"],
- src:["RERA brokerages in Dubai, Abu Dhabi and Sharjah","Developer sales teams (off-plan handover)","Relocation companies and corporate HR","Banks' own referral desks"],
- kpi:["Active partners (sent a lead in the last 60 days)","Leads from partners","Partner deals disbursed","Partner retention per quarter"]},
-{id:"proc",name:"Case manager (processing)",target:"Pre-approval in 5 working days",sub:"Keeps every file moving from documents to keys",
- day:["Chase missing documents by 10:00","Submit complete files to banks the same day","Update the client and advisor in the portal after every bank response","Book valuations and track them"],
- week:["Review every case older than 14 days","Check bank policy changes and update the checklists","Share turnaround times per bank with the team"],
- src:["Not a lead source, but every fast, smooth file creates a review and a referral"],
- kpi:["Days from documents to pre-approval","Days from offer to disbursal","Files returned by banks for missing items","Client satisfaction after disbursal"]},
-{id:"mkt",name:"Marketing and content lead",target:"6 videos, 2 guides, 6 LinkedIn posts a week",sub:"Owns the brand, the calendar and paid media",
+ week:["One-to-one with every advisor","Pipeline review stage by stage","Lost-deal review: why, and what changes","Update scripts and objection answers"],
+ soc:["One LinkedIn post a week on a bank rule or approval tip","Appear in one video every two weeks","Share team wins (anonymised) with the marketing lead"],
+ rep:["Leads, applications, pre-approvals and disbursals by advisor","Response time","Top three objections and how we answered them"]},
+{id:"adv",name:"Mortgage advisor",target:"6–8 disbursals a month by June",sub:"For a senior advisor; set your own numbers in January from the OS",
+ t:[["Disbursals","3","4","5","6","7","8"],["Applications","8","10","12","14","16","18"],["Active agent partners","3","5","7","10","10","12"],["Google reviews collected","3","4","5","6","7","8"],["Self-sourced leads","10%","15%","20%","25%","30%","30%"]],
+ day:["Call every new lead within 5 minutes, then a short WhatsApp summary","Follow up open applications before 11:00","Five calls to past clients or partners: check-in, referral, refinance","Update every case in the OS before leaving"],
+ week:["Visit two agency offices with the rate sheet","Ask every disbursed client for a review and a referral","Film one video at the Monday session"],
+ soc:["Two LinkedIn posts a week: one market fact, one anonymised client win","One short video a week (rate of the week, myth or fact)","Share company posts to your network and WhatsApp status","Reply to comments on your posts the same day"],
+ rep:["Leads, applications, pre-approvals, disbursals","New partners and partner leads","Reviews and referrals collected","Posts published"]},
+{id:"sdr",name:"Lead qualifier",target:"25 qualified leads a week",sub:"Turns raw enquiries into booked advisor calls",
+ t:[["Calls a day","40","50","55","60","60","60"],["Qualified leads a week","12","15","18","20","22","25"],["Booked calls that happen","70%","75%","80%","80%","85%","85%"],["Old leads revived a month","10","15","20","20","25","25"]],
+ day:["Call every new web, ad and WhatsApp lead within 5 minutes","Qualify: salary, employer, nationality, property, timeline, existing loans","Book the advisor call in the OS calendar","Re-contact leads from 7, 30 and 90 days ago"],
+ week:["Close leads with no answer after five attempts","Report the three most common objections","Send old leads the monthly rate update"],
+ soc:["Answer Instagram, TikTok and Facebook direct messages within one hour in working hours","Move every serious message to WhatsApp and the OS","Collect the week's top questions for Saturday's video"],
+ rep:["Leads received by source","Contact rate and speed","Qualified and booked","Questions people asked most"]},
+{id:"bd",name:"Partnerships manager",target:"50 active partners by April, 80 by June",sub:"Agencies, developers, relocation firms and HR teams",
+ t:[["New partners signed","8","10","15","20","15","15"],["Active partners (lead in 60 days)","5","15","30","50","65","80"],["Leads from partners","10","25","45","70","90","110"],["Agency visits","40","50","50","50","50","50"]],
+ day:["Four agency or developer visits, or six calls","Send deal-status updates to partners with buyers in progress","Log every partner and referred lead in the OS"],
+ week:["Rate sheet to every partner on Monday","One developer launch or open house","One 20-minute lunch-and-learn at an agency"],
+ soc:["One partner spotlight post a week (with the partner's approval)","Photos from every agency visit and event for the marketing lead","Tag partners on LinkedIn; ask them to share"],
+ rep:["Partners met and signed","Active partners and their leads","Partner deals disbursed","Partner feedback"]},
+{id:"proc",name:"Case manager",target:"Pre-approval in 5 working days",sub:"Keeps every file moving from documents to keys",
+ t:[["Days to pre-approval","8","7","6","5","5","5"],["Days offer to disbursal","25","23","21","20","20","20"],["Files returned by banks","15%","12%","10%","8%","6%","5%"],["Client update after each bank reply","100%","100%","100%","100%","100%","100%"]],
+ day:["Chase missing documents by 10:00","Submit complete files the same day","Update the client and advisor in the portal after every bank reply","Book and track valuations"],
+ week:["Review every case older than 14 days","Update checklists for bank policy changes","Share turnaround by bank with the team"],
+ soc:["Send the marketing lead one “how a file moves” tip a week","Appear in one behind-the-desk video a month","Tell client care about every disbursal the same day"],
+ rep:["Cases by stage and age","Turnaround by bank","Files returned and why"]},
+{id:"mkt",name:"Marketing and content lead",target:"Every planned post published, every week",sub:"Owns the brand, the calendar, social channels and paid media",
+ t:[["Short videos a week","3","4","6","6","6","6"],["Website guides a week","1","2","2","2","2","2"],["Cost per qualified lead (AED)","600","550","500","450","420","400"],["Instagram followers","1,500","2,500","3,500","5,000","6,500","8,000"]],
  day:["Reply to comments and messages within one hour","Check yesterday's ad spend and cost per lead","Edit and schedule today's content"],
- week:["Monday filming session with advisors","Publish two website guides","Weekly report: leads by channel, cost per qualified lead, top post","Test one new ad creative against the current best"],
- src:["Instagram, TikTok, LinkedIn, YouTube","Google and Meta ads","Search and AI answers (guides)","Email newsletter"],
- kpi:["Qualified leads by channel","Cost per qualified lead (goal under AED 400)","Followers and engagement rate","Organic clicks from Search Console"]},
-{id:"cs",name:"Client care (after disbursal)",target:"Every client contacted on day 7, 30 and 365",sub:"Turns one deal into reviews, referrals and the next deal",
- day:["Thank-you call and review request to clients disbursed this week","Send the referral link and a small thank-you gift","Log fixed-rate end dates in the OS"],
- week:["Call clients whose fixed rate ends in the next 6 months: refinance review","Collect one video testimonial (with written consent)","Update the referral list"],
- src:["Past clients: refinance, buyout, equity release","Referrals from past clients","Reviews that bring new clients"],
- kpi:["Reviews collected","Referral leads","Refinance and repeat deals","Net promoter score"]}];
+ week:["Monday filming session with owners and advisors","Publish two website guides","Test one new ad against the current best","Weekly report to owners"],
+ soc:["Run Instagram, TikTok, LinkedIn company page, YouTube and Facebook","Make each advisor's posts easy: templates, captions, a weekly topic list","Monthly social report: reach, followers, leads by post"],
+ rep:["Leads and cost per qualified lead by channel","Posts published against plan","Top post and why it worked","Next week's test"]},
+{id:"cs",name:"Client care",target:"Every client contacted on day 7, 30 and 365",sub:"Turns one deal into reviews, referrals and the next deal",
+ t:[["Google reviews (company total)","10","20","35","50","65","80"],["Referral leads","3","6","10","14","18","22"],["Refinance reviews booked","5","8","10","12","14","16"],["Video testimonials","0","1","2","3","4","5"]],
+ day:["Thank-you call and review request to this week's disbursed clients","Send the referral link and thank-you gift","Log fixed-rate end dates in the OS"],
+ week:["Call clients whose fixed rate ends within 6 months","Collect one video testimonial (written consent)","Reply to every Google review within 24 hours"],
+ soc:["Weekly Google Business Profile update with a photo","Turn approved reviews into quote cards for the marketing lead","Invite happy clients to follow and share"],
+ rep:["Reviews collected and rating","Referral leads","Refinance and repeat deals"]}];
 $('#tabs').innerHTML=roles.map((r,i)=>'<button role="tab" id="t-'+r.id+'" aria-controls="p-'+r.id+'" aria-selected="'+(i===0)+'">'+esc(r.name)+'</button>').join('');
-$('#roles').innerHTML=roles.map((r,i)=>'<div class="role'+(i===0?' on':'')+'" role="tabpanel" id="p-'+r.id+'" aria-labelledby="t-'+r.id+'"><div class="rolehead"><div><h3 style="font-size:24px">'+esc(r.name)+'</h3><p class="lead">'+esc(r.sub)+'</p></div><div class="target"><small>Main target</small><b>'+esc(r.target)+'</b></div></div><div class="grid"><div class="card"><h3>Every day</h3>'+li(r.day)+'</div><div class="card"><h3>Every week</h3>'+li(r.week)+'</div><div class="card"><h3>Where the business comes from</h3>'+li(r.src)+'</div><div class="card"><h3>Measured on</h3>'+li(r.kpi)+'</div></div></div>').join('');
+$('#roles').innerHTML=roles.map((r,i)=>'<div class="role'+(i===0?' on':'')+'" role="tabpanel" id="p-'+r.id+'" aria-labelledby="t-'+r.id+'">'+
+ '<div class="rolehead"><div><h3 style="font-size:24px">'+esc(r.name)+'</h3><p class="lead">'+esc(r.sub)+'</p></div><div class="target"><small>Main target</small><b>'+esc(r.target)+'</b></div></div>'+
+ '<h3 class="sub">Monthly targets</h3><div class="scroll"><table class="stack"><thead><tr><th>Target</th>'+M.map(m=>'<th class="n">'+m+'</th>').join('')+'</tr></thead><tbody>'+r.t.map(row=>'<tr><td>'+esc(row[0])+'</td>'+row.slice(1).map(v=>'<td class="n">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+ '<div class="grid" style="margin-top:22px"><div class="card"><h3>Every day</h3>'+ul(r.day)+'</div><div class="card"><h3>Every week</h3>'+ul(r.week)+'</div><div class="card"><h3>On social media</h3>'+ul(r.soc)+'</div><div class="card"><h3>Friday report (by 16:00)</h3>'+ul(r.rep)+'</div></div></div>').join('');
 const tabs=[...document.querySelectorAll('#tabs button')];
 const pick=b=>{tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#p-'+t.id.slice(2)).classList.toggle('on',on)});try{localStorage.setItem('bw-role',b.id)}catch(e){}};
 tabs.forEach((b,i)=>{b.tabIndex=i?-1:0;b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus();e.preventDefault()}})});
 try{const s=localStorage.getItem('bw-role');const b=s&&document.getElementById(s);if(b)pick(b)}catch(e){}
 
-const src=[
-["Real estate agents (partner programme)","Partnerships manager and advisors","Fast pre-approvals, rate sheet, status updates, partner evenings","25%"],
-["Google Search ads","Marketing lead","High-intent searches: mortgage broker dubai, refinance, non-resident mortgage","15%"],
-["Organic search and AI answers","Marketing lead","Guides, calculators and bank pages answering real questions","10%"],
-["Meta and Snapchat lead ads","Marketing lead","Short video ads to expats and Nationals, sent to /get-started","10%"],
-["Past-client referrals","Client care","Thank-you gift and referral link after disbursal","10%"],
-["Developers and off-plan handover","Partnerships manager","Handover mortgage desks at developer sales centres and launches","8%"],
-["Advisors' own networks","Each advisor","LinkedIn, community groups, past clients","7%"],
-["Instagram, TikTok and LinkedIn organic","Marketing lead and advisors","Reels, carousels and posts with a WhatsApp call to action","7%"],
-["Corporate HR and relocation firms","Partnerships manager","Lunch talks and a staff mortgage benefit","5%"],
-["Refinance and buyout of existing clients","Client care","Calls before fixed rates end","3%"]];
-$('#srcRows').innerHTML=src.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td class="n">'+esc(r[3])+'</td></tr>').join('');
-
-const pillars=[
-["Rate of the week","EIBOR today, what it means for a 2M flat, fixed against variable. Numbers on screen."],
-["The real cost","Cash to close, 4% DLD, bank fees, the 50% DBR rule, explained with one example."],
-["Myth or fact","\"Brokers cost more\", \"self-employed can't get a mortgage\". One myth, one fact, 30 seconds."],
-["Client stories","Anonymised wins with consent: the problem, the bank, the result. No invented testimonials."],
-["Behind the desk","Advisors at work, bank visits, partner evenings, the team. Real faces build trust."]];
+const pillars=[["Rate of the week","EIBOR today and what it means for a 2M flat; fixed against variable. Numbers on screen."],["The real cost","Cash to close, 4% DLD, bank fees and the 50% DBR rule, with one worked example."],["Myth or fact","“Brokers cost more”, “self-employed can't get a mortgage”. One myth, one fact, 30 seconds."],["Client stories","Anonymised wins with written consent: the problem, the bank, the result. Never invented."],["Behind the desk","Advisors at work, bank visits, partner evenings, the team. Real faces build trust."]];
 $('#pillars').innerHTML=pillars.map(p=>'<div class="card"><h3>'+esc(p[0])+'</h3><p style="margin:0;color:var(--mute)">'+esc(p[1])+'</p></div>').join('');
 
-const chans=[
-["Instagram","Expats 27–45 buying a first home","4 reels and 3 carousels a week; stories daily","All five pillars; WhatsApp button in bio","Marketing lead"],
-["TikTok","Younger expats and Nationals","Same 4 reels a week, native captions","Rate of the week, myth or fact","Marketing lead"],
-["LinkedIn","Professionals, business owners, agents, banks","Company page 2 a week; MD and each advisor 2 a week","Market data, client wins, partner spotlights","MD and advisors"],
-["YouTube","Buyers researching seriously","1 long explainer a month plus Shorts from reels","\"Buying in Dubai as a non-resident\", \"Off-plan handover mortgage\"","Marketing lead"],
-["Google Business Profile","Anyone searching the brand or \"broker near me\"","1 update a week; reply to every review in 24 hours","Photos, offers, guide links","Client care"],
-["WhatsApp Business","Every lead and client","Daily","Catalogue of 4 services, quick replies, monthly rate broadcast to opted-in contacts","Advisors and lead qualifier"],
-["Email newsletter","Leads who didn't convert, past clients, partners","Monthly, plus 7, 30 and 90 day nurture","EIBOR and rates, one guide, one client story","Marketing lead"]];
+const soc=[["Instagram followers","1,500","2,500","3,500","5,000","6,500","8,000"],["TikTok followers","800","1,500","2,500","4,000","5,500","7,000"],["LinkedIn company followers","800","1,000","1,300","1,600","2,000","2,500"],["YouTube subscribers","—","—","100","200","350","500"],["Posts a week (all channels)","10","14","18","18","20","20"],["Leads from social a month","15","30","50","70","90","110"]];
+$('#socRows').innerHTML=soc.map(r=>'<tr><td>'+esc(r[0])+'</td>'+r.slice(1).map(v=>'<td class="n">'+esc(v)+'</td>').join('')+'</tr>').join('');
+
+const chans=[["Instagram","Expats 27–45 buying a first home","4 reels and 3 carousels a week; stories daily","All five themes; WhatsApp button in bio","Marketing lead"],["TikTok","Younger expats and UAE Nationals","The same 4 reels, native captions","Rate of the week, myth or fact","Marketing lead"],["LinkedIn","Professionals, business owners, agents, banks","Company page 2 a week; owners and advisors 2 a week each","Market data, client wins, partner spotlights","Owners and advisors"],["YouTube","Buyers researching seriously","1 explainer a month from May; Shorts from every reel","Non-resident buying, off-plan handover, refinancing","Marketing lead"],["Google Business Profile","Anyone searching the brand","1 update a week; every review answered within 24 hours","Photos, guide links, team news","Client care"],["WhatsApp Business","Every lead and client","Daily","4-service catalogue, quick replies, monthly rate message to opted-in contacts","Advisors and lead qualifier"],["Email","Leads who didn't apply, past clients, partners","Monthly, plus 7, 30 and 90 day follow-ups","Rates update, one guide, one client story","Marketing lead"]];
 $('#chanRows').innerHTML=chans.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
 
-const found=[
-["Website","Keep the home page short and brand-led; detail lives on inner pages. Every page ends with one clear action: check eligibility or talk to an advisor."],
-["Google Business Profile and Bing Places","Same name, address and phone as the website. Weekly photos. Reviews answered within a day."],
-["Search Console, GA4 and ad pixels","Every lead tagged with its source so the OS shows which channel pays."],
-["Named authors","Every guide signed by a real advisor with their photo, licence and years of experience."],
-["Directories and press","Dubai Chamber, bank partner listings, property portals' broker directories, and two press pieces a year."],
-["Brand kit","Logo files, navy and brass palette, Instrument Sans, photo rules, Canva templates for reels, carousels and rate sheets."]];
-$('#found').innerHTML=found.map(p=>'<div class="card"><h3>'+esc(p[0])+'</h3><p style="margin:0;color:var(--mute)">'+esc(p[1])+'</p></div>').join('');
+const rules=["Use the brand templates; never change the logo","Every figure must be current and checkable: EIBOR, LTV, fees, dates","No client name, document or number without written consent","No rates promised in a post; invite people to ask for their own","Every post ends with one action: WhatsApp us or check your eligibility","Talk about what we do; never name or compare other brokers","Paid ads are approved by compliance first"];
+$('#rules').innerHTML=rules.map(x=>'<li>'+esc(x)+'</li>').join('');
 
-const cal=[
-["Monday","Filming session · Rate of the week reel","MD market view","Rate sheet to partners by WhatsApp and email"],
-["Tuesday","Carousel: the real cost of a 2M flat","Advisor post: one bank rule explained","Guide 1 published"],
-["Wednesday","Reel: myth or fact","Company page: partner spotlight","WhatsApp rate broadcast (opted-in)"],
-["Thursday","Carousel: client story (with consent)","Advisor post: anonymised client win","Guide 2 published"],
-["Friday","Reel: behind the desk","Company page: weekly EIBOR chart","Google Business Profile update"],
-["Saturday","Reel: answer to the week's top question","—","Reply to every comment and message"],
-["Sunday","Stories: poll or Q&A box","—","Plan next week's questions from the comments"]];
+const cal=[["Monday","Filming session · Rate of the week reel","Owner's market view","Rate sheet to partners"],["Tuesday","Carousel: the real cost of a 2M flat","Advisor post: one bank rule explained","Guide 1 published"],["Wednesday","Reel: myth or fact","Company page: partner spotlight","WhatsApp rate message (opted-in)"],["Thursday","Carousel: client story (with consent)","Advisor post: anonymised client win","Guide 2 published"],["Friday","Reel: behind the desk","Company page: weekly EIBOR chart","Google Business Profile update; Friday reports in"],["Saturday","Reel: answer to the week's top question","—","Reply to every comment and message"],["Sunday","Stories: poll or question box","—","Plan next week's topics from the comments"]];
 $('#calRows').innerHTML=cal.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>').join('');
 
-const kpis=[
-["Qualified leads per week","OS",'60','150'],
-["Speed to first contact","OS",'under 10 min','under 5 min'],
-["Lead to application","OS",'20%','30%'],
-["Application to disbursal","OS",'55%','65%'],
-["Cost per qualified lead","Ad platforms and OS",'under AED 500','under AED 400'],
-["Active agent partners","OS partner list",'30','100'],
-["Google reviews (rating)","Google Business Profile",'25 (4.8+)','100 (4.9)'],
-["Instagram followers","Instagram",'3,000','15,000'],
-["Organic clicks a month","Search Console",'1,000','8,000'],
-["Share of leads from referrals and partners","OS",'25%','40%']];
-$('#kpiRows').innerHTML=kpis.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="n">'+esc(r[2])+'</td><td class="n">'+esc(r[3])+'</td></tr>').join('');
+const kpis=[["Qualified leads a week","30","45","60","90","120","150"],["Average first response (minutes)","10","5","5","5","5","5"],["Lead to application","18%","20%","22%","25%","27%","30%"],["Disbursals a month","10","14","18","24","28","32"],["Cost per qualified lead (AED)","600","550","500","450","420","400"],["Active partners","5","15","30","50","65","80"],["Google reviews (rating 4.8+)","10","20","35","50","65","80"],["Organic website clicks a month","300","500","1,000","1,800","2,800","4,000"],["Leads from partners and referrals","10%","20%","25%","30%","35%","40%"]];
+$('#kpiRows').innerHTML=kpis.map(r=>'<tr><td>'+esc(r[0])+'</td>'+r.slice(1).map(v=>'<td class="n">'+esc(v)+'</td>').join('')+'</tr>').join('');
 
-const weeks=[
-["Week 1",["Agree the brand promise and one-line bio","Fix every social profile and Google Business Profile","Book the team photo shoot","Set the 5-minute response rule and lead routing"]],
-["Week 2",["Brand kit and Canva templates ready","WhatsApp Business for every advisor","First Monday filming session","Partner list: 60 target agencies"]],
-["Week 3",["Google brand and core search campaigns live","First 10 agency visits","Two guides published","Review request at disbursal switched on"]],
-["Week 4",["Meta lead ads live","First monthly newsletter","First Monday scorecard with real numbers","Set each person's targets from the OS"]]];
-$('#weeks').innerHTML=weeks.map(w=>'<div class="card"><h3>'+esc(w[0])+'</h3><ul class="check">'+w[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
-
-const s=$('#wheel');
-const stages=["Clear promise","Content and ads","Leads in 5 min","Senior advice","Fast disbursal","Reviews and referrals"];
-const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const cx=W/2,cy=H/2,small=W<420,R=Math.max(60,Math.min(W/2-(small?88:110),H/2-(small?62:76)));
- let g='<defs><radialGradient id="core" cx="50%" cy="40%"><stop offset="0" stop-color="#1b2d4d"/><stop offset="1" stop-color="#0a1426"/></radialGradient><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9a24f"/></marker></defs>';
- g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#24375a" stroke-width="1"/>';
- const n=stages.length,nr=small?24:30;
- for(let i=0;i<n;i++){const a1=-Math.PI/2+i*2*Math.PI/n,a2=a1+2*Math.PI/n,o=(nr+6)/R;
-  const x1=cx+R*Math.cos(a1+o),y1=cy+R*Math.sin(a1+o),x2=cx+R*Math.cos(a2-o),y2=cy+R*Math.sin(a2-o);
-  g+='<path d="M'+x1+' '+y1+' A'+R+' '+R+' 0 0 1 '+x2+' '+y2+'" fill="none" stroke="#c9a24f" stroke-width="1.5" marker-end="url(#ar)"/>'}
- const cr=R*.42;
- g+='<circle cx="'+cx+'" cy="'+(cy+4)+'" r="'+cr+'" fill="#000" opacity=".25"/><circle cx="'+cx+'" cy="'+cy+'" r="'+cr+'" fill="url(#core)" stroke="#c9a24f" stroke-width="1"/>';
- g+='<text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" fill="#fff" font-size="'+(small?14:17)+'" font-weight="600">Betterway OS</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" fill="#aab5c5" font-size="'+(small?11:13)+'">every lead logged</text>';
- stages.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
-  g+='<circle cx="'+x+'" cy="'+y+'" r="'+nr+'" fill="#0f1c33" stroke="#c9a24f" stroke-width="1.2"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="#c9a24f" font-size="'+(small?15:18)+'" font-weight="600">'+(i+1)+'</text>';
-  const lx=cx+(R+nr+10)*Math.cos(a),ly=cy+(R+nr+10)*Math.sin(a),c=Math.cos(a),anc=Math.abs(c)<.2?'middle':(c>0?'start':'end');
-  const dy=Math.sin(a)<-.8?-4:(Math.sin(a)>.8?14:5);
-  const w=t.split(' '),h=Math.ceil(w.length/2),ln=[w.slice(0,h).join(' '),w.slice(h).join(' ')].filter(Boolean),fs=small?11.5:13.5,top=Math.sin(a)<-.8?-(ln.length-1)*fs*1.15:0;
-  g+='<text x="'+lx+'" y="'+(ly+dy+top)+'" text-anchor="'+anc+'" fill="#e9edf3" font-size="'+fs+'">'+ln.map((l,k)=>'<tspan x="'+lx+'" dy="'+(k?fs*1.15:0)+'">'+esc(l)+'</tspan>').join('')+'</text>'});
- s.innerHTML=g};
-const ro=new ResizeObserver(draw);ro.observe(s);draw();
+const rhythm=[["Every day, 9:00","15-minute huddle: yesterday's numbers, today's priorities, any stuck case."],["Every Monday, 9:00","30-minute scorecard with the owners. Every red number gets one named action and an owner."],["Every Friday, 16:00","Each person sends their Friday report. The head of sales sums them up for Monday."],["Last Monday of the month","Owners check the month's checkpoint, recognise the top performers and set next month's focus."],["End of March and June","Quarter review: reset individual targets from real results; plan the next six months in June."]];
+$('#rhythm').innerHTML=rhythm.map(p=>'<div class="card"><h3>'+esc(p[0])+'</h3><p style="margin:0;color:var(--mute)">'+esc(p[1])+'</p></div>').join('');
 }</script>
 </body>
 </html>
