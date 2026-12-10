@@ -8,10 +8,10 @@ import { BANKS } from '@/data/banks';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
-  title: fitTitle('About Betterway Mortgages — Dubai & UAE'),
+  title: fitTitle('About Us: Independent Mortgage Broker, Dubai'),
   description:
     fitDescription('Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgage Broker L.L.C team and see how we structure UAE finance transparently.'),
-  alternates: { canonical: '/about-us' }, openGraph: pageOg(fitTitle('About Betterway Mortgages — Dubai & UAE'), fitDescription('Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgage Broker L.L.C team and see how we structure UAE finance transparently.'), '/about-us'),
+  alternates: { canonical: '/about-us' }, openGraph: pageOg(fitTitle('About Us: Independent Mortgage Broker, Dubai'), fitDescription('Dubai mortgage advice for home buyers, overseas investors and homeowners. Meet the Betterway Mortgage Broker L.L.C team and see how we structure UAE finance transparently.'), '/about-us'),
 };
 
 const ABOUT_FAQS = [

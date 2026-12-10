@@ -94,7 +94,8 @@ export function TeamPortfolio({
                         alt={`${exec.name} — ${exec.role} at Betterway Mortgages Dubai`}
                         width={900}
                         height={1200}
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.02]"
                       />
                       <span className="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-[7px] border border-white/20 bg-[#070e1a]/80 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#fcf1b7] backdrop-blur-md">
@@ -241,8 +242,8 @@ export function TeamPortfolio({
                     alt={`${member.name} — ${member.designation} at Betterway Mortgages Dubai`}
                     width={900}
                     height={1200}
-                    loading="eager"
-                    decoding="sync"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top transition duration-500 ease-out group-hover:scale-[1.03]"
                   />
                   <div
