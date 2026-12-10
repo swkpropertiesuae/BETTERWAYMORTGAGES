@@ -13,7 +13,7 @@ export const SITE = {
   domains: ['betterwaymortgages.ae', 'betterwaymortgages.com'],
   osUrl: OS_BASE_URL,
   osPortalUrl: `${OS_BASE_URL}/portal`,
-  osPartnerHubUrl: `${OS_BASE_URL}/partners`,
+  osPartnerHubUrl: `${OS_BASE_URL}/os/partners`,
   osLoginUrl: `${OS_BASE_URL}/login`,
   osLeadIntakeUrl: `${OS_BASE_URL}/api/v1/intake/leads`,
   portalUrl: 'https://portal.betterwaymortgages.ae',
@@ -34,8 +34,8 @@ export const SITE = {
   supportEmail: 'support@betterwaymortgages.com',
   licence: '1193921',
   /** Response promise shown beside every WhatsApp and email contact point. */
-  responsePromise: 'We reply within 30 minutes, Mon–Sat 09:00–19:00 GST',
-  hours: 'Mon–Sat 09:00–19:00 GST',
+  responsePromise: 'We reply within 30 minutes, Mon–Sat 09:25–18:30 GST',
+  hours: 'Mon–Sat 09:25–18:30 GST',
   asOf: 'CBUAE & DLD statutory framework',
   asOfISO: '2026-11-23',
 } as const;
@@ -53,11 +53,11 @@ export const LICENCE = {
 } as const;
 
 export const ADDRESS = {
-  street: '',
+  street: 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building, Umm Hurair 2',
   locality: 'Dubai',
   region: 'Dubai',
   country: 'AE',
-  oneLine: 'Dubai, UAE',
+  oneLine: 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building, Umm Hurair 2, Dubai, UAE',
 } as const;
 
 export const SOCIALS = [

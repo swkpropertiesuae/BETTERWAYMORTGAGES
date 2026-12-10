@@ -48,6 +48,11 @@ Any other path returns 404. All of these routes are excluded in `robots.txt`.
   signs request bodies (`x-betterway-signature: sha256=…`) and the visitor's IP address with a timestamp
   (`x-betterway-client-ip`, `x-betterway-relay-ts`, `x-betterway-relay-sig`, valid for five minutes). In production
   the OS refuses applications and partner sign-ups when no secret is set.
+- **Origin edge secret:** `BW_CLOUDFLARE_EDGE_SECRET` must hold the same value on Cloudflare Transform Rules, the
+  website Worker, and Betterway OS. The OS rejects requests that bypass the edge without `x-betterway-edge-secret`.
+  This header is strictly stripped before any lead is sent to `BW_LEAD_FALLBACK_WEBHOOK_URL`.
+- **CMS revalidation secret:** `BW_CMS_REVALIDATE_SECRET` authenticates on-demand cache revalidation webhooks from
+  Betterway OS Website Studio back to the website.
 - **Sessions:** the OS sets `bw_client_portal_session` and `bw_partner_session`. The relay forwards only these two
   cookies and drops every other `Set-Cookie`.
 - **Abuse limits:** same-origin check, request size limits, honeypot on the application, and a rate limit in the OS
@@ -61,9 +66,13 @@ Any other path returns 404. All of these routes are excluded in `robots.txt`.
 | Where | Name | Value |
 |---|---|---|
 | Website Worker, secret | `BW_INTAKE_HMAC_SECRET` | A long random string, for example from `openssl rand -hex 32`. Same value as the OS. |
+| Website Worker, secret | `BW_CLOUDFLARE_EDGE_SECRET` | Shared origin edge secret (`x-betterway-edge-secret`). Same value as Betterway OS and Cloudflare Transform Rule. |
+| Website Worker, secret | `BW_CMS_REVALIDATE_SECRET` | Shared webhook secret for Website Studio cache revalidation. Same value as Betterway OS. |
 | Website Worker, secret | `BW_OS_INTERNAL_URL` | The live Betterway OS address |
 | Website Worker, build variable | `NEXT_PUBLIC_OS_URL` | The live Betterway OS address (read at build time) |
 | Betterway OS | `BW_INTAKE_HMAC_SECRET` | The same value as the website |
+| Betterway OS | `BW_CLOUDFLARE_EDGE_SECRET` | The same value as the website and Cloudflare Transform Rule |
+| Betterway OS | `BW_CMS_REVALIDATE_SECRET` | The same value as the website |
 | Betterway OS | `SUPABASE_SERVICE_ROLE_KEY` | Needed for document storage; without it uploads return 503 |
 
 The default OS address in `src/data/site.ts` is only a fallback. Always set the two OS addresses above.

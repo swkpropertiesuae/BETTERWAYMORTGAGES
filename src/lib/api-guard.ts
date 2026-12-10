@@ -4,13 +4,12 @@
 import { SITE } from '@/data/site';
 
 /**
- * Client IP. Cloudflare (where the site runs) always overwrites cf-connecting-ip; Vercel sets x-real-ip /
- * x-vercel-forwarded-for itself. All are preferred over the spoofable x-forwarded-for.
+ * Client IP. Cloudflare (where the site runs) always overwrites cf-connecting-ip; reverse proxies set
+ * x-real-ip. Both are preferred over the spoofable x-forwarded-for.
  */
 export function clientIp(req: Request): string {
   return (
     req.headers.get('cf-connecting-ip')?.trim() ||
-    req.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() ||
     req.headers.get('x-real-ip')?.trim() ||
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
     'unknown'

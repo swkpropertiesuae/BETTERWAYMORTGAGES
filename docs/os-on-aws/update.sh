@@ -3,5 +3,5 @@
 set -euo pipefail
 cd /opt/betterwayos
 git pull --ff-only
-docker compose up -d --build
+docker compose --env-file .env.local up -d --build
 docker image prune -f

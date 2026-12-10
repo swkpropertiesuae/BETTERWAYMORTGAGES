@@ -4,7 +4,7 @@
 # Set OS_REPO_URL to the Betterway OS clone URL (a private repo needs a read-only deploy token in the URL), e.g.
 #   sudo OS_REPO_URL=https://<token>@github.com/<org>/BETTERWAYOS bash bootstrap.sh
 # Needs two files next to it (never commit them):
-#   os.env           -> the OS's production environment, plus CRON_SECRET and BW_TRUST_CLOUDFLARE=true
+#   os.env           -> the OS's production environment, plus CRON_SECRET, BW_CLOUDFLARE_EDGE_SECRET and BW_TRUST_CLOUDFLARE=true
 #   tunnel.token     -> the Cloudflare Tunnel token from Zero Trust -> Networks -> Tunnels
 set -euo pipefail
 KIT="$(cd "$(dirname "$0")" && pwd)"
@@ -32,7 +32,7 @@ if [ ! -d /opt/betterwayos/.git ]; then
 fi
 install -m 600 os.env /opt/betterwayos/.env.local
 cd /opt/betterwayos
-docker compose up -d --build
+docker compose --env-file .env.local up -d --build
 
 # Cloudflare Tunnel: outbound only, so the instance needs no open inbound port.
 curl -fsSL "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-$(uname -m).rpm" -o /tmp/cloudflared.rpm
@@ -46,7 +46,7 @@ Description=Betterway OS daily backup
 [Service]
 Type=oneshot
 EnvironmentFile=/opt/betterwayos/.env.local
-ExecStart=/usr/bin/curl -fsS -H "Authorization: Bearer ${CRON_SECRET}" http://127.0.0.1:3001/api/v1/utilities/daily-backup
+ExecStart=/usr/bin/curl -fsS -H "Authorization: Bearer ${CRON_SECRET}" -H "X-Betterway-Edge-Secret: ${BW_CLOUDFLARE_EDGE_SECRET}" http://127.0.0.1:3001/api/v1/utilities/daily-backup
 UNIT
 cat > /etc/systemd/system/betterway-backup.timer <<'UNIT'
 [Unit]

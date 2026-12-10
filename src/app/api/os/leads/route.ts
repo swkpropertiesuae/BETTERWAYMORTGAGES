@@ -1,10 +1,9 @@
-import { createHmac } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { SITE } from '@/data/site';
 import { clientIp, createRateLimiter, isAllowedOrigin, tooLarge } from '@/lib/api-guard';
 import { createLocalEnquiryReference } from '@/lib/os-interconnect';
 import { forwardToFallback, sendMetaLeadEvent } from '@/lib/lead-forwarding';
-import { osEdgeHeader } from '@/lib/os-relay';
+import { relayHeaders } from '@/lib/os-relay';
 
 const MAX_BODY_BYTES = 16_384;
 const RATE_WINDOW_MS = 60_000;
@@ -152,16 +151,15 @@ export async function POST(req: Request) {
       consent: body.consent === true,
       attribution: cleanAttribution(body.attribution),
       userAgent: cleanStr(req.headers.get('user-agent'), 300) || undefined,
-      country: cleanStr(req.headers.get('x-vercel-ip-country') ?? req.headers.get('cf-ipcountry'), 4) || undefined,
+      country: cleanStr(req.headers.get('cf-ipcountry'), 4) || undefined,
       receivedAt: new Date().toISOString(),
     };
 
     const rawBody = JSON.stringify(sanitized);
-    const headers: Record<string, string> = { 'Content-Type': 'application/json', ...osEdgeHeader() };
-    const hmacSecret = process.env.BW_INTAKE_HMAC_SECRET;
-    if (hmacSecret) {
-      headers['x-betterway-signature'] = `sha256=${createHmac('sha256', hmacSecret).update(rawBody).digest('hex')}`;
-    }
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      ...relayHeaders(req, rawBody),
+    };
 
     const candidateEndpoints = [
       process.env.BW_OS_INTERNAL_URL ? `${process.env.BW_OS_INTERNAL_URL.replace(/\/$/, '')}/api/v1/intake/leads` : null,
@@ -199,7 +197,11 @@ export async function POST(req: Request) {
     }
 
     // Betterway OS unreachable: hand the lead to the backup webhook (Zapier/Make/email relay) so it is never lost.
-    const backedUp = await forwardToFallback(rawBody, headers);
+    // Strip internal OS edge-auth and session headers before forwarding to any third-party fallback URL.
+    const { 'x-betterway-edge-secret': _edgeSecret, cookie: _cookie, ...fallbackHeaders } = headers;
+    void _edgeSecret;
+    void _cookie;
+    const backedUp = await forwardToFallback(rawBody, fallbackHeaders);
     await sendMetaLeadEvent(sanitized, ip);
 
     // Honest 202 response: never misrepresent an unsynced submission as persisted in Betterway OS

@@ -11,10 +11,16 @@ const sha256 = (v: string) => createHash('sha256').update(v).digest('hex');
 export async function forwardToFallback(rawBody: string, headers: Record<string, string>): Promise<boolean> {
   const url = process.env.BW_LEAD_FALLBACK_WEBHOOK_URL;
   if (!url) return false;
+  const safeHeaders: Record<string, string> = {};
+  for (const [k, v] of Object.entries(headers)) {
+    const lower = k.toLowerCase();
+    if (lower === 'x-betterway-edge-secret' || lower === 'cookie') continue;
+    safeHeaders[k] = v;
+  }
   try {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { ...headers, 'x-betterway-fallback': '1' },
+      headers: { ...safeHeaders, 'x-betterway-fallback': '1' },
       body: rawBody,
       signal: AbortSignal.timeout(4500),
     });

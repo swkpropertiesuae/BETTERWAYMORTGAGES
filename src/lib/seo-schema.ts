@@ -59,8 +59,8 @@ export function enhancedOrgSchema() {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:00',
-        closes: '19:00',
+        opens: '09:25',
+        closes: '18:30',
       },
     ],
     knowsAbout: [
@@ -76,6 +76,7 @@ export function enhancedOrgSchema() {
     sameAs: [...SAME_AS],
     address: {
       '@type': 'PostalAddress',
+      streetAddress: ADDRESS.street,
       addressLocality: ADDRESS.locality,
       addressRegion: ADDRESS.region,
       addressCountry: ADDRESS.country,
