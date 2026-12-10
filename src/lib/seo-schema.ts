@@ -1,4 +1,4 @@
-import { SITE, BENCH, LICENCE, ADDRESS, SAME_AS } from '@/data/site';
+import { SITE, BENCH, LICENCE, ADDRESS, SAME_AS, GOOGLE_PROFILE_URL } from '@/data/site';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { PDF_RESOURCES } from '@/data/seo-topics';
 
@@ -138,7 +138,7 @@ export function enhancedOrgSchema() {
       sameAs: [p.linkedin],
       worksFor: { '@id': `${SITE.url}/#org` },
     })),
-    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.legalName}, ${ADDRESS.oneLine}`)}`,
+    hasMap: GOOGLE_PROFILE_URL,
     contactPoint: [
       ...[SITE.phone, ...SITE.altPhones.map((p) => p.display)].map((telephone, i) => ({
         ...(i > 0 ? { name: SITE.altPhones[i - 1].name } : {}),

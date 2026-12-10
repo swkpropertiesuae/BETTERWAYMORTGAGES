@@ -6,7 +6,7 @@ import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { FOOTER_LINKS_I18N } from '@/data/i18n-extended';
 import { TRUST_LABELS, TRUST_LOCALES, trustPath, type TrustLocale } from '@/data/trust-pages';
-import { ADDRESS, DISCLOSURE_FULL, SITE, SOCIALS, waLink } from '@/data/site';
+import { ADDRESS, DISCLOSURE_FULL, GOOGLE_PROFILE_URL, SITE, SOCIALS, waLink } from '@/data/site';
 
 /** Footer e-mail labels per locale (info = general enquiries, support = existing clients). */
 const EMAIL_LABELS: Record<TrustLocale, { info: string; support: string }> = {
@@ -120,7 +120,11 @@ export default function FooterClient() {
                 <Clock size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
                 <span className="text-xs text-white/70">{TRUST_LABELS[tl].reply}</span>
               </div>
-              <address className="text-xs not-italic leading-relaxed text-white/60">{ADDRESS.oneLine}</address>
+              <address className="text-xs not-italic leading-relaxed text-white/60">
+                <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener" className="transition hover:text-white">
+                  {ADDRESS.oneLine}
+                </a>
+              </address>
             </div>
           </div>
         </div>

@@ -53,12 +53,15 @@ export const LICENCE = {
 } as const;
 
 export const ADDRESS = {
-  street: 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building, Umm Hurair 2',
+  street: 'Gulf Tower, Oud Metha',
   locality: 'Dubai',
   region: 'Dubai',
   country: 'AE',
-  oneLine: 'Office 603, B1, Abdulla Ali Hamad Saeed Bu Haleeba Building, Umm Hurair 2, Dubai, UAE',
+  oneLine: 'Gulf Tower, Oud Metha, Dubai, UAE',
 } as const;
+
+/** Google Business Profile (same link as GOOGLE_REVIEWS_URL in reviews.ts). */
+export const GOOGLE_PROFILE_URL = 'https://share.google/2VwPgTFD48FP9PwUo';
 
 export const SOCIALS = [
   { name: 'LinkedIn', href: 'https://ae.linkedin.com/company/betterway-mortgages' },
@@ -69,6 +72,7 @@ export const SOCIALS = [
 
 /** Every public profile we own, for schema.org sameAs. */
 export const SAME_AS = [
+  GOOGLE_PROFILE_URL,
   ...SOCIALS.map((s) => s.href),
   'https://www.instagram.com/betterwaymortgage/',
   'https://www.signalhire.com/companies/betterway-mortgages',

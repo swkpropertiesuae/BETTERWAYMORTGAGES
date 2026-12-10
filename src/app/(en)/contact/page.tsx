@@ -4,7 +4,7 @@ import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { JsonLd, PageHero } from '@/components/ui';
 import { contactPageSchema } from '@/lib/seo-schema';
 import { SlotPicker, LeadForm } from '@/components/client';
-import { ADDRESS, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
+import { ADDRESS, GOOGLE_PROFILE_URL, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
@@ -80,7 +80,12 @@ export default function Page() {
                       <Clock className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
                       <span>{SITE.responsePromise}</span>
                     </p>
-                    <address className="not-italic text-[#4a5568]">{ADDRESS.oneLine}</address>
+                    <address className="not-italic text-[#4a5568]">
+                      {ADDRESS.oneLine} ·{' '}
+                      <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener" className="ulink text-[#0e6954] hover:text-[#070e1a]">
+                        Map &amp; Google reviews
+                      </a>
+                    </address>
                     <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs font-semibold">
                       {SOCIALS.map((so) => (
                         <a key={so.name} href={so.href} target="_blank" rel="noopener me" className="ulink text-[#0e6954] hover:text-[#070e1a]">
@@ -142,7 +147,7 @@ export default function Page() {
               <LeadForm topic="Pre-approval request" />
             </div>
           </div>
-          <p className="mt-8 text-center text-xs text-[#5b6675]">Near Gift Tower, Oud Metha, Dubai</p>
+          <p className="mt-8 text-center text-xs text-[#5b6675]">Gulf Tower, Oud Metha, Dubai</p>
         </div>
       </section>
     </div>
