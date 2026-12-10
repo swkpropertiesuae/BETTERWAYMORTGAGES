@@ -1,5 +1,6 @@
 // Silo 02 — Core mortgage products & buyer profiles (/mortgages/[slug]).
 export type Faq = { q: string; a: string };
+import { ISLAMIC_CONV_FAQS } from './islamic-conventional';
 export type Product = {
   slug: string;
   name: string;
@@ -201,8 +202,16 @@ export const PRODUCTS: Product[] = [
     sections: [
       { h: 'Ijara vs Murabaha', p: 'Under Ijara, the financier leases the property to the customer with variable or fixed rental periods; under Murabaha, the asset is sold at a disclosed cost-plus profit margin. Review early-settlement and partial-payment clauses carefully.' },
       { h: 'Takaful property & life cover', p: 'Sharia-compliant facilities require Takaful protection; confirm costs and whether external Takaful assignment is permitted by the financier.' },
+      { h: 'Islamic home finance in Dubai', p: 'Dubai buyers can choose between dedicated Islamic banks such as Dubai Islamic Bank, Emirates Islamic and Amlak Finance, and the Islamic windows of dual banks such as Mashreq. Freehold transfers are registered with the Dubai Land Department, which charges a 4% transfer fee and a 0.25% mortgage registration fee plus admin charges, whether the facility is Islamic or conventional.' },
+      { h: 'Islamic home finance in Abu Dhabi', p: 'In Abu Dhabi, Abu Dhabi Islamic Bank and Al Hilal Bank lead Sharia-compliant home finance, and FAB and ADCB offer Islamic products alongside conventional ones. Expatriates can buy in designated investment zones such as Al Reem Island, Saadiyat Island and Yas Island; confirm the zone and the registration charges for the specific property.' },
+      { h: 'Islamic home finance in Sharjah, Ajman and the northern emirates', p: 'Sharjah Islamic Bank, Ajman Bank and RAKislamic are headquartered in the northern emirates and know local projects and valuers well. Ownership rules for non-UAE nationals differ by emirate and by project, so we check the title type and the lender’s approved-project list before any valuation is booked, in Sharjah, Ajman, Ras Al Khaimah and Umm Al Quwain alike.' },
+      { h: 'Comparing Islamic and conventional offers', p: 'Because Islamic and conventional facilities follow the same CBUAE limits, the useful comparison is total cost over your holding period. We put each offer on one sheet: profit or interest rate, fixed period, the margin it reverts to, processing fee, early-settlement terms and Takaful or life cover cost.' },
     ],
-    faqs: [{ q: 'Do CBUAE LTV and DBR limits apply to Islamic home finance?', a: 'Yes—all CBUAE residential LTV, tenure and 50% Debt Burden Ratio rules apply equally to Islamic and conventional home finance.' }],
+    faqs: [
+      { q: 'Do CBUAE LTV and DBR limits apply to Islamic home finance?', a: 'Yes—all CBUAE residential LTV, tenure and 50% Debt Burden Ratio rules apply equally to Islamic and conventional home finance.' },
+      ...ISLAMIC_CONV_FAQS,
+      { q: 'Can I get Islamic home finance outside Dubai?', a: 'Yes. Islamic banks and Islamic windows lend across the UAE, including Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah and Umm Al Quwain. What changes by emirate is the land department, its registration fees, where non-UAE nationals may own, and which projects each financier will accept.' },
+    ],
     calc: 'fixed-to-revert-analyzer',
   },
   {
