@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Per-page Open Graph and hreflang.** Every page now sets its own `og:url`, title, description and image
+  (`pageOg()`), so shared links no longer preview the home page. `hreflang()` makes every language version list
+  itself, its counterparts and an English `x-default`; English calculators, communities and products link to their
+  Arabic versions only where one exists.
 - **SEO clean-up and marketing plan.** `src/middleware.ts` sends `http://` and `www.` to `https://` on the bare
   domain with a 301. Every title and meta description goes through `fitTitle()` / `fitDescription()`
   (`src/lib/seo-meta.ts`), so none runs past 60 or 160 characters. FAQ questions render as `<h3>`; the broker-vs-bank,

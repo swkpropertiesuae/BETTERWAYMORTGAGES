@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import { CheckCircle2, FileText, PhoneCall, ShieldCheck } from 'lucide-react';
 import { PageHero } from '@/components/ui';
 import ApplicationForm from '@/components/portal/ApplicationForm';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('Apply for a UAE Mortgage Online'),
   description:
     fitDescription('Apply for your Dubai or UAE mortgage online in about 5 minutes. Upload your documents securely, follow every step and get written offers from UAE banks through one advisor.'),
-  alternates: { canonical: '/apply' },
+  alternates: { canonical: '/apply' }, openGraph: pageOg(fitTitle('Apply for a UAE Mortgage Online'), fitDescription('Apply for your Dubai or UAE mortgage online in about 5 minutes. Upload your documents securely, follow every step and get written offers from UAE banks through one advisor.'), '/apply'),
 };
 
 const NEXT = [

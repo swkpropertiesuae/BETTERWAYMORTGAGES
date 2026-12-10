@@ -6,7 +6,7 @@ import RateTable from '@/components/RateTable';
 import Calculator from '@/components/calc/Calculator';
 import { COMPARISONS, type Comparison } from '@/data/compare';
 import { BANKS, bankBy } from '@/data/banks';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COMPARISONS.map((c) => ({ slug: c.slug }));
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     ? {
         title: fitTitle(`${c.title} — UAE Mortgage Structure Comparison`),
         description: fitDescription(`${c.title}: compare financing structure, statutory CBUAE rules, and written Final Offer Letter clauses side by side.`),
-        alternates: { canonical: `/rates/compare/${c.slug}` },
+        alternates: { canonical: `/rates/compare/${c.slug}` }, openGraph: pageOg(fitTitle(`${c.title} — UAE Mortgage Structure Comparison`), fitDescription(`${c.title}: compare financing structure, statutory CBUAE rules, and written Final Offer Letter clauses side by side.`), `/rates/compare/${c.slug}`),
       }
     : {};
 }

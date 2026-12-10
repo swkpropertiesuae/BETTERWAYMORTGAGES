@@ -13,7 +13,7 @@ import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { Footer, JsonLd } from '@/components/ui';
 import { SITE } from '@/data/site';
 import { TRENDING_UAE_KEYWORDS, enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
-import { fitDescription } from '@/lib/seo-meta';
+import { fitDescription, hreflang } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: '/',
-    languages: {
+    languages: hreflang('/', {
       'en-AE': '/',
       'ar-AE': '/ar',
       ru: '/ru',
@@ -108,7 +108,7 @@ export const metadata: Metadata = {
       fr: '/fr',
       es: '/es',
       'x-default': '/',
-    },
+    }),
   },
 };
 

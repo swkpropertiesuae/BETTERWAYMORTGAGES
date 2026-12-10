@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { PageHero, Section } from '@/components/ui';
 import { SITE, DISCLOSURE_FULL, RULES } from '@/data/site';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   title: fitTitle('CBUAE Consumer Protection Disclosure, Privacy Policy & Terms'),
   description: fitDescription('How Betterway Mortgages presents statutory rules, published EIBOR data, fee disclosures and personal data protections.'),
-  alternates: { canonical: '/privacy-and-cbuae-disclosure' },
+  alternates: { canonical: '/privacy-and-cbuae-disclosure' }, openGraph: pageOg(fitTitle('CBUAE Consumer Protection Disclosure, Privacy Policy & Terms'), fitDescription('How Betterway Mortgages presents statutory rules, published EIBOR data, fee disclosures and personal data protections.'), '/privacy-and-cbuae-disclosure'),
 };
 
 const BLOCKS: [string, string[]][] = [

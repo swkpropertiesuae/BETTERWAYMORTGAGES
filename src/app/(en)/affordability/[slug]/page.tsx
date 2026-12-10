@@ -5,7 +5,7 @@ import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid, aed } from '@/com
 import Calculator from '@/components/calc/Calculator';
 import { AFFORD } from '@/data/content';
 import { borrowingPower, cashToClose, emi, STRESS_RATE } from '@/lib/math';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => AFFORD.map((a) => ({ slug: a.slug }));
@@ -20,7 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           fitDescription(a.kind === 'salary'
             ? `Illustrative UAE mortgage capacity on an AED ${a.amount.toLocaleString('en-US')} monthly salary under the statutory CBUAE 50% DBR rule.`
             : `Statutory CBUAE down payment, DLD transfer fees and closing cash estimate for an AED ${(a.amount / 1e6).toLocaleString('en-US')}M Dubai property.`),
-        alternates: { canonical: `/affordability/${a.slug}` },
+        alternates: { canonical: `/affordability/${a.slug}` }, openGraph: pageOg(fitTitle(a.title), fitDescription(a.kind === 'salary'
+            ? `Illustrative UAE mortgage capacity on an AED ${a.amount.toLocaleString('en-US')} monthly salary under the statutory CBUAE 50% DBR rule.`
+            : `Statutory CBUAE down payment, DLD transfer fees and closing cash estimate for an AED ${(a.amount / 1e6).toLocaleString('en-US')}M Dubai property.`), `/affordability/${a.slug}`),
       }
     : {};
 }

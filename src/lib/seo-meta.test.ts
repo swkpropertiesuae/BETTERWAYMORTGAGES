@@ -32,3 +32,21 @@ test('descriptions end on a sentence or word within 160', () => {
   const e = fitDescription('word '.repeat(60))!;
   assert.ok(e.length <= 160 && e.endsWith('…'));
 });
+
+import { hreflang, pageOg } from '@/lib/seo-meta';
+
+test('hreflang lists the page itself and an English x-default', () => {
+  assert.deepEqual(hreflang('/rates/fab', { 'ar-AE': '/ar/rates/fab' }), {
+    'ar-AE': '/ar/rates/fab', 'en-AE': '/rates/fab', 'x-default': '/rates/fab',
+  });
+  assert.deepEqual(hreflang('/ar/rates/fab', { 'en-AE': '/rates/fab' }), {
+    'en-AE': '/rates/fab', 'ar-AE': '/ar/rates/fab', 'x-default': '/rates/fab',
+  });
+});
+
+test('pageOg points og:url at the page, not the home page', () => {
+  const og = pageOg({ absolute: 'Rates | Betterway' }, 'd', '/rates');
+  assert.equal(og.url, '/rates');
+  assert.equal(og.title, 'Rates | Betterway');
+  assert.equal(pageOg('x', undefined, '/ar/rates').locale, 'ar_AE');
+});

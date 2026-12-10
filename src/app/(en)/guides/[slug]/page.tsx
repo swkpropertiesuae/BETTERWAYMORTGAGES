@@ -6,7 +6,7 @@ import Calculator from '@/components/calc/Calculator';
 import { GUIDES } from '@/data/content';
 import { toolBy } from '@/data/tools';
 import { SITE } from '@/data/site';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
@@ -14,7 +14,7 @@ const find = (s: string) => GUIDES.find((g) => g.slug === s);
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const g = find((await params).slug);
-  return g ? { title: fitTitle(g.title), description: fitDescription(g.capsule), alternates: { canonical: `/guides/${g.slug}` } } : {};
+  return g ? { title: fitTitle(g.title), description: fitDescription(g.capsule), alternates: { canonical: `/guides/${g.slug}` }, openGraph: pageOg(fitTitle(g.title), fitDescription(g.capsule), `/guides/${g.slug}`) } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

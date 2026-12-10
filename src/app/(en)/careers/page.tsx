@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { PageHero, Section } from '@/components/ui';
 import CareersInterest, { type CareerRole } from '@/components/CareersInterest';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: fitTitle('Careers at Betterway Mortgages'), description: fitDescription('Register your interest in mortgage advisory and progression opportunities at Betterway in Dubai.'), alternates: { canonical: '/careers' } };
+export const metadata: Metadata = { title: fitTitle('Careers at Betterway Mortgages'), description: fitDescription('Register your interest in mortgage advisory and progression opportunities at Betterway in Dubai.'), alternates: { canonical: '/careers' }, openGraph: pageOg(fitTitle('Careers at Betterway Mortgages'), fitDescription('Register your interest in mortgage advisory and progression opportunities at Betterway in Dubai.'), '/careers') };
 
 const ROLES: readonly CareerRole[] = [
   ['Senior Mortgage Underwriter', 'Resident & first-home desk', 'Own files end to end across 24 banks; 3+ years UAE bank or brokerage underwriting.'],

@@ -9,7 +9,8 @@ import { COUNTRIES } from '@/data/countries';
 import { BANKS } from '@/data/banks';
 import { toolBy } from '@/data/tools';
 import { SITE } from '@/data/site';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { AR_PRODUCTS } from '@/data/ar';
+import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 const NR = 'non-resident-';
@@ -26,10 +27,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return {
       title: fitTitle(`Dubai Mortgage for ${c.demonym} Non-Residents — Documents & Credit Bureau Guide`),
       description: fitDescription(`UAE mortgage documentation guide for ${c.demonym} buyers residing in ${c.name}: ${c.currency} income records, ${c.bureau} credit report and freehold closing steps.`),
-      alternates: { canonical: `/mortgages/${slug}` },
+      alternates: { canonical: `/mortgages/${slug}` }, openGraph: pageOg(fitTitle(`Dubai Mortgage for ${c.demonym} Non-Residents — Documents & Credit Bureau Guide`), fitDescription(`UAE mortgage documentation guide for ${c.demonym} buyers residing in ${c.name}: ${c.currency} income records, ${c.bureau} credit report and freehold closing steps.`), `/mortgages/${slug}`),
     };
   const p = productBy(slug);
-  return p ? { title: fitTitle(p.title), description: fitDescription(p.capsule), alternates: { canonical: `/mortgages/${slug}`, languages: { 'ar-AE': `/ar/mortgages/${slug}` } } } : {};
+  return p ? { title: fitTitle(p.title), description: fitDescription(p.capsule), alternates: { canonical: `/mortgages/${slug}`, ...(AR_PRODUCTS[slug] ? { languages: hreflang(`/mortgages/${slug}`, { 'ar-AE': `/ar/mortgages/${slug}` }) } : {}) }, openGraph: pageOg(fitTitle(p.title), fitDescription(p.capsule), `/mortgages/${slug}`) } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
