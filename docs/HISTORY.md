@@ -5,6 +5,9 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Office address and Google Business Profile.** The address is now Gulf Tower, Oud Metha, Dubai, matching the
+  Google Business Profile. `GOOGLE_PROFILE_URL` is in `sameAs` and `hasMap`, and the contact page and footer link to
+  the profile; `GOOGLE_REVIEWS_URL` points to the same profile.
 - **Page-scan polish.** Bank-logo marquee and team photos load lazily; rate-table logos have a width and height;
   the About title no longer repeats the brand; the Islamic home finance summary reaches answer-box length.
 - **Islamic finance by emirate and fuller advisory pages.** The Islamic home finance page gains sections for Dubai,

@@ -1,6 +1,7 @@
 // Verbatim excerpts from public Google reviews of Betterway Mortgages (pulled 2026-11-29).
 // Shown with first name + initial only; no review counts or average ratings are displayed.
-export const GOOGLE_REVIEWS_URL = 'https://share.google/2qq5dgV1b9XSVRrOl';
+/** Betterway's Google Business Profile, where its Google reviews are shown. */
+export const GOOGLE_REVIEWS_URL = 'https://share.google/2VwPgTFD48FP9PwUo';
 
 export type Review = { name: string; text: string };
 
