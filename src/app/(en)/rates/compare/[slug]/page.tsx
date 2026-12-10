@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PageHero, Section, CtaBand, LinkGrid } from '@/components/ui';
+import { PageHero, Section, CtaBand, LinkGrid, FaqList } from '@/components/ui';
+import { ISLAMIC_CONV_FAQS } from '@/data/islamic-conventional';
 import RateTable from '@/components/RateTable';
 import Calculator from '@/components/calc/Calculator';
 import { COMPARISONS, type Comparison } from '@/data/compare';
@@ -96,6 +97,9 @@ function Topic({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: str
         </Section>
         <Section tone="mist" title="Conventional mortgage lenders">
           <RateTable banks={BANKS.filter((x) => x.type !== 'Islamic')} />
+        </Section>
+        <Section title="FAQ">
+          <div className="max-w-3xl"><FaqList faqs={ISLAMIC_CONV_FAQS} /></div>
         </Section>
       </>
     );

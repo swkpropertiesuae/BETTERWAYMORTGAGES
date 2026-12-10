@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Islamic finance by emirate and fuller advisory pages.** The Islamic home finance page gains sections for Dubai,
+  Abu Dhabi and the northern emirates, and it shares an Islamic-vs-conventional FAQ (`src/data/islamic-conventional.ts`)
+  with the comparison guide, answering the question AI assistants were answering with other brokers. Each advisory
+  page gains two FAQs, taking them from about 195 to about 400 words.
 - **Per-page Open Graph and hreflang.** Every page now sets its own `og:url`, title, description and image
   (`pageOg()`), so shared links no longer preview the home page. `hreflang()` makes every language version list
   itself, its counterparts and an English `x-default`; English calculators, communities and products link to their
