@@ -5,6 +5,8 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Page-scan polish.** Bank-logo marquee and team photos load lazily; rate-table logos have a width and height;
+  the About title no longer repeats the brand; the Islamic home finance summary reaches answer-box length.
 - **Islamic finance by emirate and fuller advisory pages.** The Islamic home finance page gains sections for Dubai,
   Abu Dhabi and the northern emirates, and it shares an Islamic-vs-conventional FAQ (`src/data/islamic-conventional.ts`)
   with the comparison guide, answering the question AI assistants were answering with other brokers. Each advisory

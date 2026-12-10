@@ -26,7 +26,7 @@ export default function RateTable({ banks = BANKS, limit }: { banks?: Bank[]; li
               <th scope="row" className="font-sans font-semibold">
                 <Link href={`/rates/${b.slug}`} className="inline-flex items-center gap-2.5 text-navy hover:text-teal">
                   <span className="inline-flex h-7 w-16 shrink-0 items-center justify-center rounded border border-line bg-white px-1.5">
-                    <img src={b.logo} alt="" className="max-h-4 w-auto max-w-[52px] object-contain" loading="lazy" decoding="async" />
+                    <img src={b.logo} alt="" width={52} height={16} className="max-h-4 w-auto max-w-[52px] object-contain" loading="lazy" decoding="async" />
                   </span>
                   <span>{b.name}</span>
                 </Link>

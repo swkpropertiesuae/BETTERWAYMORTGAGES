@@ -190,7 +190,7 @@ export const PRODUCTS: Product[] = [
     badge: 'Ijara & Murabaha',
     cta: 'Compare Islamic structures',
     card: 'Understand Sharia-compliant home finance structures, profit rates and Takaful.',
-    capsule: 'Islamic home finance in the UAE is offered by dedicated Islamic banks and Sharia windows of dual banks—most commonly under Ijara (lease-to-own) or Murabaha (cost-plus sale)—subject to the same CBUAE LTV and 50% DBR caps.',
+    capsule: 'Islamic home finance in the UAE is offered by dedicated Islamic banks and Sharia windows of dual banks—most commonly under Ijara (lease-to-own) or Murabaha (cost-plus sale)—subject to the same CBUAE LTV and 50% DBR caps. Betterway compares Islamic and conventional offers side by side across 24 UAE banks, at no broker fee to you.',
     facts: [
       ['Structures', 'Ijara · Murabaha'],
       ['Regulation', 'CBUAE & Internal Sharia Supervision'],

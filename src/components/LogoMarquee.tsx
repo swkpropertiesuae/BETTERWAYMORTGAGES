@@ -40,8 +40,8 @@ export default function LogoMarquee({
                   width={112}
                   height={26}
                   className="h-6 w-[112px] object-contain"
-                  loading="eager"
-                  decoding="sync"
+                  loading="lazy"
+                  decoding="async"
                 />
               ) : (
                 <span className="truncate">{it.label}</span>
