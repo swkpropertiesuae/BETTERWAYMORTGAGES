@@ -62,6 +62,10 @@ export async function relayResponse(res: Response): Promise<Response> {
   }
   const retry = res.headers.get('retry-after');
   if (retry) out.set('Retry-After', retry);
+  // Statuses that may not carry a body (Response throws if given one).
+  if (res.status === 204 || res.status === 205 || res.status === 304) {
+    return new Response(null, { status: res.status, headers: out });
+  }
   const text = await res.text();
   let body = text;
   try {
@@ -97,7 +101,7 @@ export async function relayToOs(
       redirect: 'manual',
       signal: AbortSignal.timeout(init.timeoutMs ?? 15000),
     });
-    return relayResponse(res);
+    return await relayResponse(res);
   } catch {
     return relayUnavailable();
   }

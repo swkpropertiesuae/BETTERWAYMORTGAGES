@@ -35,3 +35,9 @@ test('relay passes back only session cookies, hides OS errors and never caches',
   assert.equal(down.status, 502);
   assert.match((await down.json()).error, /not reachable/);
 });
+
+test('relayResponse passes through a 204 without a body', async () => {
+  const res = await relayResponse(new Response(null, { status: 204 }));
+  assert.equal(res.status, 204);
+  assert.equal(await res.text(), '');
+});

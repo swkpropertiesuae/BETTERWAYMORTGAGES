@@ -32,6 +32,7 @@ export default function PropertyMatchmakerModal({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   useEffect(() => {
     setMounted(true);
@@ -69,8 +70,10 @@ export default function PropertyMatchmakerModal({
   const submitBrief = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setSendError('');
+    let ok = false;
     try {
-      await sendLeadToOs(
+      const r = await sendLeadToOs(
         {
           name,
           email,
@@ -83,8 +86,13 @@ export default function PropertyMatchmakerModal({
         },
         'property-matchmaker',
       );
+      ok = r.ok;
     } catch {}
     setSubmitting(false);
+    if (!ok) {
+      setSendError('We could not send this. Check the phone number, or message us on WhatsApp.');
+      return;
+    }
     setStep('done');
   };
 
@@ -329,6 +337,11 @@ export default function PropertyMatchmakerModal({
                     <span>{submitting ? 'Sending brief…' : 'Send to Betterway Desk'}</span>
                   </button>
                 </div>
+                {sendError ? (
+                  <p role="alert" className="text-sm font-medium text-[#b42318]">
+                    {sendError}
+                  </p>
+                ) : null}
                 <p className="flex items-center gap-1.5 text-[11.5px] text-[#4a5568]">
                   <ShieldCheck size={14} className="text-[#0e6954]" />
                   No obligation. Betterway is an independent mortgage adviser; bank lending decisions are issued in writing.

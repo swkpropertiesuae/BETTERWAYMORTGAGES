@@ -70,6 +70,7 @@ export default function PreApprovalWizard() {
   const [phone, setPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   // Hydrate from URL params or saved localStorage journey
   useEffect(() => {
@@ -125,8 +126,10 @@ export default function PreApprovalWizard() {
   const submitDossier = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setSendError('');
+    let ok = false;
     try {
-      await sendLeadToOs(
+      const r = await sendLeadToOs(
         {
           name,
           email,
@@ -141,8 +144,14 @@ export default function PreApprovalWizard() {
         },
         'pre-approval-wizard',
       );
+      ok = r.ok;
     } catch {}
     setSubmitting(false);
+    if (!ok) {
+      // Keep the saved answers so the visitor can try again.
+      setSendError('We could not send this. Check the phone number, or message us on WhatsApp.');
+      return;
+    }
     setSubmitted(true);
     clearSavedJourney();
   };
@@ -762,6 +771,11 @@ export default function PreApprovalWizard() {
                             </span>
                           </span>
                         </button>
+                        {sendError ? (
+                          <p role="alert" className="text-sm font-medium text-[#b42318]">
+                            {sendError}
+                          </p>
+                        ) : null}
                         <a
                           href={waLink(`Hi Betterway, I completed my mortgage dossier (${aed(state.propertyValue)}, ${100 - dossier.effectiveDownPct}% LTV, ${state.residency}).`)}
                           rel="noopener"

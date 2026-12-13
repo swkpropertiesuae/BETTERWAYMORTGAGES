@@ -142,6 +142,7 @@ export default function HotOffersPopup() {
   const [phone, setPhone] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   const advisor = FEMALE_ADVISORS[advisorIdx] ?? TEAM_SPECIALISTS[2];
   const offer = liveOffers[offerIdx] ?? liveOffers[0] ?? HOT_OFFERS[0];
@@ -205,8 +206,10 @@ export default function HotOffersPopup() {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) return;
     setSending(true);
+    setSendError('');
+    let ok = false;
     try {
-      await sendLeadToOs(
+      const r = await sendLeadToOs(
         {
           name: name.trim(),
           phone: phone.trim(),
@@ -217,9 +220,15 @@ export default function HotOffersPopup() {
         },
         'hot-offers-desk',
       );
+      ok = r.ok;
     } catch {}
-    trackEvent('hot_offers_lead_submit', { offer: offer.id, advisor: advisor.slug });
     setSending(false);
+    if (!ok) {
+      // Never show "sent" when the request did not arrive.
+      setSendError('We could not send this. Check the phone number, or message us on WhatsApp.');
+      return;
+    }
+    trackEvent('hot_offers_lead_submit', { offer: offer.id, advisor: advisor.slug });
     setSent(true);
   };
 
@@ -432,6 +441,11 @@ export default function HotOffersPopup() {
                           <ArrowRight size={14} strokeWidth={2.2} />
                         </span>
                       </button>
+                      {sendError ? (
+                        <p role="alert" className="text-sm font-medium text-[#b42318]">
+                          {sendError}
+                        </p>
+                      ) : null}
                     </form>
                   )}
                 </div>

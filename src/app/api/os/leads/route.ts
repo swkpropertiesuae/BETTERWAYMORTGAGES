@@ -177,7 +177,7 @@ export async function POST(req: Request) {
         });
         if (res.ok) {
           const data = await res.json().catch(() => ({}));
-          await sendMetaLeadEvent(sanitized, ip);
+          if (sanitized.formId !== 'careers-interest') await sendMetaLeadEvent(sanitized, ip);
           return NextResponse.json({
             ok: true,
             syncedToOs: true,
@@ -202,7 +202,7 @@ export async function POST(req: Request) {
     void _edgeSecret;
     void _cookie;
     const backedUp = await forwardToFallback(rawBody, fallbackHeaders);
-    await sendMetaLeadEvent(sanitized, ip);
+    if (sanitized.formId !== 'careers-interest') await sendMetaLeadEvent(sanitized, ip);
 
     // Honest 202 response: never misrepresent an unsynced submission as persisted in Betterway OS
     return NextResponse.json(

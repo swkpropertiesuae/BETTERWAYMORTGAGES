@@ -50,5 +50,4 @@ Sitemap: ${SITE.url}/sitemap.xml
 # LLMs index: ${SITE.url}/llms.txt
 # LLMs full reference: ${SITE.url}/llms-full.txt
 # AI Knowledge Graph JSON: ${SITE.url}/api/aeo-knowledge.json
-# Well-Known AI Context: ${SITE.url}/.well-known/ai-context.json
 `);

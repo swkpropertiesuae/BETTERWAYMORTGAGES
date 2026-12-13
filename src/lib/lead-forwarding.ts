@@ -14,7 +14,8 @@ export async function forwardToFallback(rawBody: string, headers: Record<string,
   const safeHeaders: Record<string, string> = {};
   for (const [k, v] of Object.entries(headers)) {
     const lower = k.toLowerCase();
-    if (lower === 'x-betterway-edge-secret' || lower === 'cookie') continue;
+    // No Betterway signature or edge header may leave for a third-party webhook, or it could be replayed to the OS.
+    if (lower.startsWith('x-betterway-') || lower === 'cookie' || lower === 'authorization') continue;
     safeHeaders[k] = v;
   }
   try {

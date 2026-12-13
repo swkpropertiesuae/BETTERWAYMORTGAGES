@@ -279,7 +279,7 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={reduce ? undefined : { opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.18, ease: EASE_SWISS }}
-                  className="absolute end-0 top-[calc(100%+10px)] z-50 w-[320px] rounded-[18px] border border-[#e3e7ee] bg-white p-4 text-[#070e1a] shadow-[0_28px_64px_-22px_rgba(7,14,26,0.3)]"
+                  className="z-50 w-[min(320px,calc(100vw-24px))] max-sm:fixed max-sm:inset-x-3 max-sm:top-[72px] max-sm:w-auto sm:absolute sm:end-0 sm:top-[calc(100%+10px)] max-h-[calc(100dvh-96px)] overflow-y-auto rounded-[18px] border border-[#e3e7ee] bg-white p-4 text-[#070e1a] shadow-[0_28px_64px_-22px_rgba(7,14,26,0.3)]"
                 >
                   <div>
                     <p className="mb-2 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#4a5568]">

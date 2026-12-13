@@ -5,6 +5,7 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Audit phase 1 fixes.** The Hot Offers, Property Matchmaker and Pre-Approval Wizard forms no longer show "sent" when the lead did not arrive (they show an error and keep the wizard answers); the language menu fits 360 px phones; the OS relay awaits the reply (clean 503 on timeouts) and passes 204 replies through; no `x-betterway-*` or authorization header reaches the fallback webhook; careers applications are not reported to Meta as ad leads; robots.txt no longer points to a missing file; the portal description matches the live portal. The full audit and plan are in the OS repository's `docs/AUDIT_2026-12.md`.
 - **Office address and Google Business Profile.** The address is now Gulf Tower, Oud Metha, Dubai, matching the
   Google Business Profile. `GOOGLE_PROFILE_URL` is in `sameAs` and `hasMap`, and the contact page and footer link to
   the profile; `GOOGLE_REVIEWS_URL` points to the same profile.
