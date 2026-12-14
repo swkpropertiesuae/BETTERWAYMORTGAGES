@@ -61,12 +61,12 @@ const PROOF: Record<LocaleCode, { review: string; facts: [string, string][]; lic
 const HERO_QUOTE = REVIEWS[0];
 
 const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
-  en: 'Independent Dubai mortgage advisory comparing written offers across 24 licensed UAE banks — AED 0 broker fee.',
-  ar: 'وساطة تمويل عقاري مستقلة في دبي تقارن العروض المكتوبة من 24 بنكاً مرخصاً في الإمارات — برسوم وساطة 0 درهم.',
-  ru: 'Независимый ипотечный брокер в Дубае: сравниваем письменные предложения 24 банков ОАЭ — комиссия 0 AED.',
-  zh: '迪拜独立按揭顾问，横向对比24家阿联酋持牌银行书面报价，全程协助至过户，咨询费 0 迪拉姆。',
-  fr: 'Courtier indépendant à Dubaï : nous comparons les offres écrites de 24 banques agréées aux EAU — 0 AED de frais.',
-  es: 'Bróker hipotecario independiente en Dubái: comparamos ofertas escritas de 24 bancos en EAU — 0 AED de comisión.',
+  en: 'Independent Dubai mortgage broker. One adviser compares written offers from 24 UAE banks and stays with you to the keys. AED 0 broker fee.',
+  ar: 'وسيط تمويل عقاري مستقل في دبي. مستشار واحد يقارن العروض المكتوبة من 24 بنكاً في الإمارات ويبقى معك حتى المفاتيح. رسوم وساطة 0 درهم.',
+  ru: 'Независимый ипотечный брокер в Дубае. Один консультант сравнивает письменные предложения 24 банков ОАЭ и ведёт вас до ключей. Комиссия 0 AED.',
+  zh: '迪拜独立按揭经纪。一位顾问对比24家阿联酋银行的书面报价，并陪您直到交钥匙。咨询费 0 迪拉姆。',
+  fr: 'Courtier indépendant à Dubaï. Un seul conseiller compare les offres écrites de 24 banques des EAU et vous suit jusqu’aux clés. 0 AED de frais.',
+  es: 'Bróker hipotecario independiente en Dubái. Un solo asesor compara ofertas escritas de 24 bancos de EAU y te acompaña hasta las llaves. 0 AED de comisión.',
 };
 
 /**

@@ -457,19 +457,3 @@ export function CtaBand({
 export function Footer() {
   return <FooterClient />;
 }
-
-export function orgSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': ['FinancialService', 'LocalBusiness'],
-    '@id': `${SITE.url}/#org`,
-    name: SITE.name,
-    url: SITE.url,
-    logo: `${SITE.url}/brand/logo-light-4k.png`,
-    image: `${SITE.url}/og.png`,
-    telephone: SITE.phoneHref.replace('tel:', ''),
-    email: SITE.email,
-    areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah'],
-    openingHours: 'Mo-Sa 09:00-19:00',
-  };
-}

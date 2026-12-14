@@ -82,6 +82,7 @@ const en: Omit<HomeCopy, 'ui'> = {
     eyebrow: 'Why borrowers use us',
     title: 'The bank works for the bank. We work for you.',
     items: [
+      { title: 'One adviser owns your file, start to keys', body: 'No call-centre queue, no handoff to a junior processor, no app that declines you on a form field. The adviser who takes your first call prepares your file, argues it with each bank’s credit team and stays with you to the title deed. That matters most on the files automated platforms reject: self-employed owners, overseas income, commercial property and off-plan handovers on a deadline.' },
       { title: 'Offers you can actually compare', body: 'Rates in the UAE are quoted in different ways: fixed for one, three or five years, then EIBOR plus a margin with a floor. We line them up on a total-cost basis over the years you are likely to keep the loan, so the cheapest headline rate doesn’t hide the most expensive mortgage.' },
       { title: 'Problems found before the bank finds them', body: 'A late card payment, a recent job change, a co-borrower on a visit visa, a villa with an unregistered extension. We spot these early, explain them in the application and send the file to lenders whose policy can accept them.' },
       { title: 'People who have sat in credit', body: 'The advisers handling your file have worked inside UAE banks, so they know what an underwriter asks for and why. That shortens the back-and-forth and keeps your approval timeline realistic.' },
@@ -113,7 +114,7 @@ const en: Omit<HomeCopy, 'ui'> = {
   profiles: {
     eyebrow: 'Who we help',
     title: 'Mortgage advice for your situation, not a generic one',
-    sub: 'Eligibility in the UAE depends on who you are as much as what you earn. Choose the profile closest to yours to see the limits that apply and what the banks will ask for.',
+    sub: 'Straightforward salaried cases are welcome. Where we earn our keep is the harder files: self-employed owners, overseas buyers, commercial property and off-plan handovers on a deadline. Choose the profile closest to yours to see the limits that apply and what the banks will ask for.',
     items: [
       {
         id: 'expat',
@@ -275,10 +276,10 @@ const en: Omit<HomeCopy, 'ui'> = {
   },
   reviews: { eyebrow: 'Client reviews', title: 'What our clients say', cta: 'Read our reviews on Google' },
   experience: {
-    title: 'Fifteen years of UAE mortgage experience',
-    body: 'Our team brings more than fifteen years of hands-on experience in UAE home finance. We know what each lender looks for, and we prepare your file carefully before any bank sees it.',
+    title: 'Licensed since 2023. Led by 15+ years inside the banks.',
+    body: 'Betterway has been a licensed Dubai mortgage broker since 2023. Our leadership spent more than fifteen years in in-house banking, so we know what each lender looks for, and one senior advisor prepares your file before any bank sees it.',
     facts: [
-      ['15+ years', 'of UAE mortgage experience in the team'],
+      ['15+ years', 'of in-house banking in our leadership'],
       ['24 lenders', 'conventional and Islamic, on one application'],
       ['AED 0', 'broker fee to you. The lender pays us.'],
     ],
@@ -315,6 +316,7 @@ const ar: Omit<HomeCopy, 'ui'> = {
     eyebrow: 'لماذا بيترواي',
     title: 'البنك يعمل لمصلحة البنك. ونحن نعمل لمصلحتك.',
     items: [
+      { title: 'مستشار واحد مسؤول عن ملفك حتى استلام المفاتيح', body: 'لا مركز اتصال، ولا تحويل إلى موظف مبتدئ، ولا تطبيق يرفضك بسبب خانة في نموذج. المستشار الذي يتلقى مكالمتك الأولى يجهّز ملفك ويناقشه مع لجنة الائتمان في كل بنك ويبقى معك حتى سند الملكية. وهذا أهم ما يكون في الملفات التي ترفضها المنصات الآلية: أصحاب الأعمال، والدخل من الخارج، والعقارات التجارية، وتسليم مشاريع على الخريطة بمواعيد ضيقة.' },
       { title: 'البنوك تتنافس. وأنت تربح.', body: 'نعرض ملفك على الشبكة كاملة — فترى عروضاً حقيقية، لا العرض الوحيد الذي يريد بنكك بيعه.' },
       { title: '0 درهم. حقاً.', body: 'استشارتنا مجانية. البنوك تدفع لنا عند إتمام تمويلك — وليس أنت.' },
       { title: 'مصرفيون سابقون إلى جانبك', body: 'فريقنا أمضى أكثر من 15 عاماً داخل بنوك رائدة. نعرف كيف تفكر لجان الائتمان — وكيف نصل إلى الموافقة.' },
@@ -381,10 +383,10 @@ const ar: Omit<HomeCopy, 'ui'> = {
   final: { title: 'هل أنت مستعد لجعل البنوك تتنافس؟', sub: 'دقيقتان للبدء. 0 درهم لاستشارتنا. خبير إلى جانبك حتى تستلم المفاتيح.', lead: 'هل أنت مستعد', words: ['لخفض سعرك؟', 'للتفوق على عرض بنكك؟', 'لموافقة مبدئية سريعة؟', 'للتوقف عن الدفع الزائد؟'] },
   reviews: { eyebrow: 'قصص عملائنا', title: 'لا تكتفِ بكلامنا.', cta: 'اقرأ تقييماتنا على Google' },
   experience: {
-    title: 'أكثر من خمسة عشر عاماً من الخبرة في التمويل العقاري بالإمارات',
-    body: 'يتمتع فريقنا بخبرة عملية تتجاوز خمسة عشر عاماً في التمويل العقاري داخل الإمارات. نعرف ما يبحث عنه كل بنك، ونجهّز ملفك بعناية قبل أن يراه أي بنك.',
+    title: 'مرخّصون منذ 2023، بقيادة خبرة مصرفية تتجاوز 15 عاماً',
+    body: 'بيترواي وسيط تمويل عقاري مرخّص في دبي منذ 2023. أمضت قيادتنا أكثر من خمسة عشر عاماً في العمل المصرفي، لذلك نعرف ما يبحث عنه كل بنك، ويجهّز مستشار أول ملفك بعناية قبل أن يراه أي بنك.',
     facts: [
-      ['+15 عاماً', 'من خبرة الفريق في التمويل العقاري بالإمارات'],
+      ['+15 عاماً', 'خبرة مصرفية لدى قيادتنا'],
       ['24 بنكاً', 'تقليدية وإسلامية، بطلب واحد'],
       ['0 درهم', 'رسوم وساطة عليك. البنك يدفع لنا.'],
     ],
@@ -421,6 +423,7 @@ const ru: Omit<HomeCopy, 'ui'> = {
     eyebrow: 'Почему Betterway',
     title: 'Банк работает на банк. Мы работаем на вас.',
     items: [
+      { title: 'Один консультант ведёт ваше дело до ключей', body: 'Никакого колл-центра, передачи младшему сотруднику или приложения, которое отказывает из-за одного поля в анкете. Консультант, принявший ваш первый звонок, готовит досье, отстаивает его перед кредитным отделом каждого банка и остаётся с вами до получения права собственности. Особенно это важно там, где автоматические платформы отказывают: собственники бизнеса, доход из-за рубежа, коммерческая недвижимость и сдача off-plan в сжатые сроки.' },
       { title: 'Банки соревнуются. Вы выигрываете.', body: 'Ваше досье видит вся сеть — и вы получаете реальные предложения, а не одно, которое хочет продать ваш банк.' },
       { title: '0 AED. Правда.', body: 'Наша консультация бесплатна. Нам платит банк после выдачи ипотеки — не вы.' },
       { title: 'Бывшие банкиры на вашей стороне', body: 'Наша команда 15+ лет работала в ведущих банках. Мы знаем, как думают кредитные комитеты, и как получить «да».' },
@@ -487,10 +490,10 @@ const ru: Omit<HomeCopy, 'ui'> = {
   final: { title: 'Готовы заставить банки соревноваться?', sub: 'Две минуты на старт. 0 AED за консультацию. Эксперт рядом с вами до получения ключей.', lead: 'Готовы', words: ['снизить ставку?', 'обойти предложение банка?', 'быстро получить предодобрение?', 'перестать переплачивать?'] },
   reviews: { eyebrow: 'Отзывы клиентов', title: 'Не верьте нам на слово.', cta: 'Читать отзывы в Google' },
   experience: {
-    title: 'Более 15 лет опыта в ипотеке ОАЭ',
-    body: 'У нашей команды более пятнадцати лет практического опыта в ипотечном кредитовании ОАЭ. Мы знаем, что важно каждому банку, и тщательно готовим ваше досье до того, как его увидит банк.',
+    title: 'Лицензия с 2023 года. Руководство — 15+ лет в банках',
+    body: 'Betterway — лицензированный ипотечный брокер в Дубае с 2023 года. Наше руководство более пятнадцати лет проработало в банках, поэтому мы знаем, что важно каждому банку, а старший консультант готовит ваше досье до того, как его увидит банк.',
     facts: [
-      ['15+ лет', 'опыта команды в ипотеке ОАЭ'],
+      ['15+ лет', 'банковского опыта у руководства'],
       ['24 банка', 'традиционные и исламские, одна заявка'],
       ['0 AED', 'комиссия брокера для вас. Платит банк.'],
     ],
@@ -527,6 +530,7 @@ const zh: Omit<HomeCopy, 'ui'> = {
     eyebrow: '为什么选择 Betterway',
     title: '银行为银行着想，我们为您着想。',
     items: [
+      { title: '一位顾问负责到底，直到交钥匙', body: '没有呼叫中心排队，不会转交给初级专员，也不会因为表格中的一个字段被应用程序自动拒绝。接听您第一通电话的顾问负责准备资料、与每家银行的信贷团队沟通，并一路陪您到产权过户。这在自动化平台常常拒绝的情况下尤为重要：企业主、境外收入、商业地产以及期限紧迫的期房交付。' },
       { title: '银行竞争，您受益', body: '您的资料同时提交给整个合作网络 —— 看到真实报价，而不只是您的银行想卖给您的那一个。' },
       { title: '0 迪拉姆，真的', body: '我们的咨询免费。按揭完成后由银行支付我们 —— 从不向您收费。' },
       { title: '前银行家站在您这边', body: '我们的团队在顶尖银行工作超过 15 年，深知信贷审批的思路，以及如何拿到批准。' },
@@ -593,10 +597,10 @@ const zh: Omit<HomeCopy, 'ui'> = {
   final: { title: '准备好让银行为您竞争了吗？', sub: '两分钟开始。咨询 0 迪拉姆。专家全程陪伴，直到您拿到钥匙。', lead: '准备好', words: ['降低您的利率了吗？', '超越银行报价了吗？', '快速拿到预批了吗？', '不再多付钱了吗？'] },
   reviews: { eyebrow: '客户心声', title: '听听客户怎么说。', cta: '在 Google 上查看评价' },
   experience: {
-    title: '十五年以上的阿联酋房贷经验',
-    body: '我们的团队在阿联酋住房贷款领域拥有十五年以上的实战经验。我们了解每家银行的审核重点，并在任何银行看到您的资料之前就将其准备妥当。',
+    title: '2023年起持牌经营，管理层拥有15年以上银行经验',
+    body: 'Betterway 自2023年起为迪拜持牌按揭经纪。我们的管理层在银行内部工作超过十五年，了解每家银行的审核重点，并由资深顾问在任何银行看到您的资料之前将其准备妥当。',
     facts: [
-      ['15+ 年', '团队阿联酋房贷经验'],
+      ['15+ 年', '管理层银行从业经验'],
       ['24 家银行', '传统与伊斯兰银行，一次申请'],
       ['0 迪拉姆', '您无需支付经纪费，由银行支付。'],
     ],
@@ -633,6 +637,7 @@ const fr: Omit<HomeCopy, 'ui'> = {
     eyebrow: 'Pourquoi Betterway',
     title: 'La banque travaille pour la banque. Nous, pour vous.',
     items: [
+      { title: 'Un seul conseiller, du premier appel aux clés', body: 'Pas de centre d’appels, pas de transfert à un junior, pas d’application qui vous refuse sur un champ de formulaire. Le conseiller qui prend votre premier appel prépare votre dossier, le défend auprès du service crédit de chaque banque et vous accompagne jusqu’au titre de propriété. C’est décisif pour les dossiers que les plateformes automatisées refusent : dirigeants d’entreprise, revenus à l’étranger, immobilier commercial et remises de clés sur plan à échéance serrée.' },
       { title: 'Les banques rivalisent. Vous gagnez.', body: "Votre dossier va à tout le réseau — vous voyez de vraies offres, pas seulement celle que votre banque veut vendre." },
       { title: '0 AED. Vraiment.', body: 'Notre conseil est gratuit. La banque nous rémunère quand votre prêt est signé — jamais vous.' },
       { title: 'D’ex-banquiers à vos côtés', body: 'Notre équipe a passé 15+ ans dans de grandes banques. Nous savons comment pensent les comités de crédit — et comment obtenir un oui.' },
@@ -699,10 +704,10 @@ const fr: Omit<HomeCopy, 'ui'> = {
   final: { title: 'Prêt à mettre les banques en concurrence ?', sub: 'Deux minutes pour commencer. 0 AED de conseil. Un expert à vos côtés jusqu’aux clés.', lead: 'Prêt à', words: ['baisser votre taux ?', 'battre l’offre de votre banque ?', 'être pré-approuvé vite ?', 'arrêter de trop payer ?'] },
   reviews: { eyebrow: 'Avis clients', title: 'Ne nous croyez pas sur parole.', cta: 'Lire nos avis Google' },
   experience: {
-    title: 'Plus de quinze ans d’expérience du crédit immobilier aux EAU',
-    body: 'Notre équipe cumule plus de quinze ans d’expérience pratique du financement immobilier aux Émirats. Nous savons ce que chaque banque attend et préparons votre dossier avec soin avant qu’une banque ne le voie.',
+    title: 'Agréés depuis 2023. Dirigés par 15+ ans d’expérience bancaire',
+    body: 'Betterway est un courtier en crédit immobilier agréé à Dubaï depuis 2023. Notre direction a passé plus de quinze ans en banque : nous savons ce que chaque banque attend, et un conseiller senior prépare votre dossier avant qu’une banque ne le voie.',
     facts: [
-      ['15+ ans', 'd’expérience de l’équipe aux EAU'],
+      ['15+ ans', 'd’expérience bancaire de notre direction'],
       ['24 banques', 'conventionnelles et islamiques, une seule demande'],
       ['0 AED', 'de frais de courtage pour vous. La banque nous rémunère.'],
     ],
@@ -739,6 +744,7 @@ const es: Omit<HomeCopy, 'ui'> = {
     eyebrow: 'Por qué Betterway',
     title: 'El banco trabaja para el banco. Nosotros, para ti.',
     items: [
+      { title: 'Un solo asesor lleva tu expediente hasta las llaves', body: 'Sin centro de llamadas, sin traspasos a un junior y sin una app que te rechace por un campo del formulario. El asesor que atiende tu primera llamada prepara tu expediente, lo defiende ante el comité de crédito de cada banco y te acompaña hasta la escritura. Es lo que marca la diferencia en los casos que las plataformas automáticas rechazan: empresarios, ingresos en el extranjero, inmuebles comerciales y entregas sobre plano con plazos ajustados.' },
       { title: 'Los bancos compiten. Tú ganas.', body: 'Tu expediente llega a toda la red: ves ofertas reales, no solo la que tu banco quiere venderte.' },
       { title: '0 AED. En serio.', body: 'Nuestro asesoramiento es gratis. El banco nos paga cuando se firma tu hipoteca — nunca tú.' },
       { title: 'Exbanqueros de tu lado', body: 'Nuestro equipo pasó 15+ años en bancos líderes. Sabemos cómo piensan los comités de crédito y cómo llegar al sí.' },
@@ -805,10 +811,10 @@ const es: Omit<HomeCopy, 'ui'> = {
   final: { title: '¿Listo para que los bancos compitan?', sub: 'Dos minutos para empezar. 0 AED por nuestro asesoramiento. Un experto a tu lado hasta las llaves.', lead: '¿Listo para', words: ['bajar tu tasa?', 'superar la oferta de tu banco?', 'preaprobarte rápido?', 'dejar de pagar de más?'] },
   reviews: { eyebrow: 'Opiniones de clientes', title: 'No nos creas solo a nosotros.', cta: 'Leer nuestras reseñas en Google' },
   experience: {
-    title: 'Más de quince años de experiencia hipotecaria en EAU',
-    body: 'Nuestro equipo suma más de quince años de experiencia práctica en financiación de vivienda en los Emiratos. Sabemos qué busca cada banco y preparamos tu expediente con cuidado antes de que lo vea ningún banco.',
+    title: 'Con licencia desde 2023. Dirigidos por 15+ años de banca',
+    body: 'Betterway es un bróker hipotecario con licencia en Dubái desde 2023. Nuestra dirección pasó más de quince años en banca, así que sabemos qué busca cada banco, y un asesor sénior prepara tu expediente antes de que lo vea ningún banco.',
     facts: [
-      ['15+ años', 'de experiencia del equipo en EAU'],
+      ['15+ años', 'de experiencia bancaria en nuestra dirección'],
       ['24 bancos', 'convencionales e islámicos, una sola solicitud'],
       ['0 AED', 'de comisión de intermediación para ti. Paga el banco.'],
     ],

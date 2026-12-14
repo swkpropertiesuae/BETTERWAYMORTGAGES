@@ -5,6 +5,27 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Site audit fixes: one domain, one listing, phone-first UX.**
+  - *Old `.com` URLs:* Cloudflare already sends `betterwaymortgages.com` to the same path on `.ae`, where the old
+    paths 404'd. `LEGACY_REDIRECTS` in `next.config.mjs` now sends `/calculator`, `/about`, `/contact-us`, `/blog/…`
+    and 30-odd others to the pages that replaced them; `src/lib/legacy-redirects.test.ts` checks every target exists
+    and no live page is shadowed.
+  - *Name, address, phone, age:* the footer (English and Arabic), schema and `llms.txt` show one business number;
+    advisers' direct lines stay on their own profiles and the contact page. The second organisation schema node in
+    `ui.tsx` (different hours, no address) is removed. `LICENSED_SINCE` (from the DET licence) is the only company-age
+    statement; "15+ years" is now always the leadership's banking experience, never the firm's. The home experience
+    band is rewritten in all six languages to say so.
+  - *Positioning:* the hero line and a new lead "why" item (six languages) promise one adviser from first call to keys,
+    against call-centre handoffs and automated declines, and name the complex files the firm is built for. The
+    self-employed and non-resident pages gain a "why a person, not a portal" section.
+  - *Phones:* a thumb-zone bar (WhatsApp, calculator, call) on every page under 768px, hidden while a form field has
+    focus; the concierge launcher and resume toast sit above it. Calculators keep the headline result pinned under
+    the header while the inputs scroll, and offer one-tap presets (price, loan, salary, deposit, tenure).
+  - *Contact form:* three steps (what you need, residency and price band, then name and mobile) instead of seven
+    fields at once; customer-facing text no longer mentions the back-office system.
+  - *Speed:* hero source sets stop at 2048px, so a Retina laptop loads about 0.3 MB per frame instead of 1.4 MB.
+  - *Docs:* the growth plan gains the off-site NAP checklist (LinkedIn, 2GIS, old `.com` hostnames, directories) and a
+    review routine, and its Google hours and call event now match the site.
 - **Office address and Google Business Profile.** The address is now Gulf Tower, Oud Metha, Dubai, matching the
   Google Business Profile. `GOOGLE_PROFILE_URL` is in `sameAs` and `hasMap`, and the contact page and footer link to
   the profile; `GOOGLE_REVIEWS_URL` points to the same profile.

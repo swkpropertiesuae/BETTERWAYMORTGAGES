@@ -12,6 +12,8 @@ import { cashToClose, emi } from '@/lib/math';
 import { minDownPaymentPct, type ResidencyKey } from '@/lib/journey';
 
 const aedExact = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
+/** One-tap prices under the slider, so phone users rarely type a seven-digit number. */
+const PRICE_PRESETS = [1_000_000, 2_000_000, 3_500_000, 5_000_000];
 
 const RESIDENCY_KEYS: { key: ResidencyKey; idx: 0 | 1 | 2 }[] = [
   { key: 'resident', idx: 0 },
@@ -101,9 +103,14 @@ export default function HoloMortgageCalc() {
       </div>
 
       {/* Split Financial Workbench */}
-      <div className="grid overflow-hidden rounded-[20px] border border-[#e3e7ee] bg-white shadow-[0_24px_60px_-36px_rgba(7,14,26,0.18)] lg:grid-cols-[1.04fr_0.96fr]">
+      <div className="grid overflow-clip rounded-[20px] border border-[#e3e7ee] bg-white shadow-[0_24px_60px_-36px_rgba(7,14,26,0.18)] lg:grid-cols-[1.04fr_0.96fr]">
         {/* LEFT: Pure White Structured Inputs */}
         <div className="space-y-6 p-6 sm:p-8">
+          {/* Phones only: the monthly payment stays in view while the inputs scroll (the summary card is announced). */}
+          <div className="calc-peek" aria-hidden="true">
+            <span>{t.calc.monthlyLabel}</span>
+            <strong className="num" dir="ltr">{formatMoney(calc.monthly)}</strong>
+          </div>
           {/* Residency Tabs */}
           <div
             role="tablist"
@@ -173,6 +180,14 @@ export default function HoloMortgageCalc() {
               onChange={(e) => handlePriceChange(Number(e.target.value))}
               className="holo-slider mt-4"
             />
+            <div className="calc-presets" role="group" aria-label={`${t.calc.priceLabel}: quick values`}>
+              {PRICE_PRESETS.map((n) => (
+                <button key={n} type="button" aria-pressed={price === n} onClick={() => handlePriceChange(n)}
+                  className={`chip num ${price === n ? 'chip-on' : ''}`} dir="ltr">
+                  {n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(1)}M` : `${Math.round(n / 1000)}k`}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Stepper Controls */}

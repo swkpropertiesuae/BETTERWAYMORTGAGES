@@ -5,6 +5,7 @@ import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import LogoMarquee from '@/components/LogoMarquee';
 import { BANKS } from '@/data/banks';
+import { LICENSED_SINCE } from '@/data/site';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 const ABOUT_FAQS = [
   {
     q: 'Who owns and runs Betterway Mortgages?',
-    a: 'Betterway Mortgage Broker L.L.C is a Dubai mortgage brokerage led by Managing Director Warda Kapadia and Executive Director Shabib Siraj, with more than 15 years of in-house banking experience between the team.',
+    a: `Betterway Mortgage Broker L.L.C is a Dubai mortgage brokerage, licensed by the Department of Economy and Tourism since ${LICENSED_SINCE}. It is led by Managing Director Warda Kapadia and Executive Director Shabib Siraj, who brings more than 15 years of in-house banking experience.`,
   },
   {
     q: 'How many banks does Betterway compare?',
@@ -35,7 +36,7 @@ export default function Page() {
       <PageHero
         crumbs={[{ name: 'About us', href: '/about-us' }]}
         title="Independent mortgage advice, grounded in written bank terms"
-        capsule="Founded in Dubai by Managing Director Warda Kapadia with Executive Director Shabib Siraj — bringing 15+ years of world-class in-house banking experience and 8+ years advising High-Net-Worth UAE real estate investors — Betterway Mortgage Broker L.L.C operates with one clear promise: show every borrower the whole written offer before they sign."
+        capsule={`Betterway Mortgage Broker L.L.C has been a licensed Dubai mortgage broker since ${LICENSED_SINCE}. It was founded by Managing Director Warda Kapadia with Executive Director Shabib Siraj, who brings 15+ years of in-house banking and 8+ years advising high-net-worth UAE property investors. One promise: every borrower sees the whole written offer before they sign.`}
         updated={false}
         aside={
           <figure className="bw-photo-frame aspect-[4/3] border border-white/20 shadow-[0_28px_64px_-24px_rgba(0,0,0,0.62)] max-lg:hidden">

@@ -52,6 +52,13 @@ export const LICENCE = {
   expires: '2027-05-31',
 } as const;
 
+/**
+ * The one way the site states its age: the firm dates from its DET licence. Years of experience belong to
+ * people ("15+ years of in-house banking" is the Executive Director's), never to the firm. Profiles off the site
+ * (Google, LinkedIn, directories) should say the same.
+ */
+export const LICENSED_SINCE = Number(LICENCE.issued.slice(0, 4));
+
 export const ADDRESS = {
   street: 'Gulf Tower, Oud Metha',
   locality: 'Dubai',

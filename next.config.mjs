@@ -38,14 +38,62 @@ const CSP = [
   .map((d) => d.replace(/\s+/g, ' ').trim())
   .join('; ');
 
+// betterwaymortgages.com (the old site) now 301s to betterwaymortgages.ae at Cloudflare, keeping the path.
+// These are the old site's URLs, and the obvious ones people type, sent to the page that replaced them so the
+// backlinks and indexed pages they carry land on a real page instead of a 404.
+export const LEGACY_REDIRECTS = [
+  ['/calculator', '/calculators/mortgage-calculator'],
+  ['/mortgage-calculator', '/calculators/mortgage-calculator'],
+  ['/emi-calculator', '/calculators/mortgage-calculator'],
+  ['/home-loan-calculator', '/calculators/mortgage-calculator'],
+  ['/about', '/about-us'],
+  ['/who-we-are', '/about-us'],
+  ['/our-story', '/about-us'],
+  ['/team', '/our-underwriters'],
+  ['/our-team', '/our-underwriters'],
+  ['/meet-the-team', '/our-underwriters'],
+  ['/contact-us', '/contact'],
+  ['/get-in-touch', '/contact'],
+  ['/blog', '/insights'],
+  ['/blogs', '/insights'],
+  ['/news', '/insights'],
+  ['/faq', '/guides'],
+  ['/faqs', '/guides'],
+  ['/privacy', '/privacy-and-cbuae-disclosure'],
+  ['/privacy-policy', '/privacy-and-cbuae-disclosure'],
+  ['/terms', '/privacy-and-cbuae-disclosure'],
+  ['/terms-and-conditions', '/privacy-and-cbuae-disclosure'],
+  ['/home', '/'],
+  ['/index.php', '/'],
+  ['/apply-now', '/get-started'],
+  ['/eligibility', '/get-started'],
+  ['/pre-approval', '/get-started'],
+  ['/non-resident-mortgage', '/mortgages/non-resident-dubai'],
+  ['/non-resident-mortgages', '/mortgages/non-resident-dubai'],
+  ['/self-employed-mortgage', '/mortgages/self-employed'],
+  ['/self-employed-mortgages', '/mortgages/self-employed'],
+  ['/off-plan-mortgage', '/handover/dubai-off-plan-handover-mortgage-guide'],
+  ['/handover-mortgage', '/handover/dubai-off-plan-handover-mortgage-guide'],
+  ['/islamic-mortgage', '/mortgages/islamic-home-finance'],
+  ['/islamic-finance', '/mortgages/islamic-home-finance'],
+  ['/refinance', '/mortgages/mortgage-buyout-refinance'],
+  ['/buyout', '/mortgages/mortgage-buyout-refinance'],
+  ['/commercial-mortgage', '/advisory/commercial-property-finance'],
+];
+
 export default {
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   trailingSlash: false,
   poweredByHeader: false,
   images: { unoptimized: true },
   async redirects() {
-    // /rates/compare has no index page; the 15 comparisons are listed on /rates.
-    return [{ source: '/rates/compare', destination: '/rates#compare', permanent: true }];
+    return [
+      // /rates/compare has no index page; the 15 comparisons are listed on /rates.
+      { source: '/rates/compare', destination: '/rates#compare', permanent: true },
+      ...LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Old blog posts have no one-to-one match; send them to the insights index.
+      { source: '/blog/:slug*', destination: '/insights', permanent: true },
+    ];
   },
   async headers() {
     const prodHeaders =

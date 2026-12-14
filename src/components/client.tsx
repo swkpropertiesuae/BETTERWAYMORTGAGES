@@ -1,7 +1,7 @@
 'use client';
 // Interactive conversion widgets used by server pages, interconnected with Betterway OS.
 import { useEffect, useState, type ReactNode } from 'react';
-import { AlertCircle, ArrowRight, CalendarClock, CheckCircle2, Mail } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, CalendarClock, CheckCircle2, Mail } from 'lucide-react';
 import { waLink, SITE } from '@/data/site';
 import { submitWebsiteLeadToOs } from '@/lib/lead-client';
 
@@ -157,6 +157,18 @@ export function SlotPicker() {
 }
 
 /** Lead form: submits directly to Betterway OS (/api/os/leads) with honest sync status, advisor/partner attribution & email fallback. */
+const GOALS = ['Buy a ready home', 'Off-plan handover', 'Switch bank', 'Equity release', 'Commercial'];
+const RESIDENCIES = ['Expat resident', 'UAE National', 'GCC National', 'Non-resident'];
+/** Price bands with a representative AED value: the office system reads a number. */
+const PRICE_BANDS: [string, string][] = [
+  ['Under AED 1.5M', '1000000'],
+  ['AED 1.5M–3M', '2250000'],
+  ['AED 3M–5M', '4000000'],
+  ['Above AED 5M', '7500000'],
+];
+const TILE =
+  'min-h-[48px] rounded-btn border px-3 py-3 text-start text-sm font-medium text-navy transition hover:-translate-y-px hover:border-teal hover:bg-teal-50 active:scale-[0.98] cursor-pointer';
+
 export function LeadForm({
   topic = 'Mortgage enquiry',
   partnerMode = false,
@@ -168,8 +180,8 @@ export function LeadForm({
     name: '',
     phone: '',
     email: '',
-    residency: 'Expat resident',
-    goal: 'Buy a ready home',
+    residency: partnerMode ? 'Expat resident' : '',
+    goal: partnerMode ? 'Buy a ready home' : '',
     price: '',
     agencyName: '',
     reraOrn: '',
@@ -178,6 +190,9 @@ export function LeadForm({
   const [partnerRef, setPartnerRef] = useState<string | undefined>(undefined);
   const [advisorNote, setAdvisorNote] = useState<string | undefined>(undefined);
   const [busy, setBusy] = useState(false);
+  /** Client enquiries: 0 what you need, 1 your situation, 2 how to reach you. Partner applications skip the steps. */
+  const [step, setStep] = useState(partnerMode ? 2 : 0);
+  const bandLabel = PRICE_BANDS.find(([, v]) => v === f.price)?.[0];
   const [synced, setSynced] = useState<{
     syncedToOs: boolean;
     referenceCode: string;
@@ -208,7 +223,7 @@ export function LeadForm({
     `Email: ${f.email || 'TBC'}`,
     partnerMode ? `Agency: ${f.agencyName || 'TBC'} | ORN: ${f.reraOrn || 'TBC'} | BRN: ${f.reraBrn || 'TBC'}` : `Residency: ${f.residency}`,
     !partnerMode ? `Goal: ${f.goal}` : '',
-    !partnerMode ? `Property value: ${f.price || 'TBC'}` : '',
+    !partnerMode ? `Property value: ${bandLabel || f.price || 'TBC'}` : '',
     partnerRef ? `Referral code: ${partnerRef}` : '',
   ]
     .filter(Boolean)
@@ -228,7 +243,7 @@ export function LeadForm({
           )}
           <div>
             <p className="text-base font-semibold text-navy">
-              {synced.syncedToOs ? 'Enquiry registered in Betterway OS' : 'Enquiry prepared — complete handoff via email'}
+              {synced.syncedToOs ? 'Enquiry received' : 'One more tap: send it by email'}
             </p>
             <p className="num text-xs text-slate">Reference: {synced.referenceCode}</p>
           </div>
@@ -241,7 +256,7 @@ export function LeadForm({
             </>
           ) : (
             <>
-              Our live OS endpoint could not confirm immediate sync. Please tap <strong>Send via email</strong> below so our Dubai desk receives your enquiry right away.
+              We could not confirm your enquiry reached us. Please tap <strong>Send via email</strong> below so our Dubai desk receives it right away.
             </>
           )}
         </p>
@@ -269,7 +284,10 @@ export function LeadForm({
         </div>
         <button
           type="button"
-          onClick={() => setSynced(null)}
+          onClick={() => {
+            setSynced(null);
+            if (!partnerMode) setStep(0);
+          }}
           className="text-xs text-slate underline hover:text-navy cursor-pointer"
         >
           Submit another enquiry
@@ -277,6 +295,12 @@ export function LeadForm({
       </div>
     );
   }
+
+  const pickSituation = (next: Partial<typeof f>) => {
+    const merged = { ...f, ...next };
+    setF(merged);
+    if (merged.residency && merged.price) setStep(2);
+  };
 
   return (
     <form
@@ -308,74 +332,122 @@ export function LeadForm({
         </div>
       )}
 
-      <label className="text-sm font-medium text-navy">
-        Full name
-        <input required autoComplete="name" className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-      </label>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-sm font-medium text-navy">
-          Mobile number
-          <input required type="tel" autoComplete="tel" inputMode="tel" className={field} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
-        </label>
-        <label className="text-sm font-medium text-navy">
-          Email address
-          <input type="email" autoComplete="email" className={field} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
-        </label>
-      </div>
-
-      {partnerMode ? (
-        <div className="grid gap-4 sm:grid-cols-3">
-          <label className="text-sm font-medium text-navy sm:col-span-3">
-            Brokerage / agency name
-            <input required className={field} value={f.agencyName} onChange={(e) => setF({ ...f, agencyName: e.target.value })} placeholder="e.g. Dubai Prime Realty LLC" />
-          </label>
-          <label className="text-sm font-medium text-navy sm:col-span-2">
-            RERA ORN
-            <input required className={field} value={f.reraOrn} onChange={(e) => setF({ ...f, reraOrn: e.target.value })} placeholder="e.g. ORN-51517" />
-          </label>
-          <label className="text-sm font-medium text-navy">
-            RERA BRN
-            <input className={field} value={f.reraBrn} onChange={(e) => setF({ ...f, reraBrn: e.target.value })} placeholder="e.g. BRN-12345" />
-          </label>
+      {!partnerMode && (
+        <div>
+          <div className="flex items-center justify-between text-xs text-slate">
+            <span className="font-semibold text-navy">Check your options in three taps</span>
+            <span className="num">Step {step + 1} of 3</span>
+          </div>
+          <div className="mt-2 flex gap-1.5" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className={`h-1 flex-1 rounded-full ${i < step ? 'bg-teal' : i === step ? 'bg-teal/45' : 'bg-line'}`} />
+            ))}
+          </div>
         </div>
-      ) : (
+      )}
+
+      {!partnerMode && step === 0 && (
+        <fieldset>
+          <legend className="font-display text-lg font-semibold text-navy">What do you need?</legend>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {GOALS.map((g) => (
+              <button key={g} type="button" aria-pressed={f.goal === g} className={`${TILE} ${f.goal === g ? 'border-teal bg-teal-50' : 'border-line'}`}
+                onClick={() => {
+                  setF({ ...f, goal: g });
+                  setStep(1);
+                }}>
+                {g}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {!partnerMode && step === 1 && (
+        <div className="grid gap-4">
+          <fieldset>
+            <legend className="font-display text-lg font-semibold text-navy">Your residency</legend>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {RESIDENCIES.map((r) => (
+                <button key={r} type="button" aria-pressed={f.residency === r} className={`${TILE} ${f.residency === r ? 'border-teal bg-teal-50' : 'border-line'}`}
+                  onClick={() => pickSituation({ residency: r })}>
+                  {r}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend className="font-display text-lg font-semibold text-navy">Property value</legend>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {PRICE_BANDS.map(([label, v]) => (
+                <button key={v} type="button" aria-pressed={f.price === v} className={`${TILE} num ${f.price === v ? 'border-teal bg-teal-50' : 'border-line'}`}
+                  onClick={() => pickSituation({ price: v })}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      )}
+
+      {step === 2 && (
         <>
+          {!partnerMode && (
+            <p className="rounded-btn bg-mist px-3.5 py-2.5 text-xs text-slate">
+              {[f.goal, f.residency, bandLabel].filter(Boolean).join(' · ')}
+            </p>
+          )}
+          <label className="text-sm font-medium text-navy">
+            Full name
+            <input required autoComplete="name" className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+          </label>
+
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-medium text-navy">
-              Residency
-              <select className={field} value={f.residency} onChange={(e) => setF({ ...f, residency: e.target.value })}>
-                {['Expat resident', 'UAE National', 'GCC National', 'Non-resident'].map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
+              Mobile or WhatsApp number
+              <input required type="tel" autoComplete="tel" inputMode="tel" className={field} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
             </label>
             <label className="text-sm font-medium text-navy">
-              Goal
-              <select className={field} value={f.goal} onChange={(e) => setF({ ...f, goal: e.target.value })}>
-                {['Buy a ready home', 'Off-plan handover', 'Switch bank', 'Equity release', 'Commercial'].map((o) => (
-                  <option key={o}>{o}</option>
-                ))}
-              </select>
+              Email address <span className="font-normal text-slate">(optional)</span>
+              <input type="email" autoComplete="email" className={field} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
             </label>
           </div>
-          <label className="text-sm font-medium text-navy">
-            Approximate property value (AED)
-            <input inputMode="numeric" className={field} value={f.price} onChange={(e) => setF({ ...f, price: e.target.value })} />
-          </label>
+
+          {partnerMode && (
+            <div className="grid gap-4 sm:grid-cols-3">
+              <label className="text-sm font-medium text-navy sm:col-span-3">
+                Brokerage / agency name
+                <input required className={field} value={f.agencyName} onChange={(e) => setF({ ...f, agencyName: e.target.value })} placeholder="e.g. Dubai Prime Realty LLC" />
+              </label>
+              <label className="text-sm font-medium text-navy sm:col-span-2">
+                RERA ORN
+                <input required className={field} value={f.reraOrn} onChange={(e) => setF({ ...f, reraOrn: e.target.value })} placeholder="e.g. ORN-51517" />
+              </label>
+              <label className="text-sm font-medium text-navy">
+                RERA BRN
+                <input className={field} value={f.reraBrn} onChange={(e) => setF({ ...f, reraBrn: e.target.value })} placeholder="e.g. BRN-12345" />
+              </label>
+            </div>
+          )}
+
+          <button type="submit" disabled={busy} className="btn btn-primary cursor-pointer">
+            {busy ? 'Sending…' : partnerMode ? 'Submit partner application' : 'Get my options from an adviser'}
+          </button>
+          <p className="text-xs text-slate">
+            {SITE.responsePromise}. Your details are handled under UAE PDPL. Prefer email?{' '}
+            <a className="text-teal underline" href={`mailto:${SITE.email}?subject=${encodeURIComponent(effectiveTopic)}&body=${encodeURIComponent(msg)}`}>
+              Open an email draft
+            </a>
+            .
+          </p>
         </>
       )}
 
-      <button type="submit" disabled={busy} className="btn btn-primary cursor-pointer">
-        {busy ? 'Syncing with Betterway OS…' : partnerMode ? 'Submit Partner Application to Betterway OS' : 'Submit to Betterway OS'}
-      </button>
-      <p className="text-xs text-slate">
-        Routes directly to Betterway OS CRM under UAE PDPL consent, or{' '}
-        <a className="text-teal underline" href={`mailto:${SITE.email}?subject=${encodeURIComponent(effectiveTopic)}&body=${encodeURIComponent(msg)}`}>
-          open email draft
-        </a>
-        .
-      </p>
+      {!partnerMode && step > 0 && (
+        <button type="button" onClick={() => setStep(step - 1)} className="inline-flex items-center gap-1 justify-self-start text-sm text-slate hover:text-navy cursor-pointer">
+          <ArrowLeft size={14} className="rtl:-scale-x-100" /> Back
+        </button>
+      )}
     </form>
   );
 }

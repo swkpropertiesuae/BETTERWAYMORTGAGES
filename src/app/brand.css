@@ -4264,6 +4264,55 @@ html[dir='rtl'] .nxh-reel__fill {
   color: #4a5568;
 }
 
+/* One-tap values under a calculator slider: phone users pick 2.5M instead of typing it. */
+.calc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.calc-presets .chip {
+  min-height: 40px;
+  padding-inline: 14px;
+  font-size: 13px;
+}
+@media (min-width: 1024px) {
+  .calc-presets .chip { min-height: 32px; }
+}
+
+/* Phones: the result rides along under the header while the inputs scroll, so changing a value never means
+   scrolling down to the result card and back up. Hidden on desktop, where the card sits beside the inputs. */
+.calc-peek {
+  position: sticky;
+  top: 76px;
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #070e1a;
+  color: #fff;
+  box-shadow: 0 14px 30px -18px rgba(7, 14, 26, 0.55);
+}
+.calc-peek span {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.calc-peek strong {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .calc-peek { top: 88px; }
+}
+@media (min-width: 1024px) {
+  .calc-peek { display: none; }
+}
+
 /* Home hero: Contour-style journey timeline (milestone rail + sliding brass ribbon + feature card) */
 .hjt {
   width: 100%;
@@ -4941,4 +4990,56 @@ html[lang='ar'] .nxh-eyebrow--claim {
   border-radius: 9999px;
   background: #18c998;
   box-shadow: 0 0 0 3px rgba(24, 201, 152, 0.22);
+}
+
+/* ---------- Phones: thumb-zone action bar (WhatsApp, calculator, call) ---------- */
+:root { --bw-mbar-h: 64px; }
+.bw-mbar,
+.bw-mbar-spacer { display: none; }
+@media (max-width: 767px) {
+  .bw-mbar-spacer {
+    display: block;
+    height: calc(var(--bw-mbar-h) + env(safe-area-inset-bottom));
+  }
+  .bw-mbar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 41;
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 0.9fr;
+    gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid #e3e7ee;
+    box-shadow: 0 -12px 30px -22px rgba(7, 14, 26, 0.3);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bw-mbar[data-hidden='true'] { transform: translateY(110%); }
+  .bw-mbar__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 48px;
+    padding-inline: 8px;
+    border-radius: 12px;
+    border: 1px solid #d6dce5;
+    background: #fff;
+    color: #070e1a;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bw-mbar__btn:active { transform: scale(0.98); }
+  .bw-mbar__btn--wa { background: #0e6954; border-color: #0e6954; color: #fff; }
+  /* Lift the floating concierge launcher and the resume toast clear of the bar. */
+  .bw-dock { bottom: calc(var(--bw-mbar-h) + 12px + env(safe-area-inset-bottom)); }
+  .holo-resume-toast { bottom: calc(var(--bw-mbar-h) + 76px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .bw-mbar { transition: none; }
 }

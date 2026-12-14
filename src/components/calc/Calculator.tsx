@@ -20,6 +20,12 @@ export function fmt(r: Row, lang: Lang = 'en') {
   }
 }
 
+/** Short label for a one-tap preset: 2.5M, 750k, 25%, 20 yrs. */
+const presetText = (n: number, unit: string | undefined, lang: Lang) =>
+  unit === 'AED'
+    ? n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(2)}M` : `${Math.round(n / 1000)}k`
+    : unit === '%' ? `${n}%` : unit === 'yrs' ? `${n} ${lang === 'ar' ? 'سنة' : 'yrs'}` : String(n);
+
 const unitText = (unit: string | undefined, n: number, lang: Lang) =>
   unit === '%' ? '%' : unit === 'yrs' ? (lang === 'ar' ? 'سنة' : 'yrs') : unit === 'mo' ? (lang === 'ar' ? arMonths(n) : n === 1 ? 'month' : 'months') : unit === 'AED' ? 'AED' : '';
 
@@ -83,6 +89,11 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
   return (
     <div className="calc grid gap-6 lg:grid-cols-[1.1fr_1fr]" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="space-y-5">
+        {/* Phones only: the headline result stays in view while the inputs below scroll (the card is announced). */}
+        <div className="calc-peek" aria-hidden="true">
+          <span>{out.hero.label[lang]}</span>
+          <strong className="num" dir="ltr">{fmt(out.hero, lang)}</strong>
+        </div>
         {inputs.map((i) => (
           <div key={i.k}>
             <div className="mb-2 flex items-baseline justify-between gap-3">
@@ -105,6 +116,14 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
               <input id={`${slug}-${i.k}`} type="range" min={i.min} max={i.max} step={i.step} value={v[i.k]}
                 onChange={(e) => setV((s) => ({ ...s, [i.k]: Number(e.target.value) }))} className="range w-full"
                 style={{ '--p': `${((v[i.k] - i.min!) / (i.max! - i.min! || 1)) * 100}%` } as React.CSSProperties} />
+            )}
+            {!i.options && i.presets && (
+              <div className="calc-presets" role="group" aria-label={`${i.label[lang]}: ${lang === 'ar' ? 'قيم سريعة' : 'quick values'}`}>
+                {i.presets.map((n) => (
+                  <button key={n} type="button" aria-pressed={v[i.k] === n} onClick={() => setV((s) => ({ ...s, [i.k]: n }))}
+                    className={`chip num ${v[i.k] === n ? 'chip-on' : ''}`} dir="ltr">{presetText(n, i.unit, lang)}</button>
+                ))}
+              </div>
             )}
           </div>
         ))}

@@ -53,6 +53,13 @@ export const MORNING_SCENES: readonly MorningScene[] = [
   { id: 'skyline-reflection', code: '05', label: 'Downtown Dubai · Sunset', labelAr: 'وسط مدينة دبي · الغروب', photo: PHOTOS.heroSkylineReflection },
 ].map(({ photo, ...s }) => ({ ...s, base: photo.base, alt: photo.alt, maxW: photo.width, maxH: photo.height, widths: photo.widths }));
 
-export function buildSrcSet(scene: MorningScene, ext: 'avif' | 'webp'): string {
-  return scene.widths.map((w) => `${scene.base}-${w}.${ext} ${w}w`).join(', ');
+/**
+ * Widest hero file offered to browsers. The photo sits under a colour grade, grain and a scrim, so 2048px reads
+ * sharp on a Retina laptop; the 3840/7680 masters (1.4 MB and 6.7 MB in AVIF) cost LCP for no visible gain.
+ */
+export const HERO_MAX_SRC_W = 2048;
+
+export function buildSrcSet(scene: MorningScene, ext: 'avif' | 'webp', maxW = HERO_MAX_SRC_W): string {
+  const widths = scene.widths.filter((w) => w <= maxW);
+  return (widths.length ? widths : scene.widths.slice(0, 1)).map((w) => `${scene.base}-${w}.${ext} ${w}w`).join(', ');
 }
