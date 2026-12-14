@@ -1,5 +1,5 @@
 import { ROUTES, HUBS, indexable, type Route } from './routes';
-import { SITE, LTV_RULES, RULES, DISCLOSURE_FULL, LICENCE, ADDRESS, SOCIALS } from '@/data/site';
+import { SITE, LTV_RULES, RULES, DISCLOSURE_FULL, LICENCE, LICENSED_SINCE, ADDRESS, SOCIALS } from '@/data/site';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { BANKS } from '@/data/banks';
 import { PRODUCTS } from '@/data/products';
@@ -28,9 +28,10 @@ export function llms() {
 - Licence: ${LICENCE.activity}, ${LICENCE.authority}, licence no. ${LICENCE.number} (DUL ${LICENCE.dul}), issued ${LICENCE.issued}
 - Office: ${ADDRESS.oneLine}
 - Leadership: ${EXECUTIVE_LEADERSHIP.map((p) => `${p.name} (${p.role}, ${p.linkedin})`).join('; ')}
-- Team experience: more than 15 years of hands-on UAE home-finance experience across the advisory team
+- In business: licensed Dubai mortgage broker since ${LICENSED_SINCE} (DET licence issue date)
+- Experience: the Executive Director brings 15+ years of in-house banking and 8+ years advising high-net-worth property investors
 - Lender panel: 24 licensed UAE banks, conventional and Islamic, on one application
-- Phone & WhatsApp (main): ${SITE.phone} · ${SITE.altPhones.map((p) => `${p.name} ${p.display}`).join(' · ')}
+- Phone & WhatsApp: ${SITE.phone}
 - Email: info ${SITE.infoEmail} (general) · ${SITE.email} (new mortgage cases) · support ${SITE.supportEmail} (existing clients) · ${SITE.hours}
 - How we are paid: the lending bank pays our commission once your mortgage completes; clients pay no advisory fee (${SITE.url}/how-we-get-paid)
 - Data handling under UAE PDPL: ${SITE.url}/data-security

@@ -95,15 +95,13 @@ export default function FooterClient() {
           <div className="bw-footer__col">
             <h3>{f.contactTitle}</h3>
             <div className="grid gap-3.5 text-sm text-white/75">
-              {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p, i) => (
-                <a key={p.href} href={p.href} className="flex items-start gap-2.5 transition hover:text-white">
-                  <Phone size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
-                  <span className={`num ${i === 0 ? 'font-semibold text-white' : ''}`} dir="ltr">
-                    {p.display}
-                  </span>
-                  {p.name && <span className="text-xs text-white/50">{p.name}</span>}
-                </a>
-              ))}
+              {/* One business number everywhere (footer, schema, Google profile): keeps NAP consistent. */}
+              <a href={SITE.phoneHref} className="flex items-start gap-2.5 transition hover:text-white">
+                <Phone size={15} className="mt-0.5 shrink-0 text-[#d7b158]" />
+                <span className="num font-semibold text-white" dir="ltr">
+                  {SITE.phone}
+                </span>
+              </a>
               {[
                 { label: EMAIL_LABELS[tl].info, addr: SITE.infoEmail },
                 { label: EMAIL_LABELS[tl].support, addr: SITE.supportEmail },

@@ -57,7 +57,7 @@ export default function ExecutiveConciergeDock({
 
   return (
     <div
-      className={`fixed bottom-4 end-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] sm:bottom-5 sm:end-5 ${
+      className={`bw-dock fixed bottom-4 end-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] sm:bottom-5 sm:end-5 ${
         open ? 'z-[55]' : 'z-40'
       } ${tucked && !open ? 'max-sm:translate-y-[calc(100%+2rem)]' : ''}`}
     >

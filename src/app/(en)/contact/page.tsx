@@ -60,7 +60,7 @@ export default function Page() {
                         <a href={p.href} className={`num ulink ${i === 0 ? 'font-semibold text-[#070e1a]' : ''}`} dir="ltr">
                           {p.display}
                         </a>
-                        <span className="text-xs text-[#5b6675]">{i === 0 ? 'Main line · WhatsApp' : p.name}</span>
+                        <span className="text-xs text-[#5b6675]">{i === 0 ? 'Main line · WhatsApp' : `${p.name} · direct line`}</span>
                       </p>
                     ))}
                     {[
@@ -147,7 +147,7 @@ export default function Page() {
               <LeadForm topic="Pre-approval request" />
             </div>
           </div>
-          <p className="mt-8 text-center text-xs text-[#5b6675]">Gulf Tower, Oud Metha, Dubai</p>
+          <p className="mt-8 text-center text-xs text-[#5b6675]">{ADDRESS.oneLine}</p>
         </div>
       </section>
     </div>

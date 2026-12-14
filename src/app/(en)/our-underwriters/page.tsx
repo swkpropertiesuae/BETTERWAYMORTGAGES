@@ -3,7 +3,7 @@ import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
 import { PageHero, Section, CtaBand, FaqList, JsonLd } from '@/components/ui';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
 import { EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '@/data/team';
-import { SITE } from '@/data/site';
+import { LICENSED_SINCE, SITE } from '@/data/site';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
@@ -100,7 +100,7 @@ export default function Page() {
             className="bw-window aspect-[16/10] w-full object-cover"
           />
         }
-        capsule="Meet the leadership team and six specialist desks at Betterway Mortgage Broker L.L.C in Dubai. Led by advisors with 15+ years of in-house banking and 8+ years advising high-net-worth property investors, we compare offers from 24 UAE banks, prepare your documents and coordinate valuation and transfer. The licensed bank makes every lending decision."
+        capsule={`Meet the leadership team and six specialist desks at Betterway Mortgage Broker L.L.C, a licensed Dubai mortgage broker since ${LICENSED_SINCE}. Our Executive Director brings 15+ years of in-house banking and 8+ years advising high-net-worth property investors. We compare offers from 24 UAE banks, prepare your documents and coordinate valuation and transfer. The licensed bank makes every lending decision.`}
       />
 
       <Section

@@ -4,6 +4,7 @@ import '../startup.css';
 import '../brand.css';
 import Header from '@/components/Header';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
+import MobileActionBar from '@/components/MobileActionBar';
 import ResumeJourneyToast from '@/components/ecosystem/ResumeJourneyToast';
 import HotOffersPopup from '@/components/HotOffersPopup';
 import LiveAnnouncementBar from '@/components/LiveAnnouncementBar';
@@ -132,6 +133,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <HotOffersPopup />
           <ResumeJourneyToast />
           <ExecutiveConciergeDock showHotOffersTrigger />
+          <MobileActionBar />
           <MotionKit />
           <Analytics />
           <JsonLd data={enhancedOrgSchema()} />

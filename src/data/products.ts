@@ -122,6 +122,7 @@ export const PRODUCTS: Product[] = [
       { h: 'How overseas income is assessed', p: 'Participating banks review tax returns, payslips or audited accounts, 6–12 months of personal bank statements and an official credit report from your country of residence, applying a currency buffer to non-AED income.' },
       { h: 'Signing and Power of Attorney', p: 'Buyers who cannot attend transfer day in person must confirm whether their chosen bank accepts a notarised Power of Attorney and have the exact PoA wording approved in advance.' },
       { h: 'Planning deposit remittances', p: 'Allow time for international compliance checks, source-of-funds verification and UAE dirham manager’s cheque issuance ahead of the DLD trustee appointment.' },
+      { h: 'Why a person, not a portal', p: 'Online eligibility forms often stop at the residency question. Lender appetite for non-residents changes by nationality, country of residence, income currency and community, so one adviser checks which banks will take your profile and at what LTV, then presents the file to them directly. You do not collect a decline on your credit record finding out.' },
     ],
     faqs: [
       { q: 'Do I need a UAE residency visa to apply?', a: 'Participating non-resident lenders do not require a UAE residency visa, though nationality, country of residence and property community criteria apply.' },
@@ -149,8 +150,12 @@ export const PRODUCTS: Product[] = [
     sections: [
       { h: 'How business income is calculated', p: 'Banks typically review audited net profit, shareholding percentage and 6–12 months of corporate bank credits rather than relying solely on a nominal monthly salary draw.' },
       { h: 'Mainland and Freezone entities', p: 'Eligibility depends on business activity, jurisdiction, length of ownership and clean conduct on both corporate and personal AECB reports.' },
+      { h: 'Why a person reads your accounts first', p: 'Banks calculate business income in different ways, from averaged audited profit to your share of company bank credits. Your adviser runs your accounts through each method before choosing which banks see the file, so the application goes where your income counts in full.' },
     ],
-    faqs: [{ q: 'Are audited accounts mandatory?', a: 'Most UAE lenders require audited financial statements prepared by a bank-approved audit firm, though exact requirements vary by bank.' }],
+    faqs: [
+      { q: 'Are audited accounts mandatory?', a: 'Most UAE lenders require audited financial statements prepared by a bank-approved audit firm, though exact requirements vary by bank.' },
+      { q: 'Can I get a mortgage if my company is less than two years old?', a: 'Most lenders ask for two years of trading. Fewer banks assess shorter histories, case by case and usually with a larger deposit. Your adviser can tell you which ones before you apply, and the bank confirms its terms in writing.' },
+    ],
     calc: 'dbr-borrowing-power',
   },
   {

@@ -27,14 +27,39 @@ Do these in order.
 1. **Google Search Console** — add a *Domain* property for `betterwaymortgages.ae`. Copy the HTML-tag token into the Worker build variable `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, redeploy, verify. Submit `https://betterwaymortgages.ae/sitemap.xml`.
 2. **Bing Webmaster Tools** — import from Search Console (one click), or put the token in `NEXT_PUBLIC_BING_VERIFICATION`. Bing also feeds ChatGPT search and Copilot.
 3. **Yandex Webmaster** (Russian-speaking buyers) — token in `NEXT_PUBLIC_YANDEX_VERIFICATION`.
-4. **Google Business Profile** — category “Mortgage broker”, the office address exactly as on the trade licence, phone `+971 55 155 4680`, website, hours Mon–Sat 09:00–19:00. Upload the team photos. This drives the map pack for “mortgage broker near me”.
+4. **Google Business Profile** — category “Mortgage broker”, the office address exactly as on the trade licence, phone `+971 55 155 4680`, website `https://betterwaymortgages.ae`, hours Mon–Sat 09:25–18:30 (the same as `SITE.hours` and the schema). Upload the team photos. This drives the map pack for “mortgage broker near me”.
 5. **Cloudflare security** (zone → Security):
    - Rate-limiting rule: URI path starts with `/api/`, 20 requests per 60 s per IP, action *Block*. The in-code limiter is per Worker instance; this rule is global.
    - Turn on **Bot Fight Mode**. Use **Under Attack mode** only during an attack.
 6. **Worker secrets:** confirm `BW_INTAKE_HMAC_SECRET` and `BW_CMS_REVALIDATE_SECRET` are set on the `betterway-mortgages` Worker with the same values as Betterway OS, so the OS only accepts signed requests (see [deploy-cloudflare.md](deploy-cloudflare.md)).
-7. **Google Analytics 4** — mark `generate_lead`, `whatsapp_click` and `phone_click` as key events; link GA4 to Search Console.
+7. **Google Analytics 4** — mark `generate_lead`, `whatsapp_click` and `click_to_call` as key events (the mobile action bar also sends `mobile_bar_calculator_click`); link GA4 to Search Console.
 8. **Betterway OS CMS:** check that the top banner text matches the office location shown on the site.
 9. **Social profiles** — same logo, same bio (“Licensed mortgage broker in Dubai. 24 banks, one adviser, no fee to you.”), same phone and website link on LinkedIn, Instagram, Facebook and TikTok. Consistent name, address and phone everywhere is a local-ranking signal.
+
+### One listing everywhere: name, address, phone, age
+
+Public profiles still disagree, and Google weighs that against the map listing. The site now states one version
+(`src/data/site.ts`); copy it exactly, character for character, onto every profile below.
+
+| Field | The one version |
+|---|---|
+| Name | Betterway Mortgages (legal name Betterway Mortgage Broker L.L.C) |
+| Address | Gulf Tower, Oud Metha, Dubai, UAE (add the floor and office number everywhere, or nowhere) |
+| Phone | +971 55 155 4680, the only business number. Advisers' direct lines stay on their personal profiles |
+| Website | https://betterwaymortgages.ae |
+| Age | "Licensed mortgage broker in Dubai since 2023" (the DET licence date). Years of experience belong to people ("our Executive Director has 15+ years in banking"), never to the firm: no "since 2018", "8+ years" or "10+ years" for the company |
+
+Where the old details still show, and what to change:
+
+1. **LinkedIn company page:** the address still shows Latifa Tower. Change it to the address above, and the founded year to 2023.
+2. **2GIS:** the listing says Gulf Towers. Use the exact spelling that is on the Google Business Profile and the trade licence (one form, "Gulf Tower" or "Gulf Towers", everywhere), and the phone above.
+3. **Old betterwaymortgages.com pages in search results** (The Onyx Tower address, a separate calculator page, template text): that site no longer serves; Cloudflare sends every `.com` URL to the same path on `.ae`, and the site redirects the old paths (`/calculator`, `/about`, `/contact-us`, `/blog/…`) to their new pages (`LEGACY_REDIRECTS` in `next.config.mjs`). In Search Console, add a property for `betterwaymortgages.com` and use **Change of address** to `betterwaymortgages.ae` so Google moves the old rankings and drops the stale snippets faster.
+4. **Leftover `.com` hostnames:** DNS still points `admin.`, `cpanel.`, `whm.`, `webmail.` and `webdisk.betterwaymortgages.com` at the old hosting. If the old WordPress site still answers on any of them, it is a second copy of the business with the old address. Delete those records once the old hosting is no longer needed (keep the email records).
+5. **Directories and aggregators** (Bayut, Property Finder, Yellow Pages, Connect.ae and the like): search for "Betterway Mortgages" and correct each listing to the table above.
+
+### Google reviews: get to 100+
+
+About 45 reviews at 4.9 is strong, but volume decides the map pack against aggregators. Ask every client at the two moments they are happiest: the day the Final Offer Letter arrives and the day of transfer. Send the Google Business Profile's "Ask for reviews" short link by WhatsApp from the adviser who handled the case, with one line asking them to mention the bank and the area (for example "non-resident, Emaar Beachfront, ADCB"); those words help the listing rank for the niche searches. Reply to every review within two days. Never offer anything in exchange for a review, and never add reviews to the site that are not on Google.
 
 ## 3. Search strategy
 

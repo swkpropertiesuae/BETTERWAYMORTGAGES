@@ -16,7 +16,7 @@ back-office system that holds leads, cases, client documents and partner account
 ```bash
 npm ci
 npm run dev                       # http://localhost:3000
-npm test                          # 76 unit tests (maths, routes, compliance, relay)
+npm test                          # 87 unit tests (maths, routes, compliance, relay, redirects)
 npx tsc --noEmit                  # type check
 npm run build                     # production build (454 routes, 433 prerendered HTML pages)
 node scripts/check-links.mjs      # after build: every internal link resolves

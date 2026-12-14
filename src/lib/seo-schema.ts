@@ -140,15 +140,16 @@ export function enhancedOrgSchema() {
     })),
     hasMap: GOOGLE_PROFILE_URL,
     contactPoint: [
-      ...[SITE.phone, ...SITE.altPhones.map((p) => p.display)].map((telephone, i) => ({
-        ...(i > 0 ? { name: SITE.altPhones[i - 1].name } : {}),
+      // One business number, the same as the footer and the Google Business Profile. Advisors' direct
+      // lines sit on their own Person nodes (employee) so they never compete with it.
+      {
         '@type': 'ContactPoint',
-        contactType: i === 0 ? 'customer service' : 'sales',
-        telephone: telephone.replace(/\s/g, ''),
+        contactType: 'customer service',
+        telephone: SITE.phoneHref.replace('tel:', ''),
         email: SITE.email,
         areaServed: 'AE',
         availableLanguage: ['English', 'Arabic', 'Russian', 'Chinese', 'French', 'Spanish'],
-      })),
+      },
       { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.supportEmail, areaServed: 'AE', availableLanguage: ['English', 'Arabic'] },
       { '@type': 'ContactPoint', contactType: 'general enquiries', email: SITE.infoEmail, areaServed: 'AE', availableLanguage: ['English', 'Arabic'] },
     ],

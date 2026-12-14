@@ -2,7 +2,11 @@
 import * as M from '@/lib/math';
 
 export type L = { en: string; ar: string };
-export type Input = { k: string; label: L; def: number; min: number; max: number; step: number; unit: 'AED' | '%' | 'yrs' | 'mo' | ''; options?: { v: number; label: L }[] };
+export type Input = {
+  k: string; label: L; def: number; min: number; max: number; step: number; unit: 'AED' | '%' | 'yrs' | 'mo' | ''; options?: { v: number; label: L }[];
+  /** One-tap values under the slider, so phone users rarely type long numbers. */
+  presets?: number[];
+};
 export type Row = { label: L; v: number | string; f?: 'aed' | 'pct' | 'mo' | 'raw' | 'yrs'; strong?: boolean };
 export type ChartSeries = { label: L; tone: 'mint' | 'gold'; points: number[]; switchAt?: number };
 export type Chart = { title: L; yLabel: L; xLabel: L; series: ChartSeries[] };
@@ -21,9 +25,9 @@ export type Out = {
 export type CalcDef = { inputs: Input[]; compute: (v: Record<string, number>) => Out };
 
 const l = (en: string, ar: string): L => ({ en, ar });
-const price = (def = 2_000_000): Input => ({ k: 'price', label: l('Property price', 'سعر العقار'), def, min: 300_000, max: 30_000_000, step: 50_000, unit: 'AED' });
+const price = (def = 2_000_000): Input => ({ k: 'price', label: l('Property price', 'سعر العقار'), def, min: 300_000, max: 30_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 2_000_000, 3_500_000, 5_000_000] });
 const rate = (def = 4.25): Input => ({ k: 'rate', label: l('Annual rate (from offer)', 'المعدل السنوي (حسب العرض)'), def, min: 2, max: 9, step: 0.05, unit: '%' });
-const years = (def = 25): Input => ({ k: 'years', label: l('Tenure', 'المدة'), def, min: 5, max: 25, step: 1, unit: 'yrs' });
+const years = (def = 25): Input => ({ k: 'years', label: l('Tenure', 'المدة'), def, min: 5, max: 25, step: 1, unit: 'yrs', presets: [15, 20, 25] });
 const fixedPeriod = (k: string, label: L, def: number): Input => ({
   k,
   label,
@@ -45,7 +49,7 @@ export const CALCS: Record<string, CalcDef> = {
   'mortgage-calculator': {
     inputs: [
       price(),
-      { k: 'down', label: l('Down payment', 'الدفعة الأولى'), def: 20, min: 15, max: 80, step: 1, unit: '%' },
+      { k: 'down', label: l('Down payment', 'الدفعة الأولى'), def: 20, min: 15, max: 80, step: 1, unit: '%', presets: [20, 25, 30, 50] },
       rate(),
       years(),
       yesNo('agency', l('Agency commission (2%)', 'عمولة الوسيط (2%)'), 1),
@@ -100,7 +104,7 @@ export const CALCS: Record<string, CalcDef> = {
   },
   'dbr-borrowing-power': {
     inputs: [
-      { k: 'salary', label: l('Gross monthly salary', 'الراتب الشهري الإجمالي'), def: 35_000, min: 10_000, max: 300_000, step: 1000, unit: 'AED' },
+      { k: 'salary', label: l('Gross monthly salary', 'الراتب الشهري الإجمالي'), def: 35_000, min: 10_000, max: 300_000, step: 1000, unit: 'AED', presets: [20_000, 35_000, 50_000, 75_000] },
       { k: 'emis', label: l('Existing loan payments / month', 'أقساط القروض الحالية'), def: 2_000, min: 0, max: 100_000, step: 500, unit: 'AED' },
       { k: 'cards', label: l('Total credit card limits', 'إجمالي حدود البطاقات'), def: 80_000, min: 0, max: 1_000_000, step: 5000, unit: 'AED' },
       years(),
@@ -136,7 +140,7 @@ export const CALCS: Record<string, CalcDef> = {
   },
   'fixed-to-revert-analyzer': {
     inputs: [
-      { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 1_500_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED' },
+      { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 1_500_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 1_500_000, 2_500_000, 5_000_000] },
       years(),
       { k: 'eibor', label: l('3M EIBOR assumption (after fixed period)', 'افتراض إيبور 3 أشهر بعد التثبيت'), def: 4.2, min: 1.5, max: 7, step: 0.05, unit: '%' },
       { k: 'floor', label: l('Minimum floor rate (both offers)', 'الحد الأدنى للمعدل (للعرضين)'), def: 3.0, min: 0, max: 6, step: 0.25, unit: '%' },
@@ -200,7 +204,7 @@ export const CALCS: Record<string, CalcDef> = {
   },
   'buyout-refinance-savings': {
     inputs: [
-      { k: 'balance', label: l('Outstanding balance', 'الرصيد المتبقي'), def: 1_500_000, min: 200_000, max: 20_000_000, step: 50_000, unit: 'AED' },
+      { k: 'balance', label: l('Outstanding balance', 'الرصيد المتبقي'), def: 1_500_000, min: 200_000, max: 20_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 1_500_000, 2_500_000, 5_000_000] },
       { k: 'current', label: l('Current rate', 'المعدل الحالي'), def: 6.0, min: 2, max: 9, step: 0.05, unit: '%' },
       { k: 'next', label: l('Proposed new rate', 'المعدل الجديد المقترح'), def: 4.25, min: 2, max: 9, step: 0.05, unit: '%' },
       { k: 'left', label: l('Years remaining', 'السنوات المتبقية'), def: 20, min: 3, max: 25, step: 1, unit: 'yrs' },
@@ -317,7 +321,7 @@ export const CALCS: Record<string, CalcDef> = {
   'golden-visa-mortgage-calculator': {
     inputs: [
       price(2_000_000),
-      { k: 'down', label: l('Down payment', 'الدفعة الأولى'), def: 20, min: 15, max: 80, step: 1, unit: '%' },
+      { k: 'down', label: l('Down payment', 'الدفعة الأولى'), def: 20, min: 15, max: 80, step: 1, unit: '%', presets: [20, 25, 30, 50] },
     ],
     compute: (v) => {
       const eligible = v.price >= 2_000_000;
@@ -389,7 +393,7 @@ export const CALCS: Record<string, CalcDef> = {
   },
   'overpayment-early-settlement': {
     inputs: [
-      { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 1_500_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED' },
+      { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 1_500_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 1_500_000, 2_500_000, 5_000_000] },
       rate(4.25),
       years(),
       { k: 'lump', label: l('Annual lump-sum payment', 'الدفعة السنوية الإضافية'), def: 100_000, min: 0, max: 2_000_000, step: 10_000, unit: 'AED' },
@@ -444,7 +448,7 @@ export const CALCS: Record<string, CalcDef> = {
   },
   'life-insurance-assignment-audit': {
     inputs: [
-      { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 2_000_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED' },
+      { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 2_000_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 1_500_000, 2_500_000, 5_000_000] },
       rate(4.25),
       years(15),
       { k: 'bank', label: l('Policy quote A (% p.a.)', 'عرض الوثيقة أ (% سنوياً)'), def: 0.6, min: 0.2, max: 1, step: 0.01, unit: '%' },
