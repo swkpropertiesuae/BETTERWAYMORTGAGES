@@ -191,5 +191,5 @@ The lever is the **close rate**. A desk that closes more of its cases needs fewe
 
 1. Approve the motto *Certainty, not promises* (or pick an alternative from section 3).
 2. Approve the BetterReady Brief and agree who signs the legal check.
-3. Set the referral-fee share. (Payout clock set 16 Dec 2026: 14 days after disbursal.)
+3. ~~Set the referral-fee share~~ Set 16 Dec 2026: 40% of Betterway's bank-paid fee. (Payout clock set 16 Dec 2026: 14 days after disbursal.)
 4. Name the senior advisers who will run agent visits in month 1.

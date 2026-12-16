@@ -96,7 +96,7 @@ Privacy stays as it is: the agent sees stage and dates, never the buyer's income
 ## 7. Going after the top agents
 
 1. **List:** the top 300 agents by active listings in the communities with the most mortgage-funded deals.
-2. **Message:** "Finance only. Your buyer stays yours." Lead with the pledge, then the BetterReady Brief, then the payout clock. Commission percentage comes last and is matched to market, not raised above it.
+2. **Message:** "Finance only. Your buyer stays yours." Lead with the pledge, then the BetterReady Brief, then the payout clock. Commission comes last: 40% of our bank-paid fee (set 16 Dec 2026), inside the market range and not raised to win an agent.
 3. **Proof:** the signed pledge, a sample Brief, a live dashboard demo, and one closed case from that community.
 4. **Visit:** senior adviser in person at the agency, 20 minutes, morning meeting slot.
 5. **Keep:** quarterly scorecard review, the weekly rate card, and Certified Partner recognition.
@@ -105,7 +105,7 @@ Targets stay as in the main plan: 10 active agents in month 1, 50 by month 3, 15
 
 ## 8. What we will not do
 
-- Start a commission race. We match the market split and win on protection and payout speed.
+- Start a commission race. Our 40% share stays fixed; we win on protection and payout speed.
 - Sell property, list projects or build a buyer pool, ever. It would destroy the one advantage others cannot copy.
 - Run public cash-prize referral schemes. They attract volume, not agents' trust.
 - Criticise other firms by name in marketing. The pledge speaks for itself.
@@ -113,7 +113,7 @@ Targets stay as in the main plan: 10 active agents in month 1, 50 by month 3, 15
 ## 9. Decisions needed from the owner
 
 1. Approve the agent line *"Finance only. Your buyer stays yours."*
-2. ~~Set the repeat-business period~~ Set 16 Dec 2026: 24 months, at the agent's agreed referral share.
+2. ~~Set the repeat-business period~~ Set 16 Dec 2026: 24 months, at the agent's 40% referral share.
 3. ~~Set the payout clock~~ Set 16 Dec 2026: 14 days after disbursal.
 4. Agree the build order for the OS features in section 6.
 5. Arrange the legal review of the pledge and the BetterReady Brief wording.

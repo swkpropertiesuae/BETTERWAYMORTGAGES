@@ -90,7 +90,7 @@ For models A to C, a pre-approved buyer referred by an agent is also a lead for 
 
 **Our opening:** Betterway is licensed for mortgage brokerage only. We can promise in writing what the others structurally cannot: *we never sell property and never pass your buyer on.*
 
-**Rule:** we do not start a commission race. We match the market split and win on protection, payout speed and closing.
+**Rule:** we do not start a commission race. Our share is 40% of Betterway's bank-paid fee, set by the owner on 16 Dec 2026 and inside the advertised market range. We do not raise it to win an agent; we win on protection, payout speed and closing.
 
 ---
 
@@ -99,7 +99,7 @@ For models A to C, a pre-approved buyer referred by an agent is also a lead for 
 | What the agent gets | How it works | Status |
 |---|---|---|
 | Agent Protection Pledge | Six written commitments in every partner agreement | Approved, live on `/partners` |
-| Referral share | Market-matched share of the bank-paid fee | Owner to set the % |
+| Referral share | 40% of Betterway's bank-paid fee on each disbursed loan | Set 16 Dec 2026 |
 | Paid within 14 days | Share paid within 14 days of loan disbursal | Approved, live |
 | Repeat business for 24 months | Share offered again if the buyer returns within 24 months | Approved, live |
 | Introducer lock | First introducer recorded with date and time | To build in OS |
@@ -322,7 +322,7 @@ Ramadan is expected roughly 8 February to 9 March 2027: shift meetings to mid-mo
 
 ### Month 1 — Foundation and first 30
 
-- **Week 1:** owner sets referral share %; agreement drafted with pledge; legal review booked; target list v1 (500 names, 20 agencies); partner manager 1 starts; OS sprint 1 starts.
+- **Week 1:** agreement (40% share) drafted with pledge; legal review booked; target list v1 (500 names, 20 agencies); partner manager 1 starts; OS sprint 1 starts.
 - **Week 2:** first weekly rate card; leave-behind card and 6-page agent deck printed; 20 calls a day from the list; first 10 meetings.
 - **Week 3:** first 3 agency owner meetings; partner WhatsApp broadcast live; introducer lock and payout clock live in OS.
 - **Week 4:** 30 onboarded; month-1 review; adjust funnel numbers.
@@ -412,7 +412,7 @@ Same as above plus: agency co-branded page, monthly in-office training, quarterl
 | Objection | Answer |
 |---|---|
 | "I already use another broker." | "Keep them. Send us the next buyer that matters, and compare: payout in 14 days, your buyer never matched elsewhere." |
-| "Their split is higher." | "We match the market. Ask them in writing whether they sell property or match buyers to other agents. Ours is in your agreement." |
+| "Their split is higher." | "Ours is 40% of our fee, paid within 14 days, and it is in your agreement. Ask them in writing whether they sell property or match buyers to other agents." |
 | "My buyers are cash buyers." | "Then the BetterReady Brief helps you win the mortgage buyers against cash offers. And refinance after purchase counts too." |
 | "I've been paid late before." | "Fourteen days after disbursal, and the countdown is on your dashboard. If we're late, the owner calls you." |
 | "I don't want you calling my buyer about other properties." | "We never do. It's point 6 of the pledge, in your agreement." |
@@ -551,7 +551,7 @@ Fill each line with real quotes before month 1 is approved.
 
 ## 20. Decisions and owner actions
 
-1. Set the referral share % (market-matched).
+1. ~~Set the referral share %~~ Set 16 Dec 2026: 40% of Betterway's bank-paid fee.
 2. Approve the 6-month target table (section 9) and the team plan (section 10).
 3. Approve hiring of partner manager 1 (week 1) and 2 (month 2), and the coordinator.
 4. Fix GitHub access for `propertiesswk-tech/Betterway-OperatingSystem` so the OS build can start.
