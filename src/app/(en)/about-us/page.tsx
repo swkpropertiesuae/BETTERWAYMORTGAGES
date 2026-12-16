@@ -35,8 +35,8 @@ export default function Page() {
     <div className="bw-page-spacer bg-transparent">
       <PageHero
         crumbs={[{ name: 'About us', href: '/about-us' }]}
-        title="Independent mortgage advice, grounded in written bank terms"
-        capsule={`Betterway Mortgage Broker L.L.C has been a licensed Dubai mortgage broker since ${LICENSED_SINCE}. It was founded by Managing Director Warda Kapadia with Executive Director Shabib Siraj, who brings 15+ years of in-house banking and 8+ years advising high-net-worth UAE property investors. One promise: every borrower sees the whole written offer before they sign.`}
+        title="Certainty, not promises."
+        capsule={`Betterway Mortgage Broker L.L.C has been a licensed Dubai mortgage broker since ${LICENSED_SINCE}. It was founded by Managing Director Warda Kapadia with Executive Director Shabib Siraj, who brings 15+ years of in-house banking and 8+ years advising high-net-worth UAE property investors. Most Dubai mortgages do not fail at the start. They fail in the middle: a low valuation, a missing document, a policy that changed last week. Betterway was built to fix the middle.`}
         updated={false}
         aside={
           <figure className="bw-photo-frame aspect-[4/3] border border-white/20 shadow-[0_28px_64px_-24px_rgba(0,0,0,0.62)] max-lg:hidden">
@@ -55,8 +55,9 @@ export default function Page() {
         }
       >
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/82">
-          We educate clients one-on-one across 24 licensed conventional and Islamic lenders, clarify CBUAE 50% DBR caps
-          and 4% DLD transfer fees upfront, and manage every milestone calmly through valuation and keys.
+          One senior adviser owns each case from first check to keys. We tell you on day one what could stop your loan
+          and fix it before any of our 24 conventional and Islamic lenders sees the file. We publish how we get paid.
+          No promises we cannot keep. Just the deal, closed.
         </p>
       </PageHero>
 
@@ -71,20 +72,20 @@ export default function Page() {
       </section>
 
       {/* Homy Mission & Vision 2-Column Cards */}
-      <Section eyebrow="Principles" title="Our mission and standard">
+      <Section eyebrow="How we work" title="Three standards we are measured on">
         <div className="grid gap-5 md:grid-cols-3">
           {[
             [
-              'Our Mission',
-              'Deliver bank-neutral mortgage guidance across 24 UAE lenders so every borrower sees the true post-fixed cost before applying.',
+              'One owner, start to keys',
+              'A named senior adviser owns every case. No hand-offs between juniors, no chasing for updates.',
             ],
             [
-              'Our Vision',
-              'Set the benchmark in Dubai for transparent, CBUAE-aligned digital tools and calm, prepared DLD trustee transfers.',
+              'Problems found before the bank finds them',
+              'We check documents, DBR, credit, salary transfer and valuation risk on day one, then submit only to lenders likely to approve.',
             ],
             [
-              'Our Discipline',
-              'Start with statutory DBR and LTV caps, verify documents early, and confirm every rate, floor, and fee in writing.',
+              'Open about money',
+              'Every rate, floor and fee in writing, the reason we recommend each bank, and what the bank pays us.',
             ],
           ].map(([h, p]) => (
             <SpotlightCard key={h} className="card">

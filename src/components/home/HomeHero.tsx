@@ -21,14 +21,14 @@ import { buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase
 // Silky cinematic hold + long overlapping dissolve across 5 iconic 8K Dubai scenes.
 const SCENE_HOLD_MS = 8500;
 
-// Backed by our lender agreements: the rate offered through us is the same as, or better than, walking in.
+// Brand motto (docs/BRAND_AND_BUSINESS_PLAN.md). The written-rate claim lives in HERO_SUB_COMPACT.
 const HERO_EYEBROW: Record<LocaleCode, string> = {
-  en: 'Same rate as the branch. Or better. In writing.',
-  ar: 'نفس سعر الفرع أو أفضل. وبعرض مكتوب.',
-  ru: 'Ставка как в отделении. Или лучше. Письменно.',
-  zh: '与银行柜台同价，或更低。白纸黑字。',
-  fr: 'Le taux de l’agence. Ou mieux. Par écrit.',
-  es: 'La tasa de la sucursal. O mejor. Por escrito.',
+  en: 'Certainty, not promises.',
+  ar: 'يقين، لا وعود.',
+  ru: 'Уверенность, а не обещания.',
+  zh: '确定的结果，而非承诺。',
+  fr: 'Des certitudes, pas des promesses.',
+  es: 'Certeza, no promesas.',
 };
 
 const WHATSAPP: Record<LocaleCode, string> = {
@@ -61,12 +61,12 @@ const PROOF: Record<LocaleCode, { review: string; facts: [string, string][]; lic
 const HERO_QUOTE = REVIEWS[0];
 
 const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
-  en: 'Independent Dubai mortgage broker. One adviser compares written offers from 24 UAE banks and stays with you to the keys. AED 0 broker fee.',
-  ar: 'وسيط تمويل عقاري مستقل في دبي. مستشار واحد يقارن العروض المكتوبة من 24 بنكاً في الإمارات ويبقى معك حتى المفاتيح. رسوم وساطة 0 درهم.',
-  ru: 'Независимый ипотечный брокер в Дубае. Один консультант сравнивает письменные предложения 24 банков ОАЭ и ведёт вас до ключей. Комиссия 0 AED.',
-  zh: '迪拜独立按揭经纪。一位顾问对比24家阿联酋银行的书面报价，并陪您直到交钥匙。咨询费 0 迪拉姆。',
-  fr: 'Courtier indépendant à Dubaï. Un seul conseiller compare les offres écrites de 24 banques des EAU et vous suit jusqu’aux clés. 0 AED de frais.',
-  es: 'Bróker hipotecario independiente en Dubái. Un solo asesor compara ofertas escritas de 24 bancos de EAU y te acompaña hasta las llaves. 0 AED de comisión.',
+  en: 'One senior adviser owns your mortgage from first check to keys. We find what could stop your loan before the bank does, and get you the branch rate or better, in writing. AED 0 broker fee.',
+  ar: 'مستشار أول واحد يتولى تمويلك من أول فحص حتى المفاتيح. نكتشف ما قد يوقف قرضك قبل البنك، ونحصل لك على سعر الفرع أو أفضل كتابياً. رسوم وساطة 0 درهم.',
+  ru: 'Один старший консультант ведёт вашу ипотеку от первой проверки до ключей. Мы находим то, что может остановить кредит, раньше банка, и добиваемся ставки как в отделении или лучше — письменно. Комиссия 0 AED.',
+  zh: '一位资深顾问全程负责您的房贷，从首次评估到交钥匙。我们比银行更早发现可能影响贷款的问题，并以书面形式为您争取与银行柜台相同或更低的利率。咨询费 0 迪拉姆。',
+  fr: 'Un conseiller senior pilote votre prêt du premier bilan jusqu’aux clés. Nous repérons ce qui pourrait bloquer votre prêt avant la banque, et obtenons le taux de l’agence ou mieux, par écrit. 0 AED de frais.',
+  es: 'Un asesor sénior lleva tu hipoteca del primer análisis hasta las llaves. Detectamos lo que podría frenar tu préstamo antes que el banco y conseguimos la tasa de la sucursal o mejor, por escrito. 0 AED de comisión.',
 };
 
 /**
