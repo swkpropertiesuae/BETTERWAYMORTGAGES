@@ -42,7 +42,7 @@ Short form for ads and WhatsApp: **Finance only. Your buyer stays yours.**
 
 This counters the competition without naming anyone. Every agent fills in the comparison themselves.
 
-## 4. The Agent Protection Pledge (in writing, in every partner agreement)
+## 4. The Agent Protection Pledge (approved by the owner 16 Dec 2026; live on `/partners`)
 
 1. **We never sell property.** No in-house agents, no project sales, no listings.
 2. **Your buyer is never matched to another agent or listing.** Not now, not after the deal.
@@ -113,7 +113,7 @@ Targets stay as in the main plan: 10 active agents in month 1, 50 by month 3, 15
 ## 9. Decisions needed from the owner
 
 1. Approve the agent line *"Finance only. Your buyer stays yours."*
-2. Approve the six-point Agent Protection Pledge, including the repeat-business period and share.
+2. Set the repeat-business period and share for pledge point 4 (pledge itself approved 16 Dec 2026).
 3. Set the payout clock (days after disbursal).
 4. Agree the build order for the OS features in section 6.
 5. Arrange the legal review of the pledge and the BetterReady Brief wording.
