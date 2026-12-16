@@ -47,7 +47,7 @@ This counters the competition without naming anyone. Every agent fills in the co
 1. **We never sell property.** No in-house agents, no project sales, no listings.
 2. **Your buyer is never matched to another agent or listing.** Not now, not after the deal.
 3. **Your buyer is locked to you.** The moment you submit a buyer, the OS records you as the introducer, with a timestamp. Anyone else who later sends the same buyer for the same purchase gets no credit.
-4. **Repeat business stays yours.** If your buyer comes back to us within 24 months for the next purchase or a refinance, you are offered the referral share again. *(Owner to confirm the period and share.)*
+4. **Repeat business stays yours.** If your buyer comes back to us within 24 months for the next purchase or a refinance, you are offered the referral share again. *(Period set by the owner 16 Dec 2026: 24 months. Share: the agent's agreed referral share.)*
 5. **Paid within 14 days.** Your share is paid within 14 days of disbursal, and the dashboard shows the countdown.
 6. **No cold calls to your buyer about property.** We only discuss finance.
 
@@ -113,7 +113,7 @@ Targets stay as in the main plan: 10 active agents in month 1, 50 by month 3, 15
 ## 9. Decisions needed from the owner
 
 1. Approve the agent line *"Finance only. Your buyer stays yours."*
-2. Set the repeat-business period and share for pledge point 4 (pledge itself approved 16 Dec 2026).
+2. ~~Set the repeat-business period~~ Set 16 Dec 2026: 24 months, at the agent's agreed referral share.
 3. ~~Set the payout clock~~ Set 16 Dec 2026: 14 days after disbursal.
 4. Agree the build order for the OS features in section 6.
 5. Arrange the legal review of the pledge and the BetterReady Brief wording.
