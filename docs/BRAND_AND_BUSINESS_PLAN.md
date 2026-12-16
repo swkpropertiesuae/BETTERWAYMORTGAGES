@@ -60,31 +60,33 @@ Headline: **Certainty, not promises.** Sub-line: *One senior adviser takes your 
 
 Agent-side headline: **Your buyer's mortgage, handled. Your commission, protected.**
 
-## 5. The game changer: Betterway Deal Passport and the Agent Network
+## 5. The game changer: BetterReady Brief and the Agent Network
 
 The idea that no one in the market runs as a system: **make mortgage certainty a thing an agent can hold, show and sell with.**
 
-### 5.1 Deal Passport (for every buyer an agent sends)
+### 5.1 BetterReady Brief (for every buyer an agent sends)
 
-Within 48 working hours of a buyer's documents, Betterway issues a **Deal Passport**: a one-page, dated summary the agent can show a seller or developer.
+Within 48 working hours of a buyer's documents, Betterway issues a **BetterReady Brief**: a one-page, dated summary the agent can show a seller or developer.
 
 - Max loan amount and price band the buyer is cleared for, with the banks that will lend
 - Readiness score (documents complete, DBR headroom, credit clear, salary-transfer status)
 - Named risks and how they are being fixed
 - Adviser name, licence number, expiry date of the assessment
 
-Why it changes the game: in a competitive offer, the seller picks the buyer most likely to complete. A mortgage buyer with a Passport looks almost as safe as a cash buyer. **Agents win more offers with Betterway buyers.** That is a reason to send us every buyer, not just the difficult ones.
+Why it changes the game: in a competitive offer, the seller picks the buyer most likely to complete. A mortgage buyer with a BetterReady Brief looks almost as safe as a cash buyer. **Agents win more offers with Betterway buyers.** That is a reason to send us every buyer, not just the difficult ones.
 
-Compliance note: the Passport is an adviser's assessment, not a bank approval. It must say so in plain words, and wording needs a check against CBUAE consumer-protection rules before launch.
+Compliance note: the Brief is an adviser's assessment, not a bank approval. It must say so in plain words, and wording needs a check against CBUAE consumer-protection rules before launch.
 
 ### 5.2 Agent Network (the acquisition engine)
+
+Full agent strategy, market study and the Agent Protection Pledge: `docs/AGENT_DESK_STRATEGY.md`.
 
 Target: the top agents in Dubai's highest-volume communities, starting with off-plan handover and secondary ready units.
 
 What an agent gets:
 1. **Live case tracker** in the partner portal (already built: `src/components/portal/PartnerDashboard.tsx`). Every stage, every document, no chasing.
 2. **Referral fee paid on a published clock**: within a set number of days of loan disbursement, shown on the agent dashboard. A public "paid on time" record is the strongest trust signal we can give agents.
-3. **Deal Passport** for their buyers (5.1).
+3. **BetterReady Brief** for their buyers (5.1).
 4. **Deal rescue desk:** when a case is declined or a valuation comes in short, a senior adviser re-routes it to the next suitable bank and handles the valuation dispute, with a target response of one working day.
 5. **Weekly rate card** on WhatsApp and email: the bank offers that matter this week, in plain language, ready to forward to clients.
 6. **Co-branded buyer link**: the agent's own page on betterwaymortgages.com (agent photo + Betterway adviser) for social bios and listings.
@@ -117,7 +119,7 @@ This becomes the report agents forward, journalists quote and AI answer engines 
 
 **Channel 1: direct agent acquisition.**
 - Build a list of the top 300 agents by listings in the target communities.
-- Senior adviser visits agencies in person: 20-minute "finance desk" briefing, one closed case story, the Deal Passport sample.
+- Senior adviser visits agencies in person: 20-minute "finance desk" briefing, one closed case story, the BetterReady Brief sample.
 - Goal: 10 active agents in month 1, 50 by month 3, 150 by month 6. "Active" means at least one case sent in the last 60 days.
 
 **Channel 2: search and AI answers** (already planned in `docs/DIGITAL_MARKETING_PLAN.md`). Add the monthly Mortgage Signal as the flagship content piece.
@@ -146,7 +148,7 @@ The lever is the **close rate**. A desk that closes more of its cases needs fewe
 **Days 0–30: Foundation**
 - Owner approves motto, narrative and positioning (this document).
 - Update site copy: home hero, footer tagline, About, Partners page (`src/data/i18n.ts`, home components).
-- Write the Deal Readiness Check checklist and the Deal Passport template; legal check of the wording.
+- Write the Deal Readiness Check checklist and the BetterReady Brief template; legal check of the wording.
 - Set referral-fee payout rules and the payout clock in the partner portal.
 - Agent target list (300 names), pitch deck and one-page leave-behind.
 
@@ -179,7 +181,7 @@ The lever is the **close rate**. A desk that closes more of its cases needs fewe
 
 | Risk | Response |
 |---|---|
-| Passport read as a guarantee | Plain wording ("adviser assessment, not bank approval"), expiry date, legal review |
+| Brief read as a guarantee | Plain wording ("adviser assessment, not bank approval"), expiry date, legal review |
 | Referral fees breach rules or upset banks | Pay only as the law and bank agreements allow; disclose to buyers |
 | Quality drops as volume grows | Cap active cases per adviser; hire before the cap, not after |
 | Rate changes or bank policy shifts | Weekly rate card and Signal turn change into a reason to call us |
@@ -188,6 +190,6 @@ The lever is the **close rate**. A desk that closes more of its cases needs fewe
 ## 12. Decisions needed from the owner
 
 1. Approve the motto *Certainty, not promises* (or pick an alternative from section 3).
-2. Approve the Deal Passport and agree who signs the legal check.
+2. Approve the BetterReady Brief and agree who signs the legal check.
 3. Set the referral-fee share and the payout clock.
 4. Name the senior advisers who will run agent visits in month 1.
