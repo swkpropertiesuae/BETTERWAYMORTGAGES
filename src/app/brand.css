@@ -250,16 +250,33 @@
   .bw-header__logo {
     display: inline-flex;
     align-items: center;
-    transition: opacity 0.2s ease;
+    padding: 6px 18px 6px 15px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid rgba(7, 14, 26, 0.1);
+    box-shadow:
+      0 4px 18px -6px rgba(7, 14, 26, 0.16),
+      0 1px 2px rgba(7, 14, 26, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   }
   .bw-header__logo:hover {
-    opacity: 0.9;
+    border-color: rgba(215, 177, 88, 0.62);
+    box-shadow:
+      0 8px 24px -8px rgba(7, 14, 26, 0.2),
+      0 0 0 1px rgba(215, 177, 88, 0.24);
+    transform: translateY(-0.5px);
   }
   .bw-header__logo img {
-    height: 52px;
+    height: 46px;
     width: auto;
     display: block;
     object-fit: contain;
+  }
+  .bw-header[data-over-hero='true'][data-scrolled='false'] .bw-header__logo {
+    background: rgba(7, 14, 26, 0.88);
+    border-color: rgba(215, 177, 88, 0.36);
+    box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.55);
   }
   .bw-logo-over-hero {
     display: none !important;
@@ -393,8 +410,11 @@
       height: 68px;
       gap: 8px;
     }
+    .bw-header__logo {
+      padding: 4px 12px 4px 9px;
+    }
     .bw-header__logo img {
-      height: clamp(36px, 9.4vw, 44px);
+      height: clamp(32px, 8.6vw, 40px);
     }
     .holo-icon-btn {
       height: 36px;
@@ -2238,6 +2258,23 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
 .bw-header[data-home-hero='true'] .bw-header__bar {
   padding-top: 6px;
 }
+@media (min-width: 1200px) {
+  .bw-header[data-home-hero='true'] .bw-header__logo {
+    padding: 7px 20px 7px 16px;
+  }
+  .bw-header[data-home-hero='true'] .bw-header__logo img {
+    height: 48px;
+  }
+}
+@media (max-width: 639px) {
+  .bw-header__logo {
+    padding: 4px 12px 4px 10px;
+    border-radius: 13px;
+  }
+  .bw-header__logo img {
+    height: clamp(32px, 8.6vw, 40px);
+  }
+}
 .bw-header[data-home-hero='true'] .bw-nav a,
 .bw-header[data-home-hero='true'] .bw-nav button {
   color: #0b1320;
@@ -2353,7 +2390,7 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   }
   .nxh-ear--left {
     inset-inline-start: 0;
-    width: clamp(256px, 21.5vw, 304px);
+    width: clamp(276px, 22.5vw, 322px);
     border-end-end-radius: 34px;
   }
   .nxh-ear--right {

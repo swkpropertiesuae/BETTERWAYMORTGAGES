@@ -192,8 +192,8 @@ export function VideoBriefingModal({
                 <img loading="lazy" decoding="async"
                   src="/brand/logo-horizontal-dark.svg"
                   alt="Betterway Mortgages"
-                  width={1120}
-                  height={330}
+                  width={1004}
+                  height={276}
                   className="h-8 w-auto sm:h-9"
                 />
                 <span className="hidden rounded-full border border-[#d7b158]/35 bg-white/[0.05] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#fcf1b7] sm:inline-flex">

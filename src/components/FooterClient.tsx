@@ -46,8 +46,8 @@ export default function FooterClient() {
               <img loading="lazy" decoding="async"
                 src="/brand/logo-horizontal-dark.svg"
                 alt="Betterway Mortgages"
-                width={1120}
-                height={330}
+                width={1004}
+                height={276}
                 className="h-11 w-auto sm:h-12"
               />
             </Link>

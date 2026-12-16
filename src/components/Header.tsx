@@ -98,8 +98,8 @@ export default function Header() {
             <img
               src="/brand/logo-horizontal-light.svg"
               alt="Betterway Mortgages"
-              width={1120}
-              height={330}
+              width={1004}
+              height={276}
               fetchPriority="high"
             />
           </Link>
@@ -145,16 +145,16 @@ export default function Header() {
           <img
             src="/brand/logo-horizontal-dark.svg"
             alt="Betterway Mortgages"
-            width={1120}
-            height={330}
+            width={1004}
+            height={276}
             fetchPriority="high"
             className="bw-logo-over-hero"
           />
           <img
             src="/brand/logo-horizontal-light.svg"
             alt="Betterway Mortgages"
-            width={1120}
-            height={330}
+            width={1004}
+            height={276}
             fetchPriority="high"
             className="bw-logo-on-light"
           />

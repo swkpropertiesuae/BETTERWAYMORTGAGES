@@ -428,7 +428,7 @@ export function CtaBand({
       <GradientBackground className="!min-h-0">
         <div className="wrap pb-36 pt-20 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:pb-44 lg:pt-24">
           <div className="max-w-2xl">
-            <img loading="lazy" decoding="async" src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1120} height={330} className="h-10 w-auto" />
+            <img loading="lazy" decoding="async" src="/brand/logo-horizontal-dark.svg" alt="Betterway Mortgages" width={1004} height={276} className="h-10 w-auto" />
             <h2 className="homy-h2 mt-6 !text-white">
               <Rich text={title} />
             </h2>

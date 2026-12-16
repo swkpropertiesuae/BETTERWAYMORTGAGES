@@ -36,8 +36,8 @@ export default function Page() {
                     <img
                       src="/brand/logo-horizontal-light.svg"
                       alt="Betterway Mortgages"
-                      width={1120}
-                      height={330}
+                      width={1004}
+                      height={276}
                       className="h-9 w-auto"
                     />
                     <span className="rounded-[7px] border border-[#d7b158]/50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a5a14]">

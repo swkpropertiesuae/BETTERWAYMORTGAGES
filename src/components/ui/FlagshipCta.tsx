@@ -29,8 +29,8 @@ export default function FlagshipCta() {
                 <img loading="lazy" decoding="async"
                   src="/brand/logo-horizontal-dark.svg"
                   alt="Betterway Mortgages"
-                  width={1120}
-                  height={330}
+                  width={1004}
+                  height={276}
                   className="h-10 w-auto sm:h-11"
                 />
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#070e1a]/75 px-3 py-1 text-xs font-medium text-white">
