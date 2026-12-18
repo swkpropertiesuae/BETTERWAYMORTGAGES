@@ -71,7 +71,7 @@ export default function ExecutiveConciergeDock({
             transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
             role="dialog"
             aria-label={swiss.concierge.launcher}
-            className="mb-3 flex h-[min(560px,80dvh)] w-[min(410px,calc(100vw-24px))] flex-col overflow-hidden rounded-[20px] border border-[#e3e7ee] bg-white shadow-[0_32px_90px_-24px_rgba(7,14,26,0.45)]"
+            className="mb-3 flex h-[min(560px,80dvh)] w-[min(410px,calc(100vw-24px))] flex-col overflow-hidden rounded-[20px] border border-[#e4dfd5] bg-white shadow-[0_32px_90px_-24px_rgba(7,14,26,0.45)]"
           >
             {/* Midnight Navy Executive Header */}
             <div className="bg-[#070e1a] px-4 pb-3 pt-4 text-white">
@@ -141,7 +141,7 @@ export default function ExecutiveConciergeDock({
             </div>
 
             {/* Locale-Aware Footer Strip */}
-            <div className="flex items-center justify-between gap-2 border-t border-[#e3e7ee] bg-[#f7f8fa] px-4 py-2 text-[11px] font-semibold">
+            <div className="flex items-center justify-between gap-2 border-t border-[#e4dfd5] bg-[#f3f1eb] px-4 py-2 text-[11px] font-semibold">
               {showHotOffersTrigger ? (
                 <button
                   type="button"

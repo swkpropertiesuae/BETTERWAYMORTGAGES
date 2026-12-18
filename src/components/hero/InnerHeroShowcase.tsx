@@ -125,7 +125,7 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
           <img src="/brand/icon.svg" alt="" width={16} height={16} className="h-4 w-4" />
           <span>{isAr ? 'بوصلة نسب التمويل LTV' : 'CBUAE LTV Compass'}</span>
         </span>
-        <span className="num text-[11px] font-semibold text-[#fad04e]">
+        <span className="num text-[11px] font-semibold text-[#f3d27a]">
           {isAr ? '24 بنكاً إماراتياً' : '24 UAE Banks'}
         </span>
       </div>
@@ -149,7 +149,7 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
             <defs>
               <linearGradient id="bih-ltv-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#1df0b6" />
-                <stop offset="100%" stopColor="#fad04e" />
+                <stop offset="100%" stopColor="#f3d27a" />
               </linearGradient>
             </defs>
           </svg>
@@ -157,7 +157,7 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
             <span className="num font-display text-[26px] font-extrabold leading-none text-white" dir="ltr">
               {p.ltv}%
             </span>
-            <span className="mt-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#fad04e]">
+            <span className="mt-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f3d27a]">
               {isAr ? 'أقصى تمويل' : 'MAX LTV'}
             </span>
           </div>
@@ -167,7 +167,7 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
           <div className="grid grid-cols-2 gap-2">
             <div className="bih-stat">
               <span className="bih-stat__k">{isAr ? 'أقل دفعة' : 'Min Deposit'}</span>
-              <strong className="bih-stat__v num text-[#fad04e]" dir="ltr">
+              <strong className="bih-stat__v num text-[#f3d27a]" dir="ltr">
                 {p.deposit}
               </strong>
             </div>
@@ -284,7 +284,7 @@ function EiborPulseCard({ isAr }: { isAr?: boolean }) {
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1df0b6]/30 bg-[#065e49]/40 px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
           <span className="h-1.5 w-1.5 rounded-full bg-[#1df0b6]" aria-hidden="true" />
           <span>{isAr ? 'إيبور 3 أشهر' : '3M EIBOR'}</span>
-          <strong className="num text-[#fad04e]">{eibor3m}</strong>
+          <strong className="num text-[#f3d27a]">{eibor3m}</strong>
         </span>
       </div>
 
@@ -296,7 +296,7 @@ function EiborPulseCard({ isAr }: { isAr?: boolean }) {
             key={k}
             className="flex items-center justify-between gap-3 rounded-[11px] border border-white/10 bg-white/[0.045] px-3 py-2"
           >
-            <span className="shrink-0 text-[11px] font-bold text-[#fad04e]">{k}</span>
+            <span className="shrink-0 text-[11px] font-bold text-[#f3d27a]">{k}</span>
             <span className="truncate text-end text-[11px] text-white/85">{v}</span>
           </div>
         ))}
@@ -334,10 +334,10 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
     <div className="bih-card" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="bih-card__head">
         <span className="bih-badge">
-          <TrendingDown size={14} className="text-[#fad04e]" aria-hidden="true" />
+          <TrendingDown size={14} className="text-[#f3d27a]" aria-hidden="true" />
           <span>{T('CBUAE 50% DBR Simulator', 'محاكي نسبة عبء الدين 50%')}</span>
         </span>
-        <span className="num rounded-full border border-[#fad04e]/30 bg-[#fad04e]/12 px-2 py-0.5 text-[10px] font-bold text-[#fad04e]">
+        <span className="num rounded-full border border-[#f3d27a]/30 bg-[#f3d27a]/12 px-2 py-0.5 text-[10px] font-bold text-[#f3d27a]">
           {T('5% Card Rule', 'قاعدة البطاقات 5%')}
         </span>
       </div>
@@ -366,7 +366,7 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
               transition={{ type: 'spring', stiffness: 210, damping: 24 }}
             />
             <motion.span
-              className="h-full rounded-e-full bg-[#fad04e]"
+              className="h-full rounded-e-full bg-[#f3d27a]"
               animate={{ width: `${cardShare * 2}%` }}
               transition={{ type: 'spring', stiffness: 210, damping: 24 }}
             />
@@ -378,7 +378,7 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
             <span className="h-2 w-2 rounded-full bg-[#1df0b6]" /> {T('Mortgage capacity', 'قدرة التمويل')}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#fad04e]" /> {T('5% credit-card limit load', 'عبء 5% من حدود البطاقات')}
+            <span className="h-2 w-2 rounded-full bg-[#f3d27a]" /> {T('5% credit-card limit load', 'عبء 5% من حدود البطاقات')}
           </span>
         </div>
 
@@ -433,7 +433,7 @@ function HandoverRailCard({ isAr }: { isAr?: boolean }) {
     <div className="bih-card" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="bih-card__head">
         <span className="bih-badge">
-          <KeyRound size={14} className="text-[#fad04e]" aria-hidden="true" />
+          <KeyRound size={14} className="text-[#f3d27a]" aria-hidden="true" />
           <span>{isAr ? 'مسار التسليم ودائرة الأراضي' : 'Handover & DLD Rail'}</span>
         </span>
         <span className="num text-[11px] font-semibold text-[#1df0b6]">{isAr ? '7 إمارات' : '7 Emirates'}</span>
@@ -449,11 +449,11 @@ function HandoverRailCard({ isAr }: { isAr?: boolean }) {
             onClick={() => setStep(i)}
             className={`rounded-[11px] border px-2 py-2 text-center transition ${
               i === step
-                ? 'border-[#fad04e]/60 bg-gradient-to-b from-[#fad04e]/20 to-[#0e6954]/25 text-white'
+                ? 'border-[#f3d27a]/60 bg-gradient-to-b from-[#f3d27a]/20 to-[#0e6954]/25 text-white'
                 : 'border-white/10 bg-white/[0.04] text-white/70 hover:border-white/25 hover:text-white'
             }`}
           >
-            <span className="num block font-mono text-[10px] font-bold text-[#fad04e]">{st.code}</span>
+            <span className="num block font-mono text-[10px] font-bold text-[#f3d27a]">{st.code}</span>
             <span className="mt-0.5 block truncate text-[9.5px] font-semibold">{st.badge}</span>
           </button>
         ))}
@@ -618,13 +618,13 @@ function AdvisoryProtocolCard({ mode, isAr }: { mode: 'advisory' | 'partners' | 
           {mode === 'portal' ? (
             <Lock size={14} className="text-[#1df0b6]" aria-hidden="true" />
           ) : mode === 'partners' ? (
-            <Building2 size={14} className="text-[#fad04e]" aria-hidden="true" />
+            <Building2 size={14} className="text-[#f3d27a]" aria-hidden="true" />
           ) : (
             <ShieldCheck size={14} className="text-[#1df0b6]" aria-hidden="true" />
           )}
           <span>{cfg.title}</span>
         </span>
-        <span className="num rounded-full border border-[#fad04e]/30 bg-[#fad04e]/12 px-2 py-0.5 text-[10px] font-bold text-[#fad04e]">
+        <span className="num rounded-full border border-[#f3d27a]/30 bg-[#f3d27a]/12 px-2 py-0.5 text-[10px] font-bold text-[#f3d27a]">
           {cfg.pill}
         </span>
       </div>

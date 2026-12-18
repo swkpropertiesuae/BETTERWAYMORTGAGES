@@ -66,7 +66,7 @@ export function TeamPortfolio({
                 Founder &amp; <span className="serif font-normal">executive direction.</span>
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#e3e7ee] bg-[#edf7f4] px-3.5 py-1.5 text-xs font-semibold text-[#0e6954]">
+            <span className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#e4dfd5] bg-[#edf7f4] px-3.5 py-1.5 text-xs font-semibold text-[#0e6954]">
               <ShieldCheck size={14} /> Betterway Mortgage Broker L.L.C · Dubai
             </span>
           </div>
@@ -123,7 +123,7 @@ export function TeamPortfolio({
                           {exec.focus.map((item) => (
                             <li
                               key={item}
-                              className="rounded-[7px] border border-[#e3e7ee] px-2.5 py-1 text-[11px] font-medium text-[#2a3443]"
+                              className="rounded-[7px] border border-[#e4dfd5] px-2.5 py-1 text-[11px] font-medium text-[#2a3443]"
                             >
                               {item}
                             </li>
@@ -131,7 +131,7 @@ export function TeamPortfolio({
                         </ul>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#e3e7ee] pt-4 text-xs">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#e4dfd5] pt-4 text-xs">
                         <a
                           href={`mailto:${exec.email}`}
                           className="inline-flex items-center gap-1.5 font-semibold text-[#7a5a14] transition hover:text-[#0e6954]"
@@ -187,7 +187,7 @@ export function TeamPortfolio({
             <div
               role="tablist"
               aria-label="Filter Betterway team by department"
-              className="inline-flex flex-wrap items-center gap-1 rounded-[12px] border border-[#e3e7ee] bg-[#f7f8fa] p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-[12px] border border-[#e4dfd5] bg-[#f3f1eb] p-1"
             >
               {CATEGORIES.map((c) => {
                 const active = cat === c;
@@ -275,7 +275,7 @@ export function TeamPortfolio({
                   </p>
                   <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[#4a5568]">{member.summary}</p>
 
-                  <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#e3e7ee] pt-4">
+                  <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#e4dfd5] pt-4">
                     <button
                       type="button"
                       onClick={() => openMember(member)}
@@ -322,7 +322,7 @@ export function TeamPortfolio({
                   exit={reduce ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
                   transition={{ duration: 0.25, ease: EASE_SWISS }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative grid max-h-[90dvh] w-full max-w-4xl overflow-hidden rounded-[22px] border border-[#e3e7ee] bg-white shadow-2xl md:grid-cols-[0.95fr_1.05fr]"
+                  className="relative grid max-h-[90dvh] w-full max-w-4xl overflow-hidden rounded-[22px] border border-[#e4dfd5] bg-white shadow-2xl md:grid-cols-[0.95fr_1.05fr]"
                 >
                   <button
                     type="button"
@@ -331,7 +331,7 @@ export function TeamPortfolio({
                       setView8k(false);
                     }}
                     aria-label="Close profile"
-                    className="absolute end-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e3e7ee] bg-white/95 text-[#070e1a] shadow-sm transition hover:border-[#070e1a] cursor-pointer"
+                    className="absolute end-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e4dfd5] bg-white/95 text-[#070e1a] shadow-sm transition hover:border-[#070e1a] cursor-pointer"
                   >
                     <X size={17} />
                   </button>

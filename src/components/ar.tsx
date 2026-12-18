@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import type { ReactNode } from 'react';
-import { JsonLd } from './ui';
+import { JsonLd, SculptedHeroEars } from './ui';
 import InnerHeroShowcase from '@/components/hero/InnerHeroShowcase';
 import { SITE, waLink } from '@/data/site';
 import { AR_UI } from '@/data/ar';
@@ -24,8 +24,9 @@ export function ArHero({
 }) {
   const all: [string, string][] = [[AR_UI.home, '/ar'], ...crumbs];
   return (
-    <section className="nxh-stage nxh-stage--inner nxh-stage--below-header">
+    <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
       <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
+        <SculptedHeroEars />
         <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
         <div className="wrap relative z-10 py-10 lg:py-14">
           <nav aria-label="مسار التنقل" className="text-xs font-medium text-white/65">
@@ -38,7 +39,7 @@ export function ArHero({
                     </span>
                   )}
                   {i < all.length - 1 ? (
-                    <Link href={h} className="transition hover:text-[#fad04e]">
+                    <Link href={h} className="transition hover:text-[#f3d27a]">
                       {n}
                     </Link>
                   ) : (

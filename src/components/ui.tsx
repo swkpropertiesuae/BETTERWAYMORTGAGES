@@ -132,12 +132,12 @@ export function Crumbs({
           {all.map((c, i) => (
             <li key={c.href} className="flex items-center gap-1.5">
               {i > 0 && (
-                <span aria-hidden="true" className={dark ? 'text-white/30' : 'text-[#cbd5e1]'}>
+                <span aria-hidden="true" className={dark ? 'text-white/30' : 'text-[#cfc8ba]'}>
                   /
                 </span>
               )}
               {i < all.length - 1 ? (
-                <Link href={c.href} className={`transition ${dark ? 'hover:text-[#fad04e]' : 'hover:text-[#070e1a]'}`}>
+                <Link href={c.href} className={`transition ${dark ? 'hover:text-[#f3d27a]' : 'hover:text-[#070e1a]'}`}>
                   {c.name}
                 </Link>
               ) : (
@@ -229,7 +229,7 @@ export function PageHero({
               <h1 className="max-w-4xl !text-white [overflow-wrap:anywhere]" aria-label={sub ? `${head}: ${sub}` : head}>
                 <WordsStagger text={head} delay={0.08} />
                 {sub && (
-                  <span className="mt-3 block font-display text-[clamp(1.25rem,2.1vw,1.75rem)] font-semibold leading-snug tracking-[-0.02em] text-[#fad04e]">
+                  <span className="mt-3 block font-display text-[clamp(1.25rem,2.1vw,1.75rem)] font-semibold leading-snug tracking-[-0.02em] text-[#f3d27a]">
                     {sub}
                   </span>
                 )}
@@ -328,7 +328,7 @@ export function FaqList({ faqs }: { faqs: FaqT[] }) {
           <details key={f.q} open={i === 0} className="homy-faq-item group">
             <summary className="homy-faq-btn list-none">
               <h3 style={{ font: 'inherit', margin: 0 }}>{f.q}</h3>
-              <span className="homy-faq-icon bg-[#f7f8fa] transition group-open:rotate-45" aria-hidden="true">
+              <span className="homy-faq-icon bg-[#f3f1eb] transition group-open:rotate-45" aria-hidden="true">
                 +
               </span>
             </summary>
@@ -380,7 +380,7 @@ export function LinkGrid({
             <div>
               {l.logo && (
                 <span className="mb-4 flex items-center justify-between gap-3">
-                  <span className="inline-flex h-11 w-[132px] items-center justify-start rounded-[10px] border border-[#dedad0] bg-white px-3 py-1.5">
+                  <span className="inline-flex h-11 w-[132px] items-center justify-start rounded-[10px] border border-[#e4dfd5] bg-white px-3 py-1.5">
                     <img
                       src={l.logo}
                       alt=""
@@ -398,7 +398,7 @@ export function LinkGrid({
               <span className="block font-display text-[18px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">
                 {l.title}
               </span>
-              {l.body && <span className="mt-2.5 block text-[14.5px] leading-relaxed text-[#4a5260]">{l.body}</span>}
+              {l.body && <span className="mt-2.5 block text-[14.5px] leading-relaxed text-[#4a5568]">{l.body}</span>}
             </div>
             {!l.logo && <span className="self-end">{go}</span>}
           </Link>

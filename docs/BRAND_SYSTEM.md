@@ -30,14 +30,26 @@ Source of truth in code: `src/data/site.ts` (`SITE`, `LICENCE`, `ADDRESS`, `SOCI
 | Midnight Navy | `#070E1A` | Text, dark sections, primary buttons |
 | Emerald | `#0E6954` | Links, accents, success states |
 | Champagne Gold | `#D7B158` | Thin lines and small highlights only, never large fills |
-| Stone | `#F7F8FA` | Alternate section background |
-| White | `#FFFFFF` | Default background |
+| Champagne on navy | `#F3D27A` | The one gold for text and figures on dark surfaces |
+| Paper | `#F6F4EF` | Page canvas (warm, low-glare; never pure white) |
+| Paper band | `#EEEBE4` | The one alternate section background |
+| Surface | `#FFFEFC` | Cards, calculators, tables, form panels, link tiles |
+| Well | `#F3F1EB` | Info boxes, table headers, segmented tracks inside a surface |
+| Hairline | `#E4DFD5` | Every light border and divider |
 
-Rule of thumb: 80% white and stone, 15% navy, 5% emerald and gold.
+Rule of thumb: 80% paper and surface, 15% navy, 5% emerald and gold. Greys stay warm: no cool stone or slate borders
+on the paper canvas. Body text `#4A5568`, headings `#070E1A`.
+
+## Surfaces
+
+- A box that holds padded content is visible: surface fill, one hairline, 18px radius, a soft resting shadow
+  (`--bw-radius-card`, `--bw-shadow-rest` in `src/app/brand.css`). Its edge lines up with the section heading above it.
+- Only something you can click lifts on hover. Information cards stay still.
+- Info boxes are a tinted well with a full hairline, never a coloured bar down one side.
 
 ## Typography
 
-- One family: **Inter** for everything, including numbers (tabular figures).
+- Headings: **Bricolage Grotesque**. Body, interface and numbers: **Inter** (tabular figures for amounts).
 - Arabic: **IBM Plex Sans Arabic**.
 - **Instrument Serif** italic is allowed for one or two words in a headline, never for body text.
 - Headlines in sentence case. No ALL CAPS except small labels.

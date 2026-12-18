@@ -665,8 +665,8 @@ export default function HeroFeatureOrbit() {
                   transition={{ duration: 0.28 }}
                   className="flex h-full flex-col justify-between gap-1.5"
                 >
-                  <div className="rounded-[11px] border border-[#fad04e]/25 bg-gradient-to-br from-[#fad04e]/16 via-[#0e6954]/14 to-transparent px-2 py-2 text-center sm:py-2.5">
-                    <p className="num font-display text-[26px] font-extrabold leading-none text-[#fad04e] sm:text-[31px]">24</p>
+                  <div className="rounded-[11px] border border-[#f3d27a]/25 bg-gradient-to-br from-[#f3d27a]/16 via-[#0e6954]/14 to-transparent px-2 py-2 text-center sm:py-2.5">
+                    <p className="num font-display text-[26px] font-extrabold leading-none text-[#f3d27a] sm:text-[31px]">24</p>
                     <p className="mt-0.5 text-[9.5px] font-semibold leading-tight text-white/90 sm:text-[10px]">
                       {copy.panel.countLabel}
                     </p>
@@ -718,13 +718,13 @@ export default function HeroFeatureOrbit() {
                       <defs>
                         <linearGradient id="bfo-dbr-grad" x1="0%" y1="0%" x2="100%" y2="0%">
                           <stop offset="0%" stopColor="#1df0b6" />
-                          <stop offset="100%" stopColor="#fad04e" />
+                          <stop offset="100%" stopColor="#f3d27a" />
                         </linearGradient>
                       </defs>
                       <text x="70" y="56" textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="800" className="num">
                         50%
                       </text>
-                      <text x="70" y="71" textAnchor="middle" fill="#fad04e" fontSize="8.5" fontWeight="700">
+                      <text x="70" y="71" textAnchor="middle" fill="#f3d27a" fontSize="8.5" fontWeight="700">
                         DBR CAP
                       </text>
                     </svg>
@@ -735,13 +735,13 @@ export default function HeroFeatureOrbit() {
                     <div className="rounded-[8px] border border-white/10 bg-white/[0.05] px-1.5 py-1">
                       <p className="text-[9px] font-bold leading-tight text-[#1df0b6] sm:text-[9.5px]">{copy.dbr.used}</p>
                     </div>
-                    <div className="rounded-[8px] border border-[#fad04e]/25 bg-[#fad04e]/10 px-1.5 py-1">
-                      <p className="text-[9px] font-bold leading-tight text-[#fad04e] sm:text-[9.5px]">{copy.dbr.safe}</p>
+                    <div className="rounded-[8px] border border-[#f3d27a]/25 bg-[#f3d27a]/10 px-1.5 py-1">
+                      <p className="text-[9px] font-bold leading-tight text-[#f3d27a] sm:text-[9.5px]">{copy.dbr.safe}</p>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-center gap-1 rounded-[8px] border border-white/10 bg-white/[0.04] px-2 py-1 text-[9px] font-semibold text-white/85">
-                    <ShieldCheck size={11} className="shrink-0 text-[#fad04e]" aria-hidden="true" />
+                    <ShieldCheck size={11} className="shrink-0 text-[#f3d27a]" aria-hidden="true" />
                     <span className="truncate">{copy.dbr.rule}</span>
                   </div>
                 </motion.div>
@@ -758,7 +758,7 @@ export default function HeroFeatureOrbit() {
                 >
                   <div className="flex items-center justify-between rounded-[11px] border border-[#1df0b6]/25 bg-[#065e49]/35 px-2.5 py-2">
                     <span className="text-[10px] font-semibold text-white/80">{copy.eiborLabel}</span>
-                    <strong className="num font-display text-[17px] font-extrabold text-[#fad04e]">{eibor3m}</strong>
+                    <strong className="num font-display text-[17px] font-extrabold text-[#f3d27a]">{eibor3m}</strong>
                   </div>
 
                   <div className="space-y-1.5">
@@ -790,11 +790,11 @@ export default function HeroFeatureOrbit() {
                     <div key={label} className="space-y-1">
                       <div className="flex items-center justify-between text-[10px]">
                         <span className="truncate font-medium text-white/85">{label}</span>
-                        <span className="num shrink-0 font-bold text-[#fad04e]">{badge}</span>
+                        <span className="num shrink-0 font-bold text-[#f3d27a]">{badge}</span>
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#0e9e77] to-[#fad04e]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#0e9e77] to-[#f3d27a]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -822,11 +822,11 @@ export default function HeroFeatureOrbit() {
                         className="flex items-center justify-between rounded-[9px] border border-white/10 bg-white/[0.05] px-2.5 py-1.5 text-[10px]"
                       >
                         <span className="truncate text-white/80">{k}</span>
-                        <span className="num shrink-0 font-bold text-[#fad04e]">{v}</span>
+                        <span className="num shrink-0 font-bold text-[#f3d27a]">{v}</span>
                       </div>
                     ))}
                   </div>
-                  <div className="rounded-full border border-[#fad04e]/30 bg-[#fad04e]/12 px-2.5 py-1 text-center text-[9.5px] font-bold text-[#ffe999]">
+                  <div className="rounded-full border border-[#f3d27a]/30 bg-[#f3d27a]/12 px-2.5 py-1 text-center text-[9.5px] font-bold text-[#ffe999]">
                     {copy.dld.foot}
                   </div>
                 </motion.div>
@@ -846,13 +846,13 @@ export default function HeroFeatureOrbit() {
                       key={num}
                       className={`flex items-center gap-2 rounded-[9px] border px-2.5 py-1.5 ${
                         i === 3
-                          ? 'border-[#fad04e]/40 bg-gradient-to-r from-[#0e6954]/55 to-[#fad04e]/18'
+                          ? 'border-[#f3d27a]/40 bg-gradient-to-r from-[#0e6954]/55 to-[#f3d27a]/18'
                           : 'border-white/10 bg-white/[0.05]'
                       }`}
                     >
                       <span
                         className={`num grid h-5 w-5 shrink-0 place-items-center rounded-full text-[9.5px] font-bold ${
-                          i === 3 ? 'bg-[#fad04e] text-[#070e1a]' : 'bg-[#0e9e77]/25 text-[#1df0b6]'
+                          i === 3 ? 'bg-[#f3d27a] text-[#070e1a]' : 'bg-[#0e9e77]/25 text-[#1df0b6]'
                         }`}
                       >
                         {num}
@@ -922,7 +922,7 @@ export default function HeroFeatureOrbit() {
             transition={{ duration: 0.22 }}
             className="min-w-0"
           >
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#fad04e]">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f3d27a]">
               {activeCopy.kicker}
             </p>
             <h2 className="mt-1 font-display text-[16px] font-bold leading-snug text-white sm:text-[17.5px]">

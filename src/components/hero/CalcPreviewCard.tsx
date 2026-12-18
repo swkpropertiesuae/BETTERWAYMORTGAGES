@@ -65,7 +65,7 @@ export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; 
     <div className="bih-card" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="bih-card__head">
         <span className="bih-badge">
-          <Icon size={14} className="text-[#fad04e]" aria-hidden="true" />
+          <Icon size={14} className="text-[#f3d27a]" aria-hidden="true" />
           <span>{tool ? (isAr ? tool.ar : tool.name) : ''}</span>
         </span>
         <span className="rounded-full bg-[#0e9e77]/25 px-2.5 py-0.5 text-[10px] font-bold text-[#1df0b6]">
@@ -89,7 +89,7 @@ export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; 
         {rows.map((r) => (
           <div key={r.label.en} className="flex items-center justify-between gap-3 rounded-[11px] border border-white/10 bg-white/[0.045] px-3 py-2">
             <dt className="truncate text-[11px] text-white/80">{r.label[lang]}</dt>
-            <dd className={`num shrink-0 text-[11.5px] font-bold ${r.strong ? 'text-[#fad04e]' : 'text-white'}`}>
+            <dd className={`num shrink-0 text-[11.5px] font-bold ${r.strong ? 'text-[#f3d27a]' : 'text-white'}`}>
               <bdi>{fmt(r, lang)}</bdi>
             </dd>
           </div>
@@ -104,7 +104,7 @@ export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; 
             </button>
           ))}
         </div>
-        <a href="#calculator" className="ms-auto inline-flex items-center gap-1 text-[11px] font-semibold text-[#fad04e] hover:text-white">
+        <a href="#calculator" className="ms-auto inline-flex items-center gap-1 text-[11px] font-semibold text-[#f3d27a] hover:text-white">
           {isAr ? 'الحاسبة الكاملة' : 'Full calculator'}
           <ArrowDown size={12} aria-hidden="true" />
         </a>

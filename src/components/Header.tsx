@@ -192,7 +192,7 @@ export default function Header() {
                     transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
                     className={`pointer-events-none absolute inset-x-3 bottom-1 h-[2px] rounded-full ${
                       isHomeHero && isDarkHero
-                        ? 'bg-gradient-to-r from-[#18c998] to-[#fad04e]'
+                        ? 'bg-gradient-to-r from-[#18c998] to-[#f3d27a]'
                         : 'bg-[#0e6954]'
                     }`}
                   />
@@ -234,7 +234,7 @@ export default function Header() {
                     transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
                     className={`pointer-events-none absolute inset-x-3 bottom-1 h-[2px] rounded-full ${
                       isHomeHero && isDarkHero
-                        ? 'bg-gradient-to-r from-[#18c998] to-[#fad04e]'
+                        ? 'bg-gradient-to-r from-[#18c998] to-[#f3d27a]'
                         : 'bg-[#0e6954]'
                     }`}
                   />
@@ -279,7 +279,7 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={reduce ? undefined : { opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.18, ease: EASE_SWISS }}
-                  className="absolute end-0 top-[calc(100%+10px)] z-50 w-[320px] rounded-[18px] border border-[#e3e7ee] bg-white p-4 text-[#070e1a] shadow-[0_28px_64px_-22px_rgba(7,14,26,0.3)]"
+                  className="absolute end-0 top-[calc(100%+10px)] z-50 w-[320px] rounded-[18px] border border-[#e4dfd5] bg-white p-4 text-[#070e1a] shadow-[0_28px_64px_-22px_rgba(7,14,26,0.3)]"
                 >
                   <div>
                     <p className="mb-2 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#4a5568]">
@@ -300,7 +300,7 @@ export default function Header() {
                             className={`flex items-center justify-between rounded-[10px] border px-3 py-2 text-left text-xs font-semibold transition cursor-pointer ${
                               isSelected
                                 ? 'border-[#070e1a] bg-[#070e1a] text-white'
-                                : 'border-[#e3e7ee] bg-[#f7f8fa] text-[#070e1a] hover:border-[#070e1a]/40 hover:bg-white'
+                                : 'border-[#e4dfd5] bg-[#f3f1eb] text-[#070e1a] hover:border-[#070e1a]/40 hover:bg-white'
                             }`}
                           >
                             <span lang={loc.code}>{loc.nativeLabel}</span>
@@ -315,7 +315,7 @@ export default function Header() {
                     </div>
                   </div>
 
-                  <div className="mt-4 border-t border-[#e3e7ee] pt-3.5">
+                  <div className="mt-4 border-t border-[#e4dfd5] pt-3.5">
                     <p className="mb-2 flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#4a5568]">
                       <span>Live Display Currency</span>
                       <span className="num text-[#0e6954]">
@@ -337,7 +337,7 @@ export default function Header() {
                             className={`flex flex-col items-center rounded-[9px] border py-1.5 text-xs font-bold transition cursor-pointer ${
                               activeCur
                                 ? 'border-[#0e6954] bg-[#edf7f4] text-[#0e6954]'
-                                : 'border-[#e3e7ee] bg-white text-[#070e1a] hover:border-[#070e1a]'
+                                : 'border-[#e4dfd5] bg-white text-[#070e1a] hover:border-[#070e1a]'
                             }`}
                           >
                             <span className="num">{cur.code}</span>
@@ -348,7 +348,7 @@ export default function Header() {
                     </div>
                   </div>
 
-                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#e3e7ee] pt-3 text-[11px] font-semibold text-[#4a5568]">
+                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#e4dfd5] pt-3 text-[11px] font-semibold text-[#4a5568]">
                     <span>Direct editions:</span>
                     <div className="flex flex-wrap gap-2">
                       {LOCALES.filter((l) => l.code !== 'en').map((loc) => (
@@ -427,7 +427,7 @@ export default function Header() {
           >
             <div className="wrap pb-5 pt-2">
               <div
-                className={`grid gap-8 rounded-[18px] border border-[#e3e7ee] bg-white p-7 text-[#070e1a] shadow-[0_28px_64px_-24px_rgba(7,14,26,0.22)] ${
+                className={`grid gap-8 rounded-[18px] border border-[#e4dfd5] bg-white p-7 text-[#070e1a] shadow-[0_28px_64px_-24px_rgba(7,14,26,0.22)] ${
                   active.cols.length === 2 ? 'grid-cols-[1fr_1fr_300px]' : 'grid-cols-[1fr_1fr_1fr_280px]'
                 }`}
               >
@@ -443,7 +443,7 @@ export default function Header() {
                             href={l.href}
                             aria-current={path === l.href ? 'page' : undefined}
                             onClick={() => setOpen(null)}
-                            className="group -mx-2.5 flex items-baseline justify-between gap-3 rounded-[9px] px-2.5 py-1.5 text-[13.5px] font-medium text-[#070e1a] transition hover:bg-[#f7f8fa] hover:text-[#0e6954]"
+                            className="group -mx-2.5 flex items-baseline justify-between gap-3 rounded-[9px] px-2.5 py-1.5 text-[13.5px] font-medium text-[#070e1a] transition hover:bg-[#f3f1eb] hover:text-[#0e6954]"
                           >
                             <span>{l.label}</span>
                             {l.desc && <span className="shrink-0 text-[11px] text-[#4a5568]">{l.desc}</span>}
@@ -492,14 +492,14 @@ export default function Header() {
             animate={{ height: 'auto' }}
             exit={{ height: 0 }}
             transition={{ duration: reduce ? 0 : 0.22, ease: EASE_SWISS }}
-            className="overflow-hidden border-t border-[#e3e7ee] bg-white text-[#070e1a] shadow-2xl min-[1200px]:hidden"
+            className="overflow-hidden border-t border-[#e4dfd5] bg-white text-[#070e1a] shadow-2xl min-[1200px]:hidden"
           >
             <nav aria-label="Mobile" className="wrap max-h-[calc(100dvh-70px)] overflow-y-auto pb-8 pt-2">
               <Link
                 href="/"
                 aria-current={isNavActive(path, 'Home') ? 'page' : undefined}
                 onClick={() => setMobile(false)}
-                className={`flex items-center justify-between border-b border-[#e3e7ee] py-3.5 text-[15px] font-semibold ${
+                className={`flex items-center justify-between border-b border-[#e4dfd5] py-3.5 text-[15px] font-semibold ${
                   isNavActive(path, 'Home') ? 'text-[#0e6954]' : 'text-[#070e1a]'
                 }`}
               >
@@ -509,14 +509,14 @@ export default function Header() {
                 href="/about-us"
                 aria-current={isNavActive(path, 'About Us') ? 'page' : undefined}
                 onClick={() => setMobile(false)}
-                className={`flex items-center justify-between border-b border-[#e3e7ee] py-3.5 text-[15px] font-semibold ${
+                className={`flex items-center justify-between border-b border-[#e4dfd5] py-3.5 text-[15px] font-semibold ${
                   isNavActive(path, 'About Us') ? 'text-[#0e6954]' : 'text-[#070e1a]'
                 }`}
               >
                 {t.nav.about}
               </Link>
               {NAV.map((n) => (
-                <details key={n.label} className="group border-b border-[#e3e7ee]">
+                <details key={n.label} className="group border-b border-[#e4dfd5]">
                   <summary
                     className={`flex cursor-pointer list-none items-center justify-between py-3.5 text-[15px] font-semibold ${
                       isNavActive(path, n.label) ? 'text-[#0e6954]' : 'text-[#070e1a]'
@@ -555,7 +555,7 @@ export default function Header() {
                       className={`rounded-[9px] border px-2.5 py-2 text-xs font-semibold cursor-pointer ${
                         loc.code === locale
                           ? 'border-[#070e1a] bg-[#070e1a] text-white'
-                          : 'border-[#e3e7ee] bg-white text-[#070e1a]'
+                          : 'border-[#e4dfd5] bg-white text-[#070e1a]'
                       }`}
                     >
                       {loc.nativeLabel}
@@ -574,7 +574,7 @@ export default function Header() {
                       className={`num rounded-[9px] border py-1.5 text-xs font-bold cursor-pointer ${
                         cur.code === currency
                           ? 'border-[#0e6954] bg-[#edf7f4] text-[#0e6954]'
-                          : 'border-[#e3e7ee] bg-white text-[#070e1a]'
+                          : 'border-[#e4dfd5] bg-white text-[#070e1a]'
                       }`}
                     >
                       {cur.code}

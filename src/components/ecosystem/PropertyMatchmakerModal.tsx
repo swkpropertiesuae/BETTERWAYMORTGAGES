@@ -111,9 +111,9 @@ export default function PropertyMatchmakerModal({
             exit={reduce ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
             transition={reduce ? { duration: 0 } : SPRING_INSTITUTIONAL}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90dvh] w-full max-w-[740px] overflow-y-auto rounded-[20px] border border-[#e3e7ee] bg-white p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[90dvh] w-full max-w-[740px] overflow-y-auto rounded-[20px] border border-[#e4dfd5] bg-white p-6 shadow-2xl sm:p-8"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#e3e7ee] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#e4dfd5] pb-4">
               <div className="flex items-center gap-3">
                 <img loading="lazy" decoding="async" src="/brand/icon.svg" alt="" width={34} height={34} className="h-8 w-8 object-contain" />
                 <div>
@@ -133,7 +133,7 @@ export default function PropertyMatchmakerModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close matchmaker"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-[#e3e7ee] bg-[#f7f8fa] text-[#070e1a] transition hover:border-[#070e1a] cursor-pointer"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-[#e4dfd5] bg-[#f3f1eb] text-[#070e1a] transition hover:border-[#070e1a] cursor-pointer"
               >
                 <X size={17} />
               </button>
@@ -180,7 +180,7 @@ export default function PropertyMatchmakerModal({
                           className={`rounded-[9px] px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                             residency === k
                               ? 'bg-[#070e1a] text-white'
-                              : 'border border-[#e3e7ee] bg-[#f7f8fa] text-[#4a5568] hover:text-[#070e1a]'
+                              : 'border border-[#e4dfd5] bg-[#f3f1eb] text-[#4a5568] hover:text-[#070e1a]'
                           }`}
                         >
                           {lbl}
@@ -209,7 +209,7 @@ export default function PropertyMatchmakerModal({
                           className={`rounded-[9px] px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                             stock === k
                               ? 'bg-[#070e1a] text-white'
-                              : 'border border-[#e3e7ee] bg-[#f7f8fa] text-[#4a5568] hover:text-[#070e1a]'
+                              : 'border border-[#e4dfd5] bg-[#f3f1eb] text-[#4a5568] hover:text-[#070e1a]'
                           }`}
                         >
                           {lbl}
@@ -244,7 +244,7 @@ export default function PropertyMatchmakerModal({
                         key={area.slug}
                         href={`/areas/${area.emirate}/${area.slug}`}
                         onClick={onClose}
-                        className="group flex items-center justify-between rounded-[12px] border border-[#e3e7ee] bg-[#f7f8fa] px-4 py-3 transition hover:border-[#070e1a] hover:bg-white"
+                        className="group flex items-center justify-between rounded-[12px] border border-[#e4dfd5] bg-[#f3f1eb] px-4 py-3 transition hover:border-[#070e1a] hover:bg-white"
                       >
                         <div className="min-w-0">
                           <p className="truncate font-display text-sm font-bold text-[#070e1a] group-hover:text-[#0e6954]">
@@ -294,7 +294,7 @@ export default function PropertyMatchmakerModal({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
+                      className="mt-1.5 w-full rounded-[10px] border border-[#d9d3c7] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
                     />
                   </label>
                   <label className="block text-xs font-semibold text-[#070e1a]">
@@ -305,7 +305,7 @@ export default function PropertyMatchmakerModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
+                      className="mt-1.5 w-full rounded-[10px] border border-[#d9d3c7] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
                     />
                   </label>
                 </div>
@@ -317,7 +317,7 @@ export default function PropertyMatchmakerModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+971 50 000 0000"
-                    className="mt-1.5 w-full rounded-[10px] border border-[#d6dce6] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
+                    className="mt-1.5 w-full rounded-[10px] border border-[#d9d3c7] px-3.5 py-2.5 text-sm font-normal focus:border-[#070e1a] focus:outline-none"
                   />
                 </label>
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">

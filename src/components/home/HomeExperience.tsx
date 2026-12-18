@@ -101,13 +101,13 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
             items={BANKS.map((b) => ({ id: b.key, label: b.name, logo: b.logo, href: '/get-started' }))}
             speed={64}
           />
-          <div className="mx-auto mt-10 max-w-2xl text-center">
+          <div className="mx-auto mt-10 max-w-3xl text-center">
             <h2 id="banks-title" className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#070e1a]">
               {c.banks.title}
             </h2>
-            <p className="mt-3 text-[15.5px] leading-relaxed text-[#4a5568]">{c.banks.sub}</p>
+            <p className="mx-auto mt-3 max-w-2xl text-[15.5px] leading-relaxed text-[#4a5568]">{c.banks.sub}</p>
           </div>
-          <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#dedad0] bg-[#dedad0] lg:grid-cols-4">
+          <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-[16px] border border-[#e4dfd5] bg-[#e4dfd5] lg:grid-cols-4">
             {(
               [
                 [BANKS.length, 0],
@@ -118,12 +118,12 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
             ).map(([v, from], i) => {
               const [k, note] = c.ui.stats[i];
               return (
-              <div key={k} className="bg-[#fbfaf7] px-5 py-6 text-center">
-                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5260]">{k}</dt>
+              <div key={k} className="bg-[#fffefc] px-5 py-6 text-center">
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]">{k}</dt>
                 <dd className="mt-1.5 font-display text-[28px] font-bold text-[#070e1a]">
                   <NumberTicker target={v} from={from} />
                 </dd>
-                <dd className="mt-1 text-xs text-[#4a5260]">{note.replace('{licence}', LICENCE.number)}</dd>
+                <dd className="mt-1 text-xs text-[#4a5568]">{note.replace('{licence}', LICENCE.number)}</dd>
               </div>
               );
             })}
@@ -162,7 +162,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
             <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
               <div>
                 <Head id="intro-title" eyebrow={c.intro.eyebrow} title={c.intro.title} />
-                <dl className="mt-9 space-y-5 border-t border-[#dedad0] pt-7">
+                <dl className="mt-9 space-y-5 border-t border-[#e4dfd5] pt-7">
                   {c.intro.facts.map(([k, v]) => (
                     <div key={k} className="flex gap-4">
                       <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0e6954] text-white">
@@ -170,7 +170,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                       </span>
                       <div>
                         <dt className="font-display text-[15px] font-semibold text-[#070e1a]">{k}</dt>
-                        <dd className="mt-0.5 text-[14px] text-[#4a5260]">{v}</dd>
+                        <dd className="mt-0.5 text-[14px] text-[#4a5568]">{v}</dd>
                       </div>
                     </div>
                   ))}
@@ -209,7 +209,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
               {c.why.items.map((it) => (
                 <li key={it.title}>
                   <h3 className="font-display text-[clamp(1.35rem,2vw,1.7rem)] font-semibold leading-tight tracking-[-0.025em] text-[#070e1a]">{it.title}</h3>
-                  <p className="mt-2.5 max-w-[60ch] text-[15.5px] leading-[1.7] text-[#4a5260]">{it.body}</p>
+                  <p className="mt-2.5 max-w-[60ch] text-[15.5px] leading-[1.7] text-[#4a5568]">{it.body}</p>
                 </li>
               ))}
             </ul>
@@ -241,12 +241,12 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                 ))}
               </ul>
             </SpotlightCard>
-            <SpotlightCard className="p-8 md:border-s md:!border-s-[#e3e7ee] md:rounded-none md:hover:rounded-[20px]">
+            <SpotlightCard className="p-8 md:border-s md:!border-s-[#e4dfd5] md:rounded-none md:hover:rounded-[20px]">
               <p className="font-display text-lg font-bold text-[#4a5568]">{c.vs.direct}</p>
               <ul className="mt-6 space-y-3.5">
                 {c.vs.directItems.map((x) => (
                   <li key={x} className="flex items-start gap-3 text-[15px] text-[#4a5568]">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#f1f3f6] text-[#8a94a3]">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#efece5] text-[#8a94a3]">
                       <X size={12} strokeWidth={3} />
                     </span>
                     {x}
@@ -294,9 +294,9 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                         {it.title}
                       </h3>
                       <p className="mt-3 text-[15.5px] leading-[1.7] text-[#3d4654]">{it.body}</p>
-                      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-[#dedad0] bg-[#dedad0]">
+                      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-[#e4dfd5] bg-[#e4dfd5]">
                         {it.facts.map(([k, v]) => (
-                          <div key={k} className="bg-[#f1efe9] px-4 py-3">
+                          <div key={k} className="bg-[#f6f4ef] px-4 py-3">
                             <dt className="text-[11.5px] leading-snug text-[#5b6472]">{k}</dt>
                             <dd className="num mt-1 font-display text-[16px] font-bold text-[#070e1a]">{v}</dd>
                           </div>
@@ -305,7 +305,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                       <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a6518]">{c.ui.docs}</p>
                       <ul className="mt-2.5 flex flex-wrap gap-2">
                         {it.docs.map((d) => (
-                          <li key={d} className="rounded-full border border-[#dedad0] px-3 py-1 text-[12.5px] text-[#3d4654]">
+                          <li key={d} className="rounded-full border border-[#e4dfd5] px-3 py-1 text-[12.5px] text-[#3d4654]">
                             {d}
                           </li>
                         ))}
@@ -420,23 +420,23 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                 <Head id="costs-title" eyebrow={c.costs.eyebrow} title={c.costs.title} sub={c.costs.sub} />
                 <p className="mt-6 max-w-md text-[13px] leading-relaxed text-[#5b6472]">{c.costs.note}</p>
               </div>
-              <div className="overflow-hidden rounded-[18px] border border-[#dedad0] bg-[#fbfaf7]">
+              <div className="overflow-hidden rounded-[18px] border border-[#e4dfd5] bg-[#fffefc]">
                 <table className="w-full text-start text-[14.5px]">
                   <caption className="sr-only">{c.costs.title}</caption>
                   <thead>
-                    <tr className="border-b border-[#dedad0] text-[11px] uppercase tracking-[0.12em] text-[#5b6472]">
+                    <tr className="border-b border-[#e4dfd5] text-[11px] uppercase tracking-[0.12em] text-[#5b6472]">
                       <th scope="col" className="px-5 py-3.5 text-start font-semibold sm:px-7">{c.ui.costItem}</th>
                       <th scope="col" className="px-5 py-3.5 text-end font-semibold sm:px-7">{c.ui.costAmount}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {costRows.map(([label, basis, amount]) => (
-                      <tr key={label} className="border-b border-[#e7e3da] transition-colors hover:bg-[#f1efe9]">
+                      <tr key={label} className="border-b border-[#e4dfd5] transition-colors hover:bg-[#f6f4ef]">
                         <th scope="row" className="px-5 py-4 text-start font-normal sm:px-7">
                           <span className="block font-semibold text-[#070e1a]">{label}</span>
                           <span className="mt-0.5 block text-[12.5px] text-[#5b6472]">{basis}</span>
                         </th>
-                        <td className="num px-5 py-4 text-end font-semibold text-[#070e1a] sm:px-7">{fmt(amount)}</td>
+                        <td className="num whitespace-nowrap px-5 py-4 text-end align-top font-semibold text-[#070e1a] sm:px-7">{fmt(amount)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -448,7 +448,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                           {c.ui.costLoan.replace('{amount}', fmt(example.loan))}
                         </span>
                       </th>
-                      <td className="num px-5 py-5 text-end font-display text-[20px] font-bold text-[#f3d27a] sm:px-7">
+                      <td className="num whitespace-nowrap px-5 py-5 text-end font-display text-[18px] font-bold text-[#f3d27a] sm:px-7 sm:text-[20px]">
                         {fmt(example.total)}
                       </td>
                     </tr>
@@ -483,7 +483,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                   <h3 className="mt-5 font-display text-[19px] font-bold leading-snug tracking-[-0.015em] text-[#070e1a]">
                     {locale === 'ar' ? tool.ar : (tr?.name ?? tool.name)}
                   </h3>
-                  <p className="mt-2.5 line-clamp-4 text-[14px] leading-relaxed text-[#4a5260]">{tr?.blurb ?? tool.capsule}</p>
+                  <p className="mt-2.5 line-clamp-4 text-[14px] leading-relaxed text-[#4a5568]">{tr?.blurb ?? tool.capsule}</p>
                 </div>
                 <span className="bw-tile__go self-end" aria-hidden="true">
                   <ArrowRight size={16} className="rtl:rotate-180" />
@@ -620,7 +620,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
       <section className="holo-section holo-section--sand" aria-labelledby="checks-title">
         <SwissReveal className="wrap">
           <Head id="checks-title" eyebrow={c.checks.eyebrow} title={c.checks.title} sub={c.checks.sub} />
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-[18px] border border-[#e8e1d1] bg-[#e8e1d1] sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-[18px] border border-[#e4dfd5] bg-[#e4dfd5] sm:grid-cols-2 lg:grid-cols-3">
             {c.checks.items.map((it) => (
               <li key={it.title} className="bg-white/95 p-7">
                 <h3 className="font-display text-lg font-bold leading-snug text-[#070e1a]">{it.title}</h3>
