@@ -40,9 +40,15 @@ export function PartnerRegisterForm() {
   const [done, setDone] = useState(false);
   const affiliate = type === 'affiliate';
 
+  const [invitedBy, setInvitedBy] = useState('');
+
   // /partners/register?type=affiliate opens the affiliate application.
+  // ?invite=CODE comes from a partner's refer-and-earn link; Betterway OS credits that partner.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('type') === 'affiliate') setType('affiliate');
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('type') === 'affiliate') setType('affiliate');
+    const invite = (params.get('invite') || '').trim().toUpperCase();
+    if (/^[A-Z0-9-]{3,20}$/.test(invite)) setInvitedBy(invite);
   }, []);
 
   if (done) {
@@ -84,14 +90,20 @@ export function PartnerRegisterForm() {
               password: f.password,
               agreement,
               affiliateDeclaration: declaration,
+              invitedBy,
             }
-          : { partnerType: 'agent', contactName: f.contactName, agencyName: f.agencyName, email: f.email, phone: f.phone, reraBrn: f.reraBrn, reraOrn: f.reraOrn, password: f.password, agreement };
+          : { partnerType: 'agent', contactName: f.contactName, agencyName: f.agencyName, email: f.email, phone: f.phone, reraBrn: f.reraBrn, reraOrn: f.reraOrn, password: f.password, agreement, invitedBy };
         const { ok, data } = await callApi('/api/partner/register', { json });
         setBusy(false);
         if (ok) setDone(true);
         else setError(clean(data.error) || 'We could not send your application. Please try again.');
       }}
     >
+      {invitedBy && (
+        <p className="rounded-btn border border-line bg-sand px-4 py-3 text-sm text-slate">
+          You were invited by Betterway partner <span className="font-semibold text-ink">{invitedBy}</span>.
+        </p>
+      )}
       <fieldset>
         <legend className={LABEL}>I am applying as</legend>
         <div className="mt-1.5 grid gap-3 sm:grid-cols-2">
