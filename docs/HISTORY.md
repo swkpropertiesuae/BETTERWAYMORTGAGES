@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Partner dashboard no longer crashes after sign-in.** `/partners/dashboard` read `partner.code`, `partner.agencyName`
+  and `partner.payouts`, but Betterway OS returns `partnerCode`, `companyName` and a top-level `payouts` list, so the page
+  threw a client-side exception. `src/lib/partner-me.ts` now maps the OS response (payout statuses Draft and Pending
+  Dual-Owner Approval show as Pending; cancelled payouts are hidden), with tests.
 - **Partner pages link to the Partner Hub.** `/partners/login` and the partner menu now link to
   `https://hub.betterwaymortgages.ae` (`SITE.hubUrl`), where partners get the marketing studio and mortgage tools.
   Website sign-in, sign-out and referrals still relay to the OS as before.

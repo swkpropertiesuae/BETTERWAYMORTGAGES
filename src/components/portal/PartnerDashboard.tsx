@@ -5,10 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Check, Copy, HandCoins, LogOut, Send, Users } from 'lucide-react';
 import { SITE } from '@/data/site';
 import { FIELD, LABEL, Notice, aed, callApi, fmtDate } from './shared';
-
-type Referral = { ref: string; clientFirstName: string; stage: string; stageOrder: number; submittedAt: string; updatedAt: string };
-type Payout = { id: string; caseRefId: string; clientFirstName: string; amountAed: number; status: 'pending' | 'approved' | 'paid'; paidAt?: string; createdAt: string };
-type Partner = { code: string; agencyName: string; contactName: string; payouts: Payout[] };
+import { toPartner, toReferrals, type OsPartnerResponse, type Partner, type Payout, type Referral } from '@/lib/partner-me';
 
 const PAYOUT_LABEL: Record<Payout['status'], [string, string]> = {
   pending: ['Pending', 'border-line bg-[#fbfaf7] text-slate'],
@@ -31,13 +28,15 @@ export default function PartnerDashboard() {
   const [r, setR] = useState({ clientName: '', clientPhone: '', clientEmail: '', propertyPriceAed: '', note: '' });
   const [consent, setConsent] = useState(false);
 
-  const apply = (data: { partner?: Partner; referrals?: Referral[] }) => {
-    if (data.partner) setPartner(data.partner);
-    if (data.referrals) setReferrals(data.referrals);
+  const apply = (data: OsPartnerResponse) => {
+    const p = toPartner(data);
+    if (p) setPartner(p);
+    const refs = toReferrals(data);
+    if (refs) setReferrals(refs);
   };
 
   const load = useCallback(async () => {
-    const { ok, status, data } = await callApi<{ partner?: Partner; referrals?: Referral[] }>('/api/partner/me');
+    const { ok, status, data } = await callApi<OsPartnerResponse & { error?: string }>('/api/partner/me');
     if (status === 401) {
       router.replace('/partners/login');
       return;
@@ -158,7 +157,7 @@ export default function PartnerDashboard() {
                 return (
                   <li key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                     <span>
-                      <span className="font-medium text-ink">{p.clientFirstName}</span> <span className="num text-xs text-slate">{p.caseRefId}</span>
+                      <span className="num font-medium text-ink">{p.ref}</span> <span className="text-xs text-slate">{p.date ? fmtDate(p.date) : ''}</span>
                     </span>
                     <span className="flex items-center gap-2">
                       <strong className="num text-navy">{aed(p.amountAed)}</strong>
@@ -183,7 +182,7 @@ export default function PartnerDashboard() {
               setFlash(null);
               if (!consent) return setError('Confirm the client agreed to be contacted.');
               setBusy(true);
-              const { ok, data } = await callApi<{ referenceCode?: string; partner?: Partner; referrals?: Referral[] }>('/api/partner/referrals', {
+              const { ok, data } = await callApi<OsPartnerResponse & { referenceCode?: string; error?: string }>('/api/partner/referrals', {
                 json: { ...r, propertyPriceAed: Number(r.propertyPriceAed.replace(/[^0-9]/g, '')) || undefined, clientConsent: true },
               });
               setBusy(false);
