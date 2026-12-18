@@ -14,6 +14,8 @@ a variable or a deployment step.
   `affiliateDeclaration` for affiliates; Betterway OS must accept these before this ships (see
   `docs/PORTALS_AND_OS.md`). `/partners` gains a "Two ways to partner" section with direct apply links, the For
   Agents menu links to the affiliate form, and the commercial terms page covers affiliates' payment documents.
+  A partner's refer-and-earn link (`/partners/register?invite=CODE`) shows who invited the applicant and sends the
+  code as `invitedBy`, so Betterway OS can credit the inviting partner.
 
 - **Site audit fixes: one domain, one listing, phone-first UX.**
   - *Old `.com` URLs:* Cloudflare already sends `betterwaymortgages.com` to the same path on `.ae`, where the old
