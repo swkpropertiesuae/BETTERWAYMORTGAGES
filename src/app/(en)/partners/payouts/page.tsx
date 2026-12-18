@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: fitTitle('Partner Commercial & Settle
 const TERMS = [
   ['Written introducer agreement', 'Any referral fee share, eligibility criteria and settlement schedule are governed strictly by a signed written agreement between Betterway and the licensed brokerage, introducer or affiliate.'],
   ['Client disclosure & consent', 'Buyers must consent to the introduction and may request written disclosure of any referral remuneration in accordance with UAE consumer protection principles.'],
-  ['Disbursement & invoice verification', 'Referral settlements apply only to completed loans after bank disbursement and lender commission receipt. Agencies and companies submit a compliant UAE tax invoice; individual affiliates provide the identity and bank details set out in their affiliate agreement.'],
+  ['Disbursement & invoice verification', 'Referral settlements apply only to completed loans after bank disbursement and lender commission receipt. Agencies and companies submit a compliant UAE tax invoice; affiliates are paid only through the payment route set out in their signed affiliate agreement.'],
 ] as const;
 
 export default function Page() {
