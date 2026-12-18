@@ -39,7 +39,7 @@ Copy `.env.example` to `.env.local` for local work. Every variable is optional l
   the client into the portal.
 - **Client portal** (`/portal/login`, `/portal/dashboard`): case stage, document upload, messages with the advisor and
   the status of each bank application.
-- **Partner portal** (`/partners/register`, `/partners/login`, `/partners/dashboard`): agents apply, the office
+- **Partner portal** (`/partners/register`, `/partners/login`, `/partners/dashboard`): RERA agents and affiliates (introducers without a RERA card) apply, the office
   approves them, and they then see their referrals (client first name and case stage only) and commission status.
 - **Services** (`/services`): valuation booking, conveyancing and transfer, and mortgage life and home insurance.
   Each booking reaches Betterway OS as a lead.

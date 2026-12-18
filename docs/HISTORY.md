@@ -5,6 +5,16 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Affiliate partners (no RERA card).** `/partners/register` now asks whether the applicant is a RERA agent or agency
+  or an affiliate: someone who introduces buyers without a RERA card (financial advisers, accountants, HR and
+  relocation teams, property services, past clients). Affiliates give name, optional company, email, mobile, how
+  they meet buyers and a password, accept the affiliate agreement terms and declare that they do not work for a UAE
+  bank or finance company and will introduce only, never advise or broker. `/partners/register?type=affiliate` opens
+  the affiliate form. The form sends `partnerType` (`agent` or `affiliate`), plus `introducerSource` and
+  `affiliateDeclaration` for affiliates; Betterway OS must accept these before this ships (see
+  `docs/PORTALS_AND_OS.md`). `/partners` gains a "Two ways to partner" section with direct apply links, the For
+  Agents menu links to the affiliate form, and the commercial terms page covers affiliates' payment documents.
+
 - **Site audit fixes: one domain, one listing, phone-first UX.**
   - *Old `.com` URLs:* Cloudflare already sends `betterwaymortgages.com` to the same path on `.ae`, where the old
     paths 404'd. `LEGACY_REDIRECTS` in `next.config.mjs` now sends `/calculator`, `/about`, `/contact-us`, `/blog/…`

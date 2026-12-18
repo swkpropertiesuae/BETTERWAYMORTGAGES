@@ -6,14 +6,14 @@ import { fitTitle } from '@/lib/seo-meta';
 export const metadata: Metadata = { title: fitTitle('Partner Commercial & Settlement Terms'), robots: { index: false, follow: false } };
 
 const TERMS = [
-  ['Written introducer agreement', 'Any referral fee share, eligibility criteria and settlement schedule are governed strictly by a signed written agreement between Betterway and the licensed brokerage or introducer.'],
+  ['Written introducer agreement', 'Any referral fee share, eligibility criteria and settlement schedule are governed strictly by a signed written agreement between Betterway and the licensed brokerage, introducer or affiliate.'],
   ['Client disclosure & consent', 'Buyers must consent to the introduction and may request written disclosure of any referral remuneration in accordance with UAE consumer protection principles.'],
-  ['Disbursement & invoice verification', 'Referral settlements apply only to completed loans after bank disbursement, lender commission receipt and submission of a compliant UAE corporate tax invoice.'],
+  ['Disbursement & invoice verification', 'Referral settlements apply only to completed loans after bank disbursement and lender commission receipt. Agencies and companies submit a compliant UAE tax invoice; individual affiliates provide the identity and bank details set out in their affiliate agreement.'],
 ] as const;
 
 export default function Page() {
   return (
-    <AppShell heading="Commercial &amp; settlement principles" sub="We do not publish generic commission percentages or sample payout tables online. Commercial schedules are agreed in writing with verified corporate partners." title="Partner Hub" nav={HUB_NAV} active="/partners/payouts">
+    <AppShell heading="Commercial &amp; settlement principles" sub="We do not publish generic commission percentages or sample payout tables online. Commercial schedules are agreed in writing with each verified partner, whether a RERA agency or an affiliate." title="Partner Hub" nav={HUB_NAV} active="/partners/payouts">
       <div className="card">
         <div className="mt-6 space-y-4">
           {TERMS.map(([h, p]) => (
