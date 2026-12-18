@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **No partner percentages on the website.** The Agent Protection Pledge on `/partners` now promises "an attractive
+  share of our bank-paid fee" instead of a number; each partner's share is set in their written agreement and in
+  their Betterway OS plan. A compliance test fails if a partner share percentage is published again.
+
 - **Affiliate partners (no RERA card).** `/partners/register` now asks whether the applicant is a RERA agent or agency
   or an affiliate: someone who introduces buyers without a RERA card (financial advisers, accountants, HR and
   relocation teams, property services, past clients). Affiliates give name, optional company, email, mobile, how

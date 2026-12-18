@@ -79,6 +79,7 @@ test('source files and explainer video contain zero unverified marketing claims,
     [/Villa 14,\s*Dubai Hills|ValuStrat|35%\s*of\s*0\.80%|Business Bay buyout/i, 'fictional portal or partner payout transaction'],
     [/15-minute Dubai Courts|Pre-approved in 48 hours|48h SLA/i, 'unverified turnaround time claim'],
     [/\bswk\b|swkproperties/i, 'prohibited unrelated third-party company reference (SWK)'],
+    [/\b\d{1,3}(?:\.\d+)?\s*%\s*(?:share|referral share|of our bank-paid fee)/i, 'published partner share percentage (partner terms are agreed in writing, never shown as a number)'],
   ];
 
   const files = [...walkSourceFiles(repo('src')), repo('scripts/video/explainer.html')];
