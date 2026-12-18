@@ -65,6 +65,7 @@ export const NAV: NavItem[] = [
         links: [
           { label: 'BetterHub Agent Portal', href: '/hub', desc: 'RERA referral & buyer desk' },
           { label: 'Join BetterHub', href: '/partners/register', desc: 'RERA agent sign-up' },
+          { label: 'Become an Affiliate', href: '/partners/register?type=affiliate', desc: 'No RERA card? Refer buyers' },
           { label: 'Co-Branded Calculators', href: '/partners/co-branded-tools', desc: 'Share with buyers' },
           { label: 'Partner Sign-In', href: '/partners/login', desc: 'Referrals & payouts' },
         ],

@@ -17,7 +17,7 @@ Browser ──► betterwaymortgages.ae/api/{apply,portal,partner,os}   (Cloudfl
 |---|---|---|
 | `/apply` | Clients | Four steps: about you, income and property, consents, and a password for the portal. A `?ref=BWP-XXXXX` partner link is kept for the visit and attached to the case. |
 | `/portal/login`, `/portal/dashboard` | Clients | Case stage on a 10-step journey, document upload, messages with the advisor, each bank application's status. No rates, no staff notes. |
-| `/partners/register` | Agents | Application to join. The account stays pending until the office approves it. |
+| `/partners/register` | Agents and affiliates | Application to join, as a RERA agent or agency (BRN required) or as an affiliate without a RERA card (`?type=affiliate` opens that form). `?invite=CODE` from a partner's refer-and-earn link is sent as `invitedBy`. The account stays pending until the office approves it. |
 | `/partners/login`, `/partners/dashboard` | Approved agents | Their referral link, their referrals (client first name and case stage only) and commission status and amounts. No documents, income, bank or rate details. |
 | `/services` | Everyone | Valuation booking, conveyancing and transfer, mortgage life insurance and home insurance. |
 | `/rates`, `/rates/[bank]`, `/ar/rates/[bank]` | Everyone | Lender features and statutory rules; a "send me my rates" request replaces published rate tables. |
@@ -35,7 +35,7 @@ approved and their payouts recorded under **Partner agents**.
 | `POST /api/portal/auth`, `/api/portal/notes` | `/api/v1/portal/auth`, `/notes` | JSON, up to 16 KB |
 | `POST /api/portal/documents/file` | `/api/v1/portal/documents/file` | Multipart, one file up to 10 MB |
 | `GET /api/partner/me` | `/api/v1/partner-portal/me` | |
-| `POST /api/partner/register` | `/api/v1/partner-portal/register` | Body signed |
+| `POST /api/partner/register` | `/api/v1/partner-portal/register` | Body signed. Sends `partnerType`: `agent` (with `agencyName`, `reraBrn`, optional `reraOrn`) or `affiliate` (optional `agencyName` as company, `introducerSource`, `affiliateDeclaration: true`, no RERA numbers), plus optional `invitedBy` (inviting partner's code). The OS must accept affiliates without an agency name or RERA reference |
 | `POST /api/partner/auth`, `/api/partner/referrals` | `/api/v1/partner-portal/auth`, `/referrals` | JSON, up to 8 KB |
 | `POST /api/os/leads` | `/api/v1/intake/leads` | Every lead form, rate request and service booking |
 | `POST /api/os/live-chat` | OS live chat | |

@@ -96,7 +96,7 @@ Privacy stays as it is: the agent sees stage and dates, never the buyer's income
 ## 7. Going after the top agents
 
 1. **List:** the top 300 agents by active listings in the communities with the most mortgage-funded deals.
-2. **Message:** "Finance only. Your buyer stays yours." Lead with the pledge, then the BetterReady Brief, then the payout clock. Commission comes last: 40% of our bank-paid fee (set 16 Dec 2026), inside the market range and not raised to win an agent.
+2. **Message:** "Finance only. Your buyer stays yours." Lead with the pledge, then the BetterReady Brief, then the payout clock. Commission comes last: 40% of our bank-paid fee (set 16 Dec 2026), inside the market range and not raised to win an agent. The website never shows the figure; it promises "an attractive share" and the number is given in the written agreement (18 Dec 2026).
 3. **Proof:** the signed pledge, a sample Brief, a live dashboard demo, and one closed case from that community.
 4. **Visit:** senior adviser in person at the agency, 20 minutes, morning meeting slot.
 5. **Keep:** quarterly scorecard review, the weekly rate card, and Certified Partner recognition.
