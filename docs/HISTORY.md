@@ -5,6 +5,13 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **One partner application, RERA card optional.** `/partners/register` no longer asks applicants to choose between
+  agent and affiliate. Everyone fills in one form; the RERA broker number (BRN) is optional. With a BRN the form sends
+  `partnerType: 'agent'` and the agency name becomes required; without one it sends `partnerType: 'affiliate'` and
+  asks how the applicant meets buyers plus the introduce-only declaration. The optional ORN field is gone. The For
+  Agents menu has one "Become a Partner" link, `/partners` shows one partner programme card, and the old
+  `?type=affiliate` links open the same form.
+
 - **No partner percentages on the website.** The Agent Protection Pledge on `/partners` now promises "an attractive
   share of our bank-paid fee" instead of a number; each partner's share is set in their written agreement and in
   their Betterway OS plan. A compliance test fails if a partner share percentage is published again.
