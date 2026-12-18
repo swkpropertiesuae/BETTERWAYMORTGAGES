@@ -2,6 +2,8 @@
 export const EIBOR_SOURCE = 'https://centralbank.ae/en/forex-eibor/eibor-rates/';
 export const EIBOR_ENDPOINT = 'https://centralbank.ae/umbraco/surface/eibor/GetEiborData';
 export type Fixing = { date: string; valueDate: string; overnight: number; oneMonth: number; threeMonth: number; sixMonth: number; oneYear: number };
+/** The newest 65 publication days (about three months) are kept. */
+export const HISTORY_DAYS = 65;
 const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 export function isoDate(value: unknown): string {
   if (typeof value !== 'string') throw new Error('Missing fixing date');
@@ -20,30 +22,80 @@ export function parseEibor(html: string): Fixing[] {
   const count = Array.isArray(d.historicalDates) ? d.historicalDates.length : 0;
   if (!count || fields.some(k => !Array.isArray(d[k]) || (d[k] as unknown[]).length !== count)) throw new Error('Incomplete EIBOR series');
   const rate = (k: string, i: number) => { const n = (d[k] as unknown[])[i]; if (typeof n !== 'number' || !Number.isFinite(n) || n < 0 || n > 30) throw new Error('Invalid rate'); return n; };
-  const rows = (d.historicalDates as string[]).slice(-65).map((v,j) => { const i=Math.max(0,count-65)+j; return ({ date:isoDate(v), valueDate:isoDate((d.historicalValueDates as string[])[i]), overnight:rate('historicalOnRates',i), oneMonth:rate('historicalOneMonth',i), threeMonth:rate('historicalThreeMonth',i), sixMonth:rate('historicalSixMonth',i), oneYear:rate('historicalOneYear',i) }); });
+  const rows = (d.historicalDates as string[]).slice(-HISTORY_DAYS).map((v,j) => { const i=Math.max(0,count-HISTORY_DAYS)+j; return ({ date:isoDate(v), valueDate:isoDate((d.historicalValueDates as string[])[i]), overnight:rate('historicalOnRates',i), oneMonth:rate('historicalOneMonth',i), threeMonth:rate('historicalThreeMonth',i), sixMonth:rate('historicalSixMonth',i), oneYear:rate('historicalOneYear',i) }); });
   rows.sort((a,b) => a.date.localeCompare(b.date));
   if (new Set(rows.map(r=>r.date)).size !== rows.length) throw new Error('Duplicate fixing dates');
-  return rows.slice(-65);
+  return rows.slice(-HISTORY_DAYS);
 }
 
 /** Both CBUAE URLs embed the same chart payload; the public page is the fallback when the data endpoint refuses. */
 export const EIBOR_URLS = [EIBOR_ENDPOINT, EIBOR_SOURCE] as const;
 const HEADERS = { Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en', 'User-Agent': 'Mozilla/5.0 (compatible; EiborReader/1.0)' };
 
-/** Fetches and parses the latest published fixings, trying each CBUAE URL in turn. Throws if none yields a valid series. */
+/** CBUAE sits behind Cloudflare, which answers automated requests with a "Just a moment..." bot check instead of the page. */
+function isBotCheck(res: Response, body: string): boolean {
+  return res.headers.get('cf-mitigated') === 'challenge' || /_cf_chl_opt|<title>Just a moment/i.test(body);
+}
+
+/** Fetches and parses the latest published fixings, trying each CBUAE URL in turn. Throws, naming each URL's failure, if none yields a valid series. */
 export async function fetchEiborHistory(init: RequestInit & { next?: { revalidate: number } } = {}, timeoutMs = 12000): Promise<Fixing[]> {
-  let last: unknown;
+  const failures: string[] = [];
   for (const url of EIBOR_URLS) {
     try {
       const res = await fetch(url, { ...init, headers: HEADERS, signal: AbortSignal.timeout(timeoutMs) });
-      if (!res.ok) throw new Error(`CBUAE responded ${res.status}`);
-      const history = parseEibor(await res.text());
+      const body = await res.text();
+      if (isBotCheck(res, body)) throw new Error('blocked by a bot check');
+      if (!res.ok) throw new Error(`responded ${res.status}`);
+      let history: Fixing[];
+      try { history = parseEibor(body); } catch (e) {
+        // Name the page that came back so a failed run shows what CBUAE sent instead of the rates.
+        const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(body)?.[1].replace(/\s+/g, ' ').trim().slice(0, 80);
+        throw new Error(`${e instanceof Error ? e.message : String(e)}${title ? ` (page title "${title}")` : ''}`);
+      }
       const latest = history[history.length - 1];
       if (Date.parse(latest.date) > Date.now() + 86400000) throw new Error('Future fixing date');
       return history;
     } catch (e) {
-      last = e;
+      failures.push(`${new URL(url).pathname}: ${e instanceof Error ? e.message : String(e)}`);
     }
   }
-  throw last instanceof Error ? last : new Error('CBUAE source unavailable');
+  throw new Error(`CBUAE unavailable (${failures.join('; ')})`);
+}
+
+const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const weekday = (iso: string) => new Date(iso + 'T00:00:00Z').getUTCDay();
+
+/** Two UAE business days (Monday to Friday) after the fixing date, as CBUAE publishes; public holidays are not known here. */
+export function defaultValueDate(date: string): string {
+  let ms = Date.parse(date + 'T00:00:00Z');
+  for (let added = 0; added < 2;) { ms += 86400000; const d = new Date(ms).getUTCDay(); if (d !== 0 && d !== 6) added++; }
+  return isoDay(ms);
+}
+
+export type FixingInput = { date?: string; valueDate?: string; overnight?: string; oneMonth?: string; threeMonth?: string; sixMonth?: string; oneYear?: string };
+
+/** Checks one fixing typed in from the CBUAE page ("4.20677" or "4.20677%") and returns it, or throws naming the first bad field. */
+export function fixingFromInput(input: FixingInput, now = Date.now()): Fixing {
+  const day = (label: string, v: string | undefined) => {
+    const s = (v ?? '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(Date.parse(s)) || isoDay(Date.parse(s)) !== s) throw new Error(`${label} must be a date like 2026-12-18`);
+    return s;
+  };
+  const date = day('Fixing date', input.date);
+  if (weekday(date) === 0 || weekday(date) === 6) throw new Error(`Fixing date ${date} is a weekend; CBUAE publishes Monday to Friday`);
+  if (Date.parse(date) > now + 86400000) throw new Error(`Fixing date ${date} is in the future`);
+  const valueDate = input.valueDate?.trim() ? day('Value date', input.valueDate) : defaultValueDate(date);
+  if (valueDate < date) throw new Error('Value date cannot be before the fixing date');
+  const rate = (label: string, v: string | undefined) => {
+    const s = (v ?? '').trim().replace(/%$/, '').trim();
+    const n = Number(s);
+    if (!s || !Number.isFinite(n) || n <= 0 || n > 30) throw new Error(`${label} must be a rate in percent, such as 4.20677`);
+    return n;
+  };
+  return { date, valueDate, overnight: rate('Overnight', input.overnight), oneMonth: rate('1 month', input.oneMonth), threeMonth: rate('3 months', input.threeMonth), sixMonth: rate('6 months', input.sixMonth), oneYear: rate('1 year', input.oneYear) };
+}
+
+/** Adds a fixing, or corrects the one already saved for that date, keeping the newest HISTORY_DAYS in date order. */
+export function mergeFixing(history: Fixing[], fixing: Fixing): Fixing[] {
+  return [...history.filter(r => r.date !== fixing.date), fixing].sort((a, b) => a.date.localeCompare(b.date)).slice(-HISTORY_DAYS);
 }

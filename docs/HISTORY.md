@@ -5,6 +5,12 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **EIBOR snapshot can be updated by hand.** The daily `Refresh EIBOR snapshot` workflow had failed on every run since
+  it was added, so the site still showed the 6 November fixing. CBUAE sits behind Cloudflare and answers automated
+  requests with a bot check; the job now says so (naming each URL) instead of "data format changed", and turns red only
+  once the saved fixing is more than 7 days old. Run workflow now takes one day's rates from the CBUAE page (fixing
+  date, overnight, 1, 3 and 6 months, 1 year; value date optional), checks them and commits the snapshot, which
+  redeploys the site. Entering a saved date again corrects it. Code in `src/lib/eibor.ts` and `scripts/update-eibor.ts`.
 - **One visual system on every page.** Cards, calculators, tables and info boxes (`.card`, `.bw-surface`,
   `.bw-callout`, `.bw-swiss-card`, `.bw-beam-box`, `.homy-contact-form-box`) are visible paper surfaces again: they had
   been made transparent while keeping their padding, so content sat 24px off the heading rail on inner pages and the
