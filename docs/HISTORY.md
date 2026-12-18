@@ -5,6 +5,9 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Partner pages link to the Partner Hub.** `/partners/login` and the partner menu now link to
+  `https://hub.betterwaymortgages.ae` (`SITE.hubUrl`), where partners get the marketing studio and mortgage tools.
+  Website sign-in, sign-out and referrals still relay to the OS as before.
 - **One partner application, RERA card optional.** `/partners/register` no longer asks applicants to choose between
   agent and affiliate. Everyone fills in one form; the RERA broker number (BRN) is optional. With a BRN the form sends
   `partnerType: 'agent'` and the agency name becomes required; without one it sends `partnerType: 'affiliate'` and
