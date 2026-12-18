@@ -108,12 +108,12 @@ export function AnimatedAnnouncementBar({
   onWatchVideo: () => void;
 }) {
   return (
-    <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#e3e7ee] bg-white px-3.5 py-1.5 text-xs text-[#4a5568]">
+    <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#e4dfd5] bg-white px-3.5 py-1.5 text-xs text-[#4a5568]">
       <span className="bw-live-dot" aria-hidden="true" />
       <span>
         Live CBUAE 3M EIBOR <strong className="num font-semibold text-[#070e1a]">{eiborText}</strong>
       </span>
-      <span className="h-3.5 w-px bg-[#e3e7ee]" aria-hidden="true" />
+      <span className="h-3.5 w-px bg-[#e4dfd5]" aria-hidden="true" />
       <button
         type="button"
         onClick={onWatchVideo}

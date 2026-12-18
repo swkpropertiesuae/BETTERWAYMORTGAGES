@@ -67,7 +67,7 @@ export default function AppShell({
                     {cta.label} <ArrowRight size={15} className="rtl:-scale-x-100" />
                   </Link>
                   <span className="inline-flex items-center gap-2 text-xs text-white/75">
-                    <Info size={15} className="shrink-0 text-[#fad04e]" /> {isPartner ? 'Approved partners follow their referrals live.' : 'Apply online, upload documents and follow your application.'}
+                    <Info size={15} className="shrink-0 text-[#f3d27a]" /> {isPartner ? 'Approved partners follow their referrals live.' : 'Apply online, upload documents and follow your application.'}
                   </span>
                 </div>
               </div>

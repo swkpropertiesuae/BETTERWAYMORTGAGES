@@ -32,7 +32,7 @@ type Application = {
 };
 
 const STATUS: Record<Doc['status'], [string, string]> = {
-  pending: ['Needed', 'border-line bg-[#fbfaf7] text-slate'],
+  pending: ['Needed', 'border-line bg-[#fffefc] text-slate'],
   uploaded: ['Received', 'border-[#e6d6aa] bg-[#faf5e8] text-[#8a6518]'],
   verified: ['Checked', 'border-[#c5e4da] bg-teal-50 text-teal-700'],
   rejected: ['Upload again', 'border-[#f3c6c3] bg-[#fdf0ef] text-[#8a1c19]'],
@@ -247,7 +247,7 @@ export default function ClientDashboard() {
           </h2>
           <ul className="max-h-72 space-y-2.5 overflow-y-auto pe-1">
             {notes.map((n) => (
-              <li key={n.id} className={`rounded-2xl px-3.5 py-2.5 text-sm ${n.authorType === 'client' ? 'ms-8 bg-teal-50 text-teal-700' : 'me-8 bg-[#fbfaf7] text-ink'}`}>
+              <li key={n.id} className={`rounded-2xl px-3.5 py-2.5 text-sm ${n.authorType === 'client' ? 'ms-8 bg-teal-50 text-teal-700' : 'me-8 bg-[#fffefc] text-ink'}`}>
                 <p className="text-[11px] font-semibold opacity-70">
                   {n.authorType === 'client' ? 'You' : n.authorName} · {fmtDate(n.createdAt)}
                 </p>

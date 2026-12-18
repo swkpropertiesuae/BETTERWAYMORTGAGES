@@ -29,7 +29,7 @@ type DrawerCard = {
 /**
  * Eight verbatim Betterway Mortgages public Google reviews (matching src/data/reviews.ts),
  * styled exclusively in Betterway's official logo palette (Emerald #0E9E77/#065E49,
- * Sovereign Gold #FAD04E/#DDA222/#8A5C0C, Gloss Obsidian #070E1A, Architectural Ivory #FBFAF7).
+ * Sovereign Gold #f3d27a/#DDA222/#8A5C0C, Gloss Obsidian #070E1A, Architectural Ivory #fffefc).
  */
 const BASE_CARDS: DrawerCard[] = [
   {
@@ -59,8 +59,8 @@ const BASE_CARDS: DrawerCard[] = [
     surface: 'linear-gradient(150deg, #109b75 0%, #055844 100%)',
     tabBg: '#0e8f6b',
     ink: '#ffffff',
-    starColor: '#fad04e',
-    dotColor: '#fad04e',
+    starColor: '#f3d27a',
+    dotColor: '#f3d27a',
     isDark: true,
   },
   {
@@ -90,7 +90,7 @@ const BASE_CARDS: DrawerCard[] = [
     surface: 'linear-gradient(150deg, #182336 0%, #070e1a 100%)',
     tabBg: '#151f30',
     ink: '#f8fafc',
-    starColor: '#fad04e',
+    starColor: '#f3d27a',
     dotColor: '#1df0b6',
     isDark: true,
   },
@@ -106,7 +106,7 @@ const BASE_CARDS: DrawerCard[] = [
     surface: 'linear-gradient(150deg, #095645 0%, #032d23 100%)',
     tabBg: '#084e3e',
     ink: '#ffffff',
-    starColor: '#fad04e',
+    starColor: '#f3d27a',
     dotColor: '#1df0b6',
     isDark: true,
   },

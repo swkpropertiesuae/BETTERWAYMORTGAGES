@@ -103,7 +103,7 @@ export default function HoloMortgageCalc() {
       </div>
 
       {/* Split Financial Workbench */}
-      <div className="grid overflow-clip rounded-[20px] border border-[#e3e7ee] bg-white shadow-[0_24px_60px_-36px_rgba(7,14,26,0.18)] lg:grid-cols-[1.04fr_0.96fr]">
+      <div className="grid overflow-clip rounded-[20px] border border-[#e4dfd5] bg-white shadow-[0_24px_60px_-36px_rgba(7,14,26,0.18)] lg:grid-cols-[1.04fr_0.96fr]">
         {/* LEFT: Pure White Structured Inputs */}
         <div className="space-y-6 p-6 sm:p-8">
           {/* Phones only: the monthly payment stays in view while the inputs scroll (the summary card is announced). */}
@@ -115,7 +115,7 @@ export default function HoloMortgageCalc() {
           <div
             role="tablist"
             aria-label="Residency status"
-            className="grid grid-cols-3 gap-1 rounded-[12px] border border-[#e3e7ee] bg-[#f7f8fa] p-1"
+            className="grid grid-cols-3 gap-1 rounded-[12px] border border-[#e4dfd5] bg-[#f3f1eb] p-1"
           >
             {RESIDENCY_KEYS.map((tab) => {
               const active = residency === tab.key;
@@ -154,7 +154,7 @@ export default function HoloMortgageCalc() {
                   <p className="num text-xs font-semibold text-[#0e6954]">≈ {formatMoney(price)}</p>
                 )}
               </div>
-              <div className="flex items-center gap-2 rounded-[10px] border border-[#d6dce6] bg-[#f7f8fa] px-3.5 py-2">
+              <div className="flex items-center gap-2 rounded-[10px] border border-[#d9d3c7] bg-[#f3f1eb] px-3.5 py-2">
                 <input
                   id="holo-prop-price"
                   type="text"
@@ -191,7 +191,7 @@ export default function HoloMortgageCalc() {
           </div>
 
           {/* Stepper Controls */}
-          <div className="grid gap-4 border-y border-[#e3e7ee] py-5">
+          <div className="grid gap-4 border-y border-[#e4dfd5] py-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-[#070e1a]">

@@ -19,7 +19,7 @@ const BUYER_PROFILES = [
 ] as const;
 
 /**
- * Band 3 (Architectural Stone #F7F8FA):
+ * Band 3 (Architectural Stone #f3f1eb):
  * Part A — 4-Mandate Swiss Hairline Spotlight Bento Grid (100% localized across 6 languages).
  * Part B — Preserved Interactive 2-Column Institutional Workbench:
  *   Card 1: Conventional vs Islamic 24-Bank Switcher & Logo Pagination
@@ -92,7 +92,7 @@ export default function InteractiveAdvisoryCards() {
               </div>
               <Link
                 href={item.href}
-                className="relative z-10 mt-5 inline-flex items-center gap-1.5 border-t border-[#e3e7ee] pt-4 text-xs font-semibold text-[#070e1a] transition hover:text-[#0e6954]"
+                className="relative z-10 mt-5 inline-flex items-center gap-1.5 border-t border-[#e4dfd5] pt-4 text-xs font-semibold text-[#070e1a] transition hover:text-[#0e6954]"
               >
                 <span>{item.cta}</span>
                 <ArrowRight size={13} className="rtl:rotate-180" />
@@ -205,7 +205,7 @@ export default function InteractiveAdvisoryCards() {
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#4a5568]">{t.twoCards.card1Desc}</p>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e3e7ee] pt-5">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e4dfd5] pt-5">
                 <Link href="/get-started" className="homy-btn bw-btn--sm">
                   <span>{t.twoCards.card1Cta}</span>
                   <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">
@@ -296,7 +296,7 @@ export default function InteractiveAdvisoryCards() {
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#4a5568]">{t.twoCards.card2Desc}</p>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e3e7ee] pt-5">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#e4dfd5] pt-5">
                 <Link href="/concierge" className="homy-btn bw-btn--sm">
                   <span>{t.twoCards.card2Cta}</span>
                   <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">

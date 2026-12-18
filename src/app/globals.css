@@ -41,14 +41,14 @@
 
 /* Betterway palette for the StepsPath journey widget (light + dark). */
 [data-theme='betterway'] {
-  --background: #fbfaf7;
+  --background: #fffefc;
   --foreground: #070e1a;
   --card: #ffffff;
   --primary: #0e6954;
   --primary-foreground: #ffffff;
-  --muted: #eff2f5;
+  --muted: #eeebe4;
   --muted-foreground: #4a5568;
-  --border: #e3e7ee;
+  --border: #e4dfd5;
   --ring: #0e6954;
 }
 [data-theme='betterway'].dark {
@@ -75,9 +75,13 @@
 }
 
 @theme {
-  /* Paper-white: surfaces that used to be pure #fff are a warm, low-glare off-white. */
-  --color-white: #fbfaf7;
-  --color-canvas: #f1efe9;
+  /* Warm paper system: canvas, one alternate band, raised surface, one hairline. No pure-white glare. */
+  --color-white: #fffefc;
+  --color-canvas: #f6f4ef;
+  --color-paper: #f6f4ef;
+  --color-paper-2: #eeebe4;
+  --color-surface: #fffefc;
+  --color-well: #f3f1eb;
   --color-teal: #0e6954;
   --color-teal-700: #0a4a3e;
   --color-teal-50: #edf7f4;
@@ -89,14 +93,14 @@
   --color-mist: #f7f8fa;
   --color-stone: #f7f8fa;
   --color-alabaster: #f7f8fa;
-  --color-sand: #eff2f5;
+  --color-sand: #eeebe4;
   --color-gold: #d7b158;
   --color-brass: #d7b158;
   --color-brass-200: #fcf1b7;
   --color-brass-700: #8a6518;
   --color-slate: #4a5568;
   --color-ink: #0b1320;
-  --color-line: #dedad0;
+  --color-line: #e4dfd5;
   --color-mint: #34dfac;
   --color-warn: #b45309;
   --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
@@ -112,19 +116,19 @@
 
 @layer base {
   :root {
-    --background: #f1efe9;
+    --background: #f6f4ef;
     --foreground: #070e1a;
     --primary: #070e1a;
     --primary-foreground: #ffffff;
-    --border: #e3e7ee;
+    --border: #e4dfd5;
     --muted-foreground: #4a5568;
     --ring: #070e1a;
-    --card: #fbfaf7;
-    --muted: #eff2f5;
+    --card: #fffefc;
+    --muted: #eeebe4;
     --bw-dark-line: rgba(255, 255, 255, 0.12);
   }
   html {
-    background-color: #f1efe9;
+    background-color: #f6f4ef;
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
     scroll-padding-top: 96px;
@@ -182,24 +186,24 @@
   .btn-gold { @apply bg-brass font-semibold text-[#070e1a] hover:bg-brass-200; }
   .btn-dark { @apply bg-[#070e1a] text-white hover:bg-[#101c31]; }
   .btn-ghost { @apply border border-[#070e1a]/25 bg-transparent text-[#070e1a] hover:border-[#070e1a] hover:bg-[#070e1a] hover:text-white; }
-  .btn-light { @apply bg-white text-[#070e1a] hover:bg-[#f7f8fa]; }
+  .btn-light { @apply bg-white text-[#070e1a] hover:bg-[#f3f1eb]; }
 
-  .card { @apply rounded-[16px] border border-[#e3e7ee] bg-white p-6 transition duration-200; }
+  .card { @apply rounded-[16px] border border-[#e4dfd5] bg-white p-6 transition duration-200; }
   a.card:hover, .card-link:hover { @apply border-[#070e1a]/30 bg-white; transform: translateY(-2px); box-shadow: 0 20px 44px -28px rgba(7, 14, 26, 0.16); }
-  .chip { @apply rounded-full border border-[#d6dce6] bg-white px-4 py-1.5 text-sm font-medium text-[#0b1320] transition hover:border-[#070e1a]; }
+  .chip { @apply rounded-full border border-[#d9d3c7] bg-white px-4 py-1.5 text-sm font-medium text-[#0b1320] transition hover:border-[#070e1a]; }
   .chip-on { @apply border-[#070e1a] bg-[#070e1a] text-white hover:border-[#070e1a]; }
-  .tag { @apply inline-flex items-center rounded-full border border-[#e3e7ee] bg-[#f7f8fa] px-3 py-1 text-xs font-semibold text-[#070e1a]; }
+  .tag { @apply inline-flex items-center rounded-full border border-[#e4dfd5] bg-[#f3f1eb] px-3 py-1 text-xs font-semibold text-[#070e1a]; }
 
   .ulink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.22s ease; }
   .ulink:hover { background-size: 100% 1px; }
   .prose-bw p { @apply mb-4 leading-relaxed text-[#4a5568]; }
 
   .table-bw { @apply w-full border-collapse text-sm; }
-  .table-bw th { @apply bg-[#f7f8fa] px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]; }
-  .table-bw td { @apply border-t border-[#e3e7ee] px-4 py-3.5 align-top; }
-  .table-bw tbody tr:hover td { @apply bg-[#f7f8fa]/80; }
+  .table-bw th { @apply bg-[#f3f1eb] px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5568]; }
+  .table-bw td { @apply border-t border-[#e4dfd5] px-4 py-3.5 align-top; }
+  .table-bw tbody tr:hover td { @apply bg-[#f3f1eb]/80; }
 
-  .range { appearance: none; height: 5px; border-radius: 99px; background: #e3e7ee; accent-color: #070e1a; cursor: pointer; }
+  .range { appearance: none; height: 5px; border-radius: 99px; background: #e4dfd5; accent-color: #070e1a; cursor: pointer; }
   .range::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 5px solid #070e1a; box-shadow: 0 2px 6px rgba(7, 14, 26, 0.22); }
   .range::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #ffffff; border: 5px solid #070e1a; }
 }
@@ -207,4 +211,21 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* Phones and tablets: small text fields go to 16px so iOS Safari does not zoom the page on focus.
+   Fields that already set a larger size (calculator figures) keep it. */
+@media (hover: none) and (pointer: coarse) {
+  :is(input:is([type='text'], [type='email'], [type='tel'], [type='password'], [type='number'], [type='search'], [type='url'], :not([type])), select, textarea):is(
+      :not([class*='text-']),
+      [class*='text-xs'],
+      [class*='text-sm'],
+      [class*='text-[11'],
+      [class*='text-[12'],
+      [class*='text-[13'],
+      [class*='text-[14'],
+      [class*='text-[15']
+    ) {
+    font-size: 16px;
+  }
 }

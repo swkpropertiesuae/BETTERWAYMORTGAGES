@@ -54,7 +54,7 @@ export default function PdfLibraryBrowser() {
           <div className="relative flex-1">
             <Search
               size={17}
-              className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-[#64748b]"
+              className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-[#5b6472]"
               aria-hidden="true"
             />
             <input
@@ -63,7 +63,7 @@ export default function PdfLibraryBrowser() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search 52 free guides (DBR 5% trap, Form F, EIBOR, Golden Visa)..."
               aria-label="Search free UAE mortgage PDF guides"
-              className="h-12 w-full rounded-full border border-[#d6e2dd] bg-white pe-11 ps-11 text-sm font-medium text-[#080b0f] outline-none transition placeholder:text-[#64748b] focus:border-[#0e6954] focus:ring-2 focus:ring-[#0e6954]/15"
+              className="h-12 w-full rounded-full border border-[#d9d3c7] bg-white pe-11 ps-11 text-sm font-medium text-[#080b0f] outline-none transition placeholder:text-[#5b6472] focus:border-[#0e6954] focus:ring-2 focus:ring-[#0e6954]/15"
             />
             {query && (
               <button
@@ -78,7 +78,7 @@ export default function PdfLibraryBrowser() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#334155]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080b0f] px-3.5 py-2 font-bold text-[#f1d57e]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080b0f] px-3.5 py-2 font-bold text-[#f3d27a]">
               <Sparkles size={13} />
               Showing {filtered.length} of {PDF_LIBRARY.length} Free PDFs
             </span>
@@ -118,7 +118,7 @@ export default function PdfLibraryBrowser() {
                   <span>{cat === 'All' ? 'All Categories' : cat}</span>
                   <span
                     className={`num rounded-full px-1.5 py-0.5 text-[10px] ${
-                      active ? 'bg-white/15 text-[#f1d57e]' : 'bg-white text-[#64748b]'
+                      active ? 'bg-white/15 text-[#f3d27a]' : 'bg-white text-[#5b6472]'
                     }`}
                   >
                     {countsByCategory[cat]}
@@ -160,11 +160,11 @@ export default function PdfLibraryBrowser() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080b0f] px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#f1d57e]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#080b0f] px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#f3d27a]">
                     <FileText size={11} />
                     {pdf.category}
                   </span>
-                  <span className="num text-[11px] font-semibold text-[#64748b]">
+                  <span className="num text-[11px] font-semibold text-[#5b6472]">
                     {pdf.pages}p · A4 PDF
                   </span>
                 </div>

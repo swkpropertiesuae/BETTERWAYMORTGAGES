@@ -45,7 +45,7 @@ export default function Page() {
                     </span>
                   </div>
 
-                  <div className="border-t border-[#e3e7ee] pt-5">
+                  <div className="border-t border-[#e4dfd5] pt-5">
                     <h2 className="font-display text-2xl font-bold text-[#070e1a]">What you get, free</h2>
                     <p className="mt-2 text-sm leading-relaxed text-[#4a5568]">
                       Your real borrowing limit, offers from the banks that fit your profile, and every purchase fee
@@ -53,7 +53,7 @@ export default function Page() {
                     </p>
                   </div>
 
-                  <div className="space-y-3 border-t border-[#e3e7ee] pt-5 text-sm text-[#0b1320]">
+                  <div className="space-y-3 border-t border-[#e4dfd5] pt-5 text-sm text-[#0b1320]">
                     {[{ display: SITE.phone, href: SITE.phoneHref, name: '' }, ...SITE.altPhones].map((p, i) => (
                       <p key={p.href} className="flex gap-2.5">
                         <Phone className="mt-0.5 shrink-0 text-[#d7b158]" size={16} />
@@ -107,14 +107,14 @@ export default function Page() {
                       </a>
                     ))}
                     <a
-                      className="inline-flex h-10 items-center rounded-[10px] border border-[#d6dce5] px-4 text-xs font-semibold text-[#070e1a] transition hover:-translate-y-0.5 hover:border-[#b08a2e]"
+                      className="inline-flex h-10 items-center rounded-[10px] border border-[#d9d3c7] px-4 text-xs font-semibold text-[#070e1a] transition hover:-translate-y-0.5 hover:border-[#b08a2e]"
                       href={`mailto:${SITE.email}`}
                     >
                       Email an advisor
                     </a>
                   </div>
 
-                  <p className="flex items-start gap-2 border-t border-[#e3e7ee] pt-4 text-[11.5px] leading-relaxed text-[#5b6675]">
+                  <p className="flex items-start gap-2 border-t border-[#e4dfd5] pt-4 text-[11.5px] leading-relaxed text-[#5b6675]">
                     <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[#0e6954]" />
                     <span>
                       {SITE.legalName} is a licensed mortgage broker (Dubai DET licence no. {LICENCE.number}), not a
@@ -124,7 +124,7 @@ export default function Page() {
                 </div>
               </div>
 
-              <div className="rounded-[18px] border border-[#e3e7ee] bg-white p-6">
+              <div className="rounded-[18px] border border-[#e4dfd5] bg-white p-6">
                 <h2 className="font-display text-lg font-semibold text-[#070e1a]">Write to someone directly</h2>
                 <ul className="mt-4 grid gap-2.5 text-sm sm:grid-cols-2">
                   {ALL_TEAM_MEMBERS.map((m) => (

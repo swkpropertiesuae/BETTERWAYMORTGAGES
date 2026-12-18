@@ -42,7 +42,7 @@ export function HomyServicesAccordion({ items }: { items: readonly HomyServiceIt
             className={`relative overflow-hidden rounded-[16px] border p-6 transition cursor-pointer ${
               active
                 ? 'border-[#070e1a] bg-[#070e1a] text-white'
-                : 'border-[#e3e7ee] bg-white text-[#070e1a] hover:border-[#070e1a]/35'
+                : 'border-[#e4dfd5] bg-white text-[#070e1a] hover:border-[#070e1a]/35'
             }`}
           >
             <span className="num text-xs font-semibold opacity-60">{item.index}</span>
@@ -91,7 +91,7 @@ export function HomyFaqAccordion({ faqs }: { faqs: readonly { q: string; a: stri
               <span>{f.q}</span>
               <span
                 className={`homy-faq-icon ${
-                  isOpen ? 'border-[#070e1a] bg-[#070e1a] text-white' : 'bg-[#f7f8fa] text-[#070e1a]'
+                  isOpen ? 'border-[#070e1a] bg-[#070e1a] text-white' : 'bg-[#f3f1eb] text-[#070e1a]'
                 }`}
                 aria-hidden="true"
               >
@@ -161,7 +161,7 @@ export function HomyAdvisorsCarousel() {
               type="button"
               onClick={() => openProfile(member)}
               aria-label={`Inspect ${member.name} — ${member.designation}`}
-              className="group relative aspect-[3/4] w-full overflow-hidden rounded-[16px] border border-[#e3e7ee] bg-[#070e1a] text-left transition duration-300 hover:-translate-y-1 hover:border-[#d7b158] cursor-pointer"
+              className="group relative aspect-[3/4] w-full overflow-hidden rounded-[16px] border border-[#e4dfd5] bg-[#070e1a] text-left transition duration-300 hover:-translate-y-1 hover:border-[#d7b158] cursor-pointer"
             >
               <img
                 src={member.portrait}
@@ -205,7 +205,7 @@ export function HomyAdvisorsCarousel() {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative grid max-h-[90dvh] w-full max-w-4xl overflow-hidden rounded-[22px] border border-[#e3e7ee] bg-white shadow-2xl md:grid-cols-[0.95fr_1.05fr]"
+              className="relative grid max-h-[90dvh] w-full max-w-4xl overflow-hidden rounded-[22px] border border-[#e4dfd5] bg-white shadow-2xl md:grid-cols-[0.95fr_1.05fr]"
             >
               <button
                 type="button"
@@ -214,7 +214,7 @@ export function HomyAdvisorsCarousel() {
                   setView8k(false);
                 }}
                 aria-label="Close specialist profile"
-                className="absolute end-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e3e7ee] bg-white/95 text-[#070e1a] shadow-sm transition hover:border-[#070e1a] cursor-pointer"
+                className="absolute end-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e4dfd5] bg-white/95 text-[#070e1a] shadow-sm transition hover:border-[#070e1a] cursor-pointer"
               >
                 <X size={17} />
               </button>

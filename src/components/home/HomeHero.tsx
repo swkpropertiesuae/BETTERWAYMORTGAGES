@@ -241,7 +241,7 @@ export default function HomeHero() {
 {approval ? (
                   <>
                     <span className="nxh-reel__live" aria-hidden="true" />
-                    <span className="font-semibold text-[#fad04e]">{APPROVED[locale].label}</span>
+                    <span className="font-semibold text-[#f3d27a]">{APPROVED[locale].label}</span>
                     <span className="opacity-40" aria-hidden="true">·</span>
                     <span>{bankBy(approval.bank)?.short ?? approval.bank}</span>
                     <span className="opacity-40" aria-hidden="true">·</span>
@@ -251,7 +251,7 @@ export default function HomeHero() {
                   </>
                 ) : (
                   <>
-                    <span className="num font-semibold text-[#fad04e]">{current.code}</span>
+                    <span className="num font-semibold text-[#f3d27a]">{current.code}</span>
                     <span className="opacity-40" aria-hidden="true">/</span>
                     <span>{locale === 'ar' ? current.labelAr : current.label}</span>
                   </>

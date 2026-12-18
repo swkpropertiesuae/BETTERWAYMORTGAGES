@@ -264,7 +264,7 @@ export default function ApplicationForm() {
               Someone is applying with me (co-borrower)
             </label>
             {withCo && (
-              <div className="grid gap-4 rounded-2xl border border-line bg-[#fbfaf7] p-4">
+              <div className="grid gap-4 rounded-2xl border border-line bg-[#fffefc] p-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className={LABEL}>
                     Co-borrower full name

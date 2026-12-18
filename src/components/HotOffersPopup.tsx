@@ -254,7 +254,7 @@ export default function HotOffersPopup() {
                 type="button"
                 onClick={close}
                 aria-label="Close Priority Offers desk"
-                className="absolute end-4 top-4 z-30 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e3e7ee] bg-white/95 text-[#070e1a] shadow-sm transition hover:border-[#070e1a] cursor-pointer"
+                className="absolute end-4 top-4 z-30 grid h-9 w-9 place-items-center rounded-[10px] border border-[#e4dfd5] bg-white/95 text-[#070e1a] shadow-sm transition hover:border-[#070e1a] cursor-pointer"
               >
                 <X size={17} />
               </button>
@@ -347,7 +347,7 @@ export default function HotOffersPopup() {
                   <div
                     role="tablist"
                     aria-label="Priority UAE mortgage offer tracks"
-                    className="mt-5 grid grid-cols-3 gap-1 rounded-[12px] border border-[#e3e7ee] bg-[#f7f8fa] p-1"
+                    className="mt-5 grid grid-cols-3 gap-1 rounded-[12px] border border-[#e4dfd5] bg-[#f3f1eb] p-1"
                   >
                     {liveOffers.map((item, i) => {
                       const active = i === offerIdx;
@@ -411,7 +411,7 @@ export default function HotOffersPopup() {
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Your full name"
                           aria-label="Your full name"
-                          className="h-11 w-full rounded-[10px] border border-[#d6dce6] bg-white px-3.5 text-sm text-[#070e1a] outline-none focus:border-[#070e1a]"
+                          className="h-11 w-full rounded-[10px] border border-[#d9d3c7] bg-white px-3.5 text-sm text-[#070e1a] outline-none focus:border-[#070e1a]"
                         />
                         <input
                           type="tel"
@@ -420,7 +420,7 @@ export default function HotOffersPopup() {
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+971 50 000 0000"
                           aria-label="WhatsApp or phone number"
-                          className="h-11 w-full rounded-[10px] border border-[#d6dce6] bg-white px-3.5 text-sm text-[#070e1a] outline-none focus:border-[#070e1a]"
+                          className="h-11 w-full rounded-[10px] border border-[#d9d3c7] bg-white px-3.5 text-sm text-[#070e1a] outline-none focus:border-[#070e1a]"
                         />
                       </div>
                       <button type="submit" disabled={sending} className="homy-btn w-full justify-between">
@@ -436,7 +436,7 @@ export default function HotOffersPopup() {
                   )}
                 </div>
 
-                <div className="mt-5 space-y-3 border-t border-[#e3e7ee] pt-4">
+                <div className="mt-5 space-y-3 border-t border-[#e4dfd5] pt-4">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
                       href={offer.ctaHref}
@@ -455,7 +455,7 @@ export default function HotOffersPopup() {
                           source: 'hot_offers_popup',
                         })
                       }
-                      className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d6dce6] bg-white px-3 py-2 text-xs font-semibold text-[#070e1a] transition hover:border-[#070e1a]"
+                      className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#d9d3c7] bg-white px-3 py-2 text-xs font-semibold text-[#070e1a] transition hover:border-[#070e1a]"
                     >
                       <FileDown size={13} className="text-[#0e6954]" />
                       <span>Free 2026 PDF Guide</span>

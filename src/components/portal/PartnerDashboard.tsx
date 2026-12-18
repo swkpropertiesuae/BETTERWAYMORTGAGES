@@ -8,7 +8,7 @@ import { FIELD, LABEL, Notice, aed, callApi, fmtDate } from './shared';
 import { toPartner, toReferrals, type OsPartnerResponse, type Partner, type Payout, type Referral } from '@/lib/partner-me';
 
 const PAYOUT_LABEL: Record<Payout['status'], [string, string]> = {
-  pending: ['Pending', 'border-line bg-[#fbfaf7] text-slate'],
+  pending: ['Pending', 'border-line bg-[#fffefc] text-slate'],
   approved: ['Approved', 'border-[#e6d6aa] bg-[#faf5e8] text-[#8a6518]'],
   paid: ['Paid', 'border-[#c5e4da] bg-teal-50 text-teal-700'],
 };
@@ -77,7 +77,7 @@ export default function PartnerDashboard() {
         >
           <LogOut size={15} /> Sign out
         </button>
-        <div className="w-full rounded-2xl border border-line bg-[#fbfaf7] p-3.5">
+        <div className="w-full rounded-2xl border border-line bg-[#fffefc] p-3.5">
           <p className="text-xs font-semibold text-navy">Your client application link</p>
           <div className="mt-2 flex gap-2">
             <input readOnly value={link} className={`${FIELD} !mt-0 num text-sm`} aria-label="Your client application link" onFocus={(e) => e.currentTarget.select()} />

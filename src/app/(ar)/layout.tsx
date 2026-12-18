@@ -7,6 +7,7 @@ import Analytics from '@/components/Analytics';
 import LiveAnnouncementBar from '@/components/LiveAnnouncementBar';
 import ExecutiveConciergeDock from '@/components/ExecutiveConciergeDock';
 import MobileActionBar from '@/components/MobileActionBar';
+import HeaderScrollState from '@/components/HeaderScrollState';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
 import { LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
@@ -54,7 +55,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
       <body className="relative min-h-screen bg-transparent text-ink">
         <LocaleCurrencyProvider initialLocale="ar">
           <LiveAnnouncementBar />
-          <header className="bw-header" data-scrolled="true">
+          <header className="bw-header" data-over-hero="false" data-home-hero="false" data-dark-hero="false" data-scrolled="true">
             <div className="wrap bw-header__bar">
               <Link href="/ar" aria-label="بيترواي" className="bw-header__logo shrink-0">
                 <img src="/brand/logo-horizontal-light.svg" alt="Betterway Mortgages" width={1004} height={276} fetchPriority="high" />
@@ -71,7 +72,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                 ))}
               </nav>
               <div className="flex items-center gap-2">
-                <div className="hidden items-center gap-1 rounded-[10px] border border-[#e3e7ee] bg-[#f7f8fa] px-2.5 py-1.5 text-[11px] font-semibold text-[#070e1a] sm:inline-flex">
+                <div className="hidden items-center gap-1 rounded-[10px] border border-[#e4dfd5] bg-[#f3f1eb] px-2.5 py-1.5 text-[11px] font-semibold text-[#070e1a] sm:inline-flex">
                   <Link href="/" lang="en" className="px-1.5 py-0.5 hover:text-[#0e6954]">EN</Link>
                   <Link href="/ru" lang="ru" className="px-1.5 py-0.5 hover:text-[#0e6954]">RU</Link>
                   <Link href="/zh" lang="zh" className="px-1.5 py-0.5 hover:text-[#0e6954]">中文</Link>
@@ -81,7 +82,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                 <Link
                   href="/"
                   lang="en"
-                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[#e3e7ee] px-3 text-xs font-semibold text-[#070e1a] transition hover:border-[#070e1a] sm:hidden"
+                  className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[#e4dfd5] px-3 text-xs font-semibold text-[#070e1a] transition hover:border-[#070e1a] sm:hidden"
                 >
                   {AR_UI.english}
                 </Link>
@@ -95,6 +96,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </header>
+          <HeaderScrollState />
           <main id="main">{children}</main>
           <footer className="bw-footer">
             <div

@@ -5,6 +5,17 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **One visual system on every page.** Cards, calculators, tables and info boxes (`.card`, `.bw-surface`,
+  `.bw-callout`, `.bw-swiss-card`, `.bw-beam-box`, `.homy-contact-form-box`) are visible paper surfaces again: they had
+  been made transparent while keeping their padding, so content sat 24px off the heading rail on inner pages and the
+  client and partner sign-in forms showed navy labels and a navy button on the dark masthead. Surfaces, link tiles and
+  cards share one radius (18px), hairline and resting shadow; only linked cards lift on hover. The warm paper palette
+  is brighter and has one alternate band (the yellow "sand" band is gone); cool grey borders and fills that leaked in
+  from the old stone palette are warm, and gold text on navy is one champagne (`#F3D27A`). The Arabic header now turns
+  transparent over the hero like the English one, and Arabic inner pages use the same masthead with paper ears
+  (`src/components/HeaderScrollState.tsx`). Phones: no paper strip under the footer, cost-table amounts stay on one
+  line, and text fields are 16px on touch screens so iOS does not zoom on focus. Form fields show a stronger focus
+  ring. Tokens and rules in [BRAND_SYSTEM.md](BRAND_SYSTEM.md).
 - **Partner dashboard no longer crashes after sign-in.** `/partners/dashboard` read `partner.code`, `partner.agencyName`
   and `partner.payouts`, but Betterway OS returns `partnerCode`, `companyName` and a top-level `payouts` list, so the page
   threw a client-side exception. `src/lib/partner-me.ts` now maps the OS response (payout statuses Draft and Pending

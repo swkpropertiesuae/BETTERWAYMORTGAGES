@@ -47,7 +47,7 @@ export default function PortalSignIn() {
 
   return (
     <div className="card !p-7 sm:!p-8">
-      <div className="mb-5 flex gap-1 rounded-full border border-line bg-[#fbfaf7] p-1" role="tablist" aria-label="Sign-in type">
+      <div className="mb-5 flex gap-1 rounded-full border border-line bg-surface p-1" role="tablist" aria-label="Sign-in type">
         {(
           [
             ['login', 'Sign in'],

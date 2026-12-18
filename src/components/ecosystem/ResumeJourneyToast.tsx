@@ -58,7 +58,7 @@ export default function ResumeJourneyToast() {
       >
         <div className="relative grid h-10 w-10 shrink-0 place-items-center">
           <svg className="-rotate-90 h-10 w-10" viewBox="0 0 42 42" aria-hidden="true">
-            <circle cx="21" cy="21" r={r} fill="none" stroke="#e3e7ee" strokeWidth="3" />
+            <circle cx="21" cy="21" r={r} fill="none" stroke="#e4dfd5" strokeWidth="3" />
             <circle
               cx="21"
               cy="21"
@@ -94,7 +94,7 @@ export default function ResumeJourneyToast() {
             setDismissed(true);
             clearSavedJourney();
           }}
-          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#4a5568] transition hover:bg-[#f7f8fa] hover:text-[#070e1a] cursor-pointer"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#4a5568] transition hover:bg-[#f3f1eb] hover:text-[#070e1a] cursor-pointer"
         >
           <X size={14} />
         </button>

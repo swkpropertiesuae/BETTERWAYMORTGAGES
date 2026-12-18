@@ -129,7 +129,7 @@ export default async function HotOffersPage() {
             {displayTracks.map((card) => (
               <div
                 key={card.title}
-                className="flex flex-col justify-between rounded-[18px] border border-[#e3e7ee] bg-white p-6"
+                className="flex flex-col justify-between rounded-[18px] border border-[#e4dfd5] bg-white p-6"
               >
                 <div>
                   <span className="rounded-[7px] bg-[#edf7f4] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0e6954]">
@@ -155,7 +155,7 @@ export default async function HotOffersPage() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#e3e7ee] bg-white p-5 text-xs text-[#4a5568]">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#e4dfd5] bg-white p-5 text-xs text-[#4a5568]">
             <span className="flex items-center gap-2">
               <ShieldCheck size={16} className="shrink-0 text-[#0e6954]" />
               Betterway Mortgage Broker L.L.C is an independent mortgage adviser, not a bank. Final pricing and approval rest
