@@ -1,3 +1,4 @@
+import { SITE } from '@/data/site';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, Info } from 'lucide-react';
@@ -114,4 +115,5 @@ export const HUB_NAV: [string, string][] = [
   ['Commercial terms', '/partners/payouts'],
   ['Apply as a partner', '/partners/register'],
   ['Sign in', '/partners/login'],
+  ['Open Partner Hub', SITE.hubUrl],
 ];
