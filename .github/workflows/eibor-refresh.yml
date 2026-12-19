@@ -1,11 +1,35 @@
 name: Refresh EIBOR snapshot
 
-# CBUAE publishes EIBOR on UAE business days. This keeps the site's dated fallback no more than a day old,
-# so visitors see recent fixings even when the live request from the hosting edge is refused.
+# CBUAE publishes EIBOR on UAE business days. The site shows the dated snapshot this workflow keeps whenever the live
+# request from the hosting edge is refused. CBUAE answers most automated requests with a bot check, so the scheduled run
+# often cannot read it: it then turns red only once the saved fixing is more than 7 days old.
+# To add a fixing by hand, Run workflow and copy one day's rates from https://centralbank.ae/en/forex-eibor/eibor-rates/
 on:
   schedule:
     - cron: '17 11 * * 1-5' # 15:17 Dubai time, after the daily fixing
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Fixing date, YYYY-MM-DD. Leave every field empty to try reading CBUAE instead.'
+        required: false
+      overnight:
+        description: 'Overnight rate, %'
+        required: false
+      one_month:
+        description: '1 month rate, %'
+        required: false
+      three_month:
+        description: '3 months rate, %'
+        required: false
+      six_month:
+        description: '6 months rate, %'
+        required: false
+      one_year:
+        description: '1 year rate, %'
+        required: false
+      value_date:
+        description: 'Value date, YYYY-MM-DD (optional: two UAE business days after the fixing date)'
+        required: false
 
 permissions:
   contents: write
@@ -22,7 +46,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Fetch latest CBUAE fixings
+      - name: Update the snapshot
+        env:
+          EIBOR_DATE: ${{ inputs.date }}
+          EIBOR_VALUE_DATE: ${{ inputs.value_date }}
+          EIBOR_OVERNIGHT: ${{ inputs.overnight }}
+          EIBOR_1M: ${{ inputs.one_month }}
+          EIBOR_3M: ${{ inputs.three_month }}
+          EIBOR_6M: ${{ inputs.six_month }}
+          EIBOR_1Y: ${{ inputs.one_year }}
         run: npm run eibor:refresh
       - name: Commit if changed
         run: |

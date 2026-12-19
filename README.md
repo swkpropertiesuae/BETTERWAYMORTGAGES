@@ -34,7 +34,10 @@ Copy `.env.example` to `.env.local` for local work. Every variable is optional l
 - **Rates stay private.** Bank pages and `/rates` show lender features, not rate tables. Visitors ask for their rates
   through a request form and an advisor replies with figures for their profile.
 - **Live EIBOR:** `/api/market/eibor` reads the CBUAE publication. If that fails, the site shows a dated snapshot
-  (`src/data/eibor-snapshot.json`) that the daily `Refresh EIBOR snapshot` workflow keeps current.
+  (`src/data/eibor-snapshot.json`). CBUAE answers most automated requests with a bot check, so the daily
+  `Refresh EIBOR snapshot` workflow often cannot read it; it turns red once the saved fixing is more than 7 days old.
+  To add a fixing, open Actions, `Refresh EIBOR snapshot`, Run workflow, and copy one day's rates from the
+  [CBUAE EIBOR page](https://centralbank.ae/en/forex-eibor/eibor-rates/). The commit to `main` redeploys the site.
 - **Online application** (`/apply`): four steps with the client's consents. It opens a case in Betterway OS and signs
   the client into the portal.
 - **Client portal** (`/portal/login`, `/portal/dashboard`): case stage, document upload, messages with the advisor and
