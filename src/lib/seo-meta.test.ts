@@ -33,7 +33,7 @@ test('descriptions end on a sentence or word within 160', () => {
   assert.ok(e.length <= 160 && e.endsWith('…'));
 });
 
-import { hreflang, pageOg } from '@/lib/seo-meta';
+import { CLIENT_PORTAL_OG_IMAGE, PARTNER_HUB_OG_IMAGE, hreflang, pageOg, pageTwitter } from '@/lib/seo-meta';
 
 test('hreflang lists the page itself and an English x-default', () => {
   assert.deepEqual(hreflang('/rates/fab', { 'ar-AE': '/ar/rates/fab' }), {
@@ -49,4 +49,16 @@ test('pageOg points og:url at the page, not the home page', () => {
   assert.equal(og.url, '/rates');
   assert.equal(og.title, 'Rates | Betterway');
   assert.equal(pageOg('x', undefined, '/ar/rates').locale, 'ar_AE');
+});
+
+test('portal and partner hub OG helpers attach 1200x630 JPEG preview cards', () => {
+  const portalOg = pageOg('Client Portal', 'Track your mortgage', '/portal', CLIENT_PORTAL_OG_IMAGE);
+  assert.equal(portalOg.url, '/portal');
+  assert.equal(portalOg.images[0].width, 1200);
+  assert.equal(portalOg.images[0].height, 630);
+  assert.match(portalOg.images[0].url, /\/brand\/og-client-portal\.jpg/);
+
+  const hubTw = pageTwitter('BetterHub', 'Partner portal', PARTNER_HUB_OG_IMAGE);
+  assert.equal(hubTw.card, 'summary_large_image');
+  assert.match(hubTw.images[0], /\/brand\/og-partner-hub\.jpg/);
 });

@@ -96,7 +96,30 @@ export function fitDescription(input: string | null | undefined): string | undef
 // points og:url at the page's canonical address instead of the home page.
 const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages' };
 
-export function pageOg(title: TitleOutput | string, description: string | undefined, canonical: string) {
+export const CLIENT_PORTAL_OG_IMAGE = {
+  url: '/brand/og-client-portal.jpg?v=20261221',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'Betterway Mortgages — Private Client Portal · Single-Case Privacy',
+};
+
+export const PARTNER_HUB_OG_IMAGE = {
+  url: '/brand/og-partner-hub.jpg?v=20261221',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'BetterHub — Betterway Mortgages B2B Partner Portal',
+};
+
+type OgImageDescriptor = { url: string; width: number; height: number; alt: string; type?: string };
+
+export function pageOg(
+  title: TitleOutput | string,
+  description: string | undefined,
+  canonical: string,
+  image: OgImageDescriptor = OG_IMAGE,
+) {
   const plain = typeof title === 'string' ? title : title?.absolute;
   const arabic = canonical === '/ar' || canonical.startsWith('/ar/');
   return {
@@ -105,8 +128,22 @@ export function pageOg(title: TitleOutput | string, description: string | undefi
     url: canonical,
     title: plain,
     description,
-    images: [OG_IMAGE],
+    images: [image],
     locale: arabic ? 'ar_AE' : 'en_AE',
+  };
+}
+
+export function pageTwitter(
+  title: TitleOutput | string,
+  description: string | undefined,
+  image: OgImageDescriptor = OG_IMAGE,
+) {
+  const plain = typeof title === 'string' ? title : title?.absolute;
+  return {
+    card: 'summary_large_image' as const,
+    title: plain,
+    description,
+    images: [image.url],
   };
 }
 

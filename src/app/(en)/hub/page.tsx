@@ -6,13 +6,19 @@ import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import LogoMarquee from '@/components/LogoMarquee';
 import FlagshipCta from '@/components/ui/FlagshipCta';
 import { BANKS } from '@/data/banks';
-import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
+import { PARTNER_HUB_OG_IMAGE, fitTitle, fitDescription, pageOg, pageTwitter } from '@/lib/seo-meta';
+
+const HUB_TITLE = fitTitle('BetterHub — RERA Real Estate Agency Mortgage Portal | Betterway Mortgages');
+const HUB_DESC = fitDescription(
+  'BetterHub for Dubai & UAE real estate brokerages: co-branded mortgage calculators, verified buyer DBR readiness, live milestone tracking, and RERA partner onboarding.',
+);
 
 export const metadata: Metadata = {
-  title: fitTitle('BetterHub — RERA Real Estate Agency Mortgage Portal | Betterway Mortgages'),
-  description:
-    fitDescription('BetterHub for Dubai & UAE real estate brokerages: co-branded mortgage calculators, verified buyer DBR readiness, live milestone tracking, and RERA partner onboarding.'),
-  alternates: { canonical: '/hub' }, openGraph: pageOg(fitTitle('BetterHub — RERA Real Estate Agency Mortgage Portal | Betterway Mortgages'), fitDescription('BetterHub for Dubai & UAE real estate brokerages: co-branded mortgage calculators, verified buyer DBR readiness, live milestone tracking, and RERA partner onboarding.'), '/hub'),
+  title: HUB_TITLE,
+  description: HUB_DESC,
+  alternates: { canonical: '/hub' },
+  openGraph: pageOg(HUB_TITLE, HUB_DESC, '/hub', PARTNER_HUB_OG_IMAGE),
+  twitter: pageTwitter(HUB_TITLE, HUB_DESC, PARTNER_HUB_OG_IMAGE),
 };
 
 const AGENT_BENEFITS = [

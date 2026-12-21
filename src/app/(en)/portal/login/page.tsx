@@ -1,9 +1,19 @@
 import type { Metadata } from 'next';
 import { SculptedHeroEars } from '@/components/ui';
 import PortalSignIn from '@/components/portal/PortalSignIn';
-import { fitTitle } from '@/lib/seo-meta';
+import { CLIENT_PORTAL_OG_IMAGE, fitDescription, fitTitle, pageOg, pageTwitter } from '@/lib/seo-meta';
 
-export const metadata: Metadata = { title: fitTitle('Client Portal Sign-In'), robots: { index: false, follow: false } };
+const LOGIN_DESC = fitDescription(
+  'Sign in to your private Betterway Mortgages Client Portal to upload documents, follow pre-approval & valuation milestones live, and message your adviser.',
+);
+
+export const metadata: Metadata = {
+  title: fitTitle('Client Portal Sign-In'),
+  description: LOGIN_DESC,
+  robots: { index: false, follow: false },
+  openGraph: pageOg('Betterway Mortgages — Client Portal Sign-In', LOGIN_DESC, '/portal/login', CLIENT_PORTAL_OG_IMAGE),
+  twitter: pageTwitter('Betterway Mortgages — Client Portal Sign-In', LOGIN_DESC, CLIENT_PORTAL_OG_IMAGE),
+};
 
 export default function Page() {
   return (

@@ -29,7 +29,13 @@ const bots = [
 ];
 
 export const GET = () =>
-  text(`${bots
+  text(`User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+${bots
     .map(
       (b) =>
         `User-agent: ${b}\nAllow: /\nDisallow: /portal/\nDisallow: /partners/dashboard\nDisallow: /partners/payouts\nDisallow: /api/os/\nDisallow: /api/cms/\nDisallow: /api/portal/\nDisallow: /api/partner/\nDisallow: /api/apply\n`,

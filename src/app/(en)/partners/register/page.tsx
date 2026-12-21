@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import AppShell, { HUB_NAV } from '@/components/AppShell';
 import { PartnerRegisterForm } from '@/components/portal/PartnerForms';
-import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
+import { PARTNER_HUB_OG_IMAGE, fitTitle, fitDescription, pageOg, pageTwitter } from '@/lib/seo-meta';
+
+const REG_TITLE = fitTitle('Become a Mortgage Referral Partner');
+const REG_DESC = fitDescription('One application for RERA agents, agencies and introducers without a RERA card: introduce buyers, follow each case and track referral payouts.');
 
 export const metadata: Metadata = {
-  title: fitTitle('Become a Mortgage Referral Partner'),
-  description: fitDescription('One application for RERA agents, agencies and introducers without a RERA card: introduce buyers, follow each case and track referral payouts.'),
-  alternates: { canonical: '/partners/register' }, openGraph: pageOg(fitTitle('Become a Mortgage Referral Partner'), fitDescription('One application for RERA agents, agencies and introducers without a RERA card: introduce buyers, follow each case and track referral payouts.'), '/partners/register'),
+  title: REG_TITLE,
+  description: REG_DESC,
+  alternates: { canonical: '/partners/register' },
+  openGraph: pageOg(REG_TITLE, REG_DESC, '/partners/register', PARTNER_HUB_OG_IMAGE),
+  twitter: pageTwitter(REG_TITLE, REG_DESC, PARTNER_HUB_OG_IMAGE),
 };
 
 export default function Page() {

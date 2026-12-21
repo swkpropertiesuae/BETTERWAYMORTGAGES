@@ -1,10 +1,20 @@
 import type { Metadata } from 'next';
 import { SculptedHeroEars } from '@/components/ui';
 import { PartnerSignIn } from '@/components/portal/PartnerForms';
-import { fitTitle } from '@/lib/seo-meta';
+import { PARTNER_HUB_OG_IMAGE, fitDescription, fitTitle, pageOg, pageTwitter } from '@/lib/seo-meta';
 import { SITE } from '@/data/site';
 
-export const metadata: Metadata = { title: fitTitle('Partner Sign-In'), robots: { index: false, follow: false } };
+const PARTNER_LOGIN_DESC = fitDescription(
+  'Sign in to BetterHub Partner Portal to refer buyers, track pre-approval & valuation milestones live, and follow referral payouts.',
+);
+
+export const metadata: Metadata = {
+  title: fitTitle('Partner Sign-In'),
+  description: PARTNER_LOGIN_DESC,
+  robots: { index: false, follow: false },
+  openGraph: pageOg('BetterHub — Partner Sign-In', PARTNER_LOGIN_DESC, '/partners/login', PARTNER_HUB_OG_IMAGE),
+  twitter: pageTwitter('BetterHub — Partner Sign-In', PARTNER_LOGIN_DESC, PARTNER_HUB_OG_IMAGE),
+};
 
 export default function Page() {
   return (
