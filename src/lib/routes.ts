@@ -40,8 +40,8 @@ export const ROUTES: Route[] = [
   ...ADVISORY.map((a) => r(`/advisory/${a.slug}`, 9, 3, a.name, 'core')),
   ...GUIDES.map((g) => r(`/guides/${g.slug}`, 10, 1, g.title, 'core')),
   // Silo 11 (10) — app views, excluded from XML sitemaps
-  ...['login', 'dashboard', 'vault', 'closing-pack', 'homeowner-radar'].map((s) => r(`/portal/${s}`, 11, 2, `Portal: ${s}`, 'core')),
-  r('/partners', 11, 2, 'Partner Hub', 'core'), ...['register', 'login', 'dashboard', 'co-branded-tools', 'payouts'].map((s) => r(`/partners/${s}`, 11, 2, `Partners: ${s}`, 'core')),
+  ...['vault', 'closing-pack', 'homeowner-radar'].map((s) => r(`/portal/${s}`, 11, 2, `Portal: ${s}`, 'core')),
+  r('/partners', 11, 2, 'Partner Hub', 'core'), ...['register', 'co-branded-tools', 'payouts'].map((s) => r(`/partners/${s}`, 11, 2, `Partners: ${s}`, 'core')),
   // Silo 12 (60)
   r('/ar', 12, 3, 'العربية', 'ar'), r('/ar/how-we-get-paid', 12, 3, 'كيف نتقاضى أجرنا', 'ar'), r('/ar/data-security', 12, 3, 'أمن البيانات', 'ar'),
   ...Object.keys(AR_PRODUCTS).map((s) => r(`/ar/mortgages/${s}`, 12, 3, s, 'ar')),

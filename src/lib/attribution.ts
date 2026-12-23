@@ -1,5 +1,7 @@
 'use client';
 
+import { SITE } from '@/data/site';
+
 /**
  * Marketing attribution capture (first touch + last touch).
  *
@@ -99,6 +101,23 @@ export function captureAttribution() {
   const touch = parseTouch(window.location.href, document.referrer);
   if (!read(FT_KEY)) write(FT_KEY, touch);
   if (isCampaignTouch(touch) || !read(LT_KEY)) write(LT_KEY, touch);
+}
+
+/**
+ * The Hub is another address, so a partner's code from an earlier visit (?ref=BWP-...) is added to the link when somebody
+ * goes there to apply. Without it the partner would lose the referral.
+ */
+export function withPartnerCode(href: string, ref: string | undefined): string {
+  const url = new URL(href);
+  if (!href.startsWith(SITE.hubUrl) || url.searchParams.get('for') !== 'client' || url.searchParams.has('ref')) return href;
+  if (!ref || !/^BWP-[A-Z0-9]{3,12}$/i.test(ref)) return href;
+  url.searchParams.set('ref', ref.toUpperCase());
+  return url.toString();
+}
+
+export function carryPartnerCode(e: Event) {
+  const link = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+  if (link?.href.startsWith(SITE.hubUrl)) link.href = withPartnerCode(link.href, read(LT_KEY)?.params.ref ?? read(FT_KEY)?.params.ref);
 }
 
 function cookie(name: string): string | undefined {

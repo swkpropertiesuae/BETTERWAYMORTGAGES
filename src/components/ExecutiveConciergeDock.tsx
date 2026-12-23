@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BookOpen, Headphones, Sparkles, X } from 'lucide-react';
 import OsLiveChat from '@/components/OsLiveChat';
 import CoPilot from '@/components/CoPilot';
+import { useLiveChat } from '@/components/useLiveChat';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
 import { waLink } from '@/data/site';
@@ -26,6 +28,7 @@ export default function ExecutiveConciergeDock({
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<'live' | 'guide'>('live');
+  const chat = useLiveChat({ open: open && tab === 'live', locale, page: usePathname() || '/' });
   // Phones: tuck the launcher away while reading downwards, bring it back on any upward scroll.
   const [tucked, setTucked] = useState(false);
   useEffect(() => {
@@ -59,7 +62,7 @@ export default function ExecutiveConciergeDock({
     <div
       className={`bw-dock fixed bottom-4 end-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] sm:bottom-5 sm:end-5 ${
         open ? 'z-[55]' : 'z-40'
-      } ${tucked && !open ? 'max-sm:translate-y-[calc(100%+2rem)]' : ''}`}
+      } ${tucked && !open && !chat.unread ? 'max-sm:translate-y-[calc(100%+2rem)]' : ''}`}
     >
       <AnimatePresence>
         {open && (
@@ -126,6 +129,7 @@ export default function ExecutiveConciergeDock({
                     >
                       <Icon size={13} />
                       <span>{label}</span>
+                      {key === 'live' && chat.unread > 0 && <span className="rounded-full bg-[#d7b158] px-1.5 text-[11px] font-bold text-[#070e1a]">{chat.unread}</span>}
                     </button>
                   );
                 })}
@@ -134,7 +138,7 @@ export default function ExecutiveConciergeDock({
 
             {/* Both tab panels stay mounted while drawer is open so CoPilot Q&A thread persists across tab switches */}
             <div className={tab === 'live' ? 'flex min-h-0 flex-1 flex-col overflow-hidden' : 'hidden'}>
-              <OsLiveChat embedded />
+              <OsLiveChat chat={chat} />
             </div>
             <div className={tab === 'guide' ? 'flex min-h-0 flex-1 flex-col overflow-hidden' : 'hidden'}>
               <CoPilot embedded onNavigate={() => setOpen(false)} />
@@ -189,7 +193,13 @@ export default function ExecutiveConciergeDock({
         aria-label={swiss.concierge.launcher}
         className="relative inline-flex h-12 w-12 items-center justify-center gap-2.5 rounded-full border border-[#d7b158]/50 bg-[#070e1a] text-xs font-semibold sm:w-auto sm:justify-start text-white shadow-[0_18px_40px_-14px_rgba(7,14,26,0.55)] transition duration-200 hover:-translate-y-0.5 hover:border-[#d7b158] sm:h-12 sm:px-5 sm:text-[13px] cursor-pointer"
       >
-        <span className="bw-live-dot max-sm:absolute max-sm:end-0.5 max-sm:top-0.5" aria-hidden="true" />
+        {chat.unread > 0 ? (
+          <span role="status" className="grid h-5 min-w-5 place-items-center rounded-full bg-[#d7b158] px-1.5 text-[11px] font-bold text-[#070e1a] max-sm:absolute max-sm:-end-1 max-sm:-top-1">
+            {chat.unread}
+          </span>
+        ) : (
+          <span className="bw-live-dot max-sm:absolute max-sm:end-0.5 max-sm:top-0.5" aria-hidden="true" />
+        )}
         <img loading="lazy" decoding="async" src="/brand/icon.svg" alt="" width={20} height={20} className="h-5 w-5 object-contain" />
         <span className="hidden sm:inline">{swiss.concierge.launcher}</span>
       </button>

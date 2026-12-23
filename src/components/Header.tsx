@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Coins, Globe, Lock, Menu, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Coins, Globe, Lock, Menu, X } from 'lucide-react';
 import { AlertCenter } from '@/components/StartupExperience';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
 import { CURRENCIES, LOCALES } from '@/data/i18n';
+import { HUB } from '@/data/hub-links';
 import { NAV } from '@/data/nav';
 import { isNavActive } from '@/lib/nav-active';
 
@@ -372,7 +373,7 @@ export default function Header() {
             </AnimatePresence>
           </div>
 
-          <Link href="/portal/login" className="bw-hdr-extra holo-login-btn hidden min-[1200px]:inline-flex">
+          <Link href={HUB.clientSignIn} className="bw-hdr-extra holo-login-btn hidden min-[1200px]:inline-flex">
             <Lock size={13} />
             <span>{t.nav.login}</span>
           </Link>
@@ -382,8 +383,8 @@ export default function Header() {
               <Link href="/contact" aria-label="Contact us" className="nxh-hdr-pill">
                 <span>{t.nav.contact}</span>
               </Link>
-              <Link href="/get-started" aria-label={t.nav.contact} className="nxh-hdr-orb">
-                <ArrowUpRight size={16} strokeWidth={2.2} className="rtl:-scale-x-100" />
+              <Link href={HUB.clientSignIn} className="nxh-hdr-pill nxh-hdr-pill--light">
+                <span>{t.nav.login}</span>
               </Link>
             </div>
           ) : (
@@ -594,7 +595,7 @@ export default function Header() {
                   </span>
                 </Link>
                 <div className="grid grid-cols-2 gap-2.5">
-                  <Link href="/portal/login" onClick={() => setMobile(false)} className="homy-btn homy-btn--outline w-full">
+                  <Link href={HUB.clientSignIn} onClick={() => setMobile(false)} className="homy-btn homy-btn--outline w-full">
                     {t.nav.login}
                   </Link>
                   <Link href="/contact" onClick={() => setMobile(false)} className="homy-btn homy-btn--outline w-full">

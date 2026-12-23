@@ -1,64 +1,60 @@
-# Applications, portals and Betterway OS
+# The Betterway Hub, live chat and Betterway OS
 
-Clients and partner agents use the website; the office uses Betterway OS. The browser only ever talks to
-`betterwaymortgages.ae`. The site's server relays each request to Betterway OS, so the OS address, the shared
-secret and staff screens are never exposed.
+Clients and partners apply and sign in at the **Betterway Hub** (`https://hub.betterwaymortgages.ae`), which is part of
+Betterway OS. The website links there and keeps no accounts or application forms of its own. What the website does send
+to Betterway OS itself is leads and live chat, through its own server, so the shared secret never reaches a browser.
 
 ```
-Browser ──► betterwaymortgages.ae/api/{apply,portal,partner,os}   (Cloudflare Worker)
-                 │  origin check · size limit · signed body · signed visitor IP · no caching
-                 ▼
-           Betterway OS /api/v1/{intake,portal,partner-portal}     (case, documents, partners)
+Apply / Sign in ──► hub.betterwaymortgages.ae                       (Betterway OS)
+Forms and chat  ──► betterwaymortgages.ae/api/os/{leads,live-chat}  (Cloudflare Worker)
+                         │  origin check · size limit · signed body · signed visitor IP · no caching
+                         ▼
+                    Betterway OS /api/v1/{intake/leads,live-chat}   ──► Enquiries, alerts to the team
 ```
 
-## What each audience sees
+## Links to the Hub
 
-| Page | Who | What |
-|---|---|---|
-| `/apply` | Clients | Four steps: about you, income and property, consents, and a password for the portal. A `?ref=BWP-XXXXX` partner link is kept for the visit and attached to the case. |
-| `/portal/login`, `/portal/dashboard` | Clients | Case stage on a 10-step journey, document upload, messages with the advisor, each bank application's status. No rates, no staff notes. |
-| `/partners/register` | Agents and affiliates | One application for every partner. The RERA broker number (BRN) is optional: with it the application is sent as a RERA agent (agency name required), without it as an affiliate (how they meet buyers and the introduce-only declaration). Old `?type=affiliate` links open the same form. `?invite=CODE` from a partner's refer-and-earn link is sent as `invitedBy`. The account stays pending until the office approves it. |
-| `/partners/login`, `/partners/dashboard` | Approved agents | Their referral link, their referrals (client first name and case stage only) and commission status and amounts. No documents, income, bank or rate details. |
-| `/services` | Everyone | Valuation booking, conveyancing and transfer, mortgage life insurance and home insurance. |
-| `/rates`, `/rates/[bank]`, `/ar/rates/[bank]` | Everyone | Lender features and statutory rules; a "send me my rates" request replaces published rate tables. |
+All links come from `src/data/hub-links.ts`.
 
-In Betterway OS the office sees each new application as a case at the eligibility stage, with a lead, the stored form
-and the client's consents (AECB credit check, sharing with partner banks, privacy notice). Partner agents are
-approved and their payouts recorded under **Partner agents**.
+| Link | Opens |
+|---|---|
+| `/?for=client&do=apply` | The mortgage application. `ref=BWP-0042` credits a partner; `price`, `loan`, `income` and `residency` fill in the form |
+| `/?for=client&do=signin` | Client sign-in |
+| `/?for=client&do=ask` | A question without an application |
+| `/?for=partner&do=apply` | Partner application. `invite=CODE` credits the partner who sent the invitation |
+| `/?for=partner&do=signin` | Partner sign-in |
 
-## Routes on the website
+- `/apply` and `/partners/register` stay for search visitors: they explain the steps and lead to the Hub.
+- `/apply?ref=`, `/partners/register?invite=`, `/portal`, `/portal/login`, `/portal/dashboard`, `/partners/login` and
+  `/partners/dashboard` redirect to the Hub (`next.config.mjs`), so links sent out earlier keep working.
+- A visitor who came with a partner link and applies later still counts for that partner: the code is kept for 90 days
+  and added to the Hub link when it is clicked (`carryPartnerCode` in `src/lib/attribution.ts`).
 
-| Website route | Relays to Betterway OS | Notes |
-|---|---|---|
-| `POST /api/apply` | `/api/v1/intake/applications` | Body signed; honeypot field `website` |
-| `GET /api/portal/me` | `/api/v1/portal/me` | |
-| `POST /api/portal/auth`, `/api/portal/notes` | `/api/v1/portal/auth`, `/notes` | JSON, up to 16 KB |
-| `POST /api/portal/documents/file` | `/api/v1/portal/documents/file` | Multipart, one file up to 10 MB |
-| `GET /api/partner/me` | `/api/v1/partner-portal/me` | |
-| `POST /api/partner/register` | `/api/v1/partner-portal/register` | Body signed. Sends `partnerType`: `agent` when a BRN is given (with `agencyName`, `reraBrn`) or `affiliate` (optional `agencyName` as company, `introducerSource`, `affiliateDeclaration: true`, no RERA numbers), plus optional `invitedBy` (inviting partner's code). The OS must accept affiliates without an agency name or RERA reference |
-| `POST /api/partner/auth`, `/api/partner/referrals` | `/api/v1/partner-portal/auth`, `/referrals` | JSON, up to 8 KB |
-| `POST /api/os/leads` | `/api/v1/intake/leads` | Every lead form, rate request and service booking |
-| `POST /api/os/live-chat` | OS live chat | |
+## Live chat
 
-Any other path returns 404. All of these routes are excluded in `robots.txt`.
+1. The visitor writes. `POST /api/os/live-chat` sends the message, signed, to `/api/v1/live-chat/messages`.
+2. It appears under **Enquiries** in Betterway OS and the team is alerted, again after one hour without an answer. With
+   a phone number it also becomes a lead.
+3. The team answers in Enquiries. The chat asks `POST /api/os/live-chat/poll` for new answers every 4 seconds while it is
+   open and every 30 seconds while it is closed, where the button shows the number of new answers.
+
+The chat's key is a random UUID in the visitor's browser and is only sent in request bodies: whoever has it can read
+that chat. "Sent" is shown only when Betterway OS has the message; otherwise the visitor sees "Not sent", a button to
+try again and the phone number.
 
 ## Security
 
 - **Shared secret:** `BW_INTAKE_HMAC_SECRET` must hold the same value on the website and on Betterway OS. The site
   signs request bodies (`x-betterway-signature: sha256=…`) and the visitor's IP address with a timestamp
   (`x-betterway-client-ip`, `x-betterway-relay-ts`, `x-betterway-relay-sig`, valid for five minutes). In production
-  the OS refuses applications and partner sign-ups when no secret is set.
+  the OS refuses leads and chat messages when no secret is set.
 - **Origin edge secret:** `BW_CLOUDFLARE_EDGE_SECRET` must hold the same value on Cloudflare Transform Rules, the
   website Worker, and Betterway OS. The OS rejects requests that bypass the edge without `x-betterway-edge-secret`.
   This header is strictly stripped before any lead is sent to `BW_LEAD_FALLBACK_WEBHOOK_URL`.
 - **CMS revalidation secret:** `BW_CMS_REVALIDATE_SECRET` authenticates on-demand cache revalidation webhooks from
   Betterway OS Website Studio back to the website.
-- **Sessions:** the OS sets `bw_client_portal_session` and `bw_partner_session`. The relay forwards only these two
-  cookies and drops every other `Set-Cookie`.
-- **Abuse limits:** same-origin check, request size limits, honeypot on the application, and a rate limit in the OS
-  (five applications per 15 minutes per IP address).
-- **Documents:** checked for size, extension, type and file signature, then stored in the private Supabase bucket
-  `client-vault`. Staff open them through short-lived signed links. Clients never see storage paths.
+- **Cookies:** the website never forwards a visitor's cookies to Betterway OS.
+- **Abuse limits:** same-origin check, request size limits and rate limits on the website, and again in the OS.
 - **Errors:** OS server errors reach the browser as a plain 502 without internal detail. Nothing is cached.
 
 ## Settings
@@ -73,15 +69,12 @@ Any other path returns 404. All of these routes are excluded in `robots.txt`.
 | Betterway OS | `BW_INTAKE_HMAC_SECRET` | The same value as the website |
 | Betterway OS | `BW_CLOUDFLARE_EDGE_SECRET` | The same value as the website and Cloudflare Transform Rule |
 | Betterway OS | `BW_CMS_REVALIDATE_SECRET` | The same value as the website |
-| Betterway OS | `SUPABASE_SERVICE_ROLE_KEY` | Needed for document storage; without it uploads return 503 |
 
 The default OS address in `src/data/site.ts` is only a fallback. Always set the two OS addresses above.
 
 ## Testing after a change
 
-1. Submit `/apply` with a test client and a partner link (`/apply?ref=BWP-XXXXX`).
-2. In the portal: check the stage, upload a PDF, send a message, sign out and sign in again.
-3. In Betterway OS: open the case, open the uploaded file, reply to the message.
-4. Register a partner, check that sign-in is refused while pending, approve the partner in the OS, then sign in and
-   confirm the referral shows only the first name and stage.
-5. Delete the test case and test partner afterwards.
+1. Open `/apply?ref=BWP-0042` and `/portal/login`: both must open the Hub.
+2. Send a chat message, answer it in Betterway OS under Enquiries, and see the answer in the chat.
+3. Close the chat, answer again: the button shows a number.
+4. Close the test enquiry afterwards.

@@ -5,6 +5,15 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Apply and Sign in open the Betterway Hub.** Every Apply and Sign-in button now opens
+  `https://hub.betterwaymortgages.ae`, with a Sign in button in the header of every page. `/apply` and
+  `/partners/register` explain the steps and lead there. The website's own application form, client and partner
+  dashboards and their relays (`/api/apply`, `/api/portal/*`, `/api/partner/*`) are gone; their old addresses redirect
+  to the Hub, with `ref` and `invite` codes. A partner's code is also added when the visitor applies on a later visit.
+- **Live chat shows the team's answers.** Answers written under Enquiries in Betterway OS appear in the chat within
+  seconds, and as a number on the closed button. Before, the chat showed only an automatic text. A message that did not
+  arrive says so and can be sent again. Chat texts are in plain words in all six languages.
+
 - **EIBOR snapshot can be updated by hand.** The daily `Refresh EIBOR snapshot` workflow had failed on every run since
   it was added, so the site still showed the 6 November fixing. CBUAE sits behind Cloudflare and answers automated
   requests with a bot check; the job now says so (naming each URL) instead of "data format changed", and turns red only

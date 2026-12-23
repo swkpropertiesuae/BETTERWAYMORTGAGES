@@ -71,7 +71,7 @@ ${sec('Cornerstone guides', by(10))}
 - [BetterHub — RERA Real Estate Agency Portal](${SITE.url}/hub)
 - [BetterCore — UAE Mortgage Operating Infrastructure](${SITE.url}/edge)
 - [BetterClose — Property Budget, Form F & Transfer Desk](${SITE.url}/concierge)
-- [BetterVault — Client & Staff Portal](${SITE.url}/portal/login)
+- [Betterway Hub: apply, sign in, documents and progress](${SITE.hubUrl})
 - [BetterDesk — Priority 24-Bank Advisory](${SITE.url}/hot-offers)
 
 ## Other sections

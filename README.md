@@ -38,16 +38,15 @@ Copy `.env.example` to `.env.local` for local work. Every variable is optional l
   `Refresh EIBOR snapshot` workflow often cannot read it; it turns red once the saved fixing is more than 7 days old.
   To add a fixing, open Actions, `Refresh EIBOR snapshot`, Run workflow, and copy one day's rates from the
   [CBUAE EIBOR page](https://centralbank.ae/en/forex-eibor/eibor-rates/). The commit to `main` redeploys the site.
-- **Online application** (`/apply`): four steps with the client's consents. It opens a case in Betterway OS and signs
-  the client into the portal.
-- **Client portal** (`/portal/login`, `/portal/dashboard`): case stage, document upload, messages with the advisor and
-  the status of each bank application.
-- **Partner portal** (`/partners/register`, `/partners/login`, `/partners/dashboard`): RERA agents and affiliates (introducers without a RERA card) apply, the office
-  approves them, and they then see their referrals (client first name and case stage only) and commission status.
+- **Apply and sign in** open the [Betterway Hub](https://hub.betterwaymortgages.ae), the one place where clients and
+  partners apply, sign in, upload documents, follow cases and write to the team. `/apply` and `/partners/register`
+  explain the steps and lead there; the old sign-in and dashboard addresses redirect there.
+- **Live chat:** a visitor's message appears at once under Enquiries in Betterway OS, and the team's answer appears in
+  the chat within seconds, also when the visitor has moved to another page.
 - **Services** (`/services`): valuation booking, conveyancing and transfer, and mortgage life and home insurance.
   Each booking reaches Betterway OS as a lead.
 - **Languages:** English, Arabic (right-to-left), Russian, Chinese, French and Spanish, linked with `hreflang`.
-  The portals are English only.
+  The chat too; the Hub is English only.
 
 How the site and Betterway OS connect, and how that connection is secured, is in
 [docs/PORTALS_AND_OS.md](docs/PORTALS_AND_OS.md).
@@ -59,7 +58,7 @@ How the site and Betterway OS connect, and how that connection is secured, is in
 | Company facts (name, licence, phones, emails, socials, OS address) | `src/data/site.ts` |
 | Products, banks, calculators, projects, communities, countries | `src/data/*.ts` |
 | Mortgage maths | `src/lib/math.ts` |
-| Route inventory (375 blueprint URLs; feeds the sitemaps and `/sitemap`) | `src/lib/routes.ts` |
+| Route inventory (371 URLs; feeds the sitemaps and `/sitemap`) | `src/lib/routes.ts` |
 | Pages | `src/app/(en)` (English plus `ru`, `zh`, `fr`, `es`), `src/app/(ar)/ar` (Arabic) |
 | Portals, application and service forms | `src/components/portal/` |
 | Server routes | `src/app/api/` (`apply`, `portal`, `partner`, `os`, `cms`, `market`, `aeo-knowledge.json`) |

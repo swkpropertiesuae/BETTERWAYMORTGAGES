@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { GA4_ID, GTM_ID, MARKETING, trackContactClick, trackEvent } from '@/lib/analytics';
-import { captureAttribution } from '@/lib/attribution';
+import { captureAttribution, carryPartnerCode } from '@/lib/attribution';
 
 /**
  * Regions where analytics/ad storage starts as "denied" under Google Consent Mode v2 (GDPR/UK GDPR/FADP).
@@ -51,6 +51,7 @@ export default function Analytics() {
   // One delegated listener covers every phone, WhatsApp and e-mail link on the site.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
+      carryPartnerCode(e);
       const a = (e.target as HTMLElement | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a) return;
       const href = a.getAttribute('href') || '';

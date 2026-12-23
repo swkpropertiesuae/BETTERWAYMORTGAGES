@@ -81,6 +81,17 @@ export const LEGACY_REDIRECTS = [
   ['/commercial-mortgage', '/advisory/commercial-property-finance'],
 ];
 
+// Clients and partners sign in and apply in the Betterway Hub. Query values such as ?ref= and ?invite= are passed on.
+const HUB = 'https://hub.betterwaymortgages.ae/';
+const HUB_REDIRECTS = [
+  { source: '/portal', destination: `${HUB}?for=client` },
+  { source: '/portal/:page(login|dashboard)', destination: `${HUB}?for=client&do=signin` },
+  { source: '/partners/:page(login|dashboard)', destination: `${HUB}?for=partner&do=signin` },
+  // Links partners and members sent out earlier.
+  { source: '/apply', has: [{ type: 'query', key: 'ref' }], destination: `${HUB}?for=client&do=apply` },
+  { source: '/partners/register', has: [{ type: 'query', key: 'invite' }], destination: `${HUB}?for=partner&do=apply` },
+].map((r) => ({ ...r, permanent: false }));
+
 export default {
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   trailingSlash: false,
@@ -90,6 +101,7 @@ export default {
     return [
       // /rates/compare has no index page; the 15 comparisons are listed on /rates.
       { source: '/rates/compare', destination: '/rates#compare', permanent: true },
+      ...HUB_REDIRECTS,
       ...LEGACY_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
       // Old blog posts have no one-to-one match; send them to the insights index.
       { source: '/blog/:slug*', destination: '/insights', permanent: true },

@@ -1,3 +1,4 @@
+import { HUB } from './hub-links.ts';
 import type { LocaleCode } from './i18n';
 
 export type ExtendedUiCopy = {
@@ -90,17 +91,18 @@ export type ExtendedUiCopy = {
     playCta: string;
   };
   liveChat: {
-    launcher: string;
-    title: string;
-    status: string;
     greeting: string;
     quickPrompts: readonly [string, string, string];
     placeholder: string;
     namePlaceholder: string;
     phonePlaceholder: string;
     connectDesk: string;
-    syncedBadge: string;
+    /** Sent as the visitor's message, in front of the name and number. */
+    callMe: string;
     replyDefault: string;
+    sent: string;
+    failed: string;
+    retry: string;
     send: string;
   };
   footerExtra: {
@@ -229,17 +231,17 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       playCta: 'Play Briefing Film',
     },
     liveChat: {
-      launcher: 'Live Chat · OS',
-      title: 'Betterway OS Live Chat',
-      status: 'Online · Synced to Betterway OS Desk',
-      greeting: 'Welcome to Betterway Mortgages Dubai. Ask anything about 24 UAE banks, 50% DBR, 4% DLD fees, or Golden Visa mortgages—your thread syncs directly with our advisory desk.',
-      quickPrompts: ['Check my 50% DBR limit', 'Compare 24 UAE banks', '4% DLD closing costs'],
-      placeholder: 'Type your mortgage question...',
-      namePlaceholder: 'Your name (optional for advisor handoff)',
-      phonePlaceholder: 'WhatsApp / Phone (+971...)',
-      connectDesk: 'Send to Live Advisor Desk',
-      syncedBadge: 'Synced to Betterway OS',
-      replyDefault: 'Message logged directly in our Betterway OS Live Desk. Add your WhatsApp/phone below if you would like a senior Dubai underwriter to reply with a written 24-bank comparison.',
+      greeting: 'Welcome to Betterway Mortgages. Ask us anything about a home loan in the UAE. A mortgage advisor in Dubai answers you here.',
+      quickPrompts: ['How much can I borrow?', 'Which banks suit me?', 'What are the buying costs?'],
+      placeholder: 'Write your question',
+      namePlaceholder: 'Your name',
+      phonePlaceholder: 'Mobile (+971...)',
+      connectDesk: 'Ask an advisor to call me',
+      callMe: 'Please call me.',
+      replyDefault: 'Thank you. An advisor answers you here, usually within 30 minutes, Monday to Saturday from 09:25 to 18:30. Leave your number if you prefer a call.',
+      sent: 'Sent',
+      failed: 'Not sent.',
+      retry: 'Try again',
       send: 'Send',
     },
     footerExtra: {
@@ -367,17 +369,17 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       playCta: 'Смотреть брифинг',
     },
     liveChat: {
-      launcher: 'Онлайн-чат · OS',
-      title: 'Онлайн-чат Betterway OS',
-      status: 'В сети · Подключено к Betterway OS',
-      greeting: 'Добро пожаловать в Betterway Mortgages Dubai. Задайте вопрос по 24 банкам ОАЭ, расчёту 50% DBR, 4% DLD или Золотой визе — диалог сразу передаётся нашему советнику в Дубае.',
-      quickPrompts: ['Проверить мой 50% DBR', 'Сравнить 24 банка ОАЭ', 'Расходы 4% DLD при покупке'],
-      placeholder: 'Напишите ваш вопрос по ипотеке...',
-      namePlaceholder: 'Ваше имя (для связи с советником)',
-      phonePlaceholder: 'WhatsApp / Телефон (+971...)',
-      connectDesk: 'Отправить советнику в Betterway OS',
-      syncedBadge: 'Синхронизировано с Betterway OS',
-      replyDefault: 'Ваше сообщение передано в живой чат Betterway OS. Укажите имя и WhatsApp ниже, чтобы русскоязычный специалист подготовил письменное сравнение 24 банков.',
+      greeting: 'Добро пожаловать в Betterway Mortgages. Спросите нас об ипотеке в ОАЭ. Вам ответит ипотечный консультант в Дубае.',
+      quickPrompts: ['Какую сумму я могу получить?', 'Какие банки мне подходят?', 'Сколько стоит покупка?'],
+      placeholder: 'Напишите ваш вопрос',
+      namePlaceholder: 'Ваше имя',
+      phonePlaceholder: 'Телефон (+971...)',
+      connectDesk: 'Попросить консультанта позвонить',
+      callMe: 'Пожалуйста, позвоните мне.',
+      replyDefault: 'Спасибо. Консультант ответит здесь, обычно в течение 30 минут, с понедельника по субботу, 09:25–18:30. Оставьте номер, если удобнее по телефону.',
+      sent: 'Отправлено',
+      failed: 'Не отправлено.',
+      retry: 'Повторить',
       send: 'Отправить',
     },
     footerExtra: {
@@ -505,17 +507,17 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       playCta: 'Lancer la vidéo de briefing',
     },
     liveChat: {
-      launcher: 'Chat direct · OS',
-      title: 'Chat direct Betterway OS',
-      status: 'En ligne · Connecté au bureau Betterway OS',
-      greeting: 'Bienvenue chez Betterway Mortgages Dubaï. Posez vos questions sur nos 24 banques, le DBR 50%, les frais 4% DLD ou le Golden Visa — votre conversation est synchronisée en direct avec notre bureau.',
-      quickPrompts: ['Vérifier mon DBR 50%', 'Comparer 24 banques EAU', 'Frais 4% DLD à Dubaï'],
-      placeholder: 'Posez votre question hypothécaire...',
-      namePlaceholder: 'Votre nom (pour suivi conseiller)',
-      phonePlaceholder: 'WhatsApp / Téléphone (+971...)',
-      connectDesk: 'Envoyer au bureau conseiller OS',
-      syncedBadge: 'Synchronisé avec Betterway OS',
-      replyDefault: 'Votre message est enregistré sur notre bureau Betterway OS. Indiquez votre nom et WhatsApp ci-dessous pour recevoir une comparaison écrite de 24 banques.',
+      greeting: 'Bienvenue chez Betterway Mortgages. Posez-nous vos questions sur le crédit immobilier aux Émirats. Un conseiller à Dubaï vous répond ici.',
+      quickPrompts: ['Combien puis-je emprunter ?', 'Quelles banques me conviennent ?', 'Quels sont les frais d’achat ?'],
+      placeholder: 'Écrivez votre question',
+      namePlaceholder: 'Votre nom',
+      phonePlaceholder: 'Téléphone (+971...)',
+      connectDesk: 'Demander à être appelé',
+      callMe: 'Merci de m’appeler.',
+      replyDefault: 'Merci. Un conseiller vous répond ici, en général sous 30 minutes, du lundi au samedi de 09:25 à 18:30. Laissez votre numéro si vous préférez un appel.',
+      sent: 'Envoyé',
+      failed: 'Non envoyé.',
+      retry: 'Réessayer',
       send: 'Envoyer',
     },
     footerExtra: {
@@ -643,17 +645,17 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       playCta: 'Ver video de briefing',
     },
     liveChat: {
-      launcher: 'Chat en vivo · OS',
-      title: 'Chat en vivo Betterway OS',
-      status: 'En línea · Conectado a Betterway OS',
-      greeting: 'Bienvenido a Betterway Mortgages Dubái. Pregunta sobre nuestros 24 bancos en EAU, límite 50% DBR, gastos 4% DLD o Golden Visa: tu consulta se sincroniza al instante con nuestra oficina.',
-      quickPrompts: ['Revisar mi 50% DBR', 'Comparar 24 bancos EAU', 'Gastos 4% DLD en Dubái'],
-      placeholder: 'Escribe tu consulta hipotecaria...',
-      namePlaceholder: 'Tu nombre (para atención directa)',
-      phonePlaceholder: 'WhatsApp / Teléfono (+971...)',
-      connectDesk: 'Enviar a la mesa en vivo OS',
-      syncedBadge: 'Sincronizado con Betterway OS',
-      replyDefault: 'Mensaje registrado en vivo en Betterway OS. Déjanos tu nombre y WhatsApp abajo para enviarte una comparativa escrita de 24 bancos.',
+      greeting: 'Bienvenido a Betterway Mortgages. Pregúntenos lo que quiera sobre hipotecas en EAU. Un asesor en Dubái le responde aquí.',
+      quickPrompts: ['¿Cuánto me pueden prestar?', '¿Qué bancos me convienen?', '¿Cuáles son los gastos de compra?'],
+      placeholder: 'Escriba su pregunta',
+      namePlaceholder: 'Su nombre',
+      phonePlaceholder: 'Móvil (+971...)',
+      connectDesk: 'Pedir que me llame un asesor',
+      callMe: 'Por favor, llámenme.',
+      replyDefault: 'Gracias. Un asesor le responde aquí, normalmente en 30 minutos, de lunes a sábado de 09:25 a 18:30. Deje su número si prefiere una llamada.',
+      sent: 'Enviado',
+      failed: 'No enviado.',
+      retry: 'Reintentar',
       send: 'Enviar',
     },
     footerExtra: {
@@ -781,17 +783,17 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       playCta: '播放简报视频',
     },
     liveChat: {
-      launcher: '在线客服 · OS',
-      title: 'Betterway OS 在线顾问',
-      status: '在线 · 已直连 Betterway OS 迪拜后台',
-      greeting: '欢迎来到迪拜 Betterway Mortgages。欢迎咨询 24 家银行对比、50% DBR 额度、4% DLD 费用或黄金签证按揭，您的消息将直接同步至我们的迪拜顾问席。',
-      quickPrompts: ['测算我的 50% DBR 额度', '对比 24 家阿联酋银行', '4% DLD 过户总费用'],
-      placeholder: '请输入您的阿联酋按揭问题...',
-      namePlaceholder: '您的姓名（便于专属顾问跟进）',
-      phonePlaceholder: 'WhatsApp / 电话 (+971...)',
-      connectDesk: '发送至 Betterway OS 顾问台',
-      syncedBadge: '已同步至 Betterway OS',
-      replyDefault: '您的咨询已实时记录至 Betterway OS 顾问台。请在下方留下姓名与 WhatsApp，迪拜资深顾问将为您发送 24 家银行书面对比方案。',
+      greeting: '欢迎来到 Betterway Mortgages。关于阿联酋房贷，您可以随时提问，迪拜的按揭顾问会在这里回复您。',
+      quickPrompts: ['我能贷多少？', '哪些银行适合我？', '买房总共要多少费用？'],
+      placeholder: '请输入您的问题',
+      namePlaceholder: '您的姓名',
+      phonePlaceholder: '手机 (+971...)',
+      connectDesk: '请顾问给我打电话',
+      callMe: '请给我打电话。',
+      replyDefault: '谢谢。顾问会在这里回复您，周一至周六 09:25–18:30 通常 30 分钟内回复。如果您希望电话沟通，请留下号码。',
+      sent: '已发送',
+      failed: '未发送。',
+      retry: '重试',
       send: '发送',
     },
     footerExtra: {
@@ -919,17 +921,17 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       playCta: 'تشغيل العرض التعريفي',
     },
     liveChat: {
-      launcher: 'محادثة حية · OS',
-      title: 'المحادثة الحية — Betterway OS',
-      status: 'متصل · مربوط مباشرة بمكتب Betterway OS',
-      greeting: 'أهلاً بك في بيترواي للتمويل العقاري بدبي. اسأل عن 24 بنكاً إماراتياً أو حد 50% DBR أو رسوم 4% DLD أو الإقامة الذهبية — تتزامن محادثتك فوراً مع مستشارينا.',
-      quickPrompts: ['فحص حد 50% DBR', 'مقارنة 24 بنكاً في الإمارات', 'حساب رسوم 4% DLD'],
-      placeholder: 'اكتب سؤالك حول التمويل العقاري...',
-      namePlaceholder: 'الاسم (للمتابعة مع المستشار)',
-      phonePlaceholder: 'واتساب / الهاتف (+971...)',
-      connectDesk: 'إرسال لمكتب المستشارين في OS',
-      syncedBadge: 'متزامن مع Betterway OS',
-      replyDefault: 'تم تسجيل رسالتك مباشرة في نظام Betterway OS. أضف اسمك ورقم واتساب أدناه ليوافيك مستشارنا في دبي بمقارنة مكتوبة لـ 24 بنكاً.',
+      greeting: 'أهلاً بك في بيترواي للتمويل العقاري. اسألنا عن أي شيء يخص التمويل العقاري في الإمارات، وسيجيبك هنا مستشار في دبي.',
+      quickPrompts: ['كم يمكنني أن أقترض؟', 'أي البنوك تناسبني؟', 'ما هي تكاليف الشراء؟'],
+      placeholder: 'اكتب سؤالك',
+      namePlaceholder: 'الاسم',
+      phonePlaceholder: 'الهاتف (+971...)',
+      connectDesk: 'أريد أن يتصل بي مستشار',
+      callMe: 'يرجى الاتصال بي.',
+      replyDefault: 'شكراً لك. سيجيبك مستشار هنا، عادةً خلال 30 دقيقة، من الاثنين إلى السبت من 09:25 إلى 18:30. اترك رقمك إن كنت تفضل المكالمة.',
+      sent: 'أُرسلت',
+      failed: 'لم تُرسل.',
+      retry: 'أعد المحاولة',
       send: 'إرسال',
     },
     footerExtra: {
@@ -1029,7 +1031,7 @@ export const FOOTER_LINKS_I18N: Record<
       ['BetterHub · RERA Agencies', '/hub'],
       ['BetterCore · Brokerage OS', '/edge'],
       ['Join BetterHub', '/partners'],
-      ['BetterVault · Portal Login', '/portal/login'],
+      ['BetterVault · Portal Login', HUB.clientSignIn],
       ['About Betterway', '/about-us'],
       ['Our Dubai Specialists', '/our-underwriters'],
     ],
@@ -1055,7 +1057,7 @@ export const FOOTER_LINKS_I18N: Record<
       ['BetterHub · Для RERA-брокеров', '/hub'],
       ['BetterCore · Брокерская ОС', '/edge'],
       ['Стать партнёром BetterHub', '/partners'],
-      ['BetterVault · Вход в портал', '/portal/login'],
+      ['BetterVault · Вход в портал', HUB.clientSignIn],
       ['О компании Betterway', '/about-us'],
       ['Команда в Дубае', '/our-underwriters'],
     ],
@@ -1081,7 +1083,7 @@ export const FOOTER_LINKS_I18N: Record<
       ['BetterHub · Agences RERA', '/hub'],
       ['BetterCore · OS de courtage', '/edge'],
       ['Rejoindre BetterHub', '/partners'],
-      ['BetterVault · Espace client', '/portal/login'],
+      ['BetterVault · Espace client', HUB.clientSignIn],
       ['À propos de Betterway', '/about-us'],
       ['Nos spécialistes à Dubaï', '/our-underwriters'],
     ],
@@ -1107,7 +1109,7 @@ export const FOOTER_LINKS_I18N: Record<
       ['BetterHub · Agencias RERA', '/hub'],
       ['BetterCore · OS hipotecario', '/edge'],
       ['Unirse a BetterHub', '/partners'],
-      ['BetterVault · Acceso portal', '/portal/login'],
+      ['BetterVault · Acceso portal', HUB.clientSignIn],
       ['Sobre Betterway', '/about-us'],
       ['Especialistas en Dubái', '/our-underwriters'],
     ],
@@ -1133,7 +1135,7 @@ export const FOOTER_LINKS_I18N: Record<
       ['BetterHub · RERA 经纪门户', '/hub'],
       ['BetterCore · 机构按揭系统', '/edge'],
       ['加入 BetterHub 合作网络', '/partners'],
-      ['BetterVault · 客户门户登录', '/portal/login'],
+      ['BetterVault · 客户门户登录', HUB.clientSignIn],
       ['关于 Betterway 团队', '/about-us'],
       ['迪拜资深顾问名录', '/our-underwriters'],
     ],
@@ -1159,7 +1161,7 @@ export const FOOTER_LINKS_I18N: Record<
       ['BetterHub · بوابة وسطاء ريرا', '/hub'],
       ['BetterCore · نظام الوساطة', '/edge'],
       ['انضم لشبكة BetterHub', '/partners'],
-      ['BetterVault · دخول البوابة', '/portal/login'],
+      ['BetterVault · دخول البوابة', HUB.clientSignIn],
       ['عن بيترواي للتمويل العقاري', '/about-us'],
       ['فريق المستشارين في دبي', '/our-underwriters'],
     ],

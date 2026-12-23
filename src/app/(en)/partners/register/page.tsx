@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import AppShell, { HUB_NAV } from '@/components/AppShell';
-import { PartnerRegisterForm } from '@/components/portal/PartnerForms';
+import HubCard from '@/components/HubCard';
+import { HUB } from '@/data/hub-links';
 import { PARTNER_HUB_OG_IMAGE, fitTitle, fitDescription, pageOg, pageTwitter } from '@/lib/seo-meta';
 
 const REG_TITLE = fitTitle('Become a Mortgage Referral Partner');
@@ -24,7 +25,12 @@ export default function Page() {
       active="/partners/register"
     >
       <div className="max-w-2xl">
-        <PartnerRegisterForm />
+        <HubCard
+          title="Apply in the Betterway Hub"
+          body="It takes about three minutes. We check your details and send your partner agreement. After approval you add clients, follow each case and see your payouts in the same place."
+          apply={{ href: HUB.partnerApply, label: 'Become a partner' }}
+          signIn={{ href: HUB.partnerSignIn, label: 'Partner sign-in' }}
+        />
       </div>
     </AppShell>
   );

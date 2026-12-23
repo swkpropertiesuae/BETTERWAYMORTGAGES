@@ -1,3 +1,4 @@
+import { HUB } from './hub-links.ts';
 import { BANKS } from './banks';
 
 export type NavLink = { label: string; href: string; desc?: string };
@@ -18,7 +19,7 @@ export const NAV: NavItem[] = [
         title: 'Mortgages & Financing',
         links: [
           { label: 'BetterDesk · Priority Offers', href: '/hot-offers', desc: '24-bank advisory' },
-          { label: 'Apply Online', href: '/apply', desc: '5 minutes, upload documents' },
+          { label: 'Apply Online', href: HUB.clientApply, desc: '5 minutes, upload documents' },
           { label: 'Pre-Approval Eligibility Check', href: '/get-started', desc: '60s DBR & DLD brief' },
           { label: 'UAE Resident Mortgages', href: '/mortgages/uae-residents', desc: 'Up to 80% LTV' },
           { label: 'UAE National Mortgages', href: '/mortgages/uae-nationals', desc: 'Up to 85% LTV' },
@@ -64,16 +65,16 @@ export const NAV: NavItem[] = [
         title: 'BetterHub · RERA Agencies',
         links: [
           { label: 'BetterHub Agent Portal', href: '/hub', desc: 'RERA referral & buyer desk' },
-          { label: 'Become a Partner', href: '/partners/register', desc: 'Agents, agencies & introducers' },
+          { label: 'Become a Partner', href: HUB.partnerApply, desc: 'Agents, agencies & introducers' },
           { label: 'Co-Branded Calculators', href: '/partners/co-branded-tools', desc: 'Share with buyers' },
-          { label: 'Partner Sign-In', href: '/partners/login', desc: 'Referrals & payouts' },
+          { label: 'Partner Sign-In', href: HUB.partnerSignIn, desc: 'Referrals & payouts' },
         ],
       },
       {
         title: 'BetterCore & BetterVault',
         links: [
           { label: 'BetterCore Platform', href: '/edge', desc: 'Practice infrastructure' },
-          { label: 'Client Portal Sign-In', href: '/portal/login', desc: 'Documents & progress' },
+          { label: 'Client Portal Sign-In', href: HUB.clientSignIn, desc: 'Documents & progress' },
           { label: 'Conveyancing Desk', href: '/advisory/rera-conveyancing-services', desc: 'Trustee execution' },
         ],
       },
