@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { AlertCircle, ArrowLeft, ArrowRight, CalendarClock, CheckCircle2, Mail } from 'lucide-react';
 import { waLink, SITE } from '@/data/site';
+import { HUB } from '@/data/hub-links';
 import { submitWebsiteLeadToOs } from '@/lib/lead-client';
 
 type GstSlot = { label: string; iso: string };
@@ -263,7 +264,7 @@ export function LeadForm({
         <div className="flex flex-wrap gap-3 pt-1">
           {synced.syncedToOs ? (
             <>
-              <a href="/apply" className="btn btn-primary">
+              <a href={HUB.clientApply} className="btn btn-primary">
                 Complete your application <ArrowRight size={15} />
               </a>
               <a

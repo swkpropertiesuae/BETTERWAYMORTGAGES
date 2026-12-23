@@ -126,7 +126,7 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.match(readFileSync(repo('src/components/CoPilot.tsx'), 'utf8'), /COPILOT_I18N/);
   assert.match(readFileSync(repo('src/components/FooterClient.tsx'), 'utf8'), /FOOTER_LINKS_I18N/);
   for (const loc of LOCALES) {
-    assert.ok(EXT_I18N[loc.code]?.liveChat.title.length > 5, `Missing extended i18n for ${loc.code}`);
+    assert.ok(EXT_I18N[loc.code]?.liveChat.greeting.length > 5, `Missing extended i18n for ${loc.code}`);
     assert.ok(EXT_I18N[loc.code]?.readiness.heading.length > 10, `Missing readiness i18n for ${loc.code}`);
     assert.ok(EXT_I18N[loc.code]?.flagshipCta.heading.length > 10, `Missing CTA i18n for ${loc.code}`);
   }

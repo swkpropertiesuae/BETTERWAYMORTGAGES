@@ -33,6 +33,7 @@ import { cashToClose } from '@/lib/math';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { CardCarousel } from '@/components/ui/card-carousel';
 import { AR_CALCS, TOOLS, toolHref } from '@/data/tools';
+import { HUB } from '@/data/hub-links';
 import { TOOL_I18N } from '@/data/tool-i18n';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { BANKS } from '@/data/banks';
@@ -604,7 +605,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                     </span>
                   </Link>
                   <Link
-                    href="/portal/login"
+                    href={HUB.clientSignIn}
                     className="inline-flex h-10 items-center rounded-[10px] border border-white/20 px-4 text-xs font-semibold text-white transition hover:border-[#d7b158] hover:text-[#fcf1b7]"
                   >
                     {ext.suiteUi.coreSecondaryCta}

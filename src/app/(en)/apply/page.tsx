@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { CheckCircle2, FileText, PhoneCall, ShieldCheck } from 'lucide-react';
 import { PageHero } from '@/components/ui';
-import ApplicationForm from '@/components/portal/ApplicationForm';
+import HubCard from '@/components/HubCard';
+import { HUB } from '@/data/hub-links';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
@@ -30,7 +31,12 @@ export default function Page() {
       />
       <div className="wrap grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-14">
         <div className="min-w-0">
-          <ApplicationForm />
+          <HubCard
+            title="Apply in the Betterway Hub"
+            body="One form about you, your income and the property. Choose a password at the end and you are signed in: upload your documents, see each bank application and write to your advisor in the same place."
+            apply={{ href: HUB.clientApply, label: 'Start my application' }}
+            signIn={{ href: HUB.clientSignIn, label: 'I already applied' }}
+          />
         </div>
         <aside className="grid content-start gap-4">
           <div className="card">

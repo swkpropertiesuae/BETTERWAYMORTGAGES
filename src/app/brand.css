@@ -2311,26 +2311,14 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   background: #0e6954;
   transform: translateY(-1px);
 }
-.nxh-hdr-orb {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background: #070e1a;
-  color: #f3d27a;
-  transition: background-color 0.22s ease, color 0.22s ease, transform 0.28s var(--ease-expo);
+.nxh-hdr-pill--light {
+  padding-inline: 18px;
+  background: #ffffff;
+  color: #070e1a;
+  box-shadow: inset 0 0 0 1px rgba(7, 14, 26, 0.16);
 }
-.nxh-hdr-orb:hover {
-  background: #0e6954;
+.nxh-hdr-pill--light:hover {
   color: #ffffff;
-  transform: translateY(-1px) scale(1.03);
-}
-.nxh-hdr-orb svg {
-  transition: transform 0.28s var(--ease-expo);
-}
-.nxh-hdr-orb:hover svg {
-  transform: translate(1.5px, -1.5px);
 }
 
 /* Outer warm-paper gallery frame */

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HUB } from '@/data/hub-links';
 import Link from 'next/link';
 import AppShell, { HUB_NAV } from '@/components/AppShell';
 import { fitTitle } from '@/lib/seo-meta';
@@ -24,7 +25,7 @@ export default function Page() {
           ))}
         </div>
         <div className="mt-6">
-          <Link href="/partners/register" className="btn btn-primary">
+          <Link href={HUB.partnerApply} className="btn btn-primary">
             Request written partner terms
           </Link>
         </div>

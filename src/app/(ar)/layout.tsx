@@ -11,6 +11,7 @@ import HeaderScrollState from '@/components/HeaderScrollState';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
 import { LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
+import { HUB } from '@/data/hub-links';
 import { AR_UI } from '@/data/ar';
 import { fitDescription } from '@/lib/seo-meta';
 
@@ -86,6 +87,9 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                 >
                   {AR_UI.english}
                 </Link>
+                <a href={HUB.clientSignIn} className="nxh-hdr-pill nxh-hdr-pill--light !h-9 !px-4 !text-[13px]">
+                  <span>تسجيل الدخول</span>
+                </a>
                 <a
                   href={waLink('مرحباً بيترواي، أرغب في الحصول على عرض تمويل عقاري.')}
                   rel="noopener"

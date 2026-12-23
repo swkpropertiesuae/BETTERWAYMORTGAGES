@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Lock, Send } from 'lucide-react';
+import { HUB } from '@/data/hub-links';
 import { sendLeadToOs } from '@/lib/lead-client';
 import { FIELD, LABEL, Notice } from './shared';
 
@@ -76,7 +77,7 @@ export function RateRequestCard({ bank, lang = 'en', id = 'rate-request' }: { ba
           <CheckCircle2 size={20} className="text-teal" aria-hidden="true" /> {t.doneTitle}
         </p>
         <p className="text-sm text-slate">{t.done(ref)}</p>
-        <Link href="/apply" className="btn btn-ghost">
+        <Link href={HUB.clientApply} className="btn btn-ghost">
           {t.apply}
         </Link>
       </div>

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useInView, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, ArrowRight, Bell, Check, ChevronRight, CircleCheck, FileCheck2, Globe2, LockKeyhole, Pause, Play, RefreshCw, ShieldCheck, Sparkles, Wallet, X } from 'lucide-react';
+import { HUB } from '@/data/hub-links';
 import snapshot from '@/data/eibor-snapshot.json';
 import { emi, cashToClose } from '@/lib/math';
 
@@ -61,7 +62,7 @@ export function StartupHero() {
         <button className="float-note note-alert" type="button" onClick={()=>window.dispatchEvent(new Event('betterway:open-alerts'))}><span className="note-icon violet"><Bell size={18}/></span><span><b>Your next step, on time.</b><span>Create a mortgage reminder</span></span><ChevronRight size={15}/></button>
         <div className="stage-label"><span className="status-dot"/> Workspace & app concept · Preview</div>
       </div>
-      <div className="stage-footer"><button type="button" className="motion-control" onClick={()=>setPaused(!paused)} aria-pressed={paused} aria-label={paused?'Play experience animation':'Pause experience animation'}>{paused?<Play size={12}/>:<Pause size={12}/>} {paused?'Play':'Pause'} motion</button><Link href="/portal/login">Explore the workspace preview <ArrowUpRight size={13}/></Link></div>
+      <div className="stage-footer"><button type="button" className="motion-control" onClick={()=>setPaused(!paused)} aria-pressed={paused} aria-label={paused?'Play experience animation':'Pause experience animation'}>{paused?<Play size={12}/>:<Pause size={12}/>} {paused?'Play':'Pause'} motion</button><Link href={HUB.clientSignIn}>Open your workspace <ArrowUpRight size={13}/></Link></div>
     </div>
     <dialog ref={tour} className="tour-dialog" aria-label="Betterway product experience" onCancel={()=>film.current?.pause()} onClick={e=>{if(e.target===tour.current)closeTour();}}><div><button type="button" aria-label="Close video" className="dialog-close" onClick={closeTour}><X size={20}/></button><video ref={film} controls playsInline preload="none" poster="/media/app-ui-poster.webp"><source src="/media/app-ui-tour.mp4" type="video/mp4"/></video><p>Betterway mobile experience · Illustrative product walkthrough</p></div></dialog>
   </section>;

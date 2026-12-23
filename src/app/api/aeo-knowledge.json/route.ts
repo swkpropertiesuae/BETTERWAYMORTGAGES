@@ -28,7 +28,7 @@ export const GET = () => {
         betterHub: `${SITE.url}/hub`,
         betterCore: `${SITE.url}/edge`,
         betterClose: `${SITE.url}/concierge`,
-        betterVault: `${SITE.url}/portal/login`,
+        betterVault: SITE.hubUrl,
         betterDesk: `${SITE.url}/hot-offers`,
       },
       operatingPlatform: SITE.osUrl,

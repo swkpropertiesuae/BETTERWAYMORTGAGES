@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HUB } from '@/data/hub-links';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, FileCheck2, Handshake, Smartphone, TrendingUp } from 'lucide-react';
 import { Cta, SculptedHeroEars, SectionTag } from '@/components/ui';
@@ -63,10 +64,10 @@ export default function HubPage() {
                   co-branded DBR calculators, and BetterCore milestone tracking.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
-                  <Cta href="/partners/register" tone="light">
+                  <Cta href={HUB.partnerApply} external tone="light">
                     Join BetterHub
                   </Cta>
-                  <Cta href="/partners/login" tone="ghost">
+                  <Cta href={HUB.partnerSignIn} external tone="ghost">
                     Partner sign-in
                   </Cta>
                 </div>

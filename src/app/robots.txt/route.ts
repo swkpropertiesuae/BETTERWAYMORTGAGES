@@ -38,19 +38,15 @@ Allow: /
 ${bots
     .map(
       (b) =>
-        `User-agent: ${b}\nAllow: /\nDisallow: /portal/\nDisallow: /partners/dashboard\nDisallow: /partners/payouts\nDisallow: /api/os/\nDisallow: /api/cms/\nDisallow: /api/portal/\nDisallow: /api/partner/\nDisallow: /api/apply\n`,
+        `User-agent: ${b}\nAllow: /\nDisallow: /portal/\nDisallow: /partners/payouts\nDisallow: /api/os/\nDisallow: /api/cms/\n`,
     )
     .join('\n')}
 User-agent: *
 Allow: /
 Disallow: /portal/
-Disallow: /partners/dashboard
 Disallow: /partners/payouts
 Disallow: /api/os/
 Disallow: /api/cms/
-Disallow: /api/portal/
-Disallow: /api/partner/
-Disallow: /api/apply
 
 Sitemap: ${SITE.url}/sitemap.xml
 # LLMs index: ${SITE.url}/llms.txt

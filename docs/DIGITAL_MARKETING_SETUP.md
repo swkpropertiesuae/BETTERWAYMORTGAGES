@@ -16,8 +16,8 @@ All website forms post through one client function, `sendLeadToOs()` in `src/lib
 | Careers expression of interest (`/careers`) | `careers-interest`: `source: "careers"`, topic `Careers application — <role>`, **not** counted as an ad conversion |
 | Private rate request (`RateRequestCard` on `/rates`, bank pages, Arabic bank pages) | `rate-request` |
 | Service booking (`/services`: valuation, conveyancing and transfer, life and home insurance) | `service-booking` |
-| Online application (`/apply`) | `online-application`: separate route, `/api/apply`, opens a case and portal login (see [PORTALS_AND_OS.md](PORTALS_AND_OS.md)) |
-| Website live chat | separate route, `/api/os/live-chat` |
+| Online application | in the Betterway Hub, not on the website (see [PORTALS_AND_OS.md](PORTALS_AND_OS.md)) |
+| Website live chat | separate routes, `/api/os/live-chat` and `/api/os/live-chat/poll` |
 
 `POST /api/os/leads` validates and allow-lists the fields, signs them with `BW_INTAKE_HMAC_SECRET`
 (`x-betterway-signature: sha256=…`) and forwards them to `BW_OS_INTERNAL_URL/api/v1/intake/leads`.

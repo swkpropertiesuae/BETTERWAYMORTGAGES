@@ -30,5 +30,6 @@ test('legacy redirects are permanent (301/308) so search engines move the rankin
   const cfg = (await load()).default;
   const all = await cfg.redirects();
   assert.ok(all.find((r) => r.source === '/calculator')?.permanent);
-  assert.ok(all.every((r) => r.permanent));
+  // The Hub redirects are temporary on purpose (see hub-and-chat.test.ts); everything inside the site is permanent.
+  assert.ok(all.filter((r) => r.destination.startsWith('/')).every((r) => r.permanent));
 });

@@ -1,4 +1,4 @@
-import { SITE } from '@/data/site';
+import { HUB } from '@/data/hub-links';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight, Info } from 'lucide-react';
@@ -16,7 +16,6 @@ export default function AppShell({
   sub,
   nav,
   active,
-  live = false,
   children,
 }: {
   title: string;
@@ -24,28 +23,10 @@ export default function AppShell({
   sub?: string;
   nav: [string, string][];
   active: string;
-  live?: boolean;
   children: ReactNode;
 }) {
   const isPartner = active.startsWith('/partners');
-  const cta = isPartner ? { href: '/partners/login', label: 'Partner sign-in' } : { href: '/portal/login', label: 'Sign in to your application' };
-  if (live) {
-    return (
-      <div className="bg-transparent">
-        <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
-          <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
-            <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
-            <div className="wrap relative z-10 py-8 lg:py-10">
-              <SectionTag light>{title}</SectionTag>
-              <h1 className="mt-3 max-w-4xl !text-[clamp(1.75rem,3.2vw,2.5rem)] !text-white">{heading}</h1>
-              {sub && <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-white/85">{sub}</p>}
-            </div>
-          </div>
-        </section>
-        <div className="wrap py-8 lg:py-10">{children}</div>
-      </div>
-    );
-  }
+  const cta = isPartner ? { href: HUB.partnerSignIn, label: 'Partner sign-in' } : { href: HUB.clientSignIn, label: 'Sign in to your application' };
   return (
     <div className="bg-transparent">
       <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
@@ -101,19 +82,16 @@ export default function AppShell({
 }
 
 export const PORTAL_NAV: [string, string][] = [
-  ['Apply online', '/apply'],
-  ['My application', '/portal/dashboard'],
+  ['Apply online', HUB.clientApply],
   ['Document checklist', '/portal/vault'],
   ['Closing checklist', '/portal/closing-pack'],
   ['Refinance review', '/portal/homeowner-radar'],
-  ['Sign in', '/portal/login'],
+  ['Sign in', HUB.clientSignIn],
 ];
 export const HUB_NAV: [string, string][] = [
   ['Partner programme', '/partners'],
-  ['My referrals', '/partners/dashboard'],
   ['Calculator links', '/partners/co-branded-tools'],
   ['Commercial terms', '/partners/payouts'],
   ['Apply as a partner', '/partners/register'],
-  ['Sign in', '/partners/login'],
-  ['Open Partner Hub', SITE.hubUrl],
+  ['Sign in to the Partner Hub', HUB.partnerSignIn],
 ];
