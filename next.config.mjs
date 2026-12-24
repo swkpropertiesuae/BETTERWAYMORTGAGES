@@ -138,7 +138,7 @@ export default {
         ],
       },
       {
-        source: '/og.png',
+        source: '/og/:path*',
         headers: [
           { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
           { key: 'Cache-Control', value: 'public, max-age=86400' },

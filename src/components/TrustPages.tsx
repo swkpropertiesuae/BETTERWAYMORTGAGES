@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { fitTitle, fitDescription, hreflang } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, hreflang, ogImage } from '@/lib/seo-meta';
 import { CtaBand, FaqList, PageHero, Section } from '@/components/ui';
 import {
   PAID,
@@ -19,7 +19,7 @@ export function paidMetadata(l: TrustLocale): Metadata {
     title: fitTitle(c.metaTitle),
     description: fitDescription(c.metaDescription),
     alternates: { canonical: trustPath(l, 'how-we-get-paid'), languages: hreflang(trustPath(l, 'how-we-get-paid'), trustAlternates('how-we-get-paid')) },
-    openGraph: { type: 'website', siteName: 'Betterway Mortgages', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages' }], locale: OG_LOCALE[l], url: trustPath(l, 'how-we-get-paid') },
+    openGraph: { type: 'website', siteName: 'Betterway Mortgages', images: [ogImage(trustPath(l, 'how-we-get-paid'))], locale: OG_LOCALE[l], url: trustPath(l, 'how-we-get-paid') },
   };
 }
 
@@ -29,7 +29,7 @@ export function securityMetadata(l: TrustLocale): Metadata {
     title: fitTitle(c.metaTitle),
     description: fitDescription(c.metaDescription),
     alternates: { canonical: trustPath(l, 'data-security'), languages: hreflang(trustPath(l, 'data-security'), trustAlternates('data-security')) },
-    openGraph: { type: 'website', siteName: 'Betterway Mortgages', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages' }], locale: OG_LOCALE[l], url: trustPath(l, 'data-security') },
+    openGraph: { type: 'website', siteName: 'Betterway Mortgages', images: [ogImage(trustPath(l, 'data-security'))], locale: OG_LOCALE[l], url: trustPath(l, 'data-security') },
   };
 }
 

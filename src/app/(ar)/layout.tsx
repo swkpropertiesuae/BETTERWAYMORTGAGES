@@ -13,7 +13,7 @@ import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
 import { LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
 import { HUB } from '@/data/hub-links';
 import { AR_UI } from '@/data/ar';
-import { fitDescription } from '@/lib/seo-meta';
+import { fitDescription, ogImage } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     other: [{ rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#0E6954' }],
   },
   manifest: '/site.webmanifest',
-  openGraph: { locale: 'ar_AE', images: [{ url: '/og.png', width: 1200, height: 630 }] },
+  openGraph: { locale: 'ar_AE', images: [ogImage('/ar')] },
 };
 
 export const viewport: Viewport = { themeColor: '#070E1A' };
