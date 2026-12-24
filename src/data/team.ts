@@ -94,6 +94,26 @@ export const EXECUTIVE_LEADERSHIP: readonly ExecutiveProfile[] = [
 
 export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
   {
+    slug: 'sayed-mohammad-bashiruddin',
+    name: 'Sayed Mohammad Bashiruddin',
+    nameAr: 'سيد محمد بشير الدين',
+    designation: 'Senior Advisor',
+    department: 'Mortgage & Real Estate Advisory',
+    category: 'Advisory',
+    email: 'sayed@betterwaymortgages.com',
+    portrait8k: '/staff/8k/sayed-mohammad-bashiruddin-8k.webp',
+    portrait: '/staff/sayed-mohammad-bashiruddin-portrait.webp',
+    portrait1080: '/staff/sayed-mohammad-bashiruddin-portrait-1080.webp',
+    avatar: '/staff/sayed-mohammad-bashiruddin.jpg',
+    avatarWebp: '/staff/sayed-mohammad-bashiruddin.webp',
+    main: '/staff/main/sayed-mohammad-bashiruddin',
+    aspect: 'portrait',
+    summary:
+      'Brings 20+ years of experience across mortgages and real estate, helping buyers and investors weigh the property and the loan together, from the first budget conversation to the final bank offer.',
+    specialties: ['20+ Years in Mortgages & Real Estate', 'Property Purchase & Finance Planning', 'Buyer & Investor Guidance'],
+    languages: ['English'],
+  },
+  {
     slug: 'daniel-xavier',
     name: 'Daniel Xavier',
     nameAr: 'دانيال خافيير',
@@ -171,26 +191,6 @@ export const TEAM_SPECIALISTS: readonly TeamSpecialist[] = [
     summary:
       'Leads Betterway’s IT architecture, BetterHub & BetterCore digital ecosystem, multilingual web growth, and data-driven marketing connecting UAE property buyers to our advisors.',
     specialties: ['IT & Platform Engineering', 'Digital Growth & SEO/AEO', 'BetterHub & Campaign Architecture'],
-    languages: ['English'],
-  },
-  {
-    slug: 'asif-khan',
-    name: 'Asif Khan',
-    nameAr: 'آصف خان',
-    designation: 'Advisor',
-    department: 'Mortgage Advisory',
-    category: 'Advisory',
-    email: 'asif@betterwaymortgages.com',
-    portrait8k: '/staff/8k/asif-khan-8k.webp',
-    portrait: '/staff/asif-khan-portrait.webp',
-    portrait1080: '/staff/asif-khan-portrait-1080.webp',
-    avatar: '/staff/asif-khan.jpg',
-    avatarWebp: '/staff/asif-khan.webp',
-    main: '/staff/main/asif-khan',
-    aspect: 'portrait',
-    summary:
-      'Advises homebuyers and existing UAE borrowers 1-on-1 on fixed-to-revert rate structures, buyout refinancing break-even analysis, and upfront Dubai Land Department closing budgets.',
-    specialties: ['First-Home Resident Mortgages', 'Buyout & Refinance Modelling', 'Islamic & Conventional Comparison'],
     languages: ['English'],
   },
   {

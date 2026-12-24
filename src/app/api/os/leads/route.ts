@@ -188,7 +188,6 @@ export async function POST(req: Request) {
               designation: 'Mortgage Specialist',
               email: SITE.email,
             },
-            osPortalUrl: SITE.osPortalUrl,
           });
         }
       } catch {
@@ -216,7 +215,6 @@ export async function POST(req: Request) {
           designation: 'Mortgage Specialist',
           email: SITE.email,
         },
-        osPortalUrl: SITE.osPortalUrl,
       },
       { status: 202 },
     );

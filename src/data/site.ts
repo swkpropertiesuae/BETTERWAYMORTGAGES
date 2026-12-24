@@ -11,12 +11,9 @@ export const SITE = {
   url: SITE_URL,
   /** Every domain the website is served on. Email stays on betterwaymortgages.com. */
   domains: ['betterwaymortgages.ae', 'betterwaymortgages.com'],
+  /** Server-side only (leads, live chat, CMS). Links for visitors come from hub-links.ts. */
   osUrl: OS_BASE_URL,
-  osPortalUrl: `${OS_BASE_URL}/portal`,
-  osPartnerHubUrl: `${OS_BASE_URL}/os/partners`,
-  osLoginUrl: `${OS_BASE_URL}/login`,
   osLeadIntakeUrl: `${OS_BASE_URL}/api/v1/intake/leads`,
-  portalUrl: 'https://portal.betterwaymortgages.ae',
   hubUrl: 'https://hub.betterwaymortgages.ae',
   /** Main line: calls and WhatsApp. */
   phone: '+971 55 155 4680',

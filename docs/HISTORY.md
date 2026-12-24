@@ -5,6 +5,13 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Every platform link opens the Betterway Hub.** BetterCore in the menu, the footer (six languages) and the home page
+  opens `https://hub.betterwaymortgages.ae` for now instead of `/edge`, and the sign-in button on `/edge` no longer opens
+  Betterway OS. `llms.txt` and `/api/aeo-knowledge.json` name the Hub too. The unused OS and portal sign-in addresses are
+  gone from `src/data/site.ts`, and `/api/os/leads` no longer returns `osPortalUrl`. Leads and live chat still go to
+  Betterway OS through the website's own server.
+- **Team change.** A Senior Advisor with 20+ years in mortgages and real estate joins the team page, third after the
+  Executive Director; one Advisor's profile and photos are removed. The team is still eight people.
 - **A share picture for every section.** A link pasted in WhatsApp, Facebook, LinkedIn or X shows a card for its section
   (12 in English, one each for Arabic, Russian, Chinese, French and Spanish), chosen from the first part of the path by
   `ogImage()` in `src/lib/seo-meta.ts`. Before, nearly every page used `og.png`, which printed the old `.com` address,

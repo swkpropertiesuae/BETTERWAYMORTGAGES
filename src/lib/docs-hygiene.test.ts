@@ -12,7 +12,7 @@ const NAME_HASHES = new Set([
   'fe5cb28787292b3c', '589a580f86a8cdd4', '70aa540496e51218', '1237d3c52dbcb5d4', 'bd3dae5fb91f88a4',
   'a95dc4e899ac156e', '3f5b88ecafa0f2f3', 'c9195c88bc434f9d', 'cb95acd0fc583698', '8dd4dbe3f9ba25d7',
   '5f8b94103b61ea6c', '03b0c33037362671', '37d723aa09a04f36', 'a5c383ee8e73ccf9', 'a95b50b7bda3675a',
-  'ef44d30c7cd20680', '19b24830b3da3037', 'dddb2a3c057705bf',
+  'ef44d30c7cd20680', '19b24830b3da3037', 'dddb2a3c057705bf', '09ddf603aa242695',
   // Russian spellings
   'd41a6c7a702f02da', '4bf5ac5f731f4ecd', 'b626eabc65b8e0de', 'fbc7b82c327d1db9', '52ea2fb438796c43',
   '2f6bfe00f5f57e73', '1c57af4fbf1ec268', 'ebfc653f5e6fe95e', 'e86a78b73c229093', 'cbc7be7ab39a9b04',

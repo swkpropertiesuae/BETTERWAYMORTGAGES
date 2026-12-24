@@ -198,7 +198,6 @@ export function LeadForm({
     syncedToOs: boolean;
     referenceCode: string;
     assignedAdvisor?: { name: string; designation: string };
-    osPortalUrl: string;
   } | null>(null);
 
   useEffect(() => {
