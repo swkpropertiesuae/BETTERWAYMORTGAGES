@@ -94,7 +94,22 @@ export function fitDescription(input: string | null | undefined): string | undef
 // Open Graph for one page. Next.js replaces (does not merge) the layout's
 // openGraph when a page sets its own, so this repeats the shared defaults and
 // points og:url at the page's canonical address instead of the home page.
-const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages' };
+//
+// The picture shown when a link is shared: one per section, by the first part of the path. Sections not
+// listed get the home card. The files are rendered by scripts/media/og-cards.mjs.
+const OG_CARDS: Record<string, string> = {
+  ar: 'ar', ru: 'ru', zh: 'zh', fr: 'fr', es: 'es',
+  rates: 'rates', mortgages: 'mortgages', areas: 'areas', handover: 'handover', contact: 'contact', 'hot-offers': 'offers',
+  calculators: 'calculators', affordability: 'calculators', tools: 'calculators',
+  insights: 'guides', guides: 'guides', downloads: 'guides',
+  apply: 'apply', 'get-started': 'apply',
+  'about-us': 'about', 'our-underwriters': 'about', reviews: 'about', careers: 'about',
+  services: 'services', concierge: 'services', advisory: 'services',
+};
+
+export function ogImage(path: string, alt = 'Betterway Mortgages') {
+  return { url: `/og/${OG_CARDS[path.split('/')[1]] ?? 'home'}.jpg`, width: 1200, height: 630, type: 'image/jpeg', alt };
+}
 
 export const CLIENT_PORTAL_OG_IMAGE = {
   url: '/brand/og-client-portal.jpg?v=20261221',
@@ -118,7 +133,7 @@ export function pageOg(
   title: TitleOutput | string,
   description: string | undefined,
   canonical: string,
-  image: OgImageDescriptor = OG_IMAGE,
+  image: OgImageDescriptor = ogImage(canonical),
 ) {
   const plain = typeof title === 'string' ? title : title?.absolute;
   const arabic = canonical === '/ar' || canonical.startsWith('/ar/');
@@ -136,7 +151,7 @@ export function pageOg(
 export function pageTwitter(
   title: TitleOutput | string,
   description: string | undefined,
-  image: OgImageDescriptor = OG_IMAGE,
+  image: OgImageDescriptor,
 ) {
   const plain = typeof title === 'string' ? title : title?.absolute;
   return {

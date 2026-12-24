@@ -40,7 +40,7 @@ export function enhancedOrgSchema() {
       width: 3200,
       height: 962,
     },
-    image: `${SITE.url}/og.png`,
+    image: `${SITE.url}/og/home.jpg`,
     description:
       'Independent Dubai & UAE mortgage advisory comparing 24 licensed conventional and Islamic lenders under Central Bank of the UAE (CBUAE) and Dubai Land Department (DLD) rules.',
     telephone: SITE.phoneHref.replace('tel:', ''),

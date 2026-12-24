@@ -33,7 +33,8 @@ test('descriptions end on a sentence or word within 160', () => {
   assert.ok(e.length <= 160 && e.endsWith('…'));
 });
 
-import { CLIENT_PORTAL_OG_IMAGE, PARTNER_HUB_OG_IMAGE, hreflang, pageOg, pageTwitter } from '@/lib/seo-meta';
+import { existsSync, statSync } from 'node:fs';
+import { CLIENT_PORTAL_OG_IMAGE, PARTNER_HUB_OG_IMAGE, hreflang, ogImage, pageOg, pageTwitter } from '@/lib/seo-meta';
 
 test('hreflang lists the page itself and an English x-default', () => {
   assert.deepEqual(hreflang('/rates/fab', { 'ar-AE': '/ar/rates/fab' }), {
@@ -61,4 +62,15 @@ test('portal and partner hub OG helpers attach 1200x630 JPEG preview cards', () 
   const hubTw = pageTwitter('BetterHub', 'Partner portal', PARTNER_HUB_OG_IMAGE);
   assert.equal(hubTw.card, 'summary_large_image');
   assert.match(hubTw.images[0], /\/brand\/og-partner-hub\.jpg/);
+});
+
+test('every section has its own share picture on disk, small enough for WhatsApp', () => {
+  assert.equal(pageOg('x', 'd', '/rates/fab').images[0].url, '/og/rates.jpg');
+  assert.equal(pageOg('x', 'd', '/ar/rates/fab').images[0].url, '/og/ar.jpg');
+  for (const path of ['/', '/edge']) assert.equal(ogImage(path).url, '/og/home.jpg');
+  for (const path of ['/', '/ar', '/ru', '/zh', '/fr', '/es', '/rates', '/mortgages', '/areas', '/handover', '/contact', '/hot-offers', '/calculators', '/insights', '/apply', '/about-us', '/services']) {
+    const file = `public${ogImage(path).url}`;
+    assert.ok(existsSync(file), file);
+    assert.ok(statSync(file).size < 300_000, `${file} is over 300 KB`);
+  }
 });

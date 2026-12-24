@@ -8,7 +8,7 @@ import InnerHeroShowcase, { type InnerShowcaseVariant } from '@/components/hero/
 import { PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
 import { SITE } from '@/data/site';
 import { speakablePageSchema } from '@/lib/seo-schema';
-import { fitTitle, fitDescription } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, ogImage } from '@/lib/seo-meta';
 
 function topicShowcaseVariant(category: string): InnerShowcaseVariant {
   if (category.includes('Rates')) return 'rates';
@@ -39,7 +39,7 @@ export async function generateMetadata({
       title: topic.title,
       description: topic.description,
       url: `${SITE.url}/insights/${topic.slug}`,
-      images: [{ url: '/og.png', width: 1200, height: 630, alt: topic.h1 }],
+      images: [ogImage('/insights', topic.h1)],
     },
   };
 }
@@ -67,7 +67,7 @@ export default async function InsightTopicPage({
     author: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
     publisher: { '@id': `${SITE.url}/#org` },
     mainEntityOfPage: `${SITE.url}/insights/${topic.slug}`,
-    image: `${SITE.url}/og.png`,
+    image: `${SITE.url}${ogImage('/insights').url}`,
   };
 
   const faqLd = {

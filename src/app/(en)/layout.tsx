@@ -14,7 +14,7 @@ import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { Footer, JsonLd } from '@/components/ui';
 import { SITE } from '@/data/site';
 import { TRENDING_UAE_KEYWORDS, enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
-import { fitDescription, hreflang } from '@/lib/seo-meta';
+import { fitDescription, hreflang, ogImage } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -89,16 +89,12 @@ export const metadata: Metadata = {
     title: 'Betterway Mortgages — Dubai Home Mortgages & 24 UAE Banks Compared',
     description:
       'Compare 24 licensed UAE conventional & Islamic lenders, live CBUAE EIBOR fixings, 50% DBR headroom, and 4% DLD upfront fees across 6 languages & live currencies.',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Betterway Mortgages — Dubai Home Mortgages & UAE Advisory' }],
+    images: [ogImage('/', 'Betterway Mortgages — Dubai Home Mortgages & UAE Advisory')],
     locale: 'en_AE',
     alternateLocale: ['ar_AE', 'ru_RU', 'zh_CN', 'fr_FR', 'es_ES'],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Betterway Mortgages — Independent Dubai & UAE Mortgage Advisory',
-    description: 'Compare 24 UAE banks, daily CBUAE EIBOR fixings, 4% DLD closing fees, and multi-currency mortgage planning.',
-    images: ['/og.png'],
-  },
+  // Title, description and picture are left out on purpose: Next.js then takes them from each page's own openGraph.
+  twitter: { card: 'summary_large_image' },
   alternates: {
     canonical: '/',
     languages: hreflang('/', {
