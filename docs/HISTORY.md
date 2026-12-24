@@ -5,6 +5,14 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **The EIBOR job works, and the saved rate is current again.** `Refresh EIBOR snapshot` had failed on every run. A test
+  run showed that CBUAE answers the live site with the same bot check, so visitors were seeing the 6 November fixing,
+  with its date. We do not work around the check. The job now reads the official yearly workbook that CBUAE offers for
+  download on its rates page and updates each month (all 229 days of 2026 match the daily figures). It warns when the
+  saved fixing is over 7 days old and turns red only past 40. The saved fixings now run to 24 December. The rates page
+  is no longer tried for daily figures, because it carries none, which also spares a 1 MB download on each failed read.
+  The offers pop-up no longer says "Live" beside a saved number. Code in `src/lib/eibor.ts` and
+  `scripts/eibor-workbook.ts`.
 - **One look: the hero stands still and the headers show our people.** The home hero had five photographs that changed every
   8.5 seconds and four rotating headlines; it now has one photograph (Downtown at dusk) and one headline in every
   language. The slideshow controls, the lens flare and the moving film grain are gone. Inner pages no longer load the
