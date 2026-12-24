@@ -44,11 +44,12 @@ if (env.EIBOR_DATE?.trim()) {
   let found: Fixing[] = [];
   try { found = await fetchEiborHistory({}, 20000); } catch (e) {
     problems.push(reason(e));
+    let url = EIBOR_SOURCE; // the page that links the workbook, then the workbook itself
     try {
-      const url = workbookUrl((await fetchCbuae(EIBOR_SOURCE, {}, 20000)).toString('utf8'));
+      url = workbookUrl((await fetchCbuae(url, {}, 20000)).toString('utf8'));
       found = parseWorkbook(await fetchCbuae(url, {}, 20000));
       console.log(`Read ${found.length} fixings up to ${found[found.length - 1].date} from ${url}`);
-    } catch (e2) { problems.push(`Monthly workbook: ${reason(e2)}`); }
+    } catch (e2) { problems.push(`Monthly workbook (${new URL(url).pathname}: ${reason(e2)})`); }
   }
   const history = mergeFixings(current.history, found);
   let latest = current.latest;
