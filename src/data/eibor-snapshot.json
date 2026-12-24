@@ -1,161 +1,17 @@
 {
   "status": "snapshot",
   "source": "https://centralbank.ae/en/forex-eibor/eibor-rates/",
-  "retrievedAt": "2026-11-07T06:42:07.308303+00:00",
+  "retrievedAt": "2026-12-24T23:03:01.688Z",
   "latest": {
-    "overnight": 3.66539,
-    "oneMonth": 4.1425,
-    "threeMonth": 4.20677,
-    "sixMonth": 4.68714,
-    "oneYear": 4.80361,
-    "date": "2026-11-06",
-    "valueDate": "2026-11-10"
+    "overnight": 3.725,
+    "oneMonth": 4.27352,
+    "threeMonth": 4.41238,
+    "sixMonth": 4.6915,
+    "oneYear": 4.79247,
+    "date": "2026-11-30",
+    "valueDate": "2026-12-04"
   },
   "history": [
-    {
-      "overnight": 3.58117,
-      "oneMonth": 3.77938,
-      "threeMonth": 3.87313,
-      "sixMonth": 4.00521,
-      "oneYear": 4.25902,
-      "date": "2026-08-07",
-      "valueDate": "2026-08-11"
-    },
-    {
-      "overnight": 3.65096,
-      "oneMonth": 3.78166,
-      "threeMonth": 3.92566,
-      "sixMonth": 4.0125,
-      "oneYear": 4.26438,
-      "date": "2026-08-10",
-      "valueDate": "2026-08-12"
-    },
-    {
-      "overnight": 3.5576,
-      "oneMonth": 3.78288,
-      "threeMonth": 3.88794,
-      "sixMonth": 4.075,
-      "oneYear": 4.26102,
-      "date": "2026-08-11",
-      "valueDate": "2026-08-13"
-    },
-    {
-      "overnight": 3.47912,
-      "oneMonth": 3.75331,
-      "threeMonth": 3.84875,
-      "sixMonth": 4.0875,
-      "oneYear": 4.37409,
-      "date": "2026-08-12",
-      "valueDate": "2026-08-14"
-    },
-    {
-      "overnight": 3.44007,
-      "oneMonth": 3.75491,
-      "threeMonth": 3.93732,
-      "sixMonth": 4.075,
-      "oneYear": 4.27122,
-      "date": "2026-08-13",
-      "valueDate": "2026-08-17"
-    },
-    {
-      "overnight": 3.43915,
-      "oneMonth": 3.75042,
-      "threeMonth": 3.94565,
-      "sixMonth": 4.0125,
-      "oneYear": 4.29689,
-      "date": "2026-08-14",
-      "valueDate": "2026-08-18"
-    },
-    {
-      "overnight": 3.63236,
-      "oneMonth": 3.74749,
-      "threeMonth": 3.95729,
-      "sixMonth": 4.0625,
-      "oneYear": 4.14769,
-      "date": "2026-08-17",
-      "valueDate": "2026-08-19"
-    },
-    {
-      "overnight": 3.68168,
-      "oneMonth": 3.75083,
-      "threeMonth": 3.95189,
-      "sixMonth": 3.92996,
-      "oneYear": 4.19044,
-      "date": "2026-08-18",
-      "valueDate": "2026-08-20"
-    },
-    {
-      "overnight": 3.50447,
-      "oneMonth": 3.74753,
-      "threeMonth": 3.9081,
-      "sixMonth": 3.91218,
-      "oneYear": 4.21626,
-      "date": "2026-08-19",
-      "valueDate": "2026-08-21"
-    },
-    {
-      "overnight": 3.49412,
-      "oneMonth": 3.74173,
-      "threeMonth": 3.8218,
-      "sixMonth": 4.0015,
-      "oneYear": 4.22519,
-      "date": "2026-08-20",
-      "valueDate": "2026-08-24"
-    },
-    {
-      "overnight": 3.51964,
-      "oneMonth": 3.73703,
-      "threeMonth": 3.87949,
-      "sixMonth": 3.95296,
-      "oneYear": 4.23697,
-      "date": "2026-08-21",
-      "valueDate": "2026-08-25"
-    },
-    {
-      "overnight": 3.62877,
-      "oneMonth": 3.74201,
-      "threeMonth": 3.84014,
-      "sixMonth": 3.95837,
-      "oneYear": 4.24142,
-      "date": "2026-08-24",
-      "valueDate": "2026-08-26"
-    },
-    {
-      "overnight": 3.53107,
-      "oneMonth": 3.75168,
-      "threeMonth": 3.8722,
-      "sixMonth": 4.00502,
-      "oneYear": 4.25115,
-      "date": "2026-08-25",
-      "valueDate": "2026-08-27"
-    },
-    {
-      "overnight": 3.4,
-      "oneMonth": 3.74721,
-      "threeMonth": 3.97268,
-      "sixMonth": 4.0069,
-      "oneYear": 4.20867,
-      "date": "2026-08-26",
-      "valueDate": "2026-08-31"
-    },
-    {
-      "overnight": 3.40838,
-      "oneMonth": 3.7406,
-      "threeMonth": 3.86499,
-      "sixMonth": 4.02048,
-      "oneYear": 4.47101,
-      "date": "2026-08-27",
-      "valueDate": "2026-09-01"
-    },
-    {
-      "overnight": 3.47247,
-      "oneMonth": 3.72311,
-      "threeMonth": 3.85065,
-      "sixMonth": 4.01691,
-      "oneYear": 4.35724,
-      "date": "2026-08-31",
-      "valueDate": "2026-09-02"
-    },
     {
       "overnight": 3.47764,
       "oneMonth": 3.7643,
@@ -596,6 +452,150 @@
       "oneYear": 4.80361,
       "date": "2026-11-06",
       "valueDate": "2026-11-10"
+    },
+    {
+      "overnight": 3.73889,
+      "oneMonth": 4.14647,
+      "threeMonth": 4.32138,
+      "sixMonth": 4.57927,
+      "oneYear": 4.64194,
+      "date": "2026-11-09",
+      "valueDate": "2026-11-11"
+    },
+    {
+      "overnight": 3.63468,
+      "oneMonth": 4.15974,
+      "threeMonth": 4.36482,
+      "sixMonth": 4.63108,
+      "oneYear": 4.60334,
+      "date": "2026-11-10",
+      "valueDate": "2026-11-12"
+    },
+    {
+      "overnight": 3.64126,
+      "oneMonth": 4.15275,
+      "threeMonth": 4.33993,
+      "sixMonth": 4.55694,
+      "oneYear": 4.58893,
+      "date": "2026-11-11",
+      "valueDate": "2026-11-13"
+    },
+    {
+      "overnight": 3.65001,
+      "oneMonth": 4.15724,
+      "threeMonth": 4.39439,
+      "sixMonth": 4.44422,
+      "oneYear": 4.72473,
+      "date": "2026-11-12",
+      "valueDate": "2026-11-16"
+    },
+    {
+      "overnight": 3.62004,
+      "oneMonth": 4.1646,
+      "threeMonth": 4.40205,
+      "sixMonth": 4.50773,
+      "oneYear": 4.79855,
+      "date": "2026-11-13",
+      "valueDate": "2026-11-17"
+    },
+    {
+      "overnight": 3.81673,
+      "oneMonth": 4.17272,
+      "threeMonth": 4.24269,
+      "sixMonth": 4.52406,
+      "oneYear": 4.85267,
+      "date": "2026-11-16",
+      "valueDate": "2026-11-18"
+    },
+    {
+      "overnight": 3.62313,
+      "oneMonth": 4.19521,
+      "threeMonth": 4.39736,
+      "sixMonth": 4.50886,
+      "oneYear": 4.75061,
+      "date": "2026-11-17",
+      "valueDate": "2026-11-19"
+    },
+    {
+      "overnight": 3.64002,
+      "oneMonth": 4.19633,
+      "threeMonth": 4.29346,
+      "sixMonth": 4.62479,
+      "oneYear": 4.73744,
+      "date": "2026-11-18",
+      "valueDate": "2026-11-20"
+    },
+    {
+      "overnight": 3.63953,
+      "oneMonth": 4.19826,
+      "threeMonth": 4.41933,
+      "sixMonth": 4.60062,
+      "oneYear": 4.71836,
+      "date": "2026-11-19",
+      "valueDate": "2026-11-23"
+    },
+    {
+      "overnight": 3.74278,
+      "oneMonth": 4.20326,
+      "threeMonth": 4.31976,
+      "sixMonth": 4.57199,
+      "oneYear": 4.70947,
+      "date": "2026-11-20",
+      "valueDate": "2026-11-24"
+    },
+    {
+      "overnight": 3.81894,
+      "oneMonth": 4.21048,
+      "threeMonth": 4.39496,
+      "sixMonth": 4.47926,
+      "oneYear": 4.77817,
+      "date": "2026-11-23",
+      "valueDate": "2026-11-25"
+    },
+    {
+      "overnight": 3.66103,
+      "oneMonth": 4.21405,
+      "threeMonth": 4.51297,
+      "sixMonth": 4.55455,
+      "oneYear": 4.72013,
+      "date": "2026-11-24",
+      "valueDate": "2026-11-26"
+    },
+    {
+      "overnight": 3.68633,
+      "oneMonth": 4.21636,
+      "threeMonth": 4.45619,
+      "sixMonth": 4.57622,
+      "oneYear": 4.8247,
+      "date": "2026-11-25",
+      "valueDate": "2026-11-27"
+    },
+    {
+      "overnight": 3.63429,
+      "oneMonth": 4.21796,
+      "threeMonth": 4.36645,
+      "sixMonth": 4.46749,
+      "oneYear": 4.83811,
+      "date": "2026-11-26",
+      "valueDate": "2026-11-30"
+    },
+    {
+      "overnight": 3.68145,
+      "oneMonth": 4.18601,
+      "threeMonth": 4.4655,
+      "sixMonth": 4.695,
+      "oneYear": 4.86765,
+      "date": "2026-11-27",
+      "valueDate": "2026-12-01"
+    },
+    {
+      "overnight": 3.725,
+      "oneMonth": 4.27352,
+      "threeMonth": 4.41238,
+      "sixMonth": 4.6915,
+      "oneYear": 4.79247,
+      "date": "2026-11-30",
+      "valueDate": "2026-12-04"
     }
   ]
 }
