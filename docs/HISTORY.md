@@ -5,6 +5,11 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **A share picture for every section.** A link pasted in WhatsApp, Facebook, LinkedIn or X shows a card for its section
+  (12 in English, one each for Arabic, Russian, Chinese, French and Spanish), chosen from the first part of the path by
+  `ogImage()` in `src/lib/seo-meta.ts`. Before, nearly every page used `og.png`, which printed the old `.com` address,
+  and X showed the home page title on most pages. The files in `public/og`, and the cards the Betterway Hub uses, are
+  rendered by `scripts/media/og-cards.mjs`.
 - **Apply and Sign in open the Betterway Hub.** Every Apply and Sign-in button now opens
   `https://hub.betterwaymortgages.ae`, with a Sign in button in the header of every page. `/apply` and
   `/partners/register` explain the steps and lead there. The website's own application form, client and partner
