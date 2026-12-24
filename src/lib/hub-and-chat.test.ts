@@ -6,6 +6,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { HUB } from '../data/hub-links.ts';
 import { EXT_I18N } from '../data/i18n-extended.ts';
+import { NAV } from '../data/nav.ts';
 import { SITE } from '../data/site.ts';
 import { withPartnerCode } from './attribution.ts';
 import { POST as sendChat } from '../app/api/os/live-chat/route.ts';
@@ -20,6 +21,19 @@ test('Apply and Sign in open the Betterway Hub, and nothing on the site links to
     assert.doesNotMatch(code, /['"`}]\/(portal|partners)\/(login|dashboard)\b/, `${f} links to a page that moved to the Hub`);
     assert.doesNotMatch(code, /href[=:] ?['"]\/(apply|partners\/register)['"](?! ?\}\])/, `${f}: an Apply button must open the Hub`);
   }
+});
+
+test('no page links to Betterway OS or a portal address, and BetterCore opens the Hub', () => {
+  const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.tsx') || /(^|\/)(data\/(nav|i18n[^/]*|hub-links)|lib\/(feeds|lead-client)|aeo-knowledge\.json\/route)\.ts$/.test(f));
+  assert.ok(files.length > 50 && files.some((f) => f.endsWith('aeo-knowledge.json/route.ts')));
+  for (const f of files) {
+    const code = readFileSync(path.join('src', f), 'utf8');
+    assert.doesNotMatch(code, /SITE\.os[A-Z]|\b(os|portal)\.betterwaymortgages\./, `${f} links to Betterway OS; use HUB from hub-links.ts`);
+    assert.doesNotMatch(code, /href[=:] ?['"]\/edge['"]|', '\/edge'\]/, `${f}: BetterCore must open the Hub`);
+  }
+  const menu = NAV.flatMap((n) => n.cols ?? []).flatMap((c) => c.links);
+  assert.equal(menu.find((l) => l.label.startsWith('BetterCore'))?.href, HUB.home);
+  assert.equal(HUB.home, 'https://hub.betterwaymortgages.ae/');
 });
 
 test('old addresses lead to the Hub, with the partner or invite code', async () => {

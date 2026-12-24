@@ -1029,7 +1029,7 @@ export const FOOTER_LINKS_I18N: Record<
     ],
     colSuite: [
       ['BetterHub · RERA Agencies', '/hub'],
-      ['BetterCore · Brokerage OS', '/edge'],
+      ['BetterCore · Brokerage OS', HUB.home],
       ['Join BetterHub', '/partners'],
       ['BetterVault · Portal Login', HUB.clientSignIn],
       ['About Betterway', '/about-us'],
@@ -1055,7 +1055,7 @@ export const FOOTER_LINKS_I18N: Record<
     ],
     colSuite: [
       ['BetterHub · Для RERA-брокеров', '/hub'],
-      ['BetterCore · Брокерская ОС', '/edge'],
+      ['BetterCore · Брокерская ОС', HUB.home],
       ['Стать партнёром BetterHub', '/partners'],
       ['BetterVault · Вход в портал', HUB.clientSignIn],
       ['О компании Betterway', '/about-us'],
@@ -1081,7 +1081,7 @@ export const FOOTER_LINKS_I18N: Record<
     ],
     colSuite: [
       ['BetterHub · Agences RERA', '/hub'],
-      ['BetterCore · OS de courtage', '/edge'],
+      ['BetterCore · OS de courtage', HUB.home],
       ['Rejoindre BetterHub', '/partners'],
       ['BetterVault · Espace client', HUB.clientSignIn],
       ['À propos de Betterway', '/about-us'],
@@ -1107,7 +1107,7 @@ export const FOOTER_LINKS_I18N: Record<
     ],
     colSuite: [
       ['BetterHub · Agencias RERA', '/hub'],
-      ['BetterCore · OS hipotecario', '/edge'],
+      ['BetterCore · OS hipotecario', HUB.home],
       ['Unirse a BetterHub', '/partners'],
       ['BetterVault · Acceso portal', HUB.clientSignIn],
       ['Sobre Betterway', '/about-us'],
@@ -1133,7 +1133,7 @@ export const FOOTER_LINKS_I18N: Record<
     ],
     colSuite: [
       ['BetterHub · RERA 经纪门户', '/hub'],
-      ['BetterCore · 机构按揭系统', '/edge'],
+      ['BetterCore · 机构按揭系统', HUB.home],
       ['加入 BetterHub 合作网络', '/partners'],
       ['BetterVault · 客户门户登录', HUB.clientSignIn],
       ['关于 Betterway 团队', '/about-us'],
@@ -1159,7 +1159,7 @@ export const FOOTER_LINKS_I18N: Record<
     ],
     colSuite: [
       ['BetterHub · بوابة وسطاء ريرا', '/hub'],
-      ['BetterCore · نظام الوساطة', '/edge'],
+      ['BetterCore · نظام الوساطة', HUB.home],
       ['انضم لشبكة BetterHub', '/partners'],
       ['BetterVault · دخول البوابة', HUB.clientSignIn],
       ['عن بيترواي للتمويل العقاري', '/about-us'],

@@ -143,7 +143,7 @@ export default function HotOffersPopup() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const advisor = FEMALE_ADVISORS[advisorIdx] ?? TEAM_SPECIALISTS[2];
+  const advisor = FEMALE_ADVISORS[advisorIdx] ?? FEMALE_ADVISORS[0];
   const offer = liveOffers[offerIdx] ?? liveOffers[0] ?? HOT_OFFERS[0];
 
   useEffect(() => {

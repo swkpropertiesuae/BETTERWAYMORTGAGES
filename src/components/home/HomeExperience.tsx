@@ -598,7 +598,7 @@ export default function HomeExperience({ beforeFinal }: { beforeFinal?: React.Re
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
-                  <Link href="/edge" className="homy-btn homy-btn--white bw-btn--sm">
+                  <Link href={HUB.home} className="homy-btn homy-btn--white bw-btn--sm">
                     <span>{t.suite.betterCoreCta}</span>
                     <span className="homy-btn__disc !h-6 !w-6" aria-hidden="true">
                       <ArrowRight size={13} strokeWidth={2.2} />

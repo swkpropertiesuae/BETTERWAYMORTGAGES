@@ -6,11 +6,10 @@ import { SITE } from '../data/site.ts';
 import { ALL_TEAM_MEMBERS, EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '../data/team.ts';
 import { buildOsLeadPayload, createLocalEnquiryReference } from './os-interconnect.ts';
 
-test('SITE exposes Betterway OS interconnection URLs (osUrl, osPortalUrl, osPartnerHubUrl, osLoginUrl)', () => {
+test('SITE keeps only the server-side Betterway OS addresses; there is no OS or portal sign-in link to use by mistake', () => {
   assert.ok(SITE.osUrl);
-  assert.ok(SITE.osPortalUrl.endsWith('/portal'));
-  assert.ok(SITE.osPartnerHubUrl.endsWith('/partners'));
-  assert.ok(SITE.osLoginUrl.endsWith('/login'));
+  assert.ok(SITE.osLeadIntakeUrl.endsWith('/api/v1/intake/leads'));
+  for (const gone of ['osPortalUrl', 'osPartnerHubUrl', 'osLoginUrl', 'portalUrl']) assert.ok(!(gone in SITE), gone);
 });
 
 test('buildOsLeadPayload normalizes website enquiries, partner RERA metadata, and consultation slots for Betterway OS', () => {
@@ -49,9 +48,14 @@ test('official Betterway leadership (Warda Kapadia & Shabib Siraj) and all 8 eye
   assert.match(EXECUTIVE_LEADERSHIP[1]?.bio ?? '', /8\+ years/i);
   assert.equal(TEAM_SPECIALISTS.length, 6);
   assert.equal(ALL_TEAM_MEMBERS.length, 8);
+  assert.deepEqual(
+    ALL_TEAM_MEMBERS.slice(0, 4).map((m) => m.slug),
+    ['warda-kapadia', 'shabib-siraj', 'sayed-mohammad-bashiruddin', 'daniel-xavier'],
+  );
+  assert.match(ALL_TEAM_MEMBERS[2].summary, /20\+ years/);
 
   for (const m of ALL_TEAM_MEMBERS) {
-    for (const rel of [m.portrait8k, m.portrait, m.portrait1080, m.avatar, m.avatarWebp]) {
+    for (const rel of [m.portrait8k, m.portrait, m.portrait1080, m.avatar, m.avatarWebp, `${m.main}-sm.webp`, `${m.main}-lg.webp`]) {
       const full = path.resolve(process.cwd(), 'public', rel.replace(/^\//, ''));
       assert.ok(existsSync(full), `Missing staff portrait asset: ${rel}`);
       assert.ok(statSync(full).size > 5_000, `Staff portrait asset looks empty: ${rel}`);

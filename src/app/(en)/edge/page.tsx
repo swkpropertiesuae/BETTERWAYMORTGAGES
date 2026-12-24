@@ -5,7 +5,7 @@ import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import LogoMarquee from '@/components/LogoMarquee';
 import FlagshipCta from '@/components/ui/FlagshipCta';
 import { BANKS } from '@/data/banks';
-import { SITE } from '@/data/site';
+import { HUB } from '@/data/hub-links';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
@@ -61,7 +61,7 @@ export default function EdgePage() {
                   <Cta href="/contact" tone="light">
                     Request BetterCore Demo
                   </Cta>
-                  <Cta href={SITE.osLoginUrl} tone="ghost" external className="!border-white/30 !text-white hover:!bg-white/10">
+                  <Cta href={HUB.clientSignIn} tone="ghost" external className="!border-white/30 !text-white hover:!bg-white/10">
                     Sign in to BetterVault
                   </Cta>
                 </div>

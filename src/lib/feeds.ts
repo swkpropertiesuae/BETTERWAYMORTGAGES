@@ -69,7 +69,7 @@ ${sec('Cornerstone guides', by(10))}
 
 ## Betterway Exclusive Platforms
 - [BetterHub — RERA Real Estate Agency Portal](${SITE.url}/hub)
-- [BetterCore — UAE Mortgage Operating Infrastructure](${SITE.url}/edge)
+- [BetterCore — UAE Mortgage Operating Infrastructure](${SITE.hubUrl})
 - [BetterClose — Property Budget, Form F & Transfer Desk](${SITE.url}/concierge)
 - [Betterway Hub: apply, sign in, documents and progress](${SITE.hubUrl})
 - [BetterDesk — Priority 24-Bank Advisory](${SITE.url}/hot-offers)

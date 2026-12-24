@@ -73,7 +73,7 @@ export const NAV: NavItem[] = [
       {
         title: 'BetterCore & BetterVault',
         links: [
-          { label: 'BetterCore Platform', href: '/edge', desc: 'Practice infrastructure' },
+          { label: 'BetterCore Platform', href: HUB.home, desc: 'Practice infrastructure' },
           { label: 'Client Portal Sign-In', href: HUB.clientSignIn, desc: 'Documents & progress' },
           { label: 'Conveyancing Desk', href: '/advisory/rera-conveyancing-services', desc: 'Trustee execution' },
         ],

@@ -1,6 +1,5 @@
 'use client';
 
-import { SITE } from '@/data/site';
 import { getAttribution } from '@/lib/attribution';
 import { newEventId, trackLead } from '@/lib/analytics';
 import { buildOsLeadPayload, createLocalEnquiryReference, type WebsiteEnquiryInput } from '@/lib/os-interconnect';
@@ -10,7 +9,6 @@ export interface LeadResult {
   syncedToOs: boolean;
   referenceCode: string;
   assignedAdvisor?: { name: string; designation: string; email: string };
-  osPortalUrl: string;
 }
 
 /**
@@ -49,7 +47,6 @@ export async function sendLeadToOs(
     ok: false,
     syncedToOs: false,
     referenceCode: createLocalEnquiryReference(name, phone),
-    osPortalUrl: SITE.osPortalUrl,
   };
 
   try {
@@ -65,7 +62,6 @@ export async function sendLeadToOs(
         syncedToOs: Boolean(data.syncedToOs),
         referenceCode: data.referenceCode || result.referenceCode,
         assignedAdvisor: data.assignedAdvisor,
-        osPortalUrl: SITE.osPortalUrl,
       };
     }
   } catch {
