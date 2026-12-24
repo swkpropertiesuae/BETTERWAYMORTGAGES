@@ -28,73 +28,39 @@ export function parseEibor(html: string): Fixing[] {
   return rows.slice(-HISTORY_DAYS);
 }
 
-const HEADERS = { 'Accept-Language': 'en', 'User-Agent': 'Mozilla/5.0 (compatible; EiborReader/1.0)' };
+const HEADERS = { Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en', 'User-Agent': 'Mozilla/5.0 (compatible; EiborReader/1.0)' };
 
 /** CBUAE sits behind Cloudflare, which answers many automated requests with a "Just a moment..." bot check instead of the data. */
 function isBotCheck(res: Response, body: string): boolean {
   return res.headers.get('cf-mitigated') === 'challenge' || /_cf_chl_opt|<title>Just a moment/i.test(body);
 }
 
-function notInFuture(history: Fixing[]): Fixing[] {
-  if (Date.parse(history[history.length - 1].date) > Date.now() + 86400000) throw new Error('Future fixing date');
-  return history;
+/** Fetches a public CBUAE address with our own name on the request. A bot check is respected: it is reported, never worked around. */
+export async function fetchCbuae(url: string, init: RequestInit & { next?: { revalidate: number } } = {}, timeoutMs = 12000): Promise<Buffer> {
+  const res = await fetch(url, { ...init, headers: HEADERS, signal: AbortSignal.timeout(timeoutMs) });
+  const body = Buffer.from(await res.arrayBuffer());
+  if (isBotCheck(res, body.toString('utf8', 0, 20000))) throw new Error('blocked by a bot check');
+  if (!res.ok) throw new Error(`responded ${res.status}`);
+  return body;
 }
 
 /**
- * Reads the published fixings from the CBUAE data address, or throws saying why it could not. The public rates page is
- * not a second source: since late 2026 it loads its figures from this same address and carries none itself.
+ * Reads the daily fixings from the CBUAE data address, or throws saying why it could not. The public rates page is not a
+ * second source: since late 2026 it loads its figures from this same address and carries none itself.
  */
 export async function fetchEiborHistory(init: RequestInit & { next?: { revalidate: number } } = {}, timeoutMs = 12000): Promise<Fixing[]> {
   try {
-    const res = await fetch(EIBOR_ENDPOINT, { ...init, headers: { ...HEADERS, Accept: 'text/html,application/xhtml+xml' }, signal: AbortSignal.timeout(timeoutMs) });
-    const body = await res.text();
-    if (isBotCheck(res, body)) throw new Error('blocked by a bot check');
-    if (!res.ok) throw new Error(`responded ${res.status}`);
-    try { return notInFuture(parseEibor(body)); } catch (e) {
+    const body = (await fetchCbuae(EIBOR_ENDPOINT, init, timeoutMs)).toString('utf8');
+    let history: Fixing[];
+    try { history = parseEibor(body); } catch (e) {
       // Name the page that came back so a failed run shows what CBUAE sent instead of the rates.
       const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(body)?.[1].replace(/\s+/g, ' ').trim().slice(0, 80);
       throw new Error(`${e instanceof Error ? e.message : String(e)}${title ? ` (page title "${title}")` : ''}`);
     }
+    if (Date.parse(history[history.length - 1].date) > Date.now() + 86400000) throw new Error('Future fixing date');
+    return history;
   } catch (e) {
     throw new Error(`CBUAE unavailable (${new URL(EIBOR_ENDPOINT).pathname}: ${e instanceof Error ? e.message : String(e)})`);
-  }
-}
-
-/**
- * Checks the answer of our own /api/market/eibor and returns its fixings. Only an answer the site itself just read from
- * CBUAE counts: 'cached' is the saved snapshot coming back, so taking it would make old rates look new.
- */
-export function parseSiteFeed(payload: unknown): Fixing[] {
-  const d = (payload ?? {}) as { status?: unknown; source?: unknown; history?: unknown };
-  if (d.status === 'cached') throw new Error('the site could not reach CBUAE either and is showing the saved fixing');
-  if ((d.status !== 'current' && d.status !== 'stale') || d.source !== EIBOR_SOURCE || !Array.isArray(d.history) || !d.history.length) throw new Error('unexpected answer');
-  const day = (v: unknown) => {
-    if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v)) || new Date(v).toISOString().slice(0, 10) !== v) throw new Error('Invalid fixing date');
-    return v;
-  };
-  const rate = (v: unknown) => {
-    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 30) throw new Error('Invalid rate');
-    return v;
-  };
-  const rows = (d.history as Record<string, unknown>[]).map((r) => ({ date: day(r?.date), valueDate: day(r?.valueDate), overnight: rate(r?.overnight), oneMonth: rate(r?.oneMonth), threeMonth: rate(r?.threeMonth), sixMonth: rate(r?.sixMonth), oneYear: rate(r?.oneYear) }));
-  rows.sort((a, b) => a.date.localeCompare(b.date));
-  if (new Set(rows.map((r) => r.date)).size !== rows.length) throw new Error('Duplicate fixing dates');
-  return notInFuture(rows.slice(-HISTORY_DAYS));
-}
-
-/** Asks the live site for the fixings it read from CBUAE. For the refresh job, whose own requests CBUAE turns away. */
-export async function fetchSiteHistory(siteUrl: string, timeoutMs = 30000): Promise<Fixing[]> {
-  const url = `${siteUrl}/api/market/eibor`;
-  try {
-    const res = await fetch(url, { headers: { ...HEADERS, Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
-    const body = await res.text();
-    if (isBotCheck(res, body)) throw new Error('blocked by a bot check');
-    if (!res.ok) throw new Error(`responded ${res.status}`);
-    let json: unknown;
-    try { json = JSON.parse(body); } catch { throw new Error('unexpected answer'); }
-    return parseSiteFeed(json);
-  } catch (e) {
-    throw new Error(`Own site unavailable (${url}: ${e instanceof Error ? e.message : String(e)})`);
   }
 }
 
@@ -131,7 +97,8 @@ export function fixingFromInput(input: FixingInput, now = Date.now()): Fixing {
   return { date, valueDate, overnight: rate('Overnight', input.overnight), oneMonth: rate('1 month', input.oneMonth), threeMonth: rate('3 months', input.threeMonth), sixMonth: rate('6 months', input.sixMonth), oneYear: rate('1 year', input.oneYear) };
 }
 
-/** Adds a fixing, or corrects the one already saved for that date, keeping the newest HISTORY_DAYS in date order. */
-export function mergeFixing(history: Fixing[], fixing: Fixing): Fixing[] {
-  return [...history.filter(r => r.date !== fixing.date), fixing].sort((a, b) => a.date.localeCompare(b.date)).slice(-HISTORY_DAYS);
+/** Adds fixings, or corrects the ones already saved for those dates, keeping the newest HISTORY_DAYS in date order. */
+export function mergeFixings(history: Fixing[], added: Fixing[]): Fixing[] {
+  const byDate = new Map([...history, ...added].map((r) => [r.date, r]));
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-HISTORY_DAYS);
 }

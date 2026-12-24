@@ -1,8 +1,8 @@
 name: Refresh EIBOR snapshot
 
-# CBUAE publishes EIBOR on UAE business days. Pages carry the dated snapshot this workflow keeps, and show it whenever
-# the live request fails. CBUAE answers GitHub's requests with a bot check, so the job then asks our own site, which reads
-# the same fixings from its own server. The run turns red only once the saved fixing is more than 7 days old.
+# Pages carry the dated snapshot this workflow keeps, and show it whenever the live request to CBUAE fails. CBUAE answers
+# GitHub's requests for the daily figures with a bot check, so the job then reads the official workbook CBUAE offers for
+# download, updated at the start of each month. A warning means the saved fixing is over 7 days old; red, over 40 days.
 # To add a fixing by hand, Run workflow and copy one day's rates from https://centralbank.ae/en/forex-eibor/eibor-rates/
 on:
   schedule:
