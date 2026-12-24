@@ -73,7 +73,7 @@ const LTV_PROFILES = [
     deposit: '20%',
     term: '25 yrs',
     termAr: '25 سنة',
-    note: 'First UAE freehold home · salaried or self-employed',
+    note: 'Your first home in the UAE, salaried or self-employed',
     noteAr: 'المسكن الأول للتملك الحر في الإمارات · موظفين وأصحاب أعمال',
   },
   {
@@ -84,7 +84,7 @@ const LTV_PROFILES = [
     deposit: '15%',
     term: '25 yrs',
     termAr: '25 سنة',
-    note: 'Highest CBUAE first-home cap · Islamic & conventional',
+    note: 'The highest first-home limit, Islamic or conventional',
     noteAr: 'أعلى سقف تمويل من المصرف المركزي · تمويل إسلامي وتقليدي',
   },
   {
@@ -95,8 +95,8 @@ const LTV_PROFILES = [
     deposit: '30%',
     term: '25 yrs',
     termAr: '25 سنة',
-    note: 'Luxury villas & prime penthouses above AED 5,000,000',
-    noteAr: 'الفلل الفاخرة والعقارات التي تتجاوز 5 ملايين درهم',
+    note: 'A first home priced above AED 5 million',
+    noteAr: 'المسكن الأول الذي يتجاوز سعره 5 ملايين درهم',
   },
   {
     key: 'nonres',
@@ -106,7 +106,7 @@ const LTV_PROFILES = [
     deposit: '40–50%',
     term: '15–25 yrs',
     termAr: '15–25 سنة',
-    note: 'Remote pre-approval across selected UAE freehold lenders',
+    note: 'Some UAE banks lend to overseas buyers, and you can start remotely',
     noteAr: 'موافقة مبدئية عن بُعد من بنوك إماراتية مختارة',
   },
 ] as const;
@@ -123,7 +123,7 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
       <div className="bih-card__head">
         <span className="bih-badge">
           <img src="/brand/icon.svg" alt="" width={16} height={16} className="h-4 w-4" />
-          <span>{isAr ? 'بوصلة نسب التمويل LTV' : 'CBUAE LTV Compass'}</span>
+          <span>{isAr ? 'كم يموّل البنك من السعر' : 'How much a bank can lend'}</span>
         </span>
         <span className="num text-[11px] font-semibold text-[#f3d27a]">
           {isAr ? '24 بنكاً إماراتياً' : '24 UAE Banks'}
@@ -158,7 +158,7 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
               {p.ltv}%
             </span>
             <span className="mt-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#f3d27a]">
-              {isAr ? 'أقصى تمويل' : 'MAX LTV'}
+              {isAr ? 'أقصى قرض' : 'max loan'}
             </span>
           </div>
         </div>
@@ -166,13 +166,13 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
         <div className="min-w-0 flex-1 space-y-2">
           <div className="grid grid-cols-2 gap-2">
             <div className="bih-stat">
-              <span className="bih-stat__k">{isAr ? 'أقل دفعة' : 'Min Deposit'}</span>
+              <span className="bih-stat__k">{isAr ? 'أقل دفعة' : 'Lowest deposit'}</span>
               <strong className="bih-stat__v num text-[#f3d27a]" dir="ltr">
                 {p.deposit}
               </strong>
             </div>
             <div className="bih-stat">
-              <span className="bih-stat__k">{isAr ? 'أقصى مدة' : 'Max Tenure'}</span>
+              <span className="bih-stat__k">{isAr ? 'أقصى مدة' : 'Longest term'}</span>
               <strong className="bih-stat__v text-[#1df0b6]">{isAr ? p.termAr : p.term}</strong>
             </div>
           </div>
@@ -180,7 +180,7 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-1.5" role="tablist" aria-label={isAr ? 'اختر فئة المشتري' : 'Select buyer LTV profile'}>
+      <div className="mt-4 flex flex-wrap gap-1.5" role="tablist" aria-label={isAr ? 'اختر فئة المشتري' : 'Choose your profile'}>
         {LTV_PROFILES.map((item, i) => (
           <button
             key={item.key}
@@ -204,32 +204,32 @@ function LtvCompassCard({ isAr }: { isAr?: boolean }) {
 const RATE_TRACKS = [
   {
     key: 'fixed',
-    label: 'Fixed 1–5 Yr',
-    head: 'Fixed-to-Revert Margin Audit',
+    label: 'Fixed rate',
+    head: 'Fixed first, variable after',
     items: [
-      ['Intro Fixed Term', 'Predictable EMI for 1, 3 or 5 yrs'],
-      ['Post-Fixed Revert', '3M EIBOR + contractual margin & floor'],
-      ['Total-Cost Check', 'Modelled across your holding period'],
+      ['Fixed years', 'The same payment for 1, 3 or 5 years'],
+      ['After that', '3-month EIBOR plus a margin, with a minimum rate'],
+      ['Total cost', 'Worked out for as long as you plan to keep the home'],
     ],
   },
   {
     key: 'islamic',
-    label: 'Islamic Ijara',
-    head: 'Shariah-Compliant Home Finance',
+    label: 'Islamic',
+    head: 'Sharia-compliant home finance',
     items: [
-      ['Structures', 'Ijara & Murabaha across UAE Islamic banks'],
-      ['Profit Rate Audit', 'Compared on equal total-cost footing'],
-      ['Takaful Review', 'Property & life Takaful terms checked'],
+      ['Types', 'Ijara and Murabaha from UAE Islamic banks'],
+      ['Profit rate', 'Compared on total cost, like any other offer'],
+      ['Takaful', 'Property and life cover terms checked'],
     ],
   },
   {
     key: 'buyout',
-    label: 'Buyout Cap',
-    head: 'CBUAE Early-Settlement Protection',
+    label: 'Switching bank',
+    head: 'What it costs to switch',
     items: [
-      ['Statutory Exit Cap', '1% of balance or AED 10,000 (lower)'],
-      ['Liability Letter', 'Coordinated directly between banks'],
-      ['Broker Fee', 'AED 0 advisory fee to you'],
+      ['Exit fee', '1% of the balance or AED 10,000, whichever is lower'],
+      ['Liability letter', 'We arrange it between the two banks'],
+      ['Our fee', 'AED 0 to you'],
     ],
   },
 ] as const;
@@ -238,7 +238,7 @@ const RATE_TRACKS_AR = [
   {
     key: 'fixed',
     label: 'ثابت 1–5 سنوات',
-    head: 'تدقيق هامش ما بعد الفترة الثابتة',
+    head: 'ثابت أولاً، ثم متغير',
     items: [
       ['الفترة الثابتة', 'قسط ثابت لسنة أو 3 أو 5 سنوات'],
       ['بعد انتهاء التثبيت', 'إيبور لـ3 أشهر + الهامش التعاقدي والحد الأدنى'],
@@ -257,8 +257,8 @@ const RATE_TRACKS_AR = [
   },
   {
     key: 'buyout',
-    label: 'سقف نقل التمويل',
-    head: 'حماية السداد المبكر من المصرف المركزي',
+    label: 'تغيير البنك',
+    head: 'كم يكلف الانتقال إلى بنك آخر',
     items: [
       ['سقف رسوم الخروج', '1% من الرصيد أو 10,000 درهم (أيهما أقل)'],
       ['خطاب المديونية', 'تنسيق مباشر بين البنكين'],
@@ -279,7 +279,7 @@ function EiborPulseCard({ isAr }: { isAr?: boolean }) {
       <div className="bih-card__head">
         <span className="bih-badge">
           <Landmark size={14} className="text-[#1df0b6]" aria-hidden="true" />
-          <span>{isAr ? 'رادار عروض 24 بنكاً' : '24-Bank KFS Radar'}</span>
+          <span>{isAr ? 'ما الذي تقارنه في العرض' : 'What to compare in an offer'}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1df0b6]/30 bg-[#065e49]/40 px-2.5 py-0.5 text-[10.5px] font-semibold text-white">
           <span className="h-1.5 w-1.5 rounded-full bg-[#1df0b6]" aria-hidden="true" />
@@ -296,13 +296,13 @@ function EiborPulseCard({ isAr }: { isAr?: boolean }) {
             key={k}
             className="flex items-center justify-between gap-3 rounded-[11px] border border-white/10 bg-white/[0.045] px-3 py-2"
           >
-            <span className="shrink-0 text-[11px] font-bold text-[#f3d27a]">{k}</span>
-            <span className="truncate text-end text-[11px] text-white/85">{v}</span>
+            <span className="shrink-0 text-[12px] font-bold text-[#f3d27a]">{k}</span>
+            <span className="text-end text-[12px] leading-snug text-white/85">{v}</span>
           </div>
         ))}
       </div>
 
-      <div className="mt-3.5 flex flex-wrap gap-1.5" role="tablist" aria-label={isAr ? 'اختر هيكل السعر' : 'Select rate structure'}>
+      <div className="mt-3.5 flex flex-wrap gap-1.5" role="tablist" aria-label={isAr ? 'اختر هيكل السعر' : 'Choose a topic'}>
         {tracks.map((t, i) => (
           <button
             key={t.key}
@@ -327,7 +327,7 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
   const T = (en: string, ar: string) => (isAr ? ar : en);
   const [cardsOpen, setCardsOpen] = useState(true);
   const dbrPct = cardsOpen ? 46 : 33;
-  const mortgageRoom = cardsOpen ? 31 : 44;
+  const mortgageShare = 31;
   const cardShare = cardsOpen ? 15 : 2;
 
   return (
@@ -335,10 +335,10 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
       <div className="bih-card__head">
         <span className="bih-badge">
           <TrendingDown size={14} className="text-[#f3d27a]" aria-hidden="true" />
-          <span>{T('CBUAE 50% DBR Simulator', 'محاكي نسبة عبء الدين 50%')}</span>
+          <span>{T('Your debt limit: 50% of income', 'حد الدين: 50% من الدخل')}</span>
         </span>
         <span className="num rounded-full border border-[#f3d27a]/30 bg-[#f3d27a]/12 px-2 py-0.5 text-[10px] font-bold text-[#f3d27a]">
-          {T('5% Card Rule', 'قاعدة البطاقات 5%')}
+          {T('Example', 'مثال')}
         </span>
       </div>
 
@@ -346,14 +346,14 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
         <div className="flex items-end justify-between gap-2">
           <div>
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/65">
-              {T('Illustrative DBR Utilization', 'استخدام توضيحي لعبء الدين')}
+              {T('Share of income used', 'النسبة المستخدمة من الدخل')}
             </p>
             <p className="num mt-0.5 font-display text-[28px] font-extrabold leading-none text-white">
-              <bdi>{dbrPct}%</bdi> <span className="text-[13px] font-semibold text-white/55">{T('/ 50% cap', '/ الحد 50%')}</span>
+              <bdi>{dbrPct}%</bdi> <span className="text-[13px] font-semibold text-white/55">{T('of a 50% limit', 'من حد 50%')}</span>
             </p>
           </div>
           <span className="rounded-full bg-[#0e9e77]/25 px-2.5 py-1 text-[10.5px] font-bold text-[#1df0b6]">
-            {isAr ? `هامش ${50 - dbrPct}%` : `${50 - dbrPct}% headroom`}
+            {isAr ? `متبقٍ ${50 - dbrPct}%` : `${50 - dbrPct}% left`}
           </span>
         </div>
 
@@ -362,7 +362,7 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
           <div className="flex h-full w-full gap-0.5">
             <motion.span
               className="h-full rounded-s-full bg-gradient-to-r from-[#0e9e77] to-[#1df0b6]"
-              animate={{ width: `${mortgageRoom * 2}%` }}
+              animate={{ width: `${mortgageShare * 2}%` }}
               transition={{ type: 'spring', stiffness: 210, damping: 24 }}
             />
             <motion.span
@@ -375,10 +375,10 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-white/80">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#1df0b6]" /> {T('Mortgage capacity', 'قدرة التمويل')}
+            <span className="h-2 w-2 rounded-full bg-[#1df0b6]" /> {T('Mortgage payment', 'قسط التمويل')}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#f3d27a]" /> {T('5% credit-card limit load', 'عبء 5% من حدود البطاقات')}
+            <span className="h-2 w-2 rounded-full bg-[#f3d27a]" /> {T('5% of your card limits', '5% من حدود بطاقاتك')}
           </span>
         </div>
 
@@ -390,7 +390,7 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
             aria-pressed={cardsOpen}
             className={`bih-tab justify-center ${cardsOpen ? 'is-active' : ''}`}
           >
-            <CreditCard size={12} aria-hidden="true" /> {T('Unused Cards Open', 'بطاقات غير مستخدمة مفتوحة')}
+            <CreditCard size={12} aria-hidden="true" /> {T('Unused cards kept', 'بطاقات غير مستخدمة')}
           </button>
           <button
             type="button"
@@ -398,7 +398,7 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
             aria-pressed={!cardsOpen}
             className={`bih-tab justify-center ${!cardsOpen ? 'is-active' : ''}`}
           >
-            <Sparkles size={12} aria-hidden="true" /> {T('Limits Reduced', 'تخفيض الحدود')}
+            <Sparkles size={12} aria-hidden="true" /> {T('Card limits cut', 'بعد خفض الحدود')}
           </button>
         </div>
       </div>
@@ -410,10 +410,10 @@ function DbrMeterCard({ isAr }: { isAr?: boolean }) {
    4. Off-Plan & Community Transfer Milestone Rail (/handover/*, /areas/*, /communities/*)
    -------------------------------------------------------------------------- */
 const HANDOVER_STAGES = [
-  { code: '01', title: '8–12 Wks Ahead', badge: 'Pre-Approval', detail: 'Lock eligibility across 24 UAE banks before the developer completion notice lands.' },
-  { code: '02', title: 'APL & Oqood Check', badge: '50% → 80% LTV', detail: 'Verify tower listing on lender Approved Project Lists as construction reaches handover.' },
-  { code: '03', title: 'Fresh Valuation', badge: 'Market Value', detail: 'Independent bank valuation confirms final completion LTV and any equity gain.' },
-  { code: '04', title: 'DLD Trustee Keys', badge: 'Title Deed', detail: 'Manager’s cheques released to developer or seller; Title Deed issued on transfer day.' },
+  { code: '01', title: '8–12 weeks before', badge: 'Pre-approval', detail: 'Find out what you can borrow before the developer sends the completion notice.' },
+  { code: '02', title: 'Is the project approved?', badge: 'Project check', detail: 'Each bank keeps a list of projects it will lend on. We check that yours is on it.' },
+  { code: '03', title: 'A new valuation', badge: 'Valuation', detail: 'The bank has the finished home valued. That figure helps set your final loan.' },
+  { code: '04', title: 'Transfer day', badge: 'Title deed', detail: 'The cheques go to the developer or seller and the title deed is issued in your name.' },
 ] as const;
 
 const HANDOVER_STAGES_AR = [
@@ -434,12 +434,12 @@ function HandoverRailCard({ isAr }: { isAr?: boolean }) {
       <div className="bih-card__head">
         <span className="bih-badge">
           <KeyRound size={14} className="text-[#f3d27a]" aria-hidden="true" />
-          <span>{isAr ? 'مسار التسليم ودائرة الأراضي' : 'Handover & DLD Rail'}</span>
+          <span>{isAr ? 'أربع خطوات حتى التسليم' : 'Four steps to handover'}</span>
         </span>
         <span className="num text-[11px] font-semibold text-[#1df0b6]">{isAr ? '7 إمارات' : '7 Emirates'}</span>
       </div>
 
-      <div className="mt-3.5 grid grid-cols-4 gap-1.5" role="tablist" aria-label={isAr ? 'اختر مرحلة النقل' : 'Select transfer milestone'}>
+      <div className="mt-3.5 grid grid-cols-4 gap-1.5" role="tablist" aria-label={isAr ? 'اختر مرحلة النقل' : 'Choose a step'}>
         {stages.map((st, i) => (
           <button
             key={st.code}
@@ -490,82 +490,82 @@ const PROTOCOL_SETS: Record<'advisory' | 'partners' | 'portal', {
   tabs: { label: string; headline: string; points: string[] }[];
 }> = {
   advisory: {
-    title: 'Betterway Advisory Protocol',
+    title: 'How we work with you',
     pill: `DET #${LICENCE.number}`,
     tabs: [
       {
         label: 'Independent',
-        headline: 'Whole-of-Market UAE Panel',
+        headline: '24 banks, one adviser',
         points: [
-          '24 licensed conventional & Islamic UAE banks compared side by side',
-          'AED 0 broker fee charged to buyers — lender-paid on completion',
-          'Same dedicated Dubai advisor from pre-screen to DLD Title Deed',
+          'We compare 24 licensed UAE banks, conventional and Islamic',
+          'You pay us nothing: the bank pays our fee when your loan completes',
+          'The same adviser stays with you until the title deed',
         ],
       },
       {
-        label: 'Compliance',
-        headline: 'CBUAE & DLD Safeguards',
+        label: 'Checks',
+        headline: 'Problems found early',
         points: [
-          '50% DBR & 5% credit-card limit rule verified before credit pull',
-          'Key Facts Statement (KFS), revert margin & floor audited line by line',
-          'Form F mortgage & valuation protection clauses structured upfront',
+          'Your 50% debt limit is checked before any credit enquiry',
+          'We read the Key Facts Statement with you, line by line',
+          'Form F can include a clause that protects you if the loan or valuation falls short',
         ],
       },
       {
-        label: 'Security',
-        headline: 'Encrypted Document Vault',
+        label: 'Your data',
+        headline: 'Your documents stay private',
         points: [
-          'Single encrypted intake reused cleanly across shortlisted lenders',
-          'Strict UAE Federal PDPL confidentiality on income & ID records',
-          'No unsolicited third-party sharing or credit bureau spam',
+          'You send one encrypted set of documents, reused for each bank you choose',
+          'Income and ID records are kept confidential under UAE data protection law',
+          'No unsolicited sharing and no needless credit enquiries',
         ],
       },
     ],
   },
   partners: {
-    title: 'BetterHub · RERA Agency Desk',
-    pill: 'Partner Protocol',
+    title: 'BetterHub for agents',
+    pill: 'RERA agencies',
     tabs: [
       {
-        label: 'Pre-Screen',
-        headline: 'Financing-Ready Buyers Fast',
+        label: 'Before the viewing',
+        headline: 'Buyers who can really buy',
         points: [
-          'Verify buyer 50% DBR, deposit & 4% DLD cash before viewings',
-          'Protect Form F timelines against valuation or policy surprises',
-          'Co-branded UAE mortgage calculators ready for agency teams',
+          'Check your buyer’s borrowing limit, deposit and 4% DLD fee first',
+          'Valuation and bank-policy problems flagged before Form F dates',
+          'Mortgage calculators that carry your agency’s name',
         ],
       },
       {
-        label: 'Tracking',
-        headline: 'Live Milestone Visibility',
+        label: 'After the offer',
+        headline: 'See where every case stands',
         points: [
-          'Shared visibility from pre-approval through bank valuation & FOL',
-          'Direct escalation desk for complex salaried or non-resident files',
-          'Seamless trustee-office coordination on transfer day',
+          'Pre-approval, valuation and final offer in one view',
+          'A direct line for complex or non-resident files',
+          'We coordinate the trustee office on transfer day',
         ],
       },
     ],
   },
   portal: {
-    title: 'BetterVault · Client Workspace',
-    pill: 'Encrypted OS',
+    title: 'BetterVault, your client area',
+    pill: 'Encrypted',
     tabs: [
       {
-        label: 'Vault',
-        headline: 'One Encrypted Document Set',
+        label: 'Documents',
+        headline: 'Upload your documents once',
         points: [
-          'Emirates ID, passport, 6-month statements & income verified once',
-          'Zero repeated paperwork across shortlisted UAE lenders',
-          'Live milestone progression from pre-approval to DLD keys',
+          'Emirates ID, passport, six months of statements and proof of income',
+          'No repeated paperwork for each bank',
+          'See each step from pre-approval to keys',
         ],
       },
       {
-        label: 'Sign-Off',
-        headline: 'Written KFS & Closing Pack',
+        label: 'Offers',
+        headline: 'Your offers and closing costs',
         points: [
-          'Side-by-side written KFS & total-cost schedule stored securely',
-          'Itemized transfer-day manager’s cheque & DLD fee sheet',
-          'Post-closing fixed-to-revert refinance monitoring',
+          'Written offers and total costs side by side',
+          'A list of the cheques and fees for transfer day',
+          'A reminder before your fixed rate ends',
         ],
       },
     ],
@@ -573,12 +573,12 @@ const PROTOCOL_SETS: Record<'advisory' | 'partners' | 'portal', {
 };
 
 const ADVISORY_AR: (typeof PROTOCOL_SETS)['advisory'] = {
-  title: 'بروتوكول بيترواي الاستشاري',
+  title: 'كيف نعمل معك',
   pill: `ترخيص ${LICENCE.number}`,
   tabs: [
     {
       label: 'مستقل',
-      headline: 'لوحة تغطي السوق الإماراتي كاملاً',
+      headline: '24 بنكاً ومستشار واحد',
       points: [
         'مقارنة 24 بنكاً تقليدياً وإسلامياً مرخصاً جنباً إلى جنب',
         'رسوم وساطة 0 درهم على المشتري، يدفعها البنك عند الإتمام',
@@ -586,8 +586,8 @@ const ADVISORY_AR: (typeof PROTOCOL_SETS)['advisory'] = {
       ],
     },
     {
-      label: 'الامتثال',
-      headline: 'ضمانات المصرف المركزي ودائرة الأراضي',
+      label: 'الفحص',
+      headline: 'نكتشف المشكلات مبكراً',
       points: [
         'التحقق من نسبة عبء الدين 50% وقاعدة البطاقات 5% قبل أي استعلام ائتماني',
         'مراجعة بيان الحقائق الأساسية والهامش والحد الأدنى بنداً بنداً',
@@ -595,8 +595,8 @@ const ADVISORY_AR: (typeof PROTOCOL_SETS)['advisory'] = {
       ],
     },
     {
-      label: 'الأمان',
-      headline: 'خزنة مستندات مشفرة',
+      label: 'بياناتك',
+      headline: 'مستنداتك تبقى خاصة',
       points: [
         'ملف واحد مشفر يُستخدم لدى البنوك المختارة فقط',
         'سرية تامة لبيانات الدخل والهوية وفق قانون حماية البيانات الاتحادي',
@@ -658,11 +658,7 @@ function AdvisoryProtocolCard({ mode, isAr }: { mode: 'advisory' | 'partners' | 
   );
 }
 
-/**
- * Context-aware interactive Betterway Mortgage Hero Showcase mounted on inner page heroes,
- * selecting a distinct customized mortgage widget per site section while preserving 100%
- * visual consistency in Betterway's Gloss-Obsidian, Emerald & Sovereign Gold system.
- */
+/** The card beside an inner page's heading: one small, useful tool or a few plain facts, picked by section. */
 export default function InnerHeroShowcase({
   variant,
   isAr = false,

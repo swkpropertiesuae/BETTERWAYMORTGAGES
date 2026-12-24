@@ -86,9 +86,8 @@ export default function Page() {
     <>
       <PageHero
         crumbs={[{ name: 'Reviews', href: '/reviews' }]}
-        eyebrow="Scenarios & reviews"
-        title="Worked statutory mortgage scenarios"
-        capsule="Client reviews from Google, plus six worked UAE mortgage examples showing how the Central Bank’s 50% debt burden ratio, loan-to-value caps and the 4% Dubai Land Department fee shape what you can borrow and what you pay. The examples are illustrations with stated assumptions, not guaranteed lending outcomes."
+        title="Hear it from our clients."
+        capsule="What our clients wrote on Google, plus six worked examples. They show how the Central Bank’s 50% debt limit, the loan caps and the 4% Dubai Land Department fee change what you can borrow and what you pay. The examples are illustrations, not offers."
       />
       <Section title="What our clients say">
         <ReviewsMarquee />

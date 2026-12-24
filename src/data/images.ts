@@ -35,7 +35,7 @@ export const PHOTOS = P({
     width: 7680,
     height: 4320,
     alt: 'Aerial twilight drone panorama of Downtown Dubai and Burj Khalifa glowing in golden dusk light under a cobalt sky',
-    usedIn: 'Home hero, frame 1 — Burj Khalifa & Downtown Golden Hour (src/components/home/HomeHero.tsx)',
+    usedIn: 'Home hero, the only photograph in it (HERO_PHOTO in src/lib/hero-showcase.ts)',
     source: 'Pexels photo 33687833 (Pexels licence)',
   },
   heroMarinaSunset: {
@@ -45,7 +45,7 @@ export const PHOTOS = P({
     width: 7680,
     height: 4320,
     alt: 'Golden-hour sunset aerial view over Dubai Marina illuminated skyscrapers and waterfront canal reflections',
-    usedIn: 'Home hero, frame 2 — Dubai Marina Golden Sunset',
+    usedIn: 'Not in use — retired hero frame (Dubai Marina at sunset), kept for future use',
     source: 'Pexels photo 325193 (Pexels licence)',
   },
   heroMarinaGolden: {
@@ -55,7 +55,7 @@ export const PHOTOS = P({
     width: 3000,
     height: 2000,
     alt: 'Dubai Marina skyscrapers across the water at golden-hour sunset under a bright sky',
-    usedIn: 'Home hero, frame 3 — Dubai Marina skyline at golden hour',
+    usedIn: 'Not in use — retired hero frame (Dubai Marina at golden hour), kept for future use',
     source: 'Pexels photo 1619569 (Pexels licence)',
   },
   heroBurjSilhouette: {
@@ -65,7 +65,7 @@ export const PHOTOS = P({
     width: 7680,
     height: 5120,
     alt: 'Burj Khalifa and the Downtown Dubai skyline silhouetted against a glowing orange sunset sky',
-    usedIn: 'Home hero, frame 4 — Burj Khalifa skyline silhouette at sunset',
+    usedIn: 'Not in use — retired hero frame (Burj Khalifa silhouette), kept for future use',
     source: 'Pexels photo 19894545 (Pexels licence)',
   },
   heroSkylineReflection: {
@@ -75,7 +75,7 @@ export const PHOTOS = P({
     width: 5000,
     height: 3333,
     alt: 'Downtown Dubai skyline and Burj Khalifa silhouetted against a golden sunset reflected in the water',
-    usedIn: 'Home hero, frame 5 — Downtown Dubai skyline sunset reflection',
+    usedIn: 'Not in use — retired hero frame (Downtown reflection), kept for future use',
     source: 'Pexels photo 2115367 (Pexels licence)',
   },
   heroDowntownNight: {
@@ -115,7 +115,7 @@ export const PHOTOS = P({
     width: 5120,
     height: 2880,
     alt: 'Modern white Dubai villa with palms and a turquoise pool in morning light',
-    usedIn: 'About us, page header (src/app/(en)/about-us/page.tsx)',
+    usedIn: 'Not in use — the About us header shows the directors now; kept for future use',
   },
   homeAdvisory: {
     base: '/images/conference-room',
@@ -144,7 +144,7 @@ export const PHOTOS = P({
     width: 5760,
     height: 3840,
     alt: 'Downtown Dubai and the Burj Khalifa lit up at night',
-    usedIn: 'Our team, page header (src/app/(en)/our-underwriters/page.tsx)',
+    usedIn: 'Not in use — the Our team header shows the team now; kept for future use',
     source: 'Pexels photo 33338662 (Pexels licence)',
   },
   homeStepsBand: {
@@ -165,9 +165,8 @@ export const PHOTOS = P({
     width: 6000,
     height: 4000,
     alt: 'Illuminated night aerial panorama of Sheikh Zayed Road and DIFC skyscrapers in Dubai',
-    usedIn: 'Inner-page masthead background, shared by every PageHero (.bw-pagehero in src/app/brand.css)',
+    usedIn: 'Not in use — inner pages have a plain navy ground now; kept for future use',
     source: 'Pexels photo 35295989 (Pexels licence)',
-    css: true,
   },
 });
 

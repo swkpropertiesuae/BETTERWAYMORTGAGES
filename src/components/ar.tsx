@@ -27,7 +27,6 @@ export function ArHero({
     <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
       <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
         <SculptedHeroEars />
-        <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
         <div className="wrap relative z-10 py-10 lg:py-14">
           <nav aria-label="مسار التنقل" className="text-xs font-medium text-white/65">
             <ol className="flex flex-wrap gap-1.5">

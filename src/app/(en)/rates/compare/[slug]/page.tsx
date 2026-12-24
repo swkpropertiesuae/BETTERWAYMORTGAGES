@@ -146,7 +146,7 @@ function Topic({ c, crumbs }: { c: Comparison; crumbs: { name: string; href: str
       <>
         <PageHero
           crumbs={crumbs}
-          eyebrow="Underwriting guide"
+          eyebrow="Guide"
           title={c.title}
           capsule="Under the CBUAE 50% Debt Burden Ratio rule, banks include a percentage of your total granted credit card limits—even if your monthly statement balance is paid in full—when calculating monthly debt obligations. Lowering unused card limits or obtaining formal closure letters before applying directly increases borrowing capacity."
         />

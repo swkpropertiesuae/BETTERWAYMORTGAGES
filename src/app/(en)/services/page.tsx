@@ -19,7 +19,6 @@ export default function Page() {
         title="Everything after the offer: booked in one place."
         capsule="Book the valuation, the transfer paperwork and the insurance your bank needs through the same team that handles your mortgage. You get a quote before you commit."
         aside={false}
-        updated={false}
       />
       <Section title="Book a service" intro="Pick a service and send the short form. We call you to confirm the details and the price.">
         <ServicesGrid />

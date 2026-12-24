@@ -37,7 +37,6 @@ export const SITE = {
   /** Response promise shown beside every WhatsApp and email contact point. */
   responsePromise: `We reply within 30 minutes, Mon–Sat ${HOURS} GST`,
   hours: `Mon–Sat ${HOURS} GST`,
-  asOf: 'CBUAE & DLD statutory framework',
   asOfISO: '2026-11-23',
 } as const;
 

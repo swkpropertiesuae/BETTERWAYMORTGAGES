@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
 import { PageHero, Section, CtaBand, FaqList, JsonLd } from '@/components/ui';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
+import { TeamWall } from '@/components/hero/TeamPortraits';
 import { EXECUTIVE_LEADERSHIP, TEAM_SPECIALISTS } from '@/data/team';
 import { LICENSED_SINCE, SITE } from '@/data/site';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
@@ -86,28 +86,16 @@ export default function Page() {
     <>
       <PageHero
         crumbs={[{ name: 'Our team', href: '/our-underwriters' }]}
-        eyebrow="People & Portfolio"
-        title="The team behind every UAE mortgage."
-        aside={
-          <img
-            src={srcOf(PHOTOS.underwritersNight)}
-            srcSet={srcSetOf(PHOTOS.underwritersNight)}
-            sizes="(min-width: 1024px) 540px, 100vw"
-            alt={PHOTOS.underwritersNight.alt}
-            width={PHOTOS.underwritersNight.width}
-            height={PHOTOS.underwritersNight.height}
-            fetchPriority="high"
-            className="bw-window aspect-[16/10] w-full object-cover"
-          />
-        }
+        title="The people behind your mortgage."
+        aside={<TeamWall />}
         capsule={`Meet the leadership team and six specialist desks at Betterway Mortgage Broker L.L.C, a licensed Dubai mortgage broker since ${LICENSED_SINCE}. Our Executive Director brings 15+ years of in-house banking and 8+ years advising high-net-worth property investors. We compare offers from 24 UAE banks, prepare your documents and coordinate valuation and transfer. The licensed bank makes every lending decision.`}
       />
 
       <Section
         tone="mist"
         eyebrow="Betterway Mortgage Broker L.L.C · Dubai"
-        title="Leadership &amp; *specialist portfolio.*"
-        intro="Inspect each team member’s advisory focus, conveyancing desk, and high-resolution studio profile before booking your consultation."
+        title="Meet the team."
+        intro="Read what each of us does, then message the person you want to speak to."
       >
         <TeamPortfolio showLeadership />
       </Section>

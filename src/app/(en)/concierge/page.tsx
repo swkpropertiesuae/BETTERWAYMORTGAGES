@@ -48,7 +48,6 @@ export default function ConciergePage() {
       <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
         <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
           <SculptedHeroEars />
-          <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
           <div className="wrap relative z-10 py-10 lg:py-14">
             <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div className="bw-ph-main space-y-6">

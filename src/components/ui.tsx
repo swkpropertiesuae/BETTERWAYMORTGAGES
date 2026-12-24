@@ -196,7 +196,6 @@ export function PageHero({
   capsule,
   children,
   aside,
-  updated = true,
   home,
 }: {
   home?: { name: string; href: string };
@@ -206,7 +205,6 @@ export function PageHero({
   capsule?: string;
   children?: ReactNode;
   aside?: ReactNode | false;
-  updated?: boolean;
 }) {
   const cut = title.indexOf(': ');
   const [head, sub] = cut > 0 ? [title.slice(0, cut), title.slice(cut + 2)] : [title, ''];
@@ -216,7 +214,6 @@ export function PageHero({
     <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
       <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
         <SculptedHeroEars />
-        <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
         <div className="wrap relative z-10 py-10 lg:py-14">
           <Crumbs items={crumbs} home={home} dark />
           <div className={`mt-6 grid gap-10 ${sideCols ? `${sideCols} lg:items-center` : ''}`}>
@@ -237,7 +234,6 @@ export function PageHero({
               {capsule && (
                 <div className="bw-capsule mt-5 max-w-2xl" data-capsule>
                   <p className="text-[16px] leading-relaxed text-white/90">{capsule}</p>
-                  {updated && <p className="mt-2.5 text-xs font-medium text-white/65">{SITE.asOf}</p>}
                 </div>
               )}
               {children}

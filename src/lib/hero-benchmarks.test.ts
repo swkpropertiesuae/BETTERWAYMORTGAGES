@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildRevertBriefing } from './benchmark-briefing.ts';
-import { computeScrollProgress, nextSceneIndex, buildHeroDossier, interpolateCount } from './hero-showcase.ts';
+import { computeScrollProgress, buildHeroDossier, interpolateCount } from './hero-showcase.ts';
 
 test('buildRevertBriefing models bank-neutral EIBOR + margin tiers (+1.00%, +1.50%, +2.00%) on the published CBUAE fixing', () => {
   const briefing = buildRevertBriefing(1_500_000, 4.21);
@@ -35,13 +35,6 @@ test('computeScrollProgress normalizes scroll position to [0, 1] and guards non-
   assert.equal(computeScrollProgress(-40, 2900, 900), 0);
   assert.equal(computeScrollProgress(1000, 2900, 900), 0.5);
   assert.equal(computeScrollProgress(2400, 2900, 900), 1);
-});
-
-test('nextSceneIndex wraps both forward and backward across hero architectural scenes', () => {
-  assert.equal(nextSceneIndex(0, 3, 1), 1);
-  assert.equal(nextSceneIndex(2, 3, 1), 0);
-  assert.equal(nextSceneIndex(0, 3, -1), 2);
-  assert.equal(nextSceneIndex(0, 0, 1), 0);
 });
 
 test('buildHeroDossier formats live CBUAE EIBOR and returns official CBUAE statutory LTV & DBR caps', () => {

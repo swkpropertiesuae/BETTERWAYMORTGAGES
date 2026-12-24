@@ -8,7 +8,7 @@ import { HOME_LONGFORM, type HomeLongform, type HomeProcess, type HomeProfiles }
 type Item = { title: string; body: string };
 
 export type HomeCopy = {
-  hero: { title: string; lead: string; words: string[]; sub: string; ctaPrimary: string; ctaSecondary: string; trust: string; metrics: [string, string][] };
+  hero: { title: string; lead: string; promise: string; sub: string; ctaPrimary: string; ctaSecondary: string; trust: string; metrics: [string, string][] };
   /** Line above the bank logos, under the hero. */
   banks: { title: string };
   why: { eyebrow: string; title: string; items: Item[] };
@@ -27,7 +27,7 @@ const en: Base = {
   hero: {
     title: 'Stop overpaying for your UAE mortgage.',
     lead: 'Make UAE banks',
-    words: ['compete for you.', 'say yes sooner.', 'put it in writing.', 'work to your budget.'],
+    promise: 'compete for you.',
     sub: 'Betterway is an independent mortgage broker in Dubai. We put your application in front of the UAE banks most likely to approve it, compare the written offers line by line and stay with you until the title deed is in your name.',
     ctaPrimary: 'Get my best rate',
     ctaSecondary: 'Help me find a property',
@@ -184,7 +184,7 @@ const ar: Base = {
   hero: {
     title: 'توقّف عن دفع أكثر مما يجب على تمويلك العقاري.',
     lead: 'اجعل بنوك الإمارات',
-    words: ['تتنافس من أجلك.', 'توافق أسرع.', 'تلتزم كتابياً.', 'تعمل وفق ميزانيتك.'],
+    promise: 'تتنافس من أجلك.',
     sub: 'نجعل 24 بنكاً تتنافس على ملفك، ونحصل لك على موافقة مبدئية بسرعة، ونتولى كل شيء حتى المفاتيح — وبتكلفة 0 درهم.',
     ctaPrimary: 'احصل على أفضل سعر',
     ctaSecondary: 'ساعدني في إيجاد عقار',
@@ -234,7 +234,7 @@ const ru: Base = {
   hero: {
     title: 'Хватит переплачивать за ипотеку в ОАЭ.',
     lead: 'Пусть банки ОАЭ',
-    words: ['борются за вас.', 'одобряют быстрее.', 'отвечают письменно.', 'считаются с бюджетом.'],
+    promise: 'борются за вас.',
     sub: '24 банка соревнуются за ваше досье, мы быстро получаем предодобрение и ведём сделку до ключей — за 0 AED.',
     ctaPrimary: 'Узнать мою лучшую ставку',
     ctaSecondary: 'Помогите найти объект',
@@ -284,7 +284,7 @@ const zh: Base = {
   hero: {
     title: '别再为阿联酋按揭多付钱。',
     lead: '让阿联酋的银行',
-    words: ['为您竞争。', '更快批复。', '书面承诺。', '匹配您的预算。'],
+    promise: '为您竞争。',
     sub: '我们让 24 家银行竞争您的申请，快速拿到预批，并全程办理至交钥匙 —— 您只需支付 0 迪拉姆。',
     ctaPrimary: '获取我的最优利率',
     ctaSecondary: '帮我找房',
@@ -334,7 +334,7 @@ const fr: Base = {
   hero: {
     title: 'Arrêtez de trop payer votre prêt immobilier aux EAU.',
     lead: 'Que les banques',
-    words: ['rivalisent pour vous.', 'disent oui plus vite.', 's’engagent par écrit.', 'suivent votre budget.'],
+    promise: 'rivalisent pour vous.',
     sub: 'Nous mettons 24 banques en concurrence sur votre dossier, obtenons vite votre pré-approbation et gérons tout jusqu’aux clés — pour 0 AED.',
     ctaPrimary: 'Obtenir mon meilleur taux',
     ctaSecondary: 'Trouver un bien',
@@ -384,7 +384,7 @@ const es: Base = {
   hero: {
     title: 'Deja de pagar de más por tu hipoteca en EAU.',
     lead: 'Que los bancos',
-    words: ['compitan por usted.', 'aprueben antes.', 'se comprometan por escrito.', 'sigan su presupuesto.'],
+    promise: 'compitan por usted.',
     sub: 'Ponemos a 24 bancos a competir por tu expediente, conseguimos tu preaprobación rápido y gestionamos todo hasta las llaves — por 0 AED.',
     ctaPrimary: 'Obtener mi mejor tasa',
     ctaSecondary: 'Ayúdame a encontrar vivienda',

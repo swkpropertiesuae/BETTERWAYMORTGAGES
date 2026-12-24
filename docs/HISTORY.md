@@ -5,6 +5,15 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **One look: the hero stands still and the headers show our people.** The home hero had five photographs that changed every
+  8.5 seconds and four rotating headlines; it now has one photograph (Downtown at dusk) and one headline in every
+  language. The slideshow controls, the lens flare and the moving film grain are gone. Inner pages no longer load the
+  same 1.3 MB night photograph behind the heading, on phones too; they have a plain navy ground. About us shows the two
+  directors instead of a villa, Our team shows all eight people instead of a skyline, Contact lists who you will speak
+  to. The team section no longer shows the directors in two sets of cards. The line "CBUAE & DLD statutory framework" under the lead
+  text is gone, because it read like an endorsement. Headings and header cards on Reviews, Calculators, Contact, Our team,
+  Guides, Insights, Downloads and the Hub page are in plain words. In the calculators card, the bar now adds up to the
+  percentage above it. `src/lib/page-headers.test.ts` holds this.
 - **No promise about the rate.** The home hero said we get you "the branch rate or better, in writing". It now says we
   compare the banks' written offers on total cost, not just the headline rate, in all six languages. The closing call in
   Arabic, Russian, Chinese, French and Spanish asked "ready to beat your bank's offer?"; it now asks about comparing the

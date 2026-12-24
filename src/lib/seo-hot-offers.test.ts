@@ -104,8 +104,9 @@ test('Swiss / DIFC Institutional Light architecture replaces WebGL clutter with 
   assert.match(dock, /OsLiveChat/);
   assert.match(dock, /CoPilot/);
 
-  assert.match(homeHero, /HeadlineRotator/);
-  assert.match(homeHero, /MORNING_SCENES/);
+  // One photograph and one still headline (Dec 2026): no slideshow and no rotating words in the hero.
+  assert.match(homeHero, /HERO_PHOTO/);
+  assert.doesNotMatch(homeHero, /HeadlineRotator|setInterval/);
   assert.match(homeHero, /nxh-card/);
   assert.doesNotMatch(homeHero, /PhoneMockupBasic/);
   assert.doesNotMatch(homeHero, /MorningHeroCarousel/);

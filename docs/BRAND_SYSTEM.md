@@ -60,7 +60,9 @@ on the paper canvas. Body text `#4A5568`, headings `#070E1A`.
 - No stock handshakes, no people pointing at laptops, no AI-generated faces.
 - Serve images as AVIF with WebP fallback at two widths (around 1000px and 2000px). Nothing above 300 KB.
 - **One photograph, one place.** Every site photo is listed in `src/data/images.ts` with the single place it is used. Components take the photo from there, never from a typed path. `src/lib/images.test.ts` fails the build if a photo appears in two places or skips the registry.
-- Current assignments: home hero (Downtown, Marina, Palm), About (villa), home “Why Betterway” (conference room), Concierge (penthouse living room), Our team (Downtown at night), a spare dark photo band that no page uses now (Marina towers, 8.6K original), inner-page masthead (Downtown by day). Each entry in `src/data/images.ts` records its source.
+- Current assignments: home hero (Downtown at dusk, the only photograph in it), home “Why Betterway” (conference room), Concierge (penthouse living room). The other entries are retired and kept for later. Each entry in `src/data/images.ts` records its source.
+- **One look.** The home hero does not rotate: one photograph, one headline. Inner pages have no photograph behind the heading, only midnight navy with emerald and gold light.
+- **Real people in the headers.** About us shows the directors, Our team shows everyone, Contact shows who you will speak to (`src/components/hero/TeamPortraits.tsx`). The photos come from `src/data/team.ts`, so a team change updates every page.
 - Stock comes from Pexels (free for commercial use, no attribution required). Keep the original in the registry's `source` note so the licence can be traced.
 
 ## Motion
@@ -77,6 +79,7 @@ We sound like a senior banker who is on your side: calm, specific, plain.
 |---|---|
 | “The bank pays us. You don’t.” | “Unlock exclusive zero-fee mortgage solutions!” |
 | “Your fixed rate ends in year three. Here is what it reverts to.” | “Seamless, end-to-end, best-in-class journey.” |
+| “How much a bank can lend” | “CBUAE LTV Compass”, “KFS Radar”, “statutory framework” |
 | Name the bank fee, the percentage, the date. | Superlatives we cannot prove (“best”, “#1”, “guaranteed”). |
 
 Never publish rates, volumes or approval odds we cannot back up in writing.

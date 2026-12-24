@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <PageHero crumbs={[{ name: 'Careers', href: '/careers' }]} eyebrow="Careers" title="Build a career in mortgage advice."
-        capsule="Interested in mortgage advisory, application support or property progression? Send an expression of interest to our team. We will confirm whether a suitable role is currently available." updated={false} />
+        capsule="Interested in mortgage advisory, application support or property progression? Send an expression of interest to our team. We will confirm whether a suitable role is currently available." />
       <Section title="Areas of interest">
         <CareersInterest roles={ROLES} />
       </Section>
