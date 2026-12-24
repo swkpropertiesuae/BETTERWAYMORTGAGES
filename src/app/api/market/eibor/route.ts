@@ -4,7 +4,6 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 20;
 export async function GET() {
   try {
-    // Data endpoint first, then the public rates page (same payload) if the endpoint refuses.
     const history = await fetchEiborHistory({ next: { revalidate: 3600 } }, 8000);
     const latest = history[history.length - 1];
     const stale = Date.now() - Date.parse(latest.date) > 7 * 86400000;

@@ -28,38 +28,74 @@ export function parseEibor(html: string): Fixing[] {
   return rows.slice(-HISTORY_DAYS);
 }
 
-/** Both CBUAE URLs embed the same chart payload; the public page is the fallback when the data endpoint refuses. */
-export const EIBOR_URLS = [EIBOR_ENDPOINT, EIBOR_SOURCE] as const;
-const HEADERS = { Accept: 'text/html,application/xhtml+xml', 'Accept-Language': 'en', 'User-Agent': 'Mozilla/5.0 (compatible; EiborReader/1.0)' };
+const HEADERS = { 'Accept-Language': 'en', 'User-Agent': 'Mozilla/5.0 (compatible; EiborReader/1.0)' };
 
-/** CBUAE sits behind Cloudflare, which answers automated requests with a "Just a moment..." bot check instead of the page. */
+/** CBUAE sits behind Cloudflare, which answers many automated requests with a "Just a moment..." bot check instead of the data. */
 function isBotCheck(res: Response, body: string): boolean {
   return res.headers.get('cf-mitigated') === 'challenge' || /_cf_chl_opt|<title>Just a moment/i.test(body);
 }
 
-/** Fetches and parses the latest published fixings, trying each CBUAE URL in turn. Throws, naming each URL's failure, if none yields a valid series. */
+function notInFuture(history: Fixing[]): Fixing[] {
+  if (Date.parse(history[history.length - 1].date) > Date.now() + 86400000) throw new Error('Future fixing date');
+  return history;
+}
+
+/**
+ * Reads the published fixings from the CBUAE data address, or throws saying why it could not. The public rates page is
+ * not a second source: since late 2026 it loads its figures from this same address and carries none itself.
+ */
 export async function fetchEiborHistory(init: RequestInit & { next?: { revalidate: number } } = {}, timeoutMs = 12000): Promise<Fixing[]> {
-  const failures: string[] = [];
-  for (const url of EIBOR_URLS) {
-    try {
-      const res = await fetch(url, { ...init, headers: HEADERS, signal: AbortSignal.timeout(timeoutMs) });
-      const body = await res.text();
-      if (isBotCheck(res, body)) throw new Error('blocked by a bot check');
-      if (!res.ok) throw new Error(`responded ${res.status}`);
-      let history: Fixing[];
-      try { history = parseEibor(body); } catch (e) {
-        // Name the page that came back so a failed run shows what CBUAE sent instead of the rates.
-        const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(body)?.[1].replace(/\s+/g, ' ').trim().slice(0, 80);
-        throw new Error(`${e instanceof Error ? e.message : String(e)}${title ? ` (page title "${title}")` : ''}`);
-      }
-      const latest = history[history.length - 1];
-      if (Date.parse(latest.date) > Date.now() + 86400000) throw new Error('Future fixing date');
-      return history;
-    } catch (e) {
-      failures.push(`${new URL(url).pathname}: ${e instanceof Error ? e.message : String(e)}`);
+  try {
+    const res = await fetch(EIBOR_ENDPOINT, { ...init, headers: { ...HEADERS, Accept: 'text/html,application/xhtml+xml' }, signal: AbortSignal.timeout(timeoutMs) });
+    const body = await res.text();
+    if (isBotCheck(res, body)) throw new Error('blocked by a bot check');
+    if (!res.ok) throw new Error(`responded ${res.status}`);
+    try { return notInFuture(parseEibor(body)); } catch (e) {
+      // Name the page that came back so a failed run shows what CBUAE sent instead of the rates.
+      const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(body)?.[1].replace(/\s+/g, ' ').trim().slice(0, 80);
+      throw new Error(`${e instanceof Error ? e.message : String(e)}${title ? ` (page title "${title}")` : ''}`);
     }
+  } catch (e) {
+    throw new Error(`CBUAE unavailable (${new URL(EIBOR_ENDPOINT).pathname}: ${e instanceof Error ? e.message : String(e)})`);
   }
-  throw new Error(`CBUAE unavailable (${failures.join('; ')})`);
+}
+
+/**
+ * Checks the answer of our own /api/market/eibor and returns its fixings. Only an answer the site itself just read from
+ * CBUAE counts: 'cached' is the saved snapshot coming back, so taking it would make old rates look new.
+ */
+export function parseSiteFeed(payload: unknown): Fixing[] {
+  const d = (payload ?? {}) as { status?: unknown; source?: unknown; history?: unknown };
+  if (d.status === 'cached') throw new Error('the site could not reach CBUAE either and is showing the saved fixing');
+  if ((d.status !== 'current' && d.status !== 'stale') || d.source !== EIBOR_SOURCE || !Array.isArray(d.history) || !d.history.length) throw new Error('unexpected answer');
+  const day = (v: unknown) => {
+    if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v)) || new Date(v).toISOString().slice(0, 10) !== v) throw new Error('Invalid fixing date');
+    return v;
+  };
+  const rate = (v: unknown) => {
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 30) throw new Error('Invalid rate');
+    return v;
+  };
+  const rows = (d.history as Record<string, unknown>[]).map((r) => ({ date: day(r?.date), valueDate: day(r?.valueDate), overnight: rate(r?.overnight), oneMonth: rate(r?.oneMonth), threeMonth: rate(r?.threeMonth), sixMonth: rate(r?.sixMonth), oneYear: rate(r?.oneYear) }));
+  rows.sort((a, b) => a.date.localeCompare(b.date));
+  if (new Set(rows.map((r) => r.date)).size !== rows.length) throw new Error('Duplicate fixing dates');
+  return notInFuture(rows.slice(-HISTORY_DAYS));
+}
+
+/** Asks the live site for the fixings it read from CBUAE. For the refresh job, whose own requests CBUAE turns away. */
+export async function fetchSiteHistory(siteUrl: string, timeoutMs = 30000): Promise<Fixing[]> {
+  const url = `${siteUrl}/api/market/eibor`;
+  try {
+    const res = await fetch(url, { headers: { ...HEADERS, Accept: 'application/json' }, signal: AbortSignal.timeout(timeoutMs) });
+    const body = await res.text();
+    if (isBotCheck(res, body)) throw new Error('blocked by a bot check');
+    if (!res.ok) throw new Error(`responded ${res.status}`);
+    let json: unknown;
+    try { json = JSON.parse(body); } catch { throw new Error('unexpected answer'); }
+    return parseSiteFeed(json);
+  } catch (e) {
+    throw new Error(`Own site unavailable (${url}: ${e instanceof Error ? e.message : String(e)})`);
+  }
 }
 
 const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);

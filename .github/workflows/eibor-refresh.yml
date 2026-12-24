@@ -1,8 +1,8 @@
 name: Refresh EIBOR snapshot
 
-# CBUAE publishes EIBOR on UAE business days. The site shows the dated snapshot this workflow keeps whenever the live
-# request from the hosting edge is refused. CBUAE answers most automated requests with a bot check, so the scheduled run
-# often cannot read it: it then turns red only once the saved fixing is more than 7 days old.
+# CBUAE publishes EIBOR on UAE business days. Pages carry the dated snapshot this workflow keeps, and show it whenever
+# the live request fails. CBUAE answers GitHub's requests with a bot check, so the job then asks our own site, which reads
+# the same fixings from its own server. The run turns red only once the saved fixing is more than 7 days old.
 # To add a fixing by hand, Run workflow and copy one day's rates from https://centralbank.ae/en/forex-eibor/eibor-rates/
 on:
   schedule:
@@ -66,4 +66,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/eibor-snapshot.json
           git commit -m "chore(eibor): refresh CBUAE snapshot"
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push
