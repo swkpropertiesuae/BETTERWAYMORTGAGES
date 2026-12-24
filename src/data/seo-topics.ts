@@ -40,7 +40,7 @@ const SEEDS: readonly TopicSeed[] = [
     'Dubai Mortgage Rates & EIBOR Revert Guide (2026–2027)',
     ['Dubai mortgage rates 2026', 'UAE home loan interest rates', '3M EIBOR mortgage Dubai', 'compare 24 UAE banks'],
     'Dubai mortgage pricing combines an introductory fixed period (commonly 1 to 5 years) with a post-fixed variable rate anchored to the Central Bank of the UAE (CBUAE) 3-month or 6-month EIBOR plus a bank margin and minimum floor. Always audit the full Final Offer Letter across multiple UAE lenders rather than only the Year 1 headline rate.',
-    ['Live CBUAE EIBOR fixings update every UAE business day', 'Compare both Conventional and Islamic (Ijara / Murabaha) offers across 24 banks', 'Inspect post-fixed revert margin, floor rate, life insurance, and valuation fee together', 'Early settlement exit fee is capped by CBUAE at 1% or AED 10,000 (+VAT)'],
+    ['Official CBUAE EIBOR fixings, each shown with its date', 'Compare both Conventional and Islamic (Ijara / Murabaha) offers across 24 banks', 'Inspect post-fixed revert margin, floor rate, life insurance, and valuation fee together', 'Early settlement exit fee is capped by CBUAE at 1% or AED 10,000 (+VAT)'],
     '/rates/eibor-live-tracker',
     'Open Live CBUAE EIBOR Tracker',
     'How should buyers compare Dubai mortgage rates in 2026–2027?',

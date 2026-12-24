@@ -304,7 +304,8 @@ export default function HotOffersPopup() {
                 <div className="relative z-10 mt-36 space-y-3 lg:mt-auto">
                   <div className="inline-flex items-center gap-2 rounded-full border border-[#d7b158]/35 bg-[#070e1a]/78 px-3 py-1 text-[11px] font-semibold text-[#fcf1b7] backdrop-blur-md">
                     <Sparkles size={12} />
-                    Live CBUAE 3M EIBOR · <span className="num">{dossier.eiborFormatted}</span>
+                    CBUAE 3M EIBOR · <span className="num">{dossier.eiborFormatted}</span> ·{' '}
+                    {new Date(`${data.latest.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}
                   </div>
                   <div className="rounded-[16px] border border-white/14 bg-[#070e1a]/82 p-4 backdrop-blur-md">
                     <p className="text-[13.5px] leading-relaxed text-white/90">

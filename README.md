@@ -33,11 +33,13 @@ Copy `.env.example` to `.env.local` for local work. Every variable is optional l
   (CBUAE and DLD formulas: EMI, 50% DBR, LTV caps, cash to close, exit-fee cap and more).
 - **Rates stay private.** Bank pages and `/rates` show lender features, not rate tables. Visitors ask for their rates
   through a request form and an advisor replies with figures for their profile.
-- **Live EIBOR:** `/api/market/eibor` reads the CBUAE publication. If that fails, the site shows a dated snapshot
-  (`src/data/eibor-snapshot.json`). CBUAE answers most automated requests with a bot check, so the daily
-  `Refresh EIBOR snapshot` workflow often cannot read it; it turns red once the saved fixing is more than 7 days old.
-  To add a fixing, open Actions, `Refresh EIBOR snapshot`, Run workflow, and copy one day's rates from the
-  [CBUAE EIBOR page](https://centralbank.ae/en/forex-eibor/eibor-rates/). The commit to `main` redeploys the site.
+- **EIBOR:** `/api/market/eibor` asks CBUAE for today's fixing. CBUAE answers our hosting with a bot check, so the site
+  normally shows the saved, dated snapshot (`src/data/eibor-snapshot.json`); the reason is in the Worker's log. The
+  `Refresh EIBOR snapshot` workflow runs each weekday. CBUAE blocks its daily figures there too, so it reads the
+  official yearly workbook, which CBUAE updates each month. A warning means the saved fixing is over 7 days old; red
+  means over 40 days. To add a newer day, open Actions, `Refresh EIBOR snapshot`, Run workflow, and copy one day's
+  rates from the [CBUAE EIBOR page](https://centralbank.ae/en/forex-eibor/eibor-rates/). The commit to `main` redeploys
+  the site.
 - **Apply and sign in** open the [Betterway Hub](https://hub.betterwaymortgages.ae), the one place where clients and
   partners apply, sign in, upload documents, follow cases and write to the team. `/apply` and `/partners/register`
   explain the steps and lead there; the old sign-in and dashboard addresses redirect there.
