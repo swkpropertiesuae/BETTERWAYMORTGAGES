@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid, aed } from '@/components/ui';
 import Calculator from '@/components/calc/Calculator';
 import { AFFORD } from '@/data/content';
-import { borrowingPower, cashToClose, emi, STRESS_RATE } from '@/lib/math';
+import { borrowingPower, cashToClose, emi, ILLUSTRATIVE_RATE, STRESS_RATE } from '@/lib/math';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
@@ -99,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const p = a.amount;
   const ltv = p > 5_000_000 ? 70 : 80;
   const c = cashToClose({ price: p, downPct: 100 - ltv });
-  const e = emi(c.loan, 4.25, 25);
+  const e = emi(c.loan, ILLUSTRATIVE_RATE, 25);
   const salaryNeeded = Math.max(emi(c.loan, STRESS_RATE, 25) / 0.5, c.loan / 84);
   const meetsGvThreshold = p >= 2_000_000;
 
@@ -141,7 +141,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ['Expat 1st-home LTV cap', `${ltv}%`],
               ['UAE National 1st-home LTV', p > 5_000_000 ? '75%' : '85%'],
               ['Maximum loan amount', aed(c.loan)],
-              ['Illustrative payment (4.25% / 25y)', `${aed(e)}/mo`],
+              [`Illustrative payment (${ILLUSTRATIVE_RATE}% / 25y)`, `${aed(e)}/mo`],
               ['Indicative gross salary (50% DBR)*', `${aed(salaryNeeded)}/mo`],
               ['AED 2M Golden Visa threshold', meetsGvThreshold ? 'Meets AED 2M threshold' : `Short by ${aed(2_000_000 - p)}`],
             ]}

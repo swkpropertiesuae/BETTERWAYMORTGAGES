@@ -74,8 +74,9 @@ const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
  * keeping the last deployment's rolling two-line headline ("Make UAE banks / compete for you."),
  * paired with an interactive offer desk (live CBUAE EIBOR, CBUAE loan caps, monthly payment and cash to close),
  * a verbatim Google review and a proof rail, over a cinematic reel of Dubai landmarks.
+ * `children` sits under the hero card, inside the same section (the lender strip on the home page).
  */
-export default function HomeHero() {
+export default function HomeHero({ children }: { children?: React.ReactNode }) {
   const { locale, t } = useLocaleCurrency();
   const c = HOME_COPY[locale].hero;
   const reduce = useReducedMotion();
@@ -284,6 +285,7 @@ export default function HomeHero() {
             </div>
           </div>
         </div>
+        {children}
       </section>
 
       <VideoBriefingModal open={videoOpen} onClose={() => setVideoOpen(false)} />

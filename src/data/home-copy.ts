@@ -1,50 +1,29 @@
 import type { LocaleCode } from '@/data/i18n';
-import { HOME_LONGFORM, type HomeUi } from '@/data/home-longform';
+import { HOME_LONGFORM, type HomeLongform, type HomeProcess, type HomeProfiles } from '@/data/home-longform';
 
-// Home page narrative. Long-form sections for non-English locales live in home-longform.ts and are merged below.
-// Original note: outcome-led. Names the 24-bank panel but never ranks banks or quotes per-bank pricing.
+// Home page copy for its seven sections (src/components/home/HomeExperience.tsx). Long-form sections for non-English
+// locales, the agents section and the labels live in home-longform.ts and are merged below.
+// Names the 24-bank panel but never ranks banks or quotes per-bank pricing.
 
 type Item = { title: string; body: string };
-type Service = Item & { href: string };
 
 export type HomeCopy = {
   hero: { title: string; lead: string; words: string[]; sub: string; ctaPrimary: string; ctaSecondary: string; trust: string; metrics: [string, string][] };
-  banks: { eyebrow: string; title: string; sub: string };
+  /** Line above the bank logos, under the hero. */
+  banks: { title: string };
   why: { eyebrow: string; title: string; items: Item[] };
-  vs: { title: string; sub: string; us: string; usItems: string[]; direct: string; directItems: string[] };
-  services: { eyebrow: string; title: string; cta: string; items: Service[] };
-  steps: { eyebrow: string; title: string; items: Item[] };
+  /** Who the firm is, beside the reasons. Years of experience belong to people, never to the firm (LICENSED_SINCE in site.ts). */
+  experience: { title: string; body: string; cta: string };
+  readMore: string;
+  reviews: { eyebrow: string; title: string; cta: string };
   faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
-  checks: { eyebrow: string; title: string; sub: string; items: Item[] };
   talk: string;
   final: { title: string; sub: string; lead: string; words: string[] };
-  reviews: { eyebrow: string; title: string; cta: string };
-  /* Brand proof for the home hero strip and the experience band. Locales without it use hero.metrics. */
-  experience?: { title: string; body: string; facts: [string, string][]; reach: [string, string][]; cta: string };
-  /* Long-form sections. Rendered only for locales that have them; others fall back to the short layout. */
-  intro?: { eyebrow: string; title: string; paragraphs: string[]; facts: [string, string][] };
-  profiles?: {
-    eyebrow: string;
-    title: string;
-    sub: string;
-    items: { id: string; title: string; summary: string; body: string; facts: [string, string][]; docs: string[]; href: string }[];
-  };
-  process?: { eyebrow: string; title: string; sub: string; items: { kicker: string; title: string; body: string; list: string[] }[] };
-  costs?: { eyebrow: string; title: string; sub: string; note: string };
-  ui: HomeUi;
-};
+} & HomeLongform & { profiles: HomeProfiles; process: HomeProcess };
 
-const HREFS = [
-  '/mortgages/uae-residents',
-  '/mortgages/uae-nationals',
-  '/mortgages/non-resident-dubai',
-  '/mortgages/mortgage-buyout-refinance',
-  '/mortgages/equity-release',
-  '/mortgages/under-construction-off-plan',
-] as const;
-const svc = (items: Item[]): Service[] => items.map((x, i) => ({ ...x, href: HREFS[i] }));
+type Base = Omit<HomeCopy, 'ui' | 'agents' | 'profiles' | 'process'> & { profiles?: HomeProfiles; process?: HomeProcess };
 
-const en: Omit<HomeCopy, 'ui'> = {
+const en: Base = {
   hero: {
     title: 'Stop overpaying for your UAE mortgage.',
     lead: 'Make UAE banks',
@@ -60,23 +39,7 @@ const en: Omit<HomeCopy, 'ui'> = {
     ],
   },
   banks: {
-    eyebrow: 'Our lender panel',
     title: 'One application. The whole UAE market.',
-    sub: 'Emirates NBD, FAB, ADCB, Dubai Islamic Bank, Mashreq, HSBC and the rest of the panel each lend to a slightly different borrower. Some favour salaried staff at listed employers, some are comfortable with business owners, a few lend to buyers who live overseas. Knowing which is which is most of our job.',
-  },
-  intro: {
-    eyebrow: 'What a mortgage broker in Dubai does',
-    title: 'Your bank shows you its own products. We show you the market.',
-    paragraphs: [
-      'When you walk into a branch, you get that bank’s home loan, its rate and its view of your file. If its credit policy doesn’t like your employer, your length of service or the building you have chosen, the answer is no, and you start again somewhere else with a fresh enquiry on your AECB credit report.',
-      'A mortgage broker in Dubai sits on the other side of the table. We look at your salary or business income, your existing commitments and the property, work out what each lender will actually approve under Central Bank of the UAE rules, and then send one well-prepared application to the banks that fit. You see the offers side by side: the fixed rate, what it reverts to once the fixed period ends, the EIBOR margin, the floor rate, the processing fee and the early-settlement terms.',
-      'That comparison is free to you. Under our agreements with the lenders, the bank pays us when your loan completes, and the rate you are offered is the same as, or better than, the rate you would get by walking in yourself. We publish exactly how we are paid on the <a href="/how-we-get-paid">How we get paid</a> page.',
-    ],
-    facts: [
-      ['Licensed mortgage broker', 'Registered with Dubai’s Department of Economy and Tourism'],
-      ['Conventional and Islamic', 'Home loans, Ijara and Murabaha home finance'],
-      ['All seven emirates', 'Dubai, Abu Dhabi, Sharjah, Ajman, RAK, UAQ, Fujairah'],
-    ],
   },
   why: {
     eyebrow: 'Why borrowers use us',
@@ -85,30 +48,6 @@ const en: Omit<HomeCopy, 'ui'> = {
       { title: 'One adviser owns your file, start to keys', body: 'No call-centre queue, no handoff to a junior processor, no app that declines you on a form field. The adviser who takes your first call prepares your file, argues it with each bank’s credit team and stays with you to the title deed. That matters most on the files automated platforms reject: self-employed owners, overseas income, commercial property and off-plan handovers on a deadline.' },
       { title: 'Offers you can actually compare', body: 'Rates in the UAE are quoted in different ways: fixed for one, three or five years, then EIBOR plus a margin with a floor. We line them up on a total-cost basis over the years you are likely to keep the loan, so the cheapest headline rate doesn’t hide the most expensive mortgage.' },
       { title: 'Problems found before the bank finds them', body: 'A late card payment, a recent job change, a co-borrower on a visit visa, a villa with an unregistered extension. We spot these early, explain them in the application and send the file to lenders whose policy can accept them.' },
-      { title: 'People who have sat in credit', body: 'The advisers handling your file have worked inside UAE banks, so they know what an underwriter asks for and why. That shortens the back-and-forth and keeps your approval timeline realistic.' },
-      { title: 'Handled through to transfer day', body: 'After approval comes valuation, the final offer letter, the Key Facts Statement, manager’s cheques and the appointment at the DLD trustee office. We coordinate the bank, the seller, the agent and the trustee so the transfer happens on the agreed date.' },
-    ],
-  },
-  vs: {
-    title: 'Using a broker vs going to one bank',
-    sub: 'The lenders are the same. What changes is who is comparing them for you.',
-    us: 'With Betterway',
-    usItems: [
-      'Your file is matched to the lenders whose credit policy fits it',
-      'One set of documents, collected once',
-      'Fixed, variable and Islamic offers compared on total cost',
-      'Salaried, self-employed and non-resident buyers all covered',
-      'The same adviser from first call to title deed',
-      'No broker fee charged to you',
-    ],
-    direct: 'Going to one bank',
-    directItems: [
-      'One lender’s products and one lender’s policy',
-      'New paperwork, and a new credit enquiry, at every bank you try',
-      'You negotiate rate and fees on your own',
-      'A decline tells you little about why or where to go next',
-      'Different contacts for sales, credit and disbursement',
-      'Nobody checking the offer against the rest of the market',
     ],
   },
   profiles: {
@@ -172,29 +111,7 @@ const en: Omit<HomeCopy, 'ui'> = {
       },
     ],
   },
-  services: {
-    eyebrow: 'What we do',
-    title: "Whatever you're buying, we'll finance it.",
-    cta: 'Read more',
-    items: svc([
-      { title: 'First home', body: "Get approved before you fall in love with a property, not after." },
-      { title: 'UAE Nationals', body: 'Up to 85% financing on your first home, with lenders that move fast for nationals.' },
-      { title: 'Non-residents', body: 'Buying in the UAE from abroad? We work with the banks that lend to you, fully remote.' },
-      { title: 'Switch & save', body: "Paying too much? Move your mortgage to a better deal. We handle the buyout." },
-      { title: 'Equity release', body: 'Unlock cash from the home you already own, without selling it.' },
-      { title: 'Off-plan handover', body: 'Handover coming up? Line up your mortgage before the final payment lands.' },
-    ]),
-  },
-  steps: {
-    eyebrow: 'How it works',
-    title: 'From first call to title deed',
-    items: [
-      { title: 'A conversation about your numbers', body: 'Twenty minutes on the phone or WhatsApp. No credit check.' },
-      { title: 'Pre-approval', body: 'One application to the lenders that fit your profile.' },
-      { title: 'Property and valuation', body: 'The bank values the home you have chosen.' },
-      { title: 'Transfer day', body: 'Cheques, trustee office, title deed.' },
-    ],
-  },
+  readMore: 'Read more',
   process: {
     eyebrow: 'How a UAE mortgage works',
     title: 'From first call to title deed, in five stages',
@@ -232,12 +149,6 @@ const en: Omit<HomeCopy, 'ui'> = {
       },
     ],
   },
-  costs: {
-    eyebrow: 'Buying costs in Dubai',
-    title: 'What it costs to buy a AED 2,000,000 apartment with a mortgage',
-    sub: 'The deposit is the largest cheque but not the only one. This is the cash an expat resident needs for a ready property at 80% loan-to-value, using the fees in force in Dubai today.',
-    note: 'Indicative. Bank processing fees vary from zero to 1% of the loan (the calculator below leaves this fee out), and agency commission is negotiable. Sharjah, Abu Dhabi and the other emirates have their own registration fees. Use the calculator below for your own figures.',
-  },
   faq: {
     eyebrow: 'Questions we are asked most',
     title: 'UAE mortgage questions, answered properly',
@@ -254,19 +165,6 @@ const en: Omit<HomeCopy, 'ui'> = {
       { q: 'What happens to my rate after the fixed period?', a: 'Most UAE mortgages move to 3-month EIBOR plus a fixed margin, subject to a minimum floor rate written into your offer. We show you this revert rate before you sign, and we contact you before your fixed period ends to check whether switching would save you money.' },
     ],
   },
-  checks: {
-    eyebrow: 'Before you apply',
-    title: 'Six things we check before a bank sees your file',
-    sub: 'Most UAE mortgage declines are avoidable. They come from details the applicant did not know mattered. We look at all six before submitting anything.',
-    items: [
-      { title: 'Your real borrowing limit', body: 'Your debt-burden ratio at each bank’s stress rate, with 5% of every credit-card limit counted as a monthly payment, not just the balance you owe.' },
-      { title: 'Your AECB credit report', body: 'We read it with you first. A late payment explained upfront is a footnote. The same late payment discovered by the bank is often a decline.' },
-      { title: 'Your employer and length of service', body: 'Whether your company is on each bank’s approved list, whether you have passed probation and whether the bank needs your salary transferred.' },
-      { title: 'The property and the building', body: 'Title type, developer, building age and a realistic valuation, so a low bank valuation does not shrink your loan the week before transfer.' },
-      { title: 'Your cash on transfer day', body: 'Deposit plus the 4% DLD fee, registration, trustee, agency and bank fees: the full amount, so nothing is short on the day.' },
-      { title: 'The loan after the fixed period', body: 'The revert rate, the floor, early-settlement terms and when refinancing is likely to make sense, before you sign.' },
-    ],
-  },
   talk: 'Talk to an adviser',
   final: {
     title: 'Find out what the banks will offer you',
@@ -277,22 +175,12 @@ const en: Omit<HomeCopy, 'ui'> = {
   reviews: { eyebrow: 'Client reviews', title: 'What our clients say', cta: 'Read our reviews on Google' },
   experience: {
     title: 'Licensed since 2023. Led by 15+ years inside the banks.',
-    body: 'Betterway has been a licensed Dubai mortgage broker since 2023. Our leadership spent more than fifteen years in in-house banking, so we know what each lender looks for, and one senior advisor prepares your file before any bank sees it.',
-    facts: [
-      ['15+ years', 'of in-house banking in our leadership'],
-      ['24 lenders', 'conventional and Islamic, on one application'],
-      ['AED 0', 'broker fee to you. The lender pays us.'],
-    ],
-    reach: [
-      ['7 emirates', 'covered, from Dubai to Fujairah'],
-      ['6 languages', 'English, Arabic, Russian, Chinese, French, Spanish'],
-      ['Same day', 'budget and lender shortlist, in most cases'],
-    ],
+    body: 'Betterway has been a licensed Dubai mortgage broker since 2023. Our leadership spent more than fifteen years in in-house banking, so we know what each lender looks for, and one senior adviser prepares your file before any bank sees it.',
     cta: 'Meet the team',
   },
 };
 
-const ar: Omit<HomeCopy, 'ui'> = {
+const ar: Base = {
   hero: {
     title: 'توقّف عن دفع أكثر مما يجب على تمويلك العقاري.',
     lead: 'اجعل بنوك الإمارات',
@@ -308,9 +196,7 @@ const ar: Omit<HomeCopy, 'ui'> = {
     ],
   },
   banks: {
-    eyebrow: 'شبكتنا',
     title: '24 بنكاً. محادثة واحدة.',
-    sub: 'تقليدية وإسلامية، من دبي إلى أبوظبي. نعرف من يوافق على ملفك — فلا تضطر لاكتشاف ذلك بالطريقة الصعبة.',
   },
   why: {
     eyebrow: 'لماذا بيترواي',
@@ -319,41 +205,9 @@ const ar: Omit<HomeCopy, 'ui'> = {
       { title: 'مستشار واحد مسؤول عن ملفك حتى استلام المفاتيح', body: 'لا مركز اتصال، ولا تحويل إلى موظف مبتدئ، ولا تطبيق يرفضك بسبب خانة في نموذج. المستشار الذي يتلقى مكالمتك الأولى يجهّز ملفك ويناقشه مع لجنة الائتمان في كل بنك ويبقى معك حتى سند الملكية. وهذا أهم ما يكون في الملفات التي ترفضها المنصات الآلية: أصحاب الأعمال، والدخل من الخارج، والعقارات التجارية، وتسليم مشاريع على الخريطة بمواعيد ضيقة.' },
       { title: 'البنوك تتنافس. وأنت تربح.', body: 'نعرض ملفك على الشبكة كاملة — فترى عروضاً حقيقية، لا العرض الوحيد الذي يريد بنكك بيعه.' },
       { title: '0 درهم. حقاً.', body: 'استشارتنا مجانية. البنوك تدفع لنا عند إتمام تمويلك — وليس أنت.' },
-      { title: 'مصرفيون سابقون إلى جانبك', body: 'فريقنا أمضى أكثر من 15 عاماً داخل بنوك رائدة. نعرف كيف تفكر لجان الائتمان — وكيف نصل إلى الموافقة.' },
-      { title: 'من أول اتصال حتى المفاتيح', body: 'المستندات، التقييم، العرض النهائي، يوم النقل. نتابع كل شيء بدلاً عنك.' },
     ],
   },
-  vs: {
-    title: 'بيترواي مقابل الذهاب إلى البنك مباشرة',
-    sub: 'البنوك نفسها. ونتيجة مختلفة تماماً.',
-    us: 'مع بيترواي',
-    usItems: ['مقارنة 24 بنكاً لأجلك', 'طلب واحد بدلاً من خمسة', 'نفاوض نيابةً عنك', 'موظف أو صاحب عمل أو غير مقيم — نغطيك', 'خبير واحد مخصص حتى استلام المفاتيح', 'رسوم استشارة 0 درهم'],
-    direct: 'مباشرة مع البنك',
-    directItems: ['بنك واحد وأسعار واحدة', 'أوراق من جديد في كل فرع', 'تفاوض وحدك', 'معايير قياسية وإجابات قياسية', 'شخص مختلف في كل اتصال', 'لا أحد يقارن لصالحك'],
-  },
-  services: {
-    eyebrow: 'خدماتنا',
-    title: 'مهما كان ما تشتريه، سنموّله.',
-    cta: 'ابدأ الآن',
-    items: svc([
-      { title: 'المسكن الأول', body: 'احصل على الموافقة قبل أن تقع في حب العقار — لا بعده.' },
-      { title: 'مواطنو الإمارات', body: 'تمويل حتى 85% لمسكنك الأول مع بنوك تتحرك بسرعة للمواطنين.' },
-      { title: 'غير المقيمين', body: 'تشتري في الإمارات من الخارج؟ نعمل مع البنوك التي تموّلك — عن بُعد.' },
-      { title: 'انقل ووفّر', body: 'تدفع أكثر مما يجب؟ انقل تمويلك إلى عرض أفضل ونحن نتولى الاستحواذ.' },
-      { title: 'تحرير السيولة', body: 'استفد من قيمة منزلك الحالي دون بيعه.' },
-      { title: 'تسليم المشاريع على الخارطة', body: 'موعد التسليم يقترب؟ رتّب تمويلك قبل استحقاق الدفعة الأخيرة.' },
-    ]),
-  },
-  steps: {
-    eyebrow: 'كيف نعمل',
-    title: 'أربع خطوات. بلا تعقيد.',
-    items: [
-      { title: 'أخبرنا عنك', body: 'دقيقتان. بلا فحص ائتماني وبلا التزام.' },
-      { title: 'نعرضك على 24 بنكاً', body: 'خبيرك يقدّم ملفك للبنوك الأقرب للموافقة.' },
-      { title: 'احصل على الموافقة المبدئية', body: 'اعرف بالضبط كم يمكنك اقتراضه قبل تقديم عرضك.' },
-      { title: 'استلم مفاتيحك', body: 'ندير التقييم والعرض النهائي ويوم النقل معك.' },
-    ],
-  },
+  readMore: 'ابدأ الآن',
   faq: {
     eyebrow: 'الأسئلة الشائعة',
     title: 'إجابات سريعة',
@@ -366,40 +220,17 @@ const ar: Omit<HomeCopy, 'ui'> = {
       { q: 'هل يمكنكم مساعدتي في إعادة التمويل؟', a: 'نعم. إن كنت تدفع أكثر مما يجب، نقارن خيارات النقل ونتولى الاستحواذ من البداية للنهاية.' },
     ],
   },
-  checks: {
-    eyebrow: "قبل أن تقدّم",
-    title: "ست نقاط نتحقق منها قبل أن يرى أي بنك ملفك",
-    sub: "معظم حالات رفض التمويل العقاري في الإمارات يمكن تجنبها. نكتشف المشكلة قبل البنك، فلا يذهب ملفك إلا إلى البنوك التي ستوافق.",
-    items: [
-      { title: "حدّ التمويل الحقيقي", body: "نحسب نسبة عبء الدين وفق معدل الضغط لدى كل بنك، مع احتساب حد كل بطاقة ائتمان كالتزام شهري، لا رصيدها فقط." },
-      { title: "تقرير الاتحاد للمعلومات الائتمانية", body: "نراجعه معك أولاً. التأخر في السداد الموضّح مسبقاً مجرد ملاحظة، أما الذي يكتشفه البنك بنفسه فيعني الرفض." },
-      { title: "جهة عملك وراتبك", body: "هل شركتك مدرجة لدى كل بنك، ومدة خدمتك، وهل يُشترط تحويل الراتب." },
-      { title: "العقار نفسه", body: "نوع سند الملكية والمطوّر وعمر المبنى وتقييم واقعي، حتى لا يقلّص تقييم البنك المنخفض قيمة تمويلك في اللحظة الأخيرة." },
-      { title: "السيولة المطلوبة يوم النقل", body: "الدفعة الأولى مع 4% رسوم دائرة الأراضي والتسجيل والأمين والوسيط ورسوم البنك. المبلغ الكامل، لا 20% فقط." },
-      { title: "التمويل بعد السنة الثالثة", body: "النسبة التي يتحول إليها التمويل، والحد الأدنى، وتكلفة السداد المبكر، ومتى تكون إعادة التمويل مجدية، قبل أن توقّع." },
-    ],
-  },
   talk: 'تحدث إلى خبير',
   final: { title: 'هل أنت مستعد لجعل البنوك تتنافس؟', sub: 'دقيقتان للبدء. 0 درهم لاستشارتنا. خبير إلى جانبك حتى تستلم المفاتيح.', lead: 'هل أنت مستعد', words: ['لخفض سعرك؟', 'للتفوق على عرض بنكك؟', 'لموافقة مبدئية سريعة؟', 'للتوقف عن الدفع الزائد؟'] },
   reviews: { eyebrow: 'قصص عملائنا', title: 'لا تكتفِ بكلامنا.', cta: 'اقرأ تقييماتنا على Google' },
   experience: {
     title: 'مرخّصون منذ 2023، بقيادة خبرة مصرفية تتجاوز 15 عاماً',
     body: 'بيترواي وسيط تمويل عقاري مرخّص في دبي منذ 2023. أمضت قيادتنا أكثر من خمسة عشر عاماً في العمل المصرفي، لذلك نعرف ما يبحث عنه كل بنك، ويجهّز مستشار أول ملفك بعناية قبل أن يراه أي بنك.',
-    facts: [
-      ['+15 عاماً', 'خبرة مصرفية لدى قيادتنا'],
-      ['24 بنكاً', 'تقليدية وإسلامية، بطلب واحد'],
-      ['0 درهم', 'رسوم وساطة عليك. البنك يدفع لنا.'],
-    ],
-    reach: [
-      ['7 إمارات', 'من دبي إلى الفجيرة'],
-      ['6 لغات', 'العربية والإنجليزية والروسية والصينية والفرنسية والإسبانية'],
-      ['في اليوم نفسه', 'ميزانية واقعية وقائمة بالبنوك المناسبة، في معظم الحالات'],
-    ],
     cta: 'تعرّف على الفريق',
   },
 };
 
-const ru: Omit<HomeCopy, 'ui'> = {
+const ru: Base = {
   hero: {
     title: 'Хватит переплачивать за ипотеку в ОАЭ.',
     lead: 'Пусть банки ОАЭ',
@@ -415,9 +246,7 @@ const ru: Omit<HomeCopy, 'ui'> = {
     ],
   },
   banks: {
-    eyebrow: 'Наша сеть',
     title: '24 банка. Один разговор.',
-    sub: 'Классические и исламские, от Дубая до Абу-Даби. Мы знаем, кто одобрит именно ваш профиль — без проб и ошибок.',
   },
   why: {
     eyebrow: 'Почему Betterway',
@@ -426,41 +255,9 @@ const ru: Omit<HomeCopy, 'ui'> = {
       { title: 'Один консультант ведёт ваше дело до ключей', body: 'Никакого колл-центра, передачи младшему сотруднику или приложения, которое отказывает из-за одного поля в анкете. Консультант, принявший ваш первый звонок, готовит досье, отстаивает его перед кредитным отделом каждого банка и остаётся с вами до получения права собственности. Особенно это важно там, где автоматические платформы отказывают: собственники бизнеса, доход из-за рубежа, коммерческая недвижимость и сдача off-plan в сжатые сроки.' },
       { title: 'Банки соревнуются. Вы выигрываете.', body: 'Ваше досье видит вся сеть — и вы получаете реальные предложения, а не одно, которое хочет продать ваш банк.' },
       { title: '0 AED. Правда.', body: 'Наша консультация бесплатна. Нам платит банк после выдачи ипотеки — не вы.' },
-      { title: 'Бывшие банкиры на вашей стороне', body: 'Наша команда 15+ лет работала в ведущих банках. Мы знаем, как думают кредитные комитеты, и как получить «да».' },
-      { title: 'От первого звонка до ключей', body: 'Документы, оценка, финальное предложение, день передачи — всё ведём мы.' },
     ],
   },
-  vs: {
-    title: 'Betterway или поход в банк',
-    sub: 'Те же банки. Совсем другой результат.',
-    us: 'С Betterway',
-    usItems: ['Сравниваем 24 банка за вас', 'Одна заявка вместо пяти', 'Ведём переговоры от вашего имени', 'Работаем по найму, бизнес, нерезиденты — да', 'Один персональный эксперт до ключей', 'Консультация 0 AED'],
-    direct: 'Напрямую в банк',
-    directItems: ['Один банк — одни ставки', 'Документы заново в каждом отделении', 'Торгуетесь в одиночку', 'Стандартные критерии и ответы', 'Каждый раз новый сотрудник', 'Никто не сравнивает в вашу пользу'],
-  },
-  services: {
-    eyebrow: 'Что мы делаем',
-    title: 'Что бы вы ни покупали — профинансируем.',
-    cta: 'Начать',
-    items: svc([
-      { title: 'Первое жильё', body: 'Получите одобрение до того, как влюбитесь в квартиру, а не после.' },
-      { title: 'Граждане ОАЭ', body: 'До 85% финансирования первого жилья с банками, которые быстро работают с гражданами.' },
-      { title: 'Нерезиденты', body: 'Покупаете в ОАЭ из-за рубежа? Работаем с банками, которые вас кредитуют — дистанционно.' },
-      { title: 'Рефинансирование', body: 'Переплачиваете? Переведите ипотеку на лучшие условия — выкуп берём на себя.' },
-      { title: 'Кредит под залог', body: 'Получите деньги под уже имеющееся жильё — без продажи.' },
-      { title: 'Сдача off-plan', body: 'Скоро передача ключей? Оформите ипотеку до последнего платежа.' },
-    ]),
-  },
-  steps: {
-    eyebrow: 'Как это работает',
-    title: 'Четыре шага. Без беготни.',
-    items: [
-      { title: 'Расскажите о себе', body: 'Две минуты. Без кредитной проверки и обязательств.' },
-      { title: 'Мы опрашиваем 24 банка', body: 'Эксперт подаёт ваш профиль туда, где одобрят с наибольшей вероятностью.' },
-      { title: 'Предодобрение', body: 'Точно знайте свой бюджет до того, как делать предложение.' },
-      { title: 'Получите ключи', body: 'Оценка, финальное предложение и день сделки — вместе с нами.' },
-    ],
-  },
+  readMore: 'Начать',
   faq: {
     eyebrow: 'FAQ',
     title: 'Коротко о главном',
@@ -473,40 +270,17 @@ const ru: Omit<HomeCopy, 'ui'> = {
       { q: 'Поможете с рефинансированием?', a: 'Да. Если вы переплачиваете, сравним варианты и проведём выкуп от начала до конца.' },
     ],
   },
-  checks: {
-    eyebrow: "Перед подачей заявки",
-    title: "Шесть проверок до того, как банк увидит ваше дело",
-    sub: "Большинство отказов по ипотеке в ОАЭ можно предотвратить. Мы находим проблему раньше банка, и ваше дело уходит только в те банки, которые одобрят.",
-    items: [
-      { title: "Ваш реальный лимит", body: "Долговая нагрузка по стресс-ставке каждого банка, где лимит каждой кредитной карты считается ежемесячным долгом, а не только остаток." },
-      { title: "Кредитная история AECB", body: "Сначала мы изучаем её вместе с вами. Просрочка, объяснённая заранее, — сноска; найденная банком самостоятельно — отказ." },
-      { title: "Работодатель и зарплата", body: "Есть ли ваша компания в списке одобренных у каждого банка, ваш стаж и нужен ли перевод зарплаты." },
-      { title: "Сам объект", body: "Тип права собственности, застройщик, возраст здания и реалистичная оценка, чтобы низкая оценка банка не урезала кредит в последний момент." },
-      { title: "Деньги в день сделки", body: "Первый взнос плюс 4% DLD, регистрация, трасти, агентство и сборы банка. Полная сумма, а не только 20%." },
-      { title: "Кредит после третьего года", body: "Ставка после фиксированного периода, минимальная ставка, стоимость досрочного погашения и когда выгодно рефинансирование — до подписания." },
-    ],
-  },
   talk: 'Поговорить с экспертом',
   final: { title: 'Готовы заставить банки соревноваться?', sub: 'Две минуты на старт. 0 AED за консультацию. Эксперт рядом с вами до получения ключей.', lead: 'Готовы', words: ['снизить ставку?', 'обойти предложение банка?', 'быстро получить предодобрение?', 'перестать переплачивать?'] },
   reviews: { eyebrow: 'Отзывы клиентов', title: 'Не верьте нам на слово.', cta: 'Читать отзывы в Google' },
   experience: {
     title: 'Лицензия с 2023 года. Руководство — 15+ лет в банках',
     body: 'Betterway — лицензированный ипотечный брокер в Дубае с 2023 года. Наше руководство более пятнадцати лет проработало в банках, поэтому мы знаем, что важно каждому банку, а старший консультант готовит ваше досье до того, как его увидит банк.',
-    facts: [
-      ['15+ лет', 'банковского опыта у руководства'],
-      ['24 банка', 'традиционные и исламские, одна заявка'],
-      ['0 AED', 'комиссия брокера для вас. Платит банк.'],
-    ],
-    reach: [
-      ['7 эмиратов', 'от Дубая до Фуджейры'],
-      ['6 языков', 'английский, арабский, русский, китайский, французский, испанский'],
-      ['В тот же день', 'реалистичный бюджет и список подходящих банков, в большинстве случаев'],
-    ],
     cta: 'Познакомиться с командой',
   },
 };
 
-const zh: Omit<HomeCopy, 'ui'> = {
+const zh: Base = {
   hero: {
     title: '别再为阿联酋按揭多付钱。',
     lead: '让阿联酋的银行',
@@ -522,9 +296,7 @@ const zh: Omit<HomeCopy, 'ui'> = {
     ],
   },
   banks: {
-    eyebrow: '合作银行',
     title: '24 家银行，一次沟通。',
-    sub: '传统与伊斯兰银行，从迪拜到阿布扎比。我们清楚哪家会批准您的资料 —— 无需您反复试错。',
   },
   why: {
     eyebrow: '为什么选择 Betterway',
@@ -533,41 +305,9 @@ const zh: Omit<HomeCopy, 'ui'> = {
       { title: '一位顾问负责到底，直到交钥匙', body: '没有呼叫中心排队，不会转交给初级专员，也不会因为表格中的一个字段被应用程序自动拒绝。接听您第一通电话的顾问负责准备资料、与每家银行的信贷团队沟通，并一路陪您到产权过户。这在自动化平台常常拒绝的情况下尤为重要：企业主、境外收入、商业地产以及期限紧迫的期房交付。' },
       { title: '银行竞争，您受益', body: '您的资料同时提交给整个合作网络 —— 看到真实报价，而不只是您的银行想卖给您的那一个。' },
       { title: '0 迪拉姆，真的', body: '我们的咨询免费。按揭完成后由银行支付我们 —— 从不向您收费。' },
-      { title: '前银行家站在您这边', body: '我们的团队在顶尖银行工作超过 15 年，深知信贷审批的思路，以及如何拿到批准。' },
-      { title: '从第一通电话到拿钥匙', body: '文件、估值、正式批贷、过户当天 —— 全部由我们跟进。' },
     ],
   },
-  vs: {
-    title: 'Betterway 与直接找银行',
-    sub: '同样的银行，截然不同的结果。',
-    us: '选择 Betterway',
-    usItems: ['为您比较 24 家银行', '一次申请，而非五次', '代表您进行谈判', '受薪、自雇或非居民 —— 均可', '专属顾问全程跟进至交钥匙', '0 迪拉姆咨询费'],
-    direct: '直接找银行',
-    directItems: ['一家银行，一种利率', '每家网点重复提交材料', '独自谈判', '标准条件，标准答复', '每次来电都是新面孔', '没有人站在您这边比较'],
-  },
-  services: {
-    eyebrow: '我们的服务',
-    title: '无论您买什么，我们都能融资。',
-    cta: '立即开始',
-    items: svc([
-      { title: '首套房', body: '在爱上一套房之前就拿到批准 —— 而不是之后。' },
-      { title: '阿联酋公民', body: '首套房最高 85% 融资，对接为公民快速审批的银行。' },
-      { title: '非居民', body: '在海外购买阿联酋房产？我们对接愿意为您放贷的银行 —— 全程远程。' },
-      { title: '转贷省钱', body: '利息付多了？转到更优方案，转贷手续由我们处理。' },
-      { title: '房产套现', body: '无需出售，即可释放现有房产的价值。' },
-      { title: '期房交付', body: '即将交房？在尾款到期前安排好按揭。' },
-    ]),
-  },
-  steps: {
-    eyebrow: '服务流程',
-    title: '四步完成，不再奔波。',
-    items: [
-      { title: '告诉我们您的情况', body: '两分钟。不查征信，无需承诺。' },
-      { title: '我们询价 24 家银行', body: '顾问将您的资料提交给最可能批准的银行。' },
-      { title: '获得预批', body: '出价前就清楚自己能贷多少。' },
-      { title: '领取钥匙', body: '估值、正式批贷与过户当天，我们与您同行。' },
-    ],
-  },
+  readMore: '立即开始',
   faq: {
     eyebrow: '常见问题',
     title: '快速解答',
@@ -580,40 +320,17 @@ const zh: Omit<HomeCopy, 'ui'> = {
       { q: '可以帮我转贷吗？', a: '可以。如果您付得太多，我们会比较转贷方案并全程办理。' },
     ],
   },
-  checks: {
-    eyebrow: "申请之前",
-    title: "在任何银行看到您的资料之前，我们先做六项核查",
-    sub: "阿联酋的大多数房贷拒批都可以避免。我们比银行更早发现问题，只把您的资料递交给会批准的银行。",
-    items: [
-      { title: "您真实的贷款额度", body: "按各银行的压力利率计算负债比，并把每张信用卡的额度（而不只是欠款）计为每月负债。" },
-      { title: "您的 AECB 信用报告", body: "我们先和您一起查看。提前说明的逾期只是备注；被银行自己发现的逾期则意味着拒批。" },
-      { title: "雇主与薪资", body: "您的公司是否在各银行的认可名单上、您的在职时长，以及是否要求工资转账。" },
-      { title: "房产本身", body: "产权类型、开发商、楼龄和合理估值，避免银行估值偏低在最后一刻缩减您的贷款。" },
-      { title: "过户当天需要的现金", body: "首付加上 4% 土地局费用、登记费、托管费、中介费和银行费用。是全部金额，而不只是 20%。" },
-      { title: "第三年之后的贷款", body: "固定期结束后的利率、最低利率、提前还款成本以及何时适合转贷，签约前全部说清。" },
-    ],
-  },
   talk: '咨询专家',
   final: { title: '准备好让银行为您竞争了吗？', sub: '两分钟开始。咨询 0 迪拉姆。专家全程陪伴，直到您拿到钥匙。', lead: '准备好', words: ['降低您的利率了吗？', '超越银行报价了吗？', '快速拿到预批了吗？', '不再多付钱了吗？'] },
   reviews: { eyebrow: '客户心声', title: '听听客户怎么说。', cta: '在 Google 上查看评价' },
   experience: {
     title: '2023年起持牌经营，管理层拥有15年以上银行经验',
     body: 'Betterway 自2023年起为迪拜持牌按揭经纪。我们的管理层在银行内部工作超过十五年，了解每家银行的审核重点，并由资深顾问在任何银行看到您的资料之前将其准备妥当。',
-    facts: [
-      ['15+ 年', '管理层银行从业经验'],
-      ['24 家银行', '传统与伊斯兰银行，一次申请'],
-      ['0 迪拉姆', '您无需支付经纪费，由银行支付。'],
-    ],
-    reach: [
-      ['7 个酋长国', '从迪拜到富查伊拉'],
-      ['6 种语言', '英语、阿拉伯语、俄语、中文、法语、西班牙语'],
-      ['当天', '大多数情况下当天给出可行预算和合适银行名单'],
-    ],
     cta: '认识我们的团队',
   },
 };
 
-const fr: Omit<HomeCopy, 'ui'> = {
+const fr: Base = {
   hero: {
     title: 'Arrêtez de trop payer votre prêt immobilier aux EAU.',
     lead: 'Que les banques',
@@ -629,9 +346,7 @@ const fr: Omit<HomeCopy, 'ui'> = {
     ],
   },
   banks: {
-    eyebrow: 'Notre réseau',
     title: '24 banques. Une seule conversation.',
-    sub: 'Conventionnelles et islamiques, de Dubaï à Abu Dhabi. Nous savons qui dira oui à votre profil — sans essais ratés.',
   },
   why: {
     eyebrow: 'Pourquoi Betterway',
@@ -640,41 +355,9 @@ const fr: Omit<HomeCopy, 'ui'> = {
       { title: 'Un seul conseiller, du premier appel aux clés', body: 'Pas de centre d’appels, pas de transfert à un junior, pas d’application qui vous refuse sur un champ de formulaire. Le conseiller qui prend votre premier appel prépare votre dossier, le défend auprès du service crédit de chaque banque et vous accompagne jusqu’au titre de propriété. C’est décisif pour les dossiers que les plateformes automatisées refusent : dirigeants d’entreprise, revenus à l’étranger, immobilier commercial et remises de clés sur plan à échéance serrée.' },
       { title: 'Les banques rivalisent. Vous gagnez.', body: "Votre dossier va à tout le réseau — vous voyez de vraies offres, pas seulement celle que votre banque veut vendre." },
       { title: '0 AED. Vraiment.', body: 'Notre conseil est gratuit. La banque nous rémunère quand votre prêt est signé — jamais vous.' },
-      { title: 'D’ex-banquiers à vos côtés', body: 'Notre équipe a passé 15+ ans dans de grandes banques. Nous savons comment pensent les comités de crédit — et comment obtenir un oui.' },
-      { title: 'Du premier appel aux clés', body: 'Documents, évaluation, offre finale, jour du transfert. On relance tout, à votre place.' },
     ],
   },
-  vs: {
-    title: 'Betterway ou aller seul à la banque',
-    sub: 'Les mêmes banques. Un résultat très différent.',
-    us: 'Avec Betterway',
-    usItems: ['24 banques comparées pour vous', 'Une demande au lieu de cinq', 'Nous négocions pour vous', 'Salarié, indépendant ou non-résident — couvert', 'Un expert dédié jusqu’aux clés', '0 AED de frais de conseil'],
-    direct: 'En direct',
-    directItems: ['Une banque, une grille de taux', 'Les mêmes papiers à chaque agence', 'Vous négociez seul', 'Critères standard, réponses standard', 'Un nouvel interlocuteur à chaque appel', 'Personne ne compare pour vous'],
-  },
-  services: {
-    eyebrow: 'Nos solutions',
-    title: 'Quel que soit votre achat, on le finance.',
-    cta: 'Commencer',
-    items: svc([
-      { title: 'Premier logement', body: 'Soyez pré-approuvé avant de tomber amoureux d’un bien — pas après.' },
-      { title: 'Ressortissants des EAU', body: 'Jusqu’à 85 % de financement sur votre premier logement, avec des banques rapides pour les nationaux.' },
-      { title: 'Non-résidents', body: 'Vous achetez aux EAU depuis l’étranger ? Nous travaillons avec les banques qui vous prêtent — à distance.' },
-      { title: 'Rachat de crédit', body: 'Vous payez trop ? Transférez votre prêt vers une meilleure offre. On gère le rachat.' },
-      { title: 'Libération de capital', body: 'Débloquez de la trésorerie sur votre bien — sans le vendre.' },
-      { title: 'Remise des clés off-plan', body: 'Livraison imminente ? Bouclez votre prêt avant le dernier paiement.' },
-    ]),
-  },
-  steps: {
-    eyebrow: 'Comment ça marche',
-    title: 'Quatre étapes. Zéro galère.',
-    items: [
-      { title: 'Parlez-nous de vous', body: 'Deux minutes. Sans vérification de crédit, sans engagement.' },
-      { title: 'On sollicite 24 banques', body: 'Votre expert présente votre profil aux banques les plus susceptibles de dire oui.' },
-      { title: 'Pré-approbation', body: 'Sachez exactement combien emprunter avant de faire une offre.' },
-      { title: 'Récupérez vos clés', body: 'Évaluation, offre finale et transfert — on les gère avec vous.' },
-    ],
-  },
+  readMore: 'Commencer',
   faq: {
     eyebrow: 'FAQ',
     title: 'Réponses rapides',
@@ -687,40 +370,17 @@ const fr: Omit<HomeCopy, 'ui'> = {
       { q: 'Pouvez-vous m’aider à renégocier ?', a: 'Oui. Si vous payez trop, nous comparons les options et gérons le rachat de bout en bout.' },
     ],
   },
-  checks: {
-    eyebrow: "Avant votre demande",
-    title: "Six vérifications avant qu’une banque ne voie votre dossier",
-    sub: "La plupart des refus de prêt aux EAU sont évitables. Nous repérons le problème avant la banque, et votre dossier ne part qu’aux banques qui diront oui.",
-    items: [
-      { title: "Votre vraie capacité d’emprunt", body: "Taux d’endettement calculé au taux de stress de chaque banque, chaque plafond de carte de crédit compté comme une dette mensuelle, pas seulement le solde." },
-      { title: "Votre rapport de crédit AECB", body: "Nous le lisons d’abord avec vous. Un retard expliqué en amont est une note ; découvert par la banque, c’est un refus." },
-      { title: "Votre employeur et votre salaire", body: "Votre entreprise est-elle agréée par chaque banque, depuis quand y travaillez-vous, et faut-il domicilier votre salaire." },
-      { title: "Le bien lui-même", body: "Type de titre, promoteur, âge de l’immeuble et évaluation réaliste, pour qu’une estimation basse de la banque ne réduise pas votre prêt au dernier moment." },
-      { title: "Votre apport le jour du transfert", body: "Apport plus 4 % DLD, enregistrement, trustee, agence et frais bancaires. Le montant total, pas seulement les 20 %." },
-      { title: "Le prêt après la troisième année", body: "Le taux après la période fixe, le taux plancher, le coût d’un remboursement anticipé et le bon moment pour renégocier, avant de signer." },
-    ],
-  },
   talk: 'Parler à un expert',
   final: { title: 'Prêt à mettre les banques en concurrence ?', sub: 'Deux minutes pour commencer. 0 AED de conseil. Un expert à vos côtés jusqu’aux clés.', lead: 'Prêt à', words: ['baisser votre taux ?', 'battre l’offre de votre banque ?', 'être pré-approuvé vite ?', 'arrêter de trop payer ?'] },
   reviews: { eyebrow: 'Avis clients', title: 'Ne nous croyez pas sur parole.', cta: 'Lire nos avis Google' },
   experience: {
     title: 'Agréés depuis 2023. Dirigés par 15+ ans d’expérience bancaire',
     body: 'Betterway est un courtier en crédit immobilier agréé à Dubaï depuis 2023. Notre direction a passé plus de quinze ans en banque : nous savons ce que chaque banque attend, et un conseiller senior prépare votre dossier avant qu’une banque ne le voie.',
-    facts: [
-      ['15+ ans', 'd’expérience bancaire de notre direction'],
-      ['24 banques', 'conventionnelles et islamiques, une seule demande'],
-      ['0 AED', 'de frais de courtage pour vous. La banque nous rémunère.'],
-    ],
-    reach: [
-      ['7 émirats', 'de Dubaï à Fujaïrah'],
-      ['6 langues', 'anglais, arabe, russe, chinois, français, espagnol'],
-      ['Le jour même', 'budget réaliste et banques adaptées, dans la plupart des cas'],
-    ],
     cta: 'Rencontrer l’équipe',
   },
 };
 
-const es: Omit<HomeCopy, 'ui'> = {
+const es: Base = {
   hero: {
     title: 'Deja de pagar de más por tu hipoteca en EAU.',
     lead: 'Que los bancos',
@@ -736,9 +396,7 @@ const es: Omit<HomeCopy, 'ui'> = {
     ],
   },
   banks: {
-    eyebrow: 'Nuestra red',
     title: '24 bancos. Una sola conversación.',
-    sub: 'Convencionales e islámicos, de Dubái a Abu Dabi. Sabemos quién dirá que sí a tu perfil — sin ensayo y error.',
   },
   why: {
     eyebrow: 'Por qué Betterway',
@@ -747,41 +405,9 @@ const es: Omit<HomeCopy, 'ui'> = {
       { title: 'Un solo asesor lleva tu expediente hasta las llaves', body: 'Sin centro de llamadas, sin traspasos a un junior y sin una app que te rechace por un campo del formulario. El asesor que atiende tu primera llamada prepara tu expediente, lo defiende ante el comité de crédito de cada banco y te acompaña hasta la escritura. Es lo que marca la diferencia en los casos que las plataformas automáticas rechazan: empresarios, ingresos en el extranjero, inmuebles comerciales y entregas sobre plano con plazos ajustados.' },
       { title: 'Los bancos compiten. Tú ganas.', body: 'Tu expediente llega a toda la red: ves ofertas reales, no solo la que tu banco quiere venderte.' },
       { title: '0 AED. En serio.', body: 'Nuestro asesoramiento es gratis. El banco nos paga cuando se firma tu hipoteca — nunca tú.' },
-      { title: 'Exbanqueros de tu lado', body: 'Nuestro equipo pasó 15+ años en bancos líderes. Sabemos cómo piensan los comités de crédito y cómo llegar al sí.' },
-      { title: 'De la primera llamada a las llaves', body: 'Documentos, tasación, oferta final, día del traspaso. Lo perseguimos todo por ti.' },
     ],
   },
-  vs: {
-    title: 'Betterway vs ir directo al banco',
-    sub: 'Los mismos bancos. Un resultado muy distinto.',
-    us: 'Con Betterway',
-    usItems: ['24 bancos comparados por ti', 'Una solicitud, no cinco', 'Negociamos en tu nombre', 'Asalariado, autónomo o no residente — cubierto', 'Un experto dedicado hasta las llaves', '0 AED de honorarios'],
-    direct: 'Directo al banco',
-    directItems: ['Un banco, una tarifa', 'Papeleo repetido en cada sucursal', 'Negocias solo', 'Criterios estándar, respuestas estándar', 'Alguien nuevo en cada llamada', 'Nadie compara a tu favor'],
-  },
-  services: {
-    eyebrow: 'Lo que hacemos',
-    title: 'Compres lo que compres, lo financiamos.',
-    cta: 'Empezar',
-    items: svc([
-      { title: 'Primera vivienda', body: 'Obtén la aprobación antes de enamorarte de una propiedad, no después.' },
-      { title: 'Ciudadanos de EAU', body: 'Hasta 85% de financiación en tu primera vivienda, con bancos ágiles para ciudadanos.' },
-      { title: 'No residentes', body: '¿Compras en EAU desde el extranjero? Trabajamos con los bancos que te prestan, en remoto.' },
-      { title: 'Cambia y ahorra', body: '¿Pagas de más? Pasa tu hipoteca a una oferta mejor. Nosotros gestionamos el traspaso.' },
-      { title: 'Liberar capital', body: 'Obtén liquidez de la vivienda que ya tienes, sin venderla.' },
-      { title: 'Entrega off-plan', body: '¿Se acerca la entrega? Ten tu hipoteca lista antes del último pago.' },
-    ]),
-  },
-  steps: {
-    eyebrow: 'Cómo funciona',
-    title: 'Cuatro pasos. Cero vueltas.',
-    items: [
-      { title: 'Cuéntanos de ti', body: 'Dos minutos. Sin consulta de crédito ni compromiso.' },
-      { title: 'Consultamos 24 bancos', body: 'Tu experto lleva tu perfil a los bancos con más probabilidad de aprobarte.' },
-      { title: 'Preaprobación', body: 'Sabe exactamente cuánto puedes pedir antes de ofertar.' },
-      { title: 'Recoge tus llaves', body: 'Tasación, oferta final y traspaso, contigo en cada paso.' },
-    ],
-  },
+  readMore: 'Empezar',
   faq: {
     eyebrow: 'FAQ',
     title: 'Respuestas rápidas',
@@ -794,45 +420,19 @@ const es: Omit<HomeCopy, 'ui'> = {
       { q: '¿Me ayudáis a refinanciar?', a: 'Sí. Si pagas de más, comparamos opciones y gestionamos el traspaso de principio a fin.' },
     ],
   },
-  checks: {
-    eyebrow: "Antes de solicitar",
-    title: "Seis comprobaciones antes de que un banco vea su expediente",
-    sub: "La mayoría de los rechazos hipotecarios en los EAU se pueden evitar. Detectamos el problema antes que el banco, y su expediente solo va a los bancos que dirán que sí.",
-    items: [
-      { title: "Su capacidad real de endeudamiento", body: "Ratio de deuda calculado al tipo de estrés de cada banco, contando el límite de cada tarjeta de crédito como deuda mensual, no solo el saldo." },
-      { title: "Su informe de crédito AECB", body: "Lo revisamos primero con usted. Un retraso explicado de antemano es una nota; uno que descubre el banco es un rechazo." },
-      { title: "Su empleador y su salario", body: "Si su empresa está aprobada por cada banco, cuánto tiempo lleva en ella y si se exige domiciliar la nómina." },
-      { title: "La propiedad", body: "Tipo de título, promotor, antigüedad del edificio y una tasación realista, para que una tasación baja del banco no reduzca su préstamo en el último momento." },
-      { title: "El efectivo el día de la transferencia", body: "Entrada más 4% DLD, registro, fideicomisario, agencia y comisiones bancarias. La cifra completa, no solo el 20%." },
-      { title: "El préstamo después del tercer año", body: "El tipo tras el periodo fijo, el tipo mínimo, el coste de amortización anticipada y cuándo conviene refinanciar, antes de firmar." },
-    ],
-  },
   talk: 'Hablar con un experto',
   final: { title: '¿Listo para que los bancos compitan?', sub: 'Dos minutos para empezar. 0 AED por nuestro asesoramiento. Un experto a tu lado hasta las llaves.', lead: '¿Listo para', words: ['bajar tu tasa?', 'superar la oferta de tu banco?', 'preaprobarte rápido?', 'dejar de pagar de más?'] },
   reviews: { eyebrow: 'Opiniones de clientes', title: 'No nos creas solo a nosotros.', cta: 'Leer nuestras reseñas en Google' },
   experience: {
     title: 'Con licencia desde 2023. Dirigidos por 15+ años de banca',
     body: 'Betterway es un bróker hipotecario con licencia en Dubái desde 2023. Nuestra dirección pasó más de quince años en banca, así que sabemos qué busca cada banco, y un asesor sénior prepara tu expediente antes de que lo vea ningún banco.',
-    facts: [
-      ['15+ años', 'de experiencia bancaria en nuestra dirección'],
-      ['24 bancos', 'convencionales e islámicos, una sola solicitud'],
-      ['0 AED', 'de comisión de intermediación para ti. Paga el banco.'],
-    ],
-    reach: [
-      ['7 emiratos', 'de Dubái a Fujairah'],
-      ['6 idiomas', 'inglés, árabe, ruso, chino, francés, español'],
-      ['El mismo día', 'presupuesto realista y bancos adecuados, en la mayoría de casos'],
-    ],
     cta: 'Conoce al equipo',
   },
 };
 
-// Arabic service cards link to the Arabic product pages.
-ar.services.items = ar.services.items.map((x) => ({ ...x, href: `/ar${x.href}` }));
-
-function withLongform(locale: LocaleCode, base: Omit<HomeCopy, 'ui'>): HomeCopy {
+function withLongform(locale: LocaleCode, base: Base): HomeCopy {
   const { hero, ...long } = HOME_LONGFORM[locale];
-  return { ...base, ...long, hero: hero ? { ...base.hero, ...hero } : base.hero };
+  return { ...base, ...long, hero: hero ? { ...base.hero, ...hero } : base.hero } as HomeCopy;
 }
 
 export const HOME_COPY: Record<LocaleCode, HomeCopy> = {

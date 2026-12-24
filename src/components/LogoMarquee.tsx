@@ -19,7 +19,7 @@ export default function LogoMarquee({
   const doubled = [...items, ...items];
 
   return (
-    <section aria-label={label} className="bw-bank-marquee">
+    <div role="group" aria-label={label} className="bw-bank-marquee">
       <div className="bw-bank-marquee__track" style={{ animationDuration: `${speed}s` }}>
         {doubled.map((it, idx) => {
           const isClone = idx >= items.length;
@@ -50,6 +50,6 @@ export default function LogoMarquee({
           );
         })}
       </div>
-    </section>
+    </div>
   );
 }

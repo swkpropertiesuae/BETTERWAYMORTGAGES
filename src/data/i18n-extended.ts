@@ -32,17 +32,6 @@ export type ExtendedUiCopy = {
     afterFixed: string;
     minDownNote: string;
   };
-  suiteUi: {
-    guidedBadge: string;
-    hubPortalBadge: string;
-    hubItems: readonly [readonly [string, string], readonly [string, string], readonly [string, string], readonly [string, string]];
-    hubFooter: string;
-    hubSecondaryCta: string;
-    coreOsBadge: string;
-    coreItems: readonly [readonly [string, string], readonly [string, string], readonly [string, string], readonly [string, string]];
-    coreFooter: string;
-    coreSecondaryCta: string;
-  };
   readiness: {
     eyebrow: string;
     heading: string;
@@ -156,27 +145,6 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       revertEst: 'Estimated post-fixed payment',
       afterFixed: 'Based on live 3M EIBOR + 1.50% illustrative margin',
       minDownNote: 'CBUAE minimum equity applied',
-    },
-    suiteUi: {
-      guidedBadge: '1-on-1 Guided',
-      hubPortalBadge: 'RERA Portal',
-      hubItems: [
-        ['Co-Branded Links', '60s buyer readiness check'],
-        ['Verified Budgets', 'CBUAE 50% DBR cleared'],
-        ['Form F → DLD', 'Valuation & NOC alerts'],
-        ['24-Bank Desk', 'Faster closing certainty'],
-      ],
-      hubFooter: 'Live Dubai agency portal · Zero cost to join',
-      hubSecondaryCta: 'Join Agency Network',
-      coreOsBadge: 'Betterway OS',
-      coreItems: [
-        ['24-Bank Matrix', 'Conventional & Islamic'],
-        ['CBUAE KFS Flow', 'Audit-ready dossiers'],
-        ['60 UAE Areas', 'Freehold & handover'],
-        ['6 Languages', 'EN · AR · RU · 中文 · FR · ES'],
-      ],
-      coreFooter: 'Institutional underwriting & live EIBOR engine',
-      coreSecondaryCta: 'Open BetterVault',
     },
     readiness: {
       eyebrow: 'Interactive CBUAE 50% DBR Studio',
@@ -295,27 +263,6 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       afterFixed: 'На базе 3M EIBOR + 1,50% ориентировочной маржи',
       minDownNote: 'Применён минимум взноса CBUAE',
     },
-    suiteUi: {
-      guidedBadge: '1-на-1 с советником',
-      hubPortalBadge: 'Портал RERA',
-      hubItems: [
-        ['Ко-бренд ссылки', 'Проверка бюджета за 60 сек'],
-        ['Проверенный DBR', 'Лимит 50% CBUAE подтверждён'],
-        ['Form F → DLD', 'Оценка банка и NOC под контролем'],
-        ['24 банка ОАЭ', 'Надёжное закрытие сделок'],
-      ],
-      hubFooter: 'Портал для агентств Дубая · Бесплатное подключение',
-      hubSecondaryCta: 'Подключить агентство',
-      coreOsBadge: 'Betterway OS',
-      coreItems: [
-        ['Матрица 24 банков', 'Классика и исламский банкинг'],
-        ['Стандарты CBUAE', 'Аудиторские досье KFS'],
-        ['60 районов ОАЭ', 'Freehold и сдача от застройщика'],
-        ['6 языков', 'EN · AR · RU · 中文 · FR · ES'],
-      ],
-      coreFooter: 'Институциональный андеррайтинг и живой EIBOR',
-      coreSecondaryCta: 'Открыть BetterVault',
-    },
     readiness: {
       eyebrow: 'Интерактивная студия 50% DBR ЦБ ОАЭ',
       heading: 'Узнайте, как доход и лимиты карт влияют на сумму ипотеки в ОАЭ',
@@ -432,27 +379,6 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       revertEst: 'Mensualité après période fixe',
       afterFixed: 'Basé sur EIBOR 3M en direct + 1,50% de marge indicative',
       minDownNote: 'Apport minimum CBUAE appliqué',
-    },
-    suiteUi: {
-      guidedBadge: 'Accompagnement 1-à-1',
-      hubPortalBadge: 'Portail RERA',
-      hubItems: [
-        ['Liens co-marqués', 'Vérification acheteur en 60s'],
-        ['Budgets vérifiés', 'Plafond 50% DBR validé'],
-        ['Form F → DLD', 'Alertes évaluation & NOC'],
-        ['Bureau 24 banques', 'Clôtures plus rapides'],
-      ],
-      hubFooter: 'Portail agences Dubaï · Accès partenaire gratuit',
-      hubSecondaryCta: 'Rejoindre le réseau agences',
-      coreOsBadge: 'Betterway OS',
-      coreItems: [
-        ['Matrice 24 banques', 'Classique & finance islamique'],
-        ['Conformité CBUAE', 'Dossiers KFS prêts pour audit'],
-        ['60 quartiers EAU', 'Freehold & livraison promoteur'],
-        ['6 langues', 'EN · AR · RU · 中文 · FR · ES'],
-      ],
-      coreFooter: 'Moteur de souscription & suivi EIBOR en direct',
-      coreSecondaryCta: 'Ouvrir BetterVault',
     },
     readiness: {
       eyebrow: 'Studio interactif 50% DBR · CBUAE',
@@ -571,27 +497,6 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       afterFixed: 'Basado en EIBOR 3M en vivo + 1,50% de margen ilustrativo',
       minDownNote: 'Entrada mínima CBUAE aplicada',
     },
-    suiteUi: {
-      guidedBadge: 'Asesoría 1-a-1',
-      hubPortalBadge: 'Portal RERA',
-      hubItems: [
-        ['Enlaces co-marca', 'Viabilidad de comprador en 60s'],
-        ['Presupuestos validados', 'Capacidad 50% DBR verificada'],
-        ['Form F → DLD', 'Alertas de tasación y NOC'],
-        ['Mesa 24 bancos', 'Cierres más ágiles y seguros'],
-      ],
-      hubFooter: 'Portal para agencias en Dubái · Registro gratuito',
-      hubSecondaryCta: 'Unir mi agencia',
-      coreOsBadge: 'Betterway OS',
-      coreItems: [
-        ['Matriz 24 bancos', 'Convencional e islámica'],
-        ['Flujo KFS CBUAE', 'Expedientes listos para auditoría'],
-        ['60 zonas EAU', 'Freehold y entregas sobre plano'],
-        ['6 idiomas', 'EN · AR · RU · 中文 · FR · ES'],
-      ],
-      coreFooter: 'Infraestructura institucional y motor EIBOR en vivo',
-      coreSecondaryCta: 'Abrir BetterVault',
-    },
     readiness: {
       eyebrow: 'Estudio interactivo 50% DBR · CBUAE',
       heading: 'Descubre cómo tus ingresos y tarjetas definen tu hipoteca real en EAU',
@@ -709,27 +614,6 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       afterFixed: '基于实时 3M EIBOR + 1.50% 参考利差测算',
       minDownNote: '已应用 CBUAE 最低首付规则',
     },
-    suiteUi: {
-      guidedBadge: '一对一专属指导',
-      hubPortalBadge: 'RERA 经纪人平台',
-      hubItems: [
-        ['联名测算链接', '60秒验证买家贷款额度'],
-        ['预算提前核验', '确认 50% DBR 合规空间'],
-        ['Form F → DLD', '银行估价与 NOC 节点提醒'],
-        ['24 家银行对接', '加速成交与顺利过户'],
-      ],
-      hubFooter: '迪拜房产中介专属平台 · 零成本加入',
-      hubSecondaryCta: '加入经纪人网络',
-      coreOsBadge: 'Betterway OS',
-      coreItems: [
-        ['24 家银行矩阵', '传统与伊斯兰按揭方案'],
-        ['CBUAE 合规流程', 'KFS 标准审计档案'],
-        ['60 个永久产权区', '现房与期房交房贷款'],
-        ['6 种语言支持', 'EN · AR · RU · 中文 · FR · ES'],
-      ],
-      coreFooter: '机构级风控审批与实时 EIBOR 引擎',
-      coreSecondaryCta: '打开 BetterVault',
-    },
     readiness: {
       eyebrow: '互动式 CBUAE 50% DBR 额度评估室',
       heading: '实时查看收入与信用卡额度如何影响您的阿联酋贷款上限',
@@ -846,27 +730,6 @@ export const EXT_I18N: Record<LocaleCode, ExtendedUiCopy> = {
       revertEst: 'القسط التقديري بعد الفترة الثابتة',
       afterFixed: 'بناءً على إيبور 3 أشهر + هامش توضيحي 1.50%',
       minDownNote: 'تم تطبيق الحد الأدنى للدفعة حسب المصرف المركزي',
-    },
-    suiteUi: {
-      guidedBadge: 'استشارة فردية',
-      hubPortalBadge: 'بوابة RERA',
-      hubItems: [
-        ['روابط مشتركة', 'فحص جاهزية المشتري في 60 ثانية'],
-        ['ميزانيات موثقة', 'التأكد من حد 50% DBR مسبقاً'],
-        ['نموذج F ← الأراضي', 'متابعة التقييم وشهادة عدم الممانعة'],
-        ['مكتب 24 بنكاً', 'إغلاق صفقات أسرع وأكثر أماناً'],
-      ],
-      hubFooter: 'بوابة وكالات دبي العقارية · انضمام مجاني',
-      hubSecondaryCta: 'انضم لشبكة الوكالات',
-      coreOsBadge: 'Betterway OS',
-      coreItems: [
-        ['مصفوفة 24 بنكاً', 'تمويل تقليدي وإسلامي'],
-        ['تدفق KFS للمركزي', 'ملفات جاهزة للتدقيق'],
-        ['60 منطقة تملك حر', 'جاهز وقيد الإنشاء'],
-        ['6 لغات حية', 'EN · AR · RU · 中文 · FR · ES'],
-      ],
-      coreFooter: 'بنية تحتية مؤسسية ومحرك إيبور مباشر',
-      coreSecondaryCta: 'افتح BetterVault',
     },
     readiness: {
       eyebrow: 'استوديو 50% DBR التفاعلي · المصرف المركزي',
@@ -1219,7 +1082,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C is an independent UAE mortgage advisor, not a bank. Final pricing and approvals are issued in writing by licensed lenders under CBUAE rules.',
     heroConsole: {
       heading: 'Instant Mortgage Preview',
-      rateNote: 'Illustrative 4.19% p.a. · 25y',
+      rateNote: 'Illustrative 4.25% p.a. · 25y',
       residencyTabs: ['Expat Resident', 'UAE National', 'Non-Resident'],
       priceLabel: 'Property Value',
       downLabel: 'Down Payment',
@@ -1254,7 +1117,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       {
         badge: 'AED 2M+ Threshold',
         title: 'Non-Resident & Golden Visa',
-        body: 'Cross-border underwriting across 25 countries with remote POA and Title Deed lender NOC support.',
+        body: 'Cross-border mortgage advice across 25 countries with remote POA and Title Deed lender NOC support.',
         href: '/mortgages/non-resident-dubai',
         cta: 'Overseas desk',
       },
@@ -1268,7 +1131,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     ],
     leadershipBanner: {
       eyebrow: 'Dubai Executive Advisory Desk',
-      heading: 'Led by senior UAE underwriting & banking specialists.',
+      heading: 'Led by senior UAE mortgage and banking specialists.',
       sub: 'Meet Founder Warda Kapadia, Co-Founder Shabib Siraj, and our 8-specialist Dubai mortgage advisory team.',
       cta: 'Meet All 8 Specialists',
     },
@@ -1288,7 +1151,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'بيترواي للتمويل العقاري مستشار تمويل عقاري مستقل في الإمارات وليس بنكاً. تصدر الموافقات والعروض النهائية كتابياً من البنوك المرخصة وفق أنظمة المصرف المركزي.',
     heroConsole: {
       heading: 'معاينة التمويل الفورية',
-      rateNote: 'معدل استرشادي 4.19% سنوياً · 25 سنة',
+      rateNote: 'معدل استرشادي 4.25% سنوياً · 25 سنة',
       residencyTabs: ['مقيم', 'مواطن إماراتي', 'غير مقيم'],
       priceLabel: 'قيمة العقار',
       downLabel: 'الدفعة الأولى',
@@ -1357,7 +1220,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C — независимый ипотечный консультант в ОАЭ, не банк. Итоговые ставки и одобрения выдаются письменно лицензированными банками по правилам CBUAE.',
     heroConsole: {
       heading: 'Мгновенный расчёт ипотеки',
-      rateNote: 'Ориентир 4.19% годовых · 25 лет',
+      rateNote: 'Ориентир 4.25% годовых · 25 лет',
       residencyTabs: ['Резидент ОАЭ', 'Гражданин ОАЭ', 'Нерезидент'],
       priceLabel: 'Стоимость объекта',
       downLabel: 'Первоначальный взнос',
@@ -1406,7 +1269,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
     ],
     leadershipBanner: {
       eyebrow: 'Исполнительный ипотечный деск в Дубае',
-      heading: 'Под руководством экспертов по андеррайтингу и банкам ОАЭ.',
+      heading: 'Под руководством экспертов по ипотеке и банкам ОАЭ.',
       sub: 'Познакомьтесь с основателями Вардой Кападиа, Шабибом Сираджем и 8 специалистами Betterway.',
       cta: 'Все 8 специалистов',
     },
@@ -1426,7 +1289,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C 是阿联酋独立按揭顾问机构，并非银行。最终利率与批复均由阿联酋持牌银行依据央行（CBUAE）规定书面签发。',
     heroConsole: {
       heading: '即时按揭方案预览',
-      rateNote: '参考年利率 4.19% · 25年期',
+      rateNote: '参考年利率 4.25% · 25年期',
       residencyTabs: ['阿联酋居民', '阿联酋公民', '海外非居民'],
       priceLabel: '房产总价',
       downLabel: '首付比例',
@@ -1495,7 +1358,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C est un cabinet indépendant de conseil hypothécaire aux ÉAU, pas une banque. Les offres définitives sont émises par écrit par des banques agréées sous règles CBUAE.',
     heroConsole: {
       heading: 'Simulation Hypothécaire Instantanée',
-      rateNote: 'Taux indicatif 4,19 % / an · 25 ans',
+      rateNote: 'Taux indicatif 4,25 % / an · 25 ans',
       residencyTabs: ['Résident ÉAU', 'Citoyen ÉAU', 'Non-Résident'],
       priceLabel: 'Valeur du bien',
       downLabel: 'Apport initial',
@@ -1564,7 +1427,7 @@ export const SWISS_UI_I18N: Record<LocaleCode, SwissUiCopy> = {
       'Betterway Mortgage Broker L.L.C es un asesor hipotecario independiente en EAU, no un banco. Las ofertas finales y aprobaciones las emiten por escrito bancos con licencia bajo normas CBUAE.',
     heroConsole: {
       heading: 'Vista Previa Hipotecaria Instantánea',
-      rateNote: 'Tipo ilustrativo 4,19 % anual · 25 años',
+      rateNote: 'Tipo ilustrativo 4,25 % anual · 25 años',
       residencyTabs: ['Residente EAU', 'Ciudadano EAU', 'No Residente'],
       priceLabel: 'Valor de la propiedad',
       downLabel: 'Entrada inicial',

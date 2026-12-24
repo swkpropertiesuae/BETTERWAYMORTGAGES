@@ -59,7 +59,7 @@ const HOT_OFFERS = [
     badge: 'AED 2M+ Golden Visa Desk',
     title: 'Overseas Buyers & 10-Year UAE Golden Visa Finance',
     summary:
-      'Dedicated international underwriting across 25 countries plus AED 2,000,000+ Title Deed & Oqood Golden Visa eligibility structuring with bank NOC coordination.',
+      'Dedicated international mortgage advice across 25 countries plus AED 2,000,000+ Title Deed & Oqood Golden Visa eligibility structuring with bank NOC coordination.',
     highlights: [
       'UK, India, USA, Canada, EU, GCC & Asia documentation desk',
       'Remote Power of Attorney & FX remittance milestone guidance',

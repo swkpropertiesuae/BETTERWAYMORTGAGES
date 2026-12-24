@@ -5,6 +5,22 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **The home page has seven sections.** In every language: the promise with the lender logos under it, why Betterway, who
+  we help, how it works, client reviews, for agents, and questions with the closing call. Before, it had sixteen blocks.
+  Gone from the page: the bank figures, developer logos, "what a broker does", broker against bank, the buying-costs table,
+  the second calculator, the tools carousel, the BetterHub and BetterCore cards and the six checks. Those topics live on
+  `/why-betterway-vs-direct-bank`, `/how-we-get-paid`, `/calculators` and `/hub`. The agents section repeats four promises
+  of the Agent Protection Pledge on `/partners`. The bank trademark note is now printed in all six languages. The Arabic
+  home keeps every link to its Arabic pages, as one compact index under the questions; `/ar#mortgages`, `/ar#rates`,
+  `/ar#calculators` and `/ar#areas` still work. The unused texts, components and logos are deleted.
+  `src/lib/home-page.test.ts` fails if an eighth section appears.
+- **One answer to the same question.** Opening hours come from `OFFICE_HOURS` in `src/data/site.ts` everywhere: the footer
+  and trust pages said 09:00–19:00 in all six languages, while the schema and Google say 09:25–18:30. Every example uses
+  `ILLUSTRATIVE_RATE` (4.25%) from `src/lib/math.ts`; the application wizard and one calculator still used 4.19%. The cash
+  for the same AED 2M flat was AED 550,220 in one place and AED 534,220 in another; it is AED 534,220, without a bank
+  fee. Two review excerpts named advisers who are not on the team page; the name is now `[my adviser]`. Pages no longer
+  claim underwriters of their own, because the bank underwrites. The same test holds the hours, the rate, the cash
+  figure and the wording. The address `/our-underwriters` is unchanged.
 - **Every platform link opens the Betterway Hub.** BetterCore in the menu, the footer (six languages) and the home page
   opens `https://hub.betterwaymortgages.ae` for now instead of `/edge`, and the sign-in button on `/edge` no longer opens
   Betterway OS. `llms.txt` and `/api/aeo-knowledge.json` name the Hub too. The unused OS and portal sign-in addresses are

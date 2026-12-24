@@ -1,6 +1,6 @@
 // Copy for /how-we-get-paid and /data-security in EN, RU, ZH, FR, ES.
 // Arabic lives in src/app/(ar)/ar/* because the Arabic site has its own layout and components.
-import { BENCH, LICENCE, SITE } from '@/data/site';
+import { BENCH, LICENCE, OFFICE_HOURS, SITE } from '@/data/site';
 
 export const TRUST_LOCALES = ['en', 'ru', 'zh', 'fr', 'es'] as const;
 export type TrustLocale = (typeof TRUST_LOCALES)[number];
@@ -54,54 +54,55 @@ export interface TrustLabels {
 
 const L = LICENCE.number;
 const D = LICENCE.dul;
+const HOURS = `${OFFICE_HOURS.opens}–${OFFICE_HOURS.closes}`;
 
 export const TRUST_LABELS: Record<TrustLocale, TrustLabels> = {
   en: {
     home: 'Home', paid: 'How we get paid', security: 'Data security',
     licence: `Licensed Mortgage Broker · DET Dubai licence no. ${L} · DUL ${D}`,
-    reply: 'We reply within 30 minutes, Mon–Sat 09:00–19:00 GST',
+    reply: `We reply within 30 minutes, Mon–Sat ${HOURS} GST`,
     follow: 'Follow us',
     ctaTitle: 'Talk to an adviser, free.',
-    ctaBody: 'No fee, no obligation. We reply within 30 minutes, Mon–Sat 09:00–19:00 GST.',
+    ctaBody: `No fee, no obligation. We reply within 30 minutes, Mon–Sat ${HOURS} GST.`,
     ctaBook: 'Get my best rate', ctaWhatsApp: 'Talk to an expert',
   },
   ru: {
     home: 'Главная', paid: 'Как мы зарабатываем', security: 'Защита данных',
     licence: `Лицензированный ипотечный брокер · лицензия DET Дубай № ${L} · DUL ${D}`,
-    reply: 'Отвечаем в течение 30 минут, пн–сб 09:00–19:00 (GST)',
+    reply: `Отвечаем в течение 30 минут, пн–сб ${HOURS} (GST)`,
     follow: 'Мы в соцсетях',
     ctaTitle: 'Поговорите с консультантом бесплатно.',
-    ctaBody: 'Без комиссии и обязательств. Отвечаем в течение 30 минут, пн–сб 09:00–19:00 (GST).',
+    ctaBody: `Без комиссии и обязательств. Отвечаем в течение 30 минут, пн–сб ${HOURS} (GST).`,
     ctaBook: 'Получить лучшую ставку', ctaWhatsApp: 'Поговорить с экспертом',
     disclosure: 'Опубликованные ставки EIBOR указываются с датой официального источника ЦБ ОАЭ. Калькуляторы моделируют выбранные пользователем допущения вместе с опубликованными правилами ЦБ ОАЭ и земельного реестра исключительно для планирования и не являются ипотечным предложением или финансовой консультацией. Перед подачей заявки письменно подтвердите действующие процентные ставки или ставки прибыли, маржу после фиксированного периода, минимальную ставку, банковские сборы, требования к страхованию и вознаграждение брокера. Решения о кредитовании и оценке принимает исключительно лицензированное финансовое учреждение.',
   },
   zh: {
     home: '首页', paid: '我们如何收费', security: '数据安全',
     licence: `持牌房贷经纪 · 迪拜经济与旅游局牌照号 ${L} · DUL ${D}`,
-    reply: '周一至周六 09:00–19:00（海湾标准时间），30 分钟内回复',
+    reply: `周一至周六 ${HOURS}（海湾标准时间），30 分钟内回复`,
     follow: '关注我们',
     ctaTitle: '免费咨询顾问。',
-    ctaBody: '无费用，无义务。周一至周六 09:00–19:00（海湾标准时间），30 分钟内回复。',
+    ctaBody: `无费用，无义务。周一至周六 ${HOURS}（海湾标准时间），30 分钟内回复。`,
     ctaBook: '获取最优利率', ctaWhatsApp: '咨询专家',
     disclosure: '公布的 EIBOR 定价均标注阿联酋中央银行的官方来源日期。计算器仅基于用户选择的假设以及已公布的中央银行和土地登记规则进行规划测算，不构成贷款要约或财务建议。申请前，请以书面形式确认当前利率或利润率、浮动利差、最低利率条款、银行费用、保险要求以及任何经纪报酬。贷款和估值决定完全由持牌金融机构作出。',
   },
   fr: {
     home: 'Accueil', paid: 'Notre rémunération', security: 'Sécurité des données',
     licence: `Courtier en prêts immobiliers agréé · licence DET Dubaï n° ${L} · DUL ${D}`,
-    reply: 'Réponse sous 30 minutes, du lundi au samedi, 9 h–19 h (GST)',
+    reply: `Réponse sous 30 minutes, du lundi au samedi, ${HOURS} (GST)`,
     follow: 'Suivez-nous',
     ctaTitle: 'Parlez gratuitement à un conseiller.',
-    ctaBody: 'Sans frais ni engagement. Réponse sous 30 minutes, du lundi au samedi, 9 h–19 h (GST).',
+    ctaBody: `Sans frais ni engagement. Réponse sous 30 minutes, du lundi au samedi, ${HOURS} (GST).`,
     ctaBook: 'Obtenir mon meilleur taux', ctaWhatsApp: 'Parler à un expert',
     disclosure: 'Les taux EIBOR publiés indiquent la date de leur source officielle (Banque centrale des EAU). Les simulateurs appliquent les hypothèses choisies par l’utilisateur ainsi que les règles publiées de la Banque centrale et du registre foncier, à des fins de planification uniquement ; ils ne constituent ni une offre de prêt ni un conseil financier. Avant toute demande, faites confirmer par écrit les taux d’intérêt ou de profit en vigueur, les marges après la période fixe, les taux planchers, les frais bancaires, les exigences d’assurance et toute rémunération du courtier. Les décisions de prêt et d’évaluation relèvent exclusivement de l’établissement financier agréé.',
   },
   es: {
     home: 'Inicio', paid: 'Cómo cobramos', security: 'Seguridad de datos',
     licence: `Bróker hipotecario autorizado · licencia DET Dubái n.º ${L} · DUL ${D}`,
-    reply: 'Respondemos en 30 minutos, de lunes a sábado, 09:00–19:00 (GST)',
+    reply: `Respondemos en 30 minutos, de lunes a sábado, ${HOURS} (GST)`,
     follow: 'Síguenos',
     ctaTitle: 'Hable con un asesor, gratis.',
-    ctaBody: 'Sin comisiones ni compromiso. Respondemos en 30 minutos, de lunes a sábado, 09:00–19:00 (GST).',
+    ctaBody: `Sin comisiones ni compromiso. Respondemos en 30 minutos, de lunes a sábado, ${HOURS} (GST).`,
     ctaBook: 'Obtener mi mejor tipo', ctaWhatsApp: 'Hablar con un experto',
     disclosure: 'Los tipos EIBOR publicados muestran la fecha de su fuente oficial (Banco Central de los EAU). Las calculadoras aplican los supuestos elegidos por el usuario junto con las normas publicadas del Banco Central y del registro de la propiedad, solo con fines de planificación; no constituyen una oferta hipotecaria ni asesoramiento financiero. Antes de solicitar, confirme por escrito los tipos de interés o de beneficio vigentes, los márgenes tras el periodo fijo, los tipos mínimos, las comisiones bancarias, los requisitos de seguro y cualquier remuneración del bróker. Las decisiones de préstamo y tasación corresponden exclusivamente a la entidad financiera autorizada.',
   },

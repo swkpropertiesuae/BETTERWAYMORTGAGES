@@ -18,7 +18,7 @@ All links come from `src/data/hub-links.ts`.
 
 | Link | Opens |
 |---|---|
-| `/` | The Hub's front page. BetterCore links (menu, footer, home page) open this for now |
+| `/` | The Hub's front page. BetterCore links (menu, footer) open this for now |
 | `/?for=client&do=apply` | The mortgage application. `ref=BWP-0042` credits a partner; `price`, `loan`, `income` and `residency` fill in the form |
 | `/?for=client&do=signin` | Client sign-in |
 | `/?for=client&do=ask` | A question without an application |

@@ -9,8 +9,8 @@ import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 export const metadata: Metadata = {
   title: fitTitle('Leadership & Mortgage Specialists, Dubai'),
   description:
-    fitDescription('Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.'),
-  alternates: { canonical: '/our-underwriters' }, openGraph: pageOg(fitTitle('Leadership & Mortgage Specialists, Dubai'), fitDescription('Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, underwriting preparation, conveyancing coordination, digital growth, and operations.'), '/our-underwriters'),
+    fitDescription('Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, application preparation, conveyancing coordination, digital growth, and operations.'),
+  alternates: { canonical: '/our-underwriters' }, openGraph: pageOg(fitTitle('Leadership & Mortgage Specialists, Dubai'), fitDescription('Meet the Betterway Mortgage Broker L.L.C leadership and Dubai specialist team: advisory, application preparation, conveyancing coordination, digital growth, and operations.'), '/our-underwriters'),
 };
 
 const DESKS = [
@@ -85,7 +85,7 @@ export default function Page() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: 'Our team & underwriters', href: '/our-underwriters' }]}
+        crumbs={[{ name: 'Our team', href: '/our-underwriters' }]}
         eyebrow="People & Portfolio"
         title="The team behind every UAE mortgage."
         aside={

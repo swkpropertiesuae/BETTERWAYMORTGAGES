@@ -1,4 +1,5 @@
-// Verbatim excerpts from public Google reviews of Betterway Mortgages (pulled 2026-11-29).
+// Excerpts from public Google reviews of Betterway Mortgages (pulled 2026-11-29), word for word. An ellipsis marks a cut;
+// square brackets mark an adviser's name replaced because the person is not on the team page.
 // Shown with first name + initial only; no review counts or average ratings are displayed.
 /** Betterway's Google Business Profile, where its Google reviews are shown. */
 export const GOOGLE_REVIEWS_URL = 'https://share.google/2VwPgTFD48FP9PwUo';
@@ -16,7 +17,7 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Sumayya M.',
-    text: 'I had initiated my application in another broker but… Mr. Ali literally resolved my problem and made things possible for me through his extensive knowledge.',
+    text: 'I had initiated my application in another broker but… [my adviser] literally resolved my problem and made things possible for me through his extensive knowledge.',
   },
   {
     name: 'Bilal A.',
@@ -40,7 +41,7 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Anton K.',
-    text: 'I have had experience with other companies before. Ashwini stands out for her impeccable attention to detail and willingness to help. The big difference is that she is always there for you.',
+    text: 'I have had experience with other companies before. [My adviser] stands out for her impeccable attention to detail and willingness to help. The big difference is that she is always there for you.',
   },
   {
     name: 'Farooq M.',

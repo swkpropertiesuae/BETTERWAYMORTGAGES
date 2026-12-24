@@ -25,7 +25,7 @@ Fixed on 10 Dec 2026 (second pass, all 433 built pages):
 
 Still open:
 - **Street address:** `ADDRESS.street` in `src/data/site.ts` is empty, so the LocalBusiness schema has no `streetAddress`. Add the office address (and postcode/PO box), matching Google Business Profile exactly.
-- Home page DOM size (about 2,150 elements) is large but not blocking. Revisit only if Core Web Vitals in Search Console flag it.
+- Home page DOM size (about 1,600 elements since the seven-section rebuild) is large but not blocking. Revisit only if Core Web Vitals in Search Console flag it.
 
 ## 1. Search Console and Bing (owner action, about 10 minutes)
 

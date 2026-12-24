@@ -6,11 +6,10 @@ import { animate, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import snapshot from '@/data/eibor-snapshot.json';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
-import { cashToClose, emi } from '@/lib/math';
+import { cashToClose, emi, ILLUSTRATIVE_RATE as RATE } from '@/lib/math';
 import type { LocaleCode } from '@/data/i18n';
 
-/** Illustrative rate and tenure: the same defaults as the site's mortgage calculator. */
-const RATE = 4.25;
+/** Tenure: the same default as the site's mortgage calculator. */
 const YEARS = 25;
 const MIN = 750_000;
 const MAX = 15_000_000;

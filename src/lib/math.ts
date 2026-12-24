@@ -1,5 +1,7 @@
 // Deterministic CBUAE / DLD mortgage math (Market Bible Module 4.1). Pure functions, no rounding until display.
 
+/** The one example rate, in %, behind every illustration on the site. An assumption for sums, not an offer. */
+export const ILLUSTRATIVE_RATE = 4.25;
 export const STRESS_RATE = 6.5; // % used by banks to stress affordability (shortcut: single panel-wide figure; per-bank stress rates later)
 
 export function emi(principal: number, ratePct: number, years: number): number {

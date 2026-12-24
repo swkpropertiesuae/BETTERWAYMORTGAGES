@@ -1,4 +1,4 @@
-import { SITE, BENCH, LICENCE, ADDRESS, SAME_AS, GOOGLE_PROFILE_URL } from '@/data/site';
+import { SITE, BENCH, LICENCE, ADDRESS, OFFICE_HOURS, SAME_AS, GOOGLE_PROFILE_URL } from '@/data/site';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { PDF_RESOURCES } from '@/data/seo-topics';
 
@@ -59,8 +59,8 @@ export function enhancedOrgSchema() {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:25',
-        closes: '18:30',
+        opens: OFFICE_HOURS.opens,
+        closes: OFFICE_HOURS.closes,
       },
     ],
     knowsAbout: [
