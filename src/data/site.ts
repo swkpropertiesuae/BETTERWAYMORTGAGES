@@ -5,6 +5,10 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://betterwaymortgages
 
 const OS_BASE_URL = process.env.NEXT_PUBLIC_OS_URL || 'https://os.betterwaymortgages.ae';
 
+/** Opening hours, Monday to Saturday, Gulf time. The one source for every page, language and the schema; Google shows the same. */
+export const OFFICE_HOURS = { opens: '09:25', closes: '18:30' } as const;
+const HOURS = `${OFFICE_HOURS.opens}–${OFFICE_HOURS.closes}`;
+
 export const SITE = {
   name: 'Betterway Mortgages',
   legalName: 'Betterway Mortgage Broker L.L.C',
@@ -31,8 +35,8 @@ export const SITE = {
   supportEmail: 'support@betterwaymortgages.com',
   licence: '1193921',
   /** Response promise shown beside every WhatsApp and email contact point. */
-  responsePromise: 'We reply within 30 minutes, Mon–Sat 09:25–18:30 GST',
-  hours: 'Mon–Sat 09:25–18:30 GST',
+  responsePromise: `We reply within 30 minutes, Mon–Sat ${HOURS} GST`,
+  hours: `Mon–Sat ${HOURS} GST`,
   asOf: 'CBUAE & DLD statutory framework',
   asOfISO: '2026-11-23',
 } as const;

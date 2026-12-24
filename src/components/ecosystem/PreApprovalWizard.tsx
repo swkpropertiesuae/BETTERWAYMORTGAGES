@@ -708,12 +708,12 @@ export default function PreApprovalWizard() {
                     </div>
                   </div>
 
-                  {/* Right: Send Dossier to Underwriting Desk */}
+                  {/* Right: Send the dossier to the advisory desk */}
                   <div className="rounded-[24px] bg-[#eef7f4] p-6 sm:p-7">
                     {!submitted ? (
                       <form onSubmit={submitDossier} className="space-y-4">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0e6954]">
-                          <Building2 size={13} /> Betterway OS Underwriting Desk
+                          <Building2 size={13} /> Betterway advisory desk
                         </span>
                         <h2 className="font-display text-2xl font-bold text-[#121217]">
                           Request written bank offer comparisons

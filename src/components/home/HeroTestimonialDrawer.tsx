@@ -118,7 +118,7 @@ const BASE_CARDS: DrawerCard[] = [
     category: 'Dedicated Advisor',
     role: 'Dubai Mortgage Client',
     quote:
-      'I have had experience with other companies before. Ashwini stands out for her **impeccable attention to detail** and willingness to help. The big difference is that she is always there for you.',
+      'I have had experience with other companies before. [My adviser] stands out for her **impeccable attention to detail** and willingness to help. The big difference is that she is always there for you.',
     surface: 'linear-gradient(150deg, #f8eccb 0%, #e5cd92 100%)',
     tabBg: '#f4e6bf',
     ink: '#070e1a',

@@ -41,7 +41,7 @@ const AGENT_BENEFITS = [
   {
     icon: TrendingUp,
     title: 'Protect Your Commission From Deal Collapse',
-    body: 'Our underwriters catch credit card DBR traps, off-plan valuation gaps, and liability-letter bottlenecks early — keeping deals moving to transfer.',
+    body: 'Our advisers catch credit card DBR traps, off-plan valuation gaps, and liability-letter bottlenecks early — keeping deals moving to transfer.',
   },
 ] as const;
 
@@ -60,7 +60,7 @@ export default function HubPage() {
                   Bring financing-ready buyers to every viewing and transfer.
                 </h1>
                 <p className="holo-lead max-w-xl !text-white/88">
-                  BetterHub connects Dubai and UAE real estate brokerages directly to our 24-bank underwriting specialists,
+                  BetterHub connects Dubai and UAE real estate brokerages directly to our mortgage specialists across 24 banks,
                   co-branded DBR calculators, and BetterCore milestone tracking.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">

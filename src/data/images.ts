@@ -124,7 +124,7 @@ export const PHOTOS = P({
     width: 4000,
     height: 2856,
     alt: 'Modern conference room with a long timber table and a view of the city',
-    usedIn: 'Home, experience band (src/components/home/HomeExperience.tsx)',
+    usedIn: 'Home, “Why Betterway” (src/components/home/HomeExperience.tsx)',
     source: 'Pexels photo 34823908 (Pexels licence)',
   },
   conciergeInterior: {
@@ -144,7 +144,7 @@ export const PHOTOS = P({
     width: 5760,
     height: 3840,
     alt: 'Downtown Dubai and the Burj Khalifa lit up at night',
-    usedIn: 'Our underwriters, page header (src/app/(en)/our-underwriters/page.tsx)',
+    usedIn: 'Our team, page header (src/app/(en)/our-underwriters/page.tsx)',
     source: 'Pexels photo 33338662 (Pexels licence)',
   },
   homeStepsBand: {
@@ -154,7 +154,7 @@ export const PHOTOS = P({
     width: 8604,
     height: 5694,
     alt: 'Dubai Marina towers above the waterfront on a clear day',
-    usedIn: 'Home, “How it works” photo band (.holo-section--photo in src/app/brand.css)',
+    usedIn: 'Spare dark photo band, on no page now (.holo-section--photo in src/app/brand.css)',
     source: 'Pexels photo 30416576 (Pexels licence)',
     css: true,
   },

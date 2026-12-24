@@ -26,7 +26,7 @@ export type CalcDef = { inputs: Input[]; compute: (v: Record<string, number>) =>
 
 const l = (en: string, ar: string): L => ({ en, ar });
 const price = (def = 2_000_000): Input => ({ k: 'price', label: l('Property price', 'سعر العقار'), def, min: 300_000, max: 30_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 2_000_000, 3_500_000, 5_000_000] });
-const rate = (def = 4.25): Input => ({ k: 'rate', label: l('Annual rate (from offer)', 'المعدل السنوي (حسب العرض)'), def, min: 2, max: 9, step: 0.05, unit: '%' });
+const rate = (def = M.ILLUSTRATIVE_RATE): Input => ({ k: 'rate', label: l('Annual rate (from offer)', 'المعدل السنوي (حسب العرض)'), def, min: 2, max: 9, step: 0.05, unit: '%' });
 const years = (def = 25): Input => ({ k: 'years', label: l('Tenure', 'المدة'), def, min: 5, max: 25, step: 1, unit: 'yrs', presets: [15, 20, 25] });
 const fixedPeriod = (k: string, label: L, def: number): Input => ({
   k,
@@ -206,7 +206,7 @@ export const CALCS: Record<string, CalcDef> = {
     inputs: [
       { k: 'balance', label: l('Outstanding balance', 'الرصيد المتبقي'), def: 1_500_000, min: 200_000, max: 20_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 1_500_000, 2_500_000, 5_000_000] },
       { k: 'current', label: l('Current rate', 'المعدل الحالي'), def: 6.0, min: 2, max: 9, step: 0.05, unit: '%' },
-      { k: 'next', label: l('Proposed new rate', 'المعدل الجديد المقترح'), def: 4.25, min: 2, max: 9, step: 0.05, unit: '%' },
+      { k: 'next', label: l('Proposed new rate', 'المعدل الجديد المقترح'), def: M.ILLUSTRATIVE_RATE, min: 2, max: 9, step: 0.05, unit: '%' },
       { k: 'left', label: l('Years remaining', 'السنوات المتبقية'), def: 20, min: 3, max: 25, step: 1, unit: 'yrs' },
     ],
     compute: (v) => {
@@ -394,7 +394,7 @@ export const CALCS: Record<string, CalcDef> = {
   'overpayment-early-settlement': {
     inputs: [
       { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 1_500_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 1_500_000, 2_500_000, 5_000_000] },
-      rate(4.25),
+      rate(),
       years(),
       { k: 'lump', label: l('Annual lump-sum payment', 'الدفعة السنوية الإضافية'), def: 100_000, min: 0, max: 2_000_000, step: 10_000, unit: 'AED' },
     ],
@@ -449,7 +449,7 @@ export const CALCS: Record<string, CalcDef> = {
   'life-insurance-assignment-audit': {
     inputs: [
       { k: 'loan', label: l('Loan amount', 'مبلغ التمويل'), def: 2_000_000, min: 300_000, max: 20_000_000, step: 50_000, unit: 'AED', presets: [1_000_000, 1_500_000, 2_500_000, 5_000_000] },
-      rate(4.25),
+      rate(),
       years(15),
       { k: 'bank', label: l('Policy quote A (% p.a.)', 'عرض الوثيقة أ (% سنوياً)'), def: 0.6, min: 0.2, max: 1, step: 0.01, unit: '%' },
       { k: 'ext', label: l('Policy quote B (% p.a.)', 'عرض الوثيقة ب (% سنوياً)'), def: 0.3, min: 0.1, max: 0.8, step: 0.01, unit: '%' },

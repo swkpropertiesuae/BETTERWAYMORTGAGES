@@ -158,19 +158,6 @@ export type SiteCopy = {
     fxNotice: string;
     marqueeTitle: string;
   };
-  suite: {
-    eyebrow: string;
-    heading: string;
-    sub: string;
-    betterHubTag: string;
-    betterHubTitle: string;
-    betterHubDesc: string;
-    betterHubCta: string;
-    betterCoreTag: string;
-    betterCoreTitle: string;
-    betterCoreDesc: string;
-    betterCoreCta: string;
-  };
   team: {
     eyebrow: string;
     heading: string;
@@ -290,21 +277,6 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       ctaSecondary: 'Full Breakdown & Contact Us',
       fxNotice: 'Displayed in selected currency for guidance. Statutory UAE mortgages and DLD fees settle in AED.',
       marqueeTitle: 'Independent panel comparing 24 licensed UAE conventional & Islamic banks',
-    },
-    suite: {
-      eyebrow: 'Exclusive Betterway Suite',
-      heading: 'Purpose-built platforms for RERA agents & advisory teams.',
-      sub: 'Original Betterway technology crafted in Dubai to keep buyers informed and transfers on schedule.',
-      betterHubTag: 'BetterHub · RERA Agencies',
-      betterHubTitle: 'Keep every buyer deal moving to DLD transfer',
-      betterHubDesc:
-        'Give your agents co-branded readiness links, pre-verify buyer borrowing capacity before viewings, and track files cleanly from Form F to handover.',
-      betterHubCta: 'Explore BetterHub',
-      betterCoreTag: 'BetterCore · Advisory Infrastructure',
-      betterCoreTitle: 'Operating system for UAE mortgage specialists',
-      betterCoreDesc:
-        'Run CBUAE Key Facts Statement workflows, 24-bank policy matrices, and multilingual client journeys on Betterway’s proprietary operating core.',
-      betterCoreCta: 'Explore BetterCore',
     },
     team: {
       eyebrow: 'Our UAE Mortgage Team',
@@ -446,21 +418,6 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       fxNotice: 'الأرقام بالعملة المختارة استرشادية؛ تُسدد عقود التمويل ورسوم الأراضي رسمياً بالدرهم الإماراتي.',
       marqueeTitle: 'مقارنة محايدة عبر 24 بنكاً تقليدياً وإسلامياً مرخصاً في الإمارات',
     },
-    suite: {
-      eyebrow: 'منظومة بيترواي الحصرية',
-      heading: 'منصات مبتكرة للوسطاء العقاريين وفرق التمويل.',
-      sub: 'تقنيات حصرية مطورة في دبي لتبسيط رحلة المشتري وتسريع الإغلاق في دائرة الأراضي.',
-      betterHubTag: 'BetterHub · للوكالات العقارية',
-      betterHubTitle: 'أنجز صفقات المشترين بثقة حتى التحويل',
-      betterHubDesc:
-        'زوّد فريقك بحاسبات جاهزية المشترين وتأكد من القدرة التمويلية قبل المعاينة وتابع كل ملف بوضوح.',
-      betterHubCta: 'استكشف BetterHub',
-      betterCoreTag: 'BetterCore · البنية التشغيلية',
-      betterCoreTitle: 'منصة تشغيلية متكاملة لفرق التمويل العقاري',
-      betterCoreDesc:
-        'أدر نماذج بيان الحقائق الأساسية ومصفوفة 24 بنكاً ورحلات العملاء متعددة اللغات عبر نظام BetterCore.',
-      betterCoreCta: 'استكشف BetterCore',
-    },
     team: {
       eyebrow: 'فريق التمويل العقاري لدينا',
       heading: 'خبراء حقيقيون يرافقونك شخصياً حتى استلام المفتاح.',
@@ -600,21 +557,6 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       ctaSecondary: 'Связаться для точного расчёта',
       fxNotice: 'Конвертация в выбранную валюту справочная; расчёты с банками и DLD ведутся в AED.',
       marqueeTitle: 'Независимое сравнение 24 лицензированных банков ОАЭ',
-    },
-    suite: {
-      eyebrow: 'Экосистема Betterway',
-      heading: 'Специализированные решения для RERA-агентств и брокеров.',
-      sub: 'Собственные технологии Betterway, созданные в Дубае для чистого и быстрого закрытия сделок.',
-      betterHubTag: 'BetterHub · Для агентств RERA',
-      betterHubTitle: 'Доводите каждую сделку покупателя до трансфера',
-      betterHubDesc:
-        'Кобрендинговые калькуляторы, предварительная проверка бюджета клиента до показов и прозрачный трекинг сделки.',
-      betterHubCta: 'Узнать о BetterHub',
-      betterCoreTag: 'BetterCore · Операционное ядро',
-      betterCoreTitle: 'Инфраструктура для ипотечных команд ОАЭ',
-      betterCoreDesc:
-        'Матрица 24 банков, стандарты CBUAE KFS и мультиязычное сопровождение клиентов на единой платформе.',
-      betterCoreCta: 'Узнать о BetterCore',
     },
     team: {
       eyebrow: 'Наша команда ипотечных экспертов',
@@ -756,19 +698,6 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       fxNotice: '所选币种仅供参考换算；阿联酋房贷合同及DLD税费均以迪拉姆（AED）结算。',
       marqueeTitle: '中立覆盖阿联酋24家持牌传统及伊斯兰银行',
     },
-    suite: {
-      eyebrow: 'Betterway 专属平台矩阵',
-      heading: '为RERA房产机构与按揭团队打造的专属系统。',
-      sub: '迪拜本土研发的原创数字化工具，帮助客户与经纪人顺畅完成每一次过户。',
-      betterHubTag: 'BetterHub · RERA经纪机构',
-      betterHubTitle: '助力每一笔买方交易顺畅抵达DLD过户',
-      betterHubDesc: '提供联名贷款测算链接，看房前确认买家支付能力，并实时追踪审批进度。',
-      betterHubCta: '了解 BetterHub',
-      betterCoreTag: 'BetterCore · 机构运营核心',
-      betterCoreTitle: '阿联酋房贷顾问团队的专属操作系统',
-      betterCoreDesc: '集成央行KFS合规流程、24家银行政策矩阵与多语种客户协同工作台。',
-      betterCoreCta: '了解 BetterCore',
-    },
     team: {
       eyebrow: '我们的阿联酋按揭团队',
       heading: '迪拜真人专家团队，一对一全程护航。',
@@ -909,21 +838,6 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       fxNotice: 'Conversion indicative dans la devise choisie. Les prêts et frais DLD aux EAU sont réglés en AED.',
       marqueeTitle: 'Comparaison indépendante de 24 banques agréées aux Émirats',
     },
-    suite: {
-      eyebrow: 'Suite exclusive Betterway',
-      heading: 'Des plateformes dédiées aux agences RERA et conseillers.',
-      sub: 'Technologies propriétaires conçues à Dubaï pour sécuriser chaque dossier jusqu’au transfert.',
-      betterHubTag: 'BetterHub · Agences RERA',
-      betterHubTitle: 'Sécurisez chaque vente jusqu’au transfert DLD',
-      betterHubDesc:
-        'Outils co-brandés, validation du financement avant les visites et suivi transparent des étapes clés.',
-      betterHubCta: 'Découvrir BetterHub',
-      betterCoreTag: 'BetterCore · Infrastructure métier',
-      betterCoreTitle: 'Le système d’exploitation des équipes crédit aux EAU',
-      betterCoreDesc:
-        'Processus CBUAE KFS, matrice 24 banques et parcours clients multilingues unifiés.',
-      betterCoreCta: 'Découvrir BetterCore',
-    },
     team: {
       eyebrow: 'Notre équipe hypothécaire',
       heading: 'Une équipe humaine dédiée du premier appel aux clés.',
@@ -1063,21 +977,6 @@ export const I18N: Record<LocaleCode, SiteCopy> = {
       ctaSecondary: 'Contáctanos para el detalle',
       fxNotice: 'Conversión orientativa en la divisa elegida. Las hipotecas y tasas DLD en EAU se liquidan en AED.',
       marqueeTitle: 'Comparación independiente de 24 bancos autorizados en EAU',
-    },
-    suite: {
-      eyebrow: 'Suite exclusiva Betterway',
-      heading: 'Plataformas propias para agencias RERA y equipos hipotecarios.',
-      sub: 'Tecnología original desarrollada en Dubái para cerrar operaciones con claridad.',
-      betterHubTag: 'BetterHub · Agencias RERA',
-      betterHubTitle: 'Lleva cada compra hasta el traspaso en DLD',
-      betterHubDesc:
-        'Enlaces co-brandeados, validación de solvencia antes de visitas y seguimiento en vivo de cada expediente.',
-      betterHubCta: 'Explorar BetterHub',
-      betterCoreTag: 'BetterCore · Infraestructura operativa',
-      betterCoreTitle: 'Sistema operativo para especialistas hipotecarios en EAU',
-      betterCoreDesc:
-        'Flujos CBUAE KFS, matriz de 24 bancos y experiencia multilingüe centralizada.',
-      betterCoreCta: 'Explorar BetterCore',
     },
     team: {
       eyebrow: 'Nuestro equipo hipotecario',

@@ -1,4 +1,4 @@
-import { borrowingPower, cashToClose, emi, goldenVisa, STRESS_RATE } from './math';
+import { borrowingPower, cashToClose, emi, goldenVisa, ILLUSTRATIVE_RATE, STRESS_RATE } from './math';
 
 export type ResidencyKey = 'resident' | 'national' | 'gcc' | 'non-resident';
 export type GoalKey = 'new-mortgage' | 'refinance' | 'equity-release' | 'off-plan';
@@ -28,7 +28,7 @@ export const DEFAULT_JOURNEY: JourneyState = {
   propertyValue: 2_000_000,
   downPaymentPct: 20,
   years: 25,
-  ratePct: 4.19,
+  ratePct: ILLUSTRATIVE_RATE,
   monthlyIncome: 35_000,
   existingEmis: 0,
   cardLimits: 30_000,

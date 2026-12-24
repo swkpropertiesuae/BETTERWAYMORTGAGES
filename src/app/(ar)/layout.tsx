@@ -10,7 +10,7 @@ import MobileActionBar from '@/components/MobileActionBar';
 import HeaderScrollState from '@/components/HeaderScrollState';
 import { LocaleCurrencyProvider } from '@/components/LocaleCurrencyContext';
 import { enhancedOrgSchema, websiteSchema } from '@/lib/seo-schema';
-import { LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
+import { LICENCE, OFFICE_HOURS, SITE, SOCIALS, waLink } from '@/data/site';
 import { HUB } from '@/data/hub-links';
 import { AR_UI } from '@/data/ar';
 import { fitDescription, ogImage } from '@/lib/seo-meta';
@@ -128,7 +128,7 @@ export default function ArLayout({ children }: { children: React.ReactNode }) {
                   <span dir="ltr">{SITE.supportEmail}</span>
                 </a>
               </div>
-              <p className="text-xs text-white/60">نرد خلال 30 دقيقة، من الاثنين إلى السبت 09:00–19:00 بتوقيت الخليج · دبي، الإمارات العربية المتحدة</p>
+              <p className="text-xs text-white/60">نرد خلال 30 دقيقة، من الاثنين إلى السبت {OFFICE_HOURS.opens}–{OFFICE_HOURS.closes} بتوقيت الخليج · دبي، الإمارات العربية المتحدة</p>
               <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-white/75" aria-label="تابعنا">
                 {SOCIALS.map((so) => (
                   <li key={so.name}>

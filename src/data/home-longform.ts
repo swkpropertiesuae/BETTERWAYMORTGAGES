@@ -5,29 +5,26 @@ import type { LocaleCode } from '@/data/i18n';
 
 type Profile = { id: string; title: string; summary: string; body: string; facts: [string, string][]; docs: string[]; href: string };
 
+export type HomeProfiles = { eyebrow: string; title: string; sub: string; items: Profile[] };
+export type HomeProcess = { eyebrow: string; title: string; sub: string; items: { kicker: string; title: string; body: string; list: string[] }[] };
+
 export type HomeUi = {
-  /** Four bank-panel stats: [label, note]. `{licence}` is replaced with the DET licence number. */
-  stats: [string, string][];
   docs: string;
-  costItem: string;
-  costAmount: string;
-  costTotal: string;
-  /** `{amount}` is replaced with the formatted loan amount. */
-  costLoan: string;
-  /** Seven cost rows in order: deposit, DLD, mortgage registration, agency, bank fee, trustee, valuation. */
-  costRows: [string, string][];
   pause: string;
   play: string;
-  developers: string;
-  tools: { eyebrow: string; title: string; sub: string; prev: string; next: string };
+  calculators: string;
+  /** Printed under the bank logos in every language. */
+  trademark: string;
 };
+
+/** For real estate agents. Every point is a promise already made in the Agent Protection Pledge on /partners. */
+export type HomeAgents = { eyebrow: string; title: string; sub: string; points: [string, string][]; cta: string; signIn: string };
 
 export type HomeLongform = {
   hero?: { metrics: [string, string][] };
-  intro?: { eyebrow: string; title: string; paragraphs: string[]; facts: [string, string][] };
-  profiles?: { eyebrow: string; title: string; sub: string; items: Profile[] };
-  process?: { eyebrow: string; title: string; sub: string; items: { kicker: string; title: string; body: string; list: string[] }[] };
-  costs?: { eyebrow: string; title: string; sub: string; note: string };
+  profiles?: HomeProfiles;
+  process?: HomeProcess;
+  agents: HomeAgents;
   ui: HomeUi;
 };
 
@@ -41,32 +38,27 @@ const SLUGS = {
 } as const;
 const href = (id: keyof typeof SLUGS, prefix = '') => `${prefix}/mortgages/${SLUGS[id]}`;
 
-/* ------------------------------------------------------------------ EN (UI labels only) */
+/* ------------------------------------------------------------------ EN (labels and agents section; the rest is in home-copy.ts) */
 const enUi: HomeUi = {
-  stats: [
-    ['Panel lenders', 'Conventional and Islamic'],
-    ['Emirates covered', 'Dubai to Fujairah'],
-    ['Languages spoken', 'Including Arabic and Russian'],
-    ['Licensed since', 'DET no. {licence}'],
-  ],
+  trademark: 'Bank names and logos are trademarks of their owners and identify the lenders on our panel. Their use does not mean any bank endorses Betterway Mortgages.',
   pause: 'Pause',
   play: 'Play',
-  developers: 'We finance homes from every major developer',
-  tools: { eyebrow: 'Free calculators and tools', title: 'Run the numbers before you speak to a bank', sub: 'Twelve calculators and planning tools built on the Central Bank and Dubai Land Department rules we use with clients every day: borrowing power, upfront costs, fixed-versus-variable, buyouts, handover plus Form F clauses and transfer-day cheques.', prev: 'Previous', next: 'Next' },
+  calculators: 'Free calculators and tools',
   docs: 'Documents you will need',
-  costItem: 'Item',
-  costAmount: 'Amount',
-  costTotal: 'Cash needed before transfer',
-  costLoan: 'Loan from the bank: {amount}',
-  costRows: [
-    ['Deposit', '20% of the purchase price'],
-    ['DLD transfer fee', '4% of the price + AED 580 title deed fee'],
-    ['Mortgage registration', '0.25% of the loan + AED 290'],
-    ['Real estate agency', '2% of the price + 5% VAT'],
-    ['Bank processing fee', 'Up to 1% of the loan (often reduced or waived)'],
-    ['Trustee office fee', 'AED 4,000 + VAT'],
-    ['Property valuation', 'Paid to the bank’s valuer, incl. VAT'],
+};
+
+const enAgents: HomeAgents = {
+  eyebrow: 'For real estate agents',
+  title: 'Agents: we do finance only. Your buyer stays yours.',
+  sub: 'Introduce your buyer early. One senior adviser takes the finance from first check to keys, and you follow the case live in the partner dashboard.',
+  points: [
+    ['We never sell property', 'No in-house agents, no listings, no project sales.'],
+    ['Your buyer is locked to you', 'Your referral link records you as the introducer from the first submission.'],
+    ['Repeat business stays yours', 'If your buyer returns within 24 months, you are offered your referral share again, as set in your agreement.'],
+    ['Paid within 14 days', 'Your share of our bank-paid fee is paid within 14 days of loan disbursal.'],
   ],
+  cta: 'Become a partner',
+  signIn: 'Partner sign in',
 };
 
 /* ------------------------------------------------------------------ AR */
@@ -76,20 +68,6 @@ const ar: HomeLongform = {
       ['0 درهم', 'لا رسوم وساطة عليك. البنك يدفع لنا عند الإتمام.'],
       ['80%', 'الحد الأقصى للتمويل لأول مسكن للمقيم الوافد حتى 5 ملايين درهم'],
       ['50%', 'سقف عبء الدين الذي نتحقق منه قبل أي بنك'],
-    ],
-  },
-  intro: {
-    eyebrow: 'ماذا يفعل وسيط الرهن العقاري في دبي',
-    title: 'بنكك يعرض عليك منتجاته. ونحن نعرض عليك السوق كله.',
-    paragraphs: [
-      'حين تدخل إلى فرع بنك، تحصل على تمويل ذلك البنك وسعره ورأيه في ملفك. فإذا لم تقبل سياسته الائتمانية جهة عملك أو مدة خدمتك أو المبنى الذي اخترته، يأتي الرد بالرفض، فتبدأ من جديد في بنك آخر مع استعلام جديد يُسجَّل في تقرير الاتحاد للمعلومات الائتمانية (AECB).',
-      'أما وسيط الرهن العقاري في دبي فيجلس في الجهة المقابلة من الطاولة. ندرس راتبك أو دخل عملك والتزاماتك الحالية والعقار، ونحسب ما سيوافق عليه كل بنك فعلياً وفق أنظمة مصرف الإمارات العربية المتحدة المركزي، ثم نرسل طلباً واحداً مُعدّاً بعناية إلى البنوك المناسبة لك. وترى العروض جنباً إلى جنب: السعر الثابت، والسعر الذي يتحول إليه بعد انتهاء فترة التثبيت، وهامش إيبور، والحد الأدنى للسعر، ورسوم المعالجة، وشروط السداد المبكر.',
-      'هذه المقارنة مجانية لك. فبموجب اتفاقياتنا مع البنوك، يدفع لنا البنك عند إتمام تمويلك، والسعر المعروض عليك مساوٍ أو أفضل من السعر الذي ستحصل عليه لو ذهبت بنفسك. ونشرح بالتفصيل كيف نتقاضى أجرنا في صفحة <a href="/ar/how-we-get-paid">كيف نحصل على أجرنا</a>.',
-    ],
-    facts: [
-      ['وسيط رهن عقاري مرخّص', 'مسجّل لدى دائرة الاقتصاد والسياحة في دبي'],
-      ['تقليدي وإسلامي', 'قروض سكنية وتمويل سكني بصيغتي الإجارة والمرابحة'],
-      ['الإمارات السبع', 'دبي، أبوظبي، الشارقة، عجمان، رأس الخيمة، أم القيوين، الفجيرة'],
     ],
   },
   profiles: {
@@ -190,37 +168,25 @@ const ar: HomeLongform = {
       },
     ],
   },
-  costs: {
-    eyebrow: 'تكاليف الشراء في دبي',
-    title: 'كم يكلّف شراء شقة بقيمة 2,000,000 درهم بتمويل عقاري',
-    sub: 'الدفعة المقدمة هي الشيك الأكبر لكنها ليست الوحيدة. هذا هو المبلغ النقدي الذي يحتاجه مقيم وافد لعقار جاهز بتمويل 80% من القيمة، وفق الرسوم المعمول بها في دبي اليوم.',
-    note: 'أرقام استرشادية. تتراوح رسوم المعالجة لدى البنوك من صفر إلى 1% من التمويل (والحاسبة أدناه لا تحتسبها)، وعمولة الوسيط العقاري قابلة للتفاوض. للشارقة وأبوظبي والإمارات الأخرى رسوم تسجيل خاصة بها. استخدم الحاسبة أدناه لأرقامك أنت.',
+  agents: {
+    eyebrow: 'للوسطاء العقاريين',
+    title: 'للوسطاء العقاريين: تمويل فقط، والمشتري يبقى عميلك.',
+    sub: 'عرّفنا على المشتري مبكراً. يتولى مستشار أول واحد التمويل من أول فحص حتى المفاتيح، وتتابع أنت الملف مباشرة من لوحة الشركاء.',
+    points: [
+      ['لا نبيع العقارات أبداً', 'لا وسطاء عقاريين لدينا، ولا إعلانات عقارية، ولا مبيعات مشاريع.'],
+      ['المشتري مسجّل باسمك', 'يسجّلك رابط الإحالة الخاص بك صاحباً للإحالة من أول طلب.'],
+      ['العمليات اللاحقة تبقى لك', 'إذا عاد المشتري خلال 24 شهراً، نعرض عليك حصة الإحالة مجدداً وفق اتفاقيتك.'],
+      ['الدفع خلال 14 يوماً', 'تُدفع حصتك من العمولة التي يدفعها لنا البنك خلال 14 يوماً من صرف التمويل.'],
+    ],
+    cta: 'كن شريكاً',
+    signIn: 'دخول الشركاء',
   },
   ui: {
-    stats: [
-      ['بنوك الشبكة', 'تقليدية وإسلامية'],
-      ['الإمارات المغطاة', 'من دبي إلى الفجيرة'],
-      ['اللغات', 'منها العربية والروسية'],
-      ['مرخّصون منذ', 'رخصة دائرة الاقتصاد رقم {licence}'],
-    ],
+    trademark: 'أسماء البنوك وشعاراتها علامات تجارية مملوكة لأصحابها، وتُعرض للتعريف بالبنوك ضمن شبكتنا. ولا يعني استخدامها أن أي بنك يزكّي بيترواي.',
     pause: 'إيقاف',
     play: 'تشغيل',
-    developers: 'نموّل منازل من كبار المطوّرين',
-    tools: { eyebrow: 'حاسبات وأدوات مجانية', title: 'احسب أرقامك قبل أن تتحدث إلى أي بنك', sub: 'اثنتا عشرة حاسبة وأداة تخطيط مبنية على أنظمة المصرف المركزي ودائرة الأراضي والأملاك التي نستخدمها مع عملائنا يومياً: القدرة على الاقتراض، والتكاليف المقدمة، والثابت مقابل المتغير، ونقل القرض، والتسليم، إضافة إلى بنود النموذج F وشيكات يوم النقل.', prev: 'السابق', next: 'التالي' },
+    calculators: 'حاسبات وأدوات مجانية',
     docs: 'المستندات المطلوبة',
-    costItem: 'البند',
-    costAmount: 'المبلغ',
-    costTotal: 'النقد المطلوب قبل نقل الملكية',
-    costLoan: 'التمويل من البنك: {amount}',
-    costRows: [
-      ['الدفعة المقدمة', '20% من سعر الشراء'],
-      ['رسوم نقل الملكية (DLD)', '4% من السعر + 580 درهماً رسوم سند الملكية'],
-      ['تسجيل الرهن', '0.25% من التمويل + 290 درهماً'],
-      ['عمولة الوسيط العقاري', '2% من السعر + 5% ضريبة القيمة المضافة'],
-      ['رسوم المعالجة لدى البنك', 'حتى 1% من التمويل (وغالباً تُخفَّض أو تُلغى)'],
-      ['رسوم مكتب الأمين', '4,000 درهم + ضريبة القيمة المضافة'],
-      ['تقييم العقار', 'تُدفع لمقيّم البنك، شاملة الضريبة'],
-    ],
   },
 };
 
@@ -231,20 +197,6 @@ const ru: HomeLongform = {
       ['0 AED', 'Вы не платите брокеру. Комиссию платит банк при выдаче.'],
       ['80%', 'Максимум кредита на первое жильё экспата до 5 млн AED'],
       ['50%', 'Предел долговой нагрузки — проверяем раньше банка'],
-    ],
-  },
-  intro: {
-    eyebrow: 'Чем занимается ипотечный брокер в Дубае',
-    title: 'Банк показывает свои продукты. Мы показываем весь рынок.',
-    paragraphs: [
-      'Придя в отделение, вы получаете ипотеку этого банка, его ставку и его взгляд на ваше досье. Если кредитной политике не подходит ваш работодатель, стаж или выбранное здание, вам откажут, и всё придётся начинать заново в другом банке — с ещё одним запросом в вашей кредитной истории AECB.',
-      'Ипотечный брокер в Дубае находится по другую сторону стола. Мы смотрим на вашу зарплату или доход от бизнеса, текущие обязательства и сам объект, рассчитываем, что каждый банк действительно одобрит по правилам Центрального банка ОАЭ, и отправляем одну хорошо подготовленную заявку в подходящие банки. Предложения вы видите рядом: фиксированная ставка, ставка после окончания фиксации, маржа к EIBOR, минимальная ставка, комиссия за оформление и условия досрочного погашения.',
-      'Для вас это сравнение бесплатно. По договорам с банками нам платит кредитор после выдачи ипотеки, а предложенная вам ставка такая же или лучше, чем если бы вы пришли в банк сами. Как именно мы зарабатываем, подробно описано на странице <a href="/ru/how-we-get-paid">Как нам платят</a>.',
-    ],
-    facts: [
-      ['Лицензированный ипотечный брокер', 'Зарегистрирован в Департаменте экономики и туризма Дубая'],
-      ['Классическая и исламская', 'Ипотека, исламское финансирование Иджара и Мурабаха'],
-      ['Все семь эмиратов', 'Дубай, Абу-Даби, Шарджа, Аджман, Рас-эль-Хайма, Умм-эль-Кайвайн, Фуджейра'],
     ],
   },
   profiles: {
@@ -345,37 +297,25 @@ const ru: HomeLongform = {
       },
     ],
   },
-  costs: {
-    eyebrow: 'Расходы на покупку в Дубае',
-    title: 'Сколько стоит купить квартиру за 2 000 000 AED в ипотеку',
-    sub: 'Первый взнос — самый крупный чек, но не единственный. Столько наличных нужно экспату-резиденту для готового объекта при кредите 80% стоимости по действующим сегодня в Дубае тарифам.',
-    note: 'Ориентировочно. Комиссия банка за оформление — от нуля до 1% суммы кредита (калькулятор ниже её не учитывает), агентская комиссия обсуждается. В Шардже, Абу-Даби и других эмиратах свои регистрационные сборы. Для своих цифр воспользуйтесь калькулятором ниже.',
+  agents: {
+    eyebrow: 'Агентам по недвижимости',
+    title: 'Агентам: только финансирование. Ваш покупатель остаётся вашим.',
+    sub: 'Познакомьте нас с покупателем заранее. Один старший консультант ведёт финансирование от первой проверки до ключей, а вы следите за сделкой в кабинете партнёра.',
+    points: [
+      ['Мы никогда не продаём недвижимость', 'У нас нет своих агентов, объявлений и продаж проектов.'],
+      ['Покупатель закреплён за вами', 'Ваша реферальная ссылка фиксирует вас с первой заявки.'],
+      ['Повторные сделки остаются вашими', 'Если покупатель вернётся в течение 24 месяцев, вам снова предложат вашу долю по условиям договора.'],
+      ['Выплата в течение 14 дней', 'Ваша доля комиссии, которую нам платит банк, выплачивается в течение 14 дней после выдачи кредита.'],
+    ],
+    cta: 'Стать партнёром',
+    signIn: 'Вход для партнёров',
   },
   ui: {
-    stats: [
-      ['Банков-партнёров', 'Классические и исламские'],
-      ['Эмиратов', 'От Дубая до Фуджейры'],
-      ['Языков', 'Включая арабский и русский'],
-      ['Лицензия с', 'DET № {licence}'],
-    ],
+    trademark: 'Названия и логотипы банков являются товарными знаками их владельцев и обозначают банки, с которыми мы работаем. Их использование не означает, что какой-либо банк рекомендует Betterway Mortgages.',
     pause: 'Пауза',
     play: 'Продолжить',
-    developers: 'Финансируем объекты всех крупных застройщиков',
-    tools: { eyebrow: 'Бесплатные калькуляторы и инструменты', title: 'Посчитайте всё до разговора с банком', sub: 'Двенадцать калькуляторов и инструментов на правилах Центрального банка и Земельного департамента Дубая, которыми мы пользуемся с клиентами каждый день: сколько можно занять, расходы на покупку, фиксированная или плавающая ставка, рефинансирование, передача объекта, а также оговорки для формы F и чеки на день сделки.', prev: 'Назад', next: 'Вперёд' },
+    calculators: 'Бесплатные калькуляторы и инструменты',
     docs: 'Какие документы понадобятся',
-    costItem: 'Статья',
-    costAmount: 'Сумма',
-    costTotal: 'Наличные до регистрации сделки',
-    costLoan: 'Кредит банка: {amount}',
-    costRows: [
-      ['Первый взнос', '20% цены покупки'],
-      ['Сбор DLD за переход права', '4% цены + 580 AED за свидетельство'],
-      ['Регистрация ипотеки', '0,25% кредита + 290 AED'],
-      ['Агентство недвижимости', '2% цены + 5% НДС'],
-      ['Комиссия банка', 'До 1% кредита (часто снижают или отменяют)'],
-      ['Офис трасти', '4 000 AED + НДС'],
-      ['Оценка объекта', 'Оплачивается оценщику банка, с НДС'],
-    ],
   },
 };
 
@@ -386,20 +326,6 @@ const zh: HomeLongform = {
       ['0 AED', '您无需支付经纪费，放款后由银行支付给我们'],
       ['80%', '外籍人士首套房（500 万迪拉姆以内）最高贷款比例'],
       ['50%', '负债收入比上限，我们先于银行为您核查'],
-    ],
-  },
-  intro: {
-    eyebrow: '迪拜房贷经纪人做什么',
-    title: '银行只给您看它自己的产品，我们给您看整个市场。',
-    paragraphs: [
-      '走进一家银行网点，您拿到的是这家银行的房贷、它的利率和它对您资料的判断。如果它的信贷政策不认可您的雇主、工作年限或您选中的楼盘，答案就是拒绝，您只能换一家银行从头再来，而您的 AECB 征信报告上又多了一条查询记录。',
-      '迪拜的房贷经纪人坐在谈判桌的另一边。我们会评估您的工资或经营收入、现有负债和房产本身，按照阿联酋中央银行的规定计算出每家银行实际能批多少，然后把一份准备充分的申请只提交给合适的银行。各家方案并排呈现：固定利率、固定期结束后的转换利率、EIBOR 加点、最低利率、手续费以及提前还款条款。',
-      '这份比较对您完全免费。根据我们与银行的协议，贷款发放后由银行向我们支付费用，而您拿到的利率与您自己去银行办理相同，甚至更优。我们的收费方式详见<a href="/zh/how-we-get-paid">我们如何收费</a>页面。',
-    ],
-    facts: [
-      ['持牌房贷经纪', '已在迪拜经济与旅游局注册'],
-      ['传统与伊斯兰', '房屋贷款及伊斯兰 Ijara、Murabaha 购房融资'],
-      ['覆盖七个酋长国', '迪拜、阿布扎比、沙迦、阿治曼、哈伊马角、乌姆盖万、富查伊拉'],
     ],
   },
   profiles: {
@@ -500,37 +426,25 @@ const zh: HomeLongform = {
       },
     ],
   },
-  costs: {
-    eyebrow: '迪拜购房成本',
-    title: '贷款购买一套 2,000,000 迪拉姆的公寓要花多少钱',
-    sub: '首付是最大的一笔，但不是唯一的一笔。以下是外籍居民按 80% 贷款比例购买现房所需的现金，按迪拜现行收费标准计算。',
-    note: '仅供参考。银行手续费从零到贷款额的 1% 不等（下方计算器未计入此项），中介佣金可以协商。沙迦、阿布扎比等其他酋长国有各自的登记费用。请用下方计算器计算您自己的数字。',
+  agents: {
+    eyebrow: '致房产经纪人',
+    title: '致房产经纪人：我们只做贷款，您的客户始终属于您。',
+    sub: '请尽早向我们介绍买家。一位资深顾问全程负责贷款，从首次评估到交钥匙，您可在合作伙伴后台实时跟进。',
+    points: [
+      ['我们从不销售房产', '没有自营经纪，没有房源，也不销售楼盘。'],
+      ['买家登记在您名下', '自首次提交起，您的推荐链接即记录您为介绍人。'],
+      ['回头业务仍归您', '若买家在 24 个月内再次委托我们，将按协议再次向您提供推荐分成。'],
+      ['14 天内付款', '您在银行付给我们的佣金中的分成，于放款后 14 天内支付。'],
+    ],
+    cta: '成为合作伙伴',
+    signIn: '合作伙伴登录',
   },
   ui: {
-    stats: [
-      ['合作银行', '传统与伊斯兰'],
-      ['覆盖酋长国', '从迪拜到富查伊拉'],
-      ['服务语言', '包括阿拉伯语和俄语'],
-      ['持牌始于', 'DET 牌照号 {licence}'],
-    ],
+    trademark: '银行名称及标志均为其所有者的商标，仅用于标明与我们合作的银行，并不代表任何银行为 Betterway Mortgages 背书。',
     pause: '暂停',
     play: '播放',
-    developers: '我们为各大开发商的房产提供融资',
-    tools: { eyebrow: '免费计算器与工具', title: '联系银行之前，先算清楚', sub: '十二款计算器与规划工具，基于我们每天为客户使用的阿联酋央行和迪拜土地局规则：贷款能力、前期费用、固定与浮动利率、转按、期房交付，以及 Form F 条款和过户日本票。', prev: '上一个', next: '下一个' },
+    calculators: '免费计算器与工具',
     docs: '需要准备的材料',
-    costItem: '项目',
-    costAmount: '金额',
-    costTotal: '过户前需备现金',
-    costLoan: '银行贷款：{amount}',
-    costRows: [
-      ['首付', '购房价的 20%'],
-      ['DLD 过户费', '房价的 4% + 580 迪拉姆产权证费'],
-      ['抵押登记费', '贷款额的 0.25% + 290 迪拉姆'],
-      ['房产中介佣金', '房价的 2% + 5% 增值税'],
-      ['银行手续费', '最高为贷款额的 1%（常有减免）'],
-      ['受托办公室费用', '4,000 迪拉姆 + 增值税'],
-      ['房产评估费', '支付给银行评估师，含增值税'],
-    ],
   },
 };
 
@@ -541,20 +455,6 @@ const fr: HomeLongform = {
       ['0 AED', 'Aucun frais de courtage pour vous. La banque nous rémunère à la signature.'],
       ['80 %', 'Financement maximal d’une première résidence d’expatrié jusqu’à 5 M AED'],
       ['50 %', 'Plafond d’endettement que nous vérifions avant la banque'],
-    ],
-  },
-  intro: {
-    eyebrow: 'Le rôle d’un courtier immobilier à Dubaï',
-    title: 'Votre banque vous montre ses produits. Nous vous montrons le marché.',
-    paragraphs: [
-      'En agence, vous obtenez le prêt de cette banque, son taux et son avis sur votre dossier. Si sa politique de crédit n’aime pas votre employeur, votre ancienneté ou l’immeuble choisi, la réponse est non, et vous recommencez ailleurs avec une nouvelle consultation inscrite sur votre rapport de crédit AECB.',
-      'Un courtier en prêt immobilier à Dubaï se place de l’autre côté de la table. Nous analysons votre salaire ou vos revenus professionnels, vos engagements en cours et le bien, calculons ce que chaque banque accordera réellement selon les règles de la Banque centrale des Émirats arabes unis, puis envoyons un seul dossier bien préparé aux banques adaptées. Vous comparez les offres côte à côte : taux fixe, taux appliqué à la fin de la période fixe, marge sur l’EIBOR, taux plancher, frais de dossier et conditions de remboursement anticipé.',
-      'Cette comparaison ne vous coûte rien. Selon nos accords avec les banques, c’est le prêteur qui nous rémunère une fois le prêt débloqué, et le taux proposé est identique ou meilleur que celui que vous obtiendriez en direct. Tout est détaillé sur la page <a href="/fr/how-we-get-paid">Comment nous sommes rémunérés</a>.',
-    ],
-    facts: [
-      ['Courtier en crédit immobilier agréé', 'Enregistré auprès du Département de l’économie et du tourisme de Dubaï'],
-      ['Conventionnel et islamique', 'Prêts immobiliers et financements Ijara et Murabaha'],
-      ['Les sept émirats', 'Dubaï, Abou Dabi, Charjah, Ajman, Ras el Khaïmah, Oumm al Qaïwaïn, Fujaïrah'],
     ],
   },
   profiles: {
@@ -655,37 +555,25 @@ const fr: HomeLongform = {
       },
     ],
   },
-  costs: {
-    eyebrow: 'Frais d’achat à Dubaï',
-    title: 'Combien coûte l’achat d’un appartement de 2 000 000 AED avec un prêt',
-    sub: 'L’apport est le plus gros chèque, mais pas le seul. Voici la trésorerie nécessaire à un expatrié résident pour un bien livré financé à 80 %, selon les frais en vigueur à Dubaï aujourd’hui.',
-    note: 'Indicatif. Les frais de dossier bancaires vont de zéro à 1 % du prêt (le calculateur ci-dessous ne les inclut pas), et la commission d’agence se négocie. Charjah, Abou Dabi et les autres émirats ont leurs propres frais d’enregistrement. Utilisez le calculateur ci-dessous pour vos propres chiffres.',
+  agents: {
+    eyebrow: 'Pour les agents immobiliers',
+    title: 'Agents immobiliers : le financement, rien d’autre. Votre acheteur reste le vôtre.',
+    sub: 'Présentez-nous votre acheteur tôt. Un conseiller senior pilote le financement du premier bilan jusqu’aux clés, et vous suivez le dossier en direct dans l’espace partenaire.',
+    points: [
+      ['Nous ne vendons jamais de biens', 'Pas d’agents maison, pas d’annonces, pas de vente de programmes.'],
+      ['Votre acheteur est enregistré à votre nom', 'Votre lien de recommandation vous enregistre comme apporteur dès la première demande.'],
+      ['Les affaires suivantes restent les vôtres', 'Si votre acheteur revient dans les 24 mois, votre part vous est de nouveau proposée, selon votre contrat.'],
+      ['Payé sous 14 jours', 'Votre part de la commission versée par la banque est réglée dans les 14 jours suivant le déblocage du prêt.'],
+    ],
+    cta: 'Devenir partenaire',
+    signIn: 'Connexion partenaire',
   },
   ui: {
-    stats: [
-      ['Banques partenaires', 'Conventionnelles et islamiques'],
-      ['Émirats couverts', 'De Dubaï à Fujaïrah'],
-      ['Langues parlées', 'Dont l’arabe et le russe'],
-      ['Agréés depuis', 'Licence DET n° {licence}'],
-    ],
+    trademark: 'Les noms et logos des banques sont des marques de leurs propriétaires et identifient les prêteurs de notre panel. Leur utilisation ne signifie pas qu’une banque recommande Betterway Mortgages.',
     pause: 'Pause',
     play: 'Lecture',
-    developers: 'Nous finançons les biens de tous les grands promoteurs',
-    tools: { eyebrow: 'Calculateurs et outils gratuits', title: 'Faites vos calculs avant de parler à une banque', sub: 'Douze calculateurs et outils fondés sur les règles de la Banque centrale et du Dubai Land Department que nous appliquons chaque jour avec nos clients : capacité d’emprunt, frais d’achat, fixe ou variable, rachat de prêt, livraison sur plan, clauses du formulaire F et chèques du jour du transfert.', prev: 'Précédent', next: 'Suivant' },
+    calculators: 'Calculateurs et outils gratuits',
     docs: 'Pièces à fournir',
-    costItem: 'Poste',
-    costAmount: 'Montant',
-    costTotal: 'Trésorerie nécessaire avant le transfert',
-    costLoan: 'Prêt de la banque : {amount}',
-    costRows: [
-      ['Apport', '20 % du prix d’achat'],
-      ['Frais de transfert DLD', '4 % du prix + 580 AED de titre de propriété'],
-      ['Enregistrement de l’hypothèque', '0,25 % du prêt + 290 AED'],
-      ['Agence immobilière', '2 % du prix + 5 % de TVA'],
-      ['Frais de dossier bancaires', 'Jusqu’à 1 % du prêt (souvent réduits ou offerts)'],
-      ['Bureau du trustee', '4 000 AED + TVA'],
-      ['Évaluation du bien', 'Payée à l’expert de la banque, TVA incluse'],
-    ],
   },
 };
 
@@ -696,20 +584,6 @@ const es: HomeLongform = {
       ['0 AED', 'No pagas comisión de intermediación. Nos paga el banco al formalizar.'],
       ['80 %', 'Financiación máxima de la primera vivienda de un expatriado hasta 5 M AED'],
       ['50 %', 'Límite de endeudamiento que revisamos antes que el banco'],
-    ],
-  },
-  intro: {
-    eyebrow: 'Qué hace un bróker hipotecario en Dubái',
-    title: 'Tu banco te enseña sus productos. Nosotros te enseñamos el mercado.',
-    paragraphs: [
-      'Si vas a una sucursal, obtienes la hipoteca de ese banco, su tipo de interés y su opinión sobre tu expediente. Si su política de riesgos no acepta a tu empresa, tu antigüedad o el edificio que has elegido, la respuesta es no, y vuelves a empezar en otro banco con una nueva consulta registrada en tu informe de crédito de AECB.',
-      'Un bróker hipotecario en Dubái se sienta al otro lado de la mesa. Analizamos tu salario o los ingresos de tu negocio, tus deudas actuales y la vivienda, calculamos lo que cada banco aprobará realmente según las normas del Banco Central de los Emiratos Árabes Unidos y enviamos una única solicitud bien preparada a los bancos adecuados. Ves las ofertas una al lado de otra: el tipo fijo, el tipo al que pasa cuando termina el periodo fijo, el diferencial sobre el EIBOR, el tipo mínimo, la comisión de apertura y las condiciones de amortización anticipada.',
-      'Esta comparación no te cuesta nada. Según nuestros acuerdos con los bancos, la entidad nos paga cuando se formaliza tu préstamo, y el tipo que te ofrecen es igual o mejor que el que obtendrías yendo por tu cuenta. Explicamos exactamente cómo cobramos en la página <a href="/es/how-we-get-paid">Cómo nos pagan</a>.',
-    ],
-    facts: [
-      ['Bróker hipotecario con licencia', 'Registrado en el Departamento de Economía y Turismo de Dubái'],
-      ['Convencional e islámica', 'Hipotecas y financiación islámica Ijara y Murabaha'],
-      ['Los siete emiratos', 'Dubái, Abu Dabi, Sharjah, Ajmán, Ras al Jaima, Umm al Qaywayn, Fuyaira'],
     ],
   },
   profiles: {
@@ -810,38 +684,26 @@ const es: HomeLongform = {
       },
     ],
   },
-  costs: {
-    eyebrow: 'Gastos de compra en Dubái',
-    title: 'Cuánto cuesta comprar un piso de 2.000.000 AED con hipoteca',
-    sub: 'La entrada es el cheque más grande, pero no el único. Este es el dinero que necesita un expatriado residente para una vivienda terminada financiada al 80 %, con las tarifas vigentes hoy en Dubái.',
-    note: 'Orientativo. La comisión de apertura del banco va de cero al 1 % del préstamo (la calculadora de abajo no la incluye), y la comisión de la agencia es negociable. Sharjah, Abu Dabi y los demás emiratos tienen sus propias tasas de registro. Usa la calculadora de abajo para tus propias cifras.',
+  agents: {
+    eyebrow: 'Para agentes inmobiliarios',
+    title: 'Agentes: solo financiación. Tu comprador sigue siendo tuyo.',
+    sub: 'Preséntanos a tu comprador pronto. Un asesor sénior lleva la financiación del primer análisis hasta las llaves, y tú sigues el expediente en directo en el panel de socios.',
+    points: [
+      ['Nunca vendemos inmuebles', 'Sin agentes propios, sin anuncios, sin venta de proyectos.'],
+      ['Tu comprador queda a tu nombre', 'Tu enlace de referido te registra como quien lo presentó desde la primera solicitud.'],
+      ['Las operaciones futuras siguen siendo tuyas', 'Si tu comprador vuelve en 24 meses, te ofrecemos de nuevo tu parte, según tu contrato.'],
+      ['Pago en 14 días', 'Tu parte de la comisión que nos paga el banco se abona en los 14 días siguientes al desembolso.'],
+    ],
+    cta: 'Hazte socio',
+    signIn: 'Acceso de socios',
   },
   ui: {
-    stats: [
-      ['Bancos del panel', 'Convencionales e islámicos'],
-      ['Emiratos cubiertos', 'De Dubái a Fuyaira'],
-      ['Idiomas', 'Incluidos árabe y ruso'],
-      ['Con licencia desde', 'Licencia DET n.º {licence}'],
-    ],
+    trademark: 'Los nombres y logotipos de los bancos son marcas de sus titulares e identifican a los bancos de nuestro panel. Su uso no implica que ningún banco respalde a Betterway Mortgages.',
     pause: 'Pausa',
     play: 'Reproducir',
-    developers: 'Financiamos viviendas de los principales promotores',
-    tools: { eyebrow: 'Calculadoras y herramientas gratuitas', title: 'Haz tus números antes de hablar con un banco', sub: 'Doce calculadoras y herramientas basadas en las normas del Banco Central y del Dubai Land Department que usamos con clientes cada día: capacidad de endeudamiento, gastos de compra, fijo o variable, subrogación, entrega sobre plano, cláusulas del formulario F y cheques del día de la transferencia.', prev: 'Anterior', next: 'Siguiente' },
+    calculators: 'Calculadoras y herramientas gratuitas',
     docs: 'Documentos que necesitarás',
-    costItem: 'Concepto',
-    costAmount: 'Importe',
-    costTotal: 'Dinero necesario antes de la transferencia',
-    costLoan: 'Préstamo del banco: {amount}',
-    costRows: [
-      ['Entrada', '20 % del precio de compra'],
-      ['Tasa de transferencia DLD', '4 % del precio + 580 AED de título'],
-      ['Registro de la hipoteca', '0,25 % del préstamo + 290 AED'],
-      ['Agencia inmobiliaria', '2 % del precio + 5 % de IVA'],
-      ['Comisión de apertura', 'Hasta el 1 % del préstamo (a menudo reducida o eliminada)'],
-      ['Oficina del trustee', '4.000 AED + IVA'],
-      ['Tasación', 'Pagada al tasador del banco, IVA incluido'],
-    ],
   },
 };
 
-export const HOME_LONGFORM: Record<LocaleCode, HomeLongform> = { en: { ui: enUi }, ar, ru, zh, fr, es };
+export const HOME_LONGFORM: Record<LocaleCode, HomeLongform> = { en: { agents: enAgents, ui: enUi }, ar, ru, zh, fr, es };

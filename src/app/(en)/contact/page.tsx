@@ -22,7 +22,7 @@ export default function Page() {
       <PageHero
         crumbs={[{ name: 'Contact', href: '/contact' }]}
         title="Structure your UAE mortgage with clarity."
-        capsule="Book a 1-on-1 call with our underwriting specialists and compare 24 licensed UAE banks before signing Form F."
+        capsule="Book a 1-on-1 call with our mortgage specialists and compare 24 licensed UAE banks before signing Form F."
         updated={false}
       />
       <section className="py-12 lg:py-16">

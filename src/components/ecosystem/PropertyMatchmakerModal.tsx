@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Building2, CheckCircle2, MapPin, Send, ShieldCheck, X } from 'lucide-react';
 import { COMMUNITIES } from '@/data/communities';
-import { cashToClose, emi } from '@/lib/math';
+import { cashToClose, emi, ILLUSTRATIVE_RATE } from '@/lib/math';
 import { minDownPaymentPct, type ResidencyKey } from '@/lib/journey';
 import { SPRING_INSTITUTIONAL } from '@/components/ui/MotionPrimitives';
 import { sendLeadToOs } from '@/lib/lead-client';
@@ -56,7 +56,7 @@ export default function PropertyMatchmakerModal({
 
   const downPct = minDownPaymentPct(residency, budget);
   const ctc = useMemo(() => cashToClose({ price: budget, downPct, agency: true }), [budget, downPct]);
-  const monthly = useMemo(() => emi(ctc.loan, 4.19, 25), [ctc.loan]);
+  const monthly = useMemo(() => emi(ctc.loan, ILLUSTRATIVE_RATE, 25), [ctc.loan]);
 
   const matchedAreas = useMemo(() => {
     const filtered = COMMUNITIES.filter((c) => {
@@ -221,7 +221,7 @@ export default function PropertyMatchmakerModal({
 
                 <div className="grid grid-cols-3 gap-3 rounded-[16px] bg-[#070e1a] p-4 text-white">
                   <div>
-                    <p className="text-[11px] text-white/60">Est. monthly (4.19% · 25y)</p>
+                    <p className="text-[11px] text-white/60">Est. monthly ({ILLUSTRATIVE_RATE}% · 25y)</p>
                     <p className="num mt-0.5 text-base font-bold sm:text-lg">{aed(monthly)}</p>
                   </div>
                   <div>
@@ -261,7 +261,7 @@ export default function PropertyMatchmakerModal({
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <Link
-                    href={`/get-started?residency=${residency}&price=${budget}&down=${downPct}&rate=4.19`}
+                    href={`/get-started?residency=${residency}&price=${budget}&down=${downPct}&rate=${ILLUSTRATIVE_RATE}`}
                     onClick={onClose}
                     className="homy-btn homy-btn--outline"
                   >
@@ -346,7 +346,7 @@ export default function PropertyMatchmakerModal({
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
                   <Link
-                    href={`/get-started?residency=${residency}&price=${budget}&down=${downPct}&rate=4.19`}
+                    href={`/get-started?residency=${residency}&price=${budget}&down=${downPct}&rate=${ILLUSTRATIVE_RATE}`}
                     onClick={onClose}
                     className="homy-btn"
                   >
