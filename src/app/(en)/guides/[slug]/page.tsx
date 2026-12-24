@@ -23,8 +23,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const tool = g.tool ? toolBy(g.tool) : undefined;
   return (
     <>
-      <PageHero crumbs={[{ name: 'Guides', href: '/guides' }, { name: g.title, href: `/guides/${g.slug}` }]} eyebrow="Underwriting playbook" title={g.title} capsule={g.capsule} />
-      <Section title="The playbook">
+      <PageHero crumbs={[{ name: 'Guides', href: '/guides' }, { name: g.title, href: `/guides/${g.slug}` }]} eyebrow="Guide" title={g.title} capsule={g.capsule} />
+      <Section title="Step by step">
         <ol className="max-w-3xl space-y-8">
           {g.steps.map((s, i) => (
             <li key={s.h} className="grid grid-cols-[3rem_1fr] gap-4">
@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </Section>
       {tool && <Section tone="mist" title={tool.name} intro={tool.capsule}><div className="bw-surface p-5 sm:p-8"><Calculator slug={tool.slug} /></div><Link href={`/${tool.base}/${tool.slug}`} className="btn btn-ghost mt-6">Open full tool</Link></Section>}
       <Section title="FAQ"><div className="max-w-3xl"><FaqList faqs={g.faqs} /></div></Section>
-      <Section tone="mist" title="More playbooks"><LinkGrid links={GUIDES.filter((x) => x.slug !== g.slug).slice(0, 6).map((x) => ({ title: x.title, href: `/guides/${x.slug}` }))} /></Section>
+      <Section tone="mist" title="More guides"><LinkGrid links={GUIDES.filter((x) => x.slug !== g.slug).slice(0, 6).map((x) => ({ title: x.title, href: `/guides/${x.slug}` }))} /></Section>
       <CtaBand />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.capsule, dateModified: SITE.asOfISO, author: { '@id': `${SITE.url}/#org` }, publisher: { '@id': `${SITE.url}/#org` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }} />
     </>

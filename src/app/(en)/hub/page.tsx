@@ -51,7 +51,6 @@ export default function HubPage() {
       <section className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
         <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
           <SculptedHeroEars />
-          <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
           <div className="wrap relative z-10 py-10 lg:py-14">
             <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div className="bw-ph-main space-y-6">
@@ -60,8 +59,8 @@ export default function HubPage() {
                   Bring financing-ready buyers to every viewing and transfer.
                 </h1>
                 <p className="holo-lead max-w-xl !text-white/88">
-                  BetterHub connects Dubai and UAE real estate brokerages directly to our mortgage specialists across 24 banks,
-                  co-branded DBR calculators, and BetterCore milestone tracking.
+                  BetterHub gives your agency our mortgage specialists, offers from 24 banks, calculators that carry your name,
+                  and one place to follow every case.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <Cta href={HUB.partnerApply} external tone="light">
@@ -76,17 +75,17 @@ export default function HubPage() {
               <div className="bw-fintech-stage">
                 <div className="relative z-10 flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold">
-                    <Smartphone size={14} className="text-[#34dfac]" /> BetterHub · Agent Workspace
+                    <Smartphone size={14} className="text-[#34dfac]" /> How a case moves
                   </span>
                   <span className="num text-xs text-[#f1d57e]">24 UAE Banks</span>
                 </div>
 
                 <div className="my-6 space-y-3">
                   {[
-                    ['Step 01 · Buyer DBR Verified', '50% CBUAE cap & upfront 4% DLD confirmed', 'Ready'],
-                    ['Step 02 · 24-Lender Comparison', 'Written fixed, revert margin & floor sheet', 'Active'],
-                    ['Step 03 · Valuation & Form F', 'Independent bank valuation & NOC tracked', 'Protected'],
-                    ['Step 04 · Trustee Transfer Day', 'Cheque split & handover coordinated', 'Clear'],
+                    ['1. Your buyer’s limit is checked', 'What they can borrow, and the cash they need', 'Before viewing'],
+                    ['2. The banks’ offers are compared', 'Written offers, on total cost', 'Pre-approval'],
+                    ['3. The home is valued', 'The bank’s valuation and the NOC, tracked', 'After Form F'],
+                    ['4. Transfer at the trustee office', 'Cheques and handover arranged', 'Keys'],
                   ].map(([title, sub, badge]) => (
                     <div
                       key={title}
@@ -104,7 +103,7 @@ export default function HubPage() {
                 </div>
 
                 <Link href="/partners/co-branded-tools" className="inline-flex items-center gap-2 text-xs font-semibold text-[#f1d57e] hover:underline">
-                  Try Co-Branded Agent Calculators <ArrowRight size={14} />
+                  Try the calculators for agents <ArrowRight size={14} />
                 </Link>
               </div>
             </div>

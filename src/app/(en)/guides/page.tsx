@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: fitTitle('UAE Mortgage Regulatory & U
 export default function Page() {
   return (
     <>
-      <PageHero crumbs={[{ name: 'Guides', href: '/guides' }]} eyebrow="Guides" title="Underwriting playbooks for UAE buyers"
-        capsule="Ten deep playbooks on the rules that decide UAE mortgage outcomes: Form F protection clauses, credit-card limits and DBR, seller liability letters, buyout clawbacks, how bonuses and rent are assessed, AECB scores, joint borrowers, post-handover buyouts, Golden Visa NOCs and transfer day." />
-      <Section title="10 playbooks"><LinkGrid links={GUIDES.map((g) => ({ title: g.title, body: g.capsule.split('. ')[0] + '.', href: `/guides/${g.slug}` }))} /></Section>
+      <PageHero crumbs={[{ name: 'Guides', href: '/guides' }]} title="Mortgage guides for UAE buyers"
+        capsule="Ten guides to the rules that decide a UAE mortgage: Form F protection clauses, credit-card limits and DBR, seller liability letters, buyout clawbacks, how bonuses and rent are assessed, AECB scores, joint borrowers, post-handover buyouts, Golden Visa NOCs and transfer day." />
+      <Section title="Ten guides"><LinkGrid links={GUIDES.map((g) => ({ title: g.title, body: g.capsule.split('. ')[0] + '.', href: `/guides/${g.slug}` }))} /></Section>
       <CtaBand />
     </>
   );

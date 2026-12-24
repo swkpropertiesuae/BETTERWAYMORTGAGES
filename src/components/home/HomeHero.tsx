@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Play } from 'lucide-react';
@@ -13,13 +13,9 @@ import { bankBy } from '@/data/banks';
 import HeroOfferDesk from '@/components/home/HeroOfferDesk';
 import { REVIEWS, GOOGLE_REVIEWS_URL } from '@/data/reviews';
 import { LICENCE, waLink } from '@/data/site';
-import { HeadlineRotator } from '@/components/ui/headline-rotator';
 import { HOME_COPY } from '@/data/home-copy';
 import type { LocaleCode } from '@/data/i18n';
-import { buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase';
-
-// Silky cinematic hold + long overlapping dissolve across 5 iconic 8K Dubai scenes.
-const SCENE_HOLD_MS = 8500;
+import { buildSrcSet, HERO_PHOTO } from '@/lib/hero-showcase';
 
 // Brand motto (docs/BRAND_AND_BUSINESS_PLAN.md). No rate promise in HERO_SUB_COMPACT: the bank sets the rate, we compare offers.
 const HERO_EYEBROW: Record<LocaleCode, string> = {
@@ -70,40 +66,18 @@ const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
 };
 
 /**
- * Home hero: NexaHome-inspired architectural rounded cinema frame with sculpted top-corner ears,
- * keeping the last deployment's rolling two-line headline ("Make UAE banks / compete for you."),
- * paired with an interactive offer desk (live CBUAE EIBOR, CBUAE loan caps, monthly payment and cash to close),
- * a verbatim Google review and a proof rail, over a cinematic reel of Dubai landmarks.
- * `children` sits under the hero card, inside the same section (the lender strip on the home page).
+ * Home hero: one photograph and one headline that stay still, so the page has a single look. Beside them an
+ * interactive offer desk (live CBUAE EIBOR, CBUAE loan caps, monthly payment and cash to close), a verbatim Google
+ * review and a proof rail. `children` sits under the hero card, inside the same section (the lender strip on home).
  */
 export default function HomeHero({ children }: { children?: React.ReactNode }) {
   const { locale, t } = useLocaleCurrency();
   const c = HOME_COPY[locale].hero;
   const reduce = useReducedMotion();
   const [videoOpen, setVideoOpen] = useState(false);
-  const [scene, setScene] = useState(0);
-  const [mounted, setMounted] = useState(1);
-
-  useEffect(() => {
-    if (reduce) return;
-    // Warm frames 2..5 shortly after first paint so the 8K crossfade never stutters.
-    const warm = window.setTimeout(() => setMounted(MORNING_SCENES.length), 1800);
-    const id = window.setInterval(() => setScene((cur) => nextSceneIndex(cur, MORNING_SCENES.length)), SCENE_HOLD_MS);
-    return () => {
-      window.clearInterval(id);
-      window.clearTimeout(warm);
-    };
-  }, [reduce]);
-
-  const selectScene = (idx: number) => {
-    setMounted(MORNING_SCENES.length);
-    setScene(idx);
-  };
-
-  const current = MORNING_SCENES[scene];
   const proof = PROOF[locale];
-  // One real approval per landmark frame; falls back to the landmark caption while the list is empty.
-  const approval = RECENT_APPROVALS.length ? RECENT_APPROVALS[scene % RECENT_APPROVALS.length] : null;
+  // The newest real approval; nothing is shown while the list is empty.
+  const approval = RECENT_APPROVALS[0] ?? null;
 
   return (
     <>
@@ -127,28 +101,25 @@ export default function HomeHero({ children }: { children?: React.ReactNode }) {
             </svg>
           </div>
 
-          {/* 8K Cinematic Dubai Landmark Background Reel */}
+          {/* One photograph: Downtown Dubai at dusk. Its gold matches the logo. */}
           <div className="nxh-bg" aria-hidden="true">
-            {MORNING_SCENES.slice(0, mounted).map((s, i) => (
-              <picture key={s.id} className="nxh-frame" data-active={i === scene} data-i={i}>
-                <source type="image/avif" srcSet={buildSrcSet(s, 'avif')} sizes="100vw" />
-                <source type="image/webp" srcSet={buildSrcSet(s, 'webp')} sizes="100vw" />
-                <img
-                  src={`${s.base}-2048.webp`}
-                  alt=""
-                  width={s.maxW}
-                  height={s.maxH}
-                  fetchPriority={i === 0 ? 'high' : 'low'}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
-              </picture>
-            ))}
+            <picture className="nxh-frame">
+              <source type="image/avif" srcSet={buildSrcSet(HERO_PHOTO, 'avif')} sizes="100vw" />
+              <source type="image/webp" srcSet={buildSrcSet(HERO_PHOTO, 'webp')} sizes="100vw" />
+              <img
+                src={`${HERO_PHOTO.base}-2048.webp`}
+                alt=""
+                width={HERO_PHOTO.width}
+                height={HERO_PHOTO.height}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           </div>
 
-          {/* Hollywood golden-hour grade: warm/teal colour grade, anamorphic flare, film grain and a soft legibility scrim */}
+          {/* Warm colour grade, a legibility scrim and still film grain */}
           <div className="nxh-grade" aria-hidden="true" />
-          <div className="nxh-flare" aria-hidden="true" />
           <div className="nxh-mist nxh-mist--cine" aria-hidden="true" />
           <div className="nxh-grain" aria-hidden="true" />
 
@@ -166,10 +137,9 @@ export default function HomeHero({ children }: { children?: React.ReactNode }) {
                   <span className="nxh-eyebrow__rule" aria-hidden="true" />
                 </p>
 
-                {/* Preserves exact rolling two-line headline from the last deployment */}
-                <h1 id="hero-title" className="nxh-title font-display" aria-label={`${c.lead} ${c.words[0]}`}>
-                  <span className="block">{c.lead}</span>
-                  <HeadlineRotator words={c.words} className="nxh-hero__flip" />
+                <h1 id="hero-title" className="nxh-title font-display">
+                  <span className="block">{c.lead}</span>{' '}
+                  <span className="nxh-title__gold block">{c.promise}</span>
                 </h1>
 
                 <p className="nxh-sub">{HERO_SUB_COMPACT[locale]}</p>
@@ -236,52 +206,18 @@ export default function HomeHero({ children }: { children?: React.ReactNode }) {
                 <span>{proof.licence}</span>
               </li>
             </ul>
-            {/* Discreet 8K Iconic Dubai Landmark Switcher */}
-            <div className="nxh-reel" role="region" aria-label="Dubai landmark showcase">
-              <span className="nxh-reel__label">
-{approval ? (
-                  <>
-                    <span className="nxh-reel__live" aria-hidden="true" />
-                    <span className="font-semibold text-[#f3d27a]">{APPROVED[locale].label}</span>
-                    <span className="opacity-40" aria-hidden="true">·</span>
-                    <span>{bankBy(approval.bank)?.short ?? approval.bank}</span>
-                    <span className="opacity-40" aria-hidden="true">·</span>
-                    <span>{locale === 'ar' && approval.areaAr ? approval.areaAr : approval.area}</span>
-                    <span className="opacity-40" aria-hidden="true">·</span>
-                    <span className="num">{APPROVED[locale].days(approval.days)}</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="num font-semibold text-[#f3d27a]">{current.code}</span>
-                    <span className="opacity-40" aria-hidden="true">/</span>
-                    <span>{locale === 'ar' ? current.labelAr : current.label}</span>
-                  </>
-                )}
-              </span>
-              <div className="nxh-reel__dots" role="tablist" aria-label="Select Dubai landmark">
-                {MORNING_SCENES.map((s, idx) => {
-                  const active = idx === scene;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      aria-label={locale === 'ar' ? s.labelAr : s.label}
-                      onClick={() => selectScene(idx)}
-                      className={`nxh-reel__seg ${active ? 'is-on' : ''}`}
-                    >
-                      <span
-                        key={`${scene}-${idx}`}
-                        className="nxh-reel__fill"
-                        style={active && !reduce ? { animationDuration: `${SCENE_HOLD_MS}ms` } : undefined}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
+              {approval && (
+                <p className="nxh-approval">
+                  <span className="nxh-approval__live" aria-hidden="true" />
+                  <span className="font-semibold text-[#f3d27a]">{APPROVED[locale].label}</span>
+                  <span className="opacity-40" aria-hidden="true">·</span>
+                  <span>{bankBy(approval.bank)?.short ?? approval.bank}</span>
+                  <span className="opacity-40" aria-hidden="true">·</span>
+                  <span>{locale === 'ar' && approval.areaAr ? approval.areaAr : approval.area}</span>
+                  <span className="opacity-40" aria-hidden="true">·</span>
+                  <span className="num">{APPROVED[locale].days(approval.days)}</span>
+                </p>
+              )}
             </div>
           </div>
         </div>

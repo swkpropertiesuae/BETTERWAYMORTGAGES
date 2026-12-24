@@ -83,7 +83,7 @@ export default function PdfLibraryBrowser() {
               Showing {filtered.length} of {PDF_LIBRARY.length} Free PDFs
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cce5dc] bg-[#edf7f4] px-3.5 py-2 font-bold text-[#0e6954]">
-              Zero Email Gate · A4 Print Ready
+              No email needed · Ready to print
             </span>
           </div>
         </div>

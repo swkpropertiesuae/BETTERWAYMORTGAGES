@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Phone, Mail, Clock, ShieldCheck } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { JsonLd, PageHero } from '@/components/ui';
+import { AdviserList } from '@/components/hero/TeamPortraits';
 import { contactPageSchema } from '@/lib/seo-schema';
 import { SlotPicker, LeadForm } from '@/components/client';
 import { ADDRESS, GOOGLE_PROFILE_URL, LICENCE, SITE, SOCIALS, waLink } from '@/data/site';
@@ -21,9 +22,9 @@ export default function Page() {
       <JsonLd data={contactPageSchema()} />
       <PageHero
         crumbs={[{ name: 'Contact', href: '/contact' }]}
-        title="Structure your UAE mortgage with clarity."
+        title="Talk to a mortgage adviser."
+        aside={<AdviserList />}
         capsule="Book a 1-on-1 call with our mortgage specialists and compare 24 licensed UAE banks before signing Form F."
-        updated={false}
       />
       <section className="py-12 lg:py-16">
         <div className="wrap">

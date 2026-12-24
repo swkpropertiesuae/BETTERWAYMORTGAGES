@@ -98,7 +98,6 @@ export default async function InsightTopicPage({
       <header className="nxh-stage nxh-stage--inner -mt-[80px] max-sm:-mt-[68px]">
         <div className="nxh-card nxh-card--inner nxh-card--twilight bw-pagehero">
           <SculptedHeroEars />
-          <div className="nxh-mist nxh-mist--inner" aria-hidden="true" />
           <div className="wrap relative z-10 py-10 lg:py-14">
             <Crumbs
               items={[

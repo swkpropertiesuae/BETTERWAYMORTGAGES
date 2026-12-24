@@ -47,8 +47,11 @@ export function TeamPortfolio({
     };
   }, [selected]);
 
-  const visible =
-    cat === 'All' ? ALL_TEAM_MEMBERS : ALL_TEAM_MEMBERS.filter((m) => m.category === cat);
+  // The directors have their own cards above, so the gallery below them shows everyone else: nobody appears twice.
+  const directorsAbove = showLeadership && !compact;
+  const members = directorsAbove ? ALL_TEAM_MEMBERS.filter((m) => m.category !== 'Leadership') : ALL_TEAM_MEMBERS;
+  const categories = CATEGORIES.filter((c) => c === 'All' || members.some((m) => m.category === c));
+  const visible = cat === 'All' ? members : members.filter((m) => m.category === cat);
 
   const openMember = (member: TeamSpecialist) => {
     setSelected(member);
@@ -58,7 +61,7 @@ export function TeamPortfolio({
   return (
     <div className="space-y-14">
       {/* Executive Leadership — Midnight Navy Swiss Architectural Split Cards */}
-      {showLeadership && !compact && (
+      {directorsAbove && (
         <div className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -169,7 +172,7 @@ export function TeamPortfolio({
         </div>
       )}
 
-      {/* Full 8-Member Eye-Level Aligned Swiss Studio Portrait Gallery */}
+      {/* Portrait gallery */}
       <div className="space-y-7">
         {!compact && (
           <div className="flex flex-wrap items-end justify-between gap-5">
@@ -178,7 +181,7 @@ export function TeamPortfolio({
                 The people who own <span className="serif font-normal">your file.</span>
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate">
-                These eight people put their names to every case we take on. Around them is the wider circle we work
+                All eight of us put our names to every case we take on. Around them is the wider circle we work
                 with every week: relationship managers at our panel banks, RICS valuers, conveyancers and Dubai Land
                 Department trustee offices. You deal with one of us from first call to keys.
               </p>
@@ -189,7 +192,7 @@ export function TeamPortfolio({
               aria-label="Filter Betterway team by department"
               className="inline-flex flex-wrap items-center gap-1 rounded-[12px] border border-[#e4dfd5] bg-[#f3f1eb] p-1"
             >
-              {CATEGORIES.map((c) => {
+              {categories.map((c) => {
                 const active = cat === c;
                 return (
                   <button
@@ -217,7 +220,7 @@ export function TeamPortfolio({
           </div>
         )}
 
-        <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <motion.div layout className={`grid gap-5 sm:grid-cols-2 ${directorsAbove ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           <AnimatePresence mode="popLayout">
             {visible.map((member, idx) => (
               <motion.article

@@ -53,7 +53,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </Link>
         </div>
       </PageHero>
-      <Section title={`${p.name}: statutory framework`}>
+      <Section title={`${p.name}: the rules that apply`}>
         <Facts facts={p.facts} />
       </Section>
       <Section tone="mist" title="How it works">

@@ -43,7 +43,6 @@ export function HowWeGetPaidPage({ locale }: { locale: TrustLocale }) {
         eyebrow={c.eyebrow}
         title={c.title}
         capsule={c.capsule}
-        updated={false}
       />
       <Section title={c.stepsTitle} tone="mist">
         <ol className="grid gap-4 md:grid-cols-3">
@@ -85,7 +84,6 @@ export function DataSecurityPage({ locale }: { locale: TrustLocale }) {
         eyebrow={c.eyebrow}
         title={c.title}
         capsule={c.capsule}
-        updated={false}
       />
       <Section title={c.blocksTitle}>
         <div className="max-w-3xl space-y-10">

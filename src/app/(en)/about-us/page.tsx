@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { PHOTOS, srcOf, srcSetOf } from '@/data/images';
 import { Section, CtaBand, FaqList, LinkGrid, PageHero } from '@/components/ui';
 import { SpotlightCard } from '@/components/ui/MotionPrimitives';
 import { TeamPortfolio } from '@/components/TeamPortfolio';
+import { DirectorPortraits } from '@/components/hero/TeamPortraits';
 import LogoMarquee from '@/components/LogoMarquee';
 import { BANKS } from '@/data/banks';
 import { LICENSED_SINCE } from '@/data/site';
@@ -37,22 +37,7 @@ export default function Page() {
         crumbs={[{ name: 'About us', href: '/about-us' }]}
         title="Certainty, not promises."
         capsule={`Betterway Mortgage Broker L.L.C has been a licensed Dubai mortgage broker since ${LICENSED_SINCE}. It was founded by Managing Director Warda Kapadia with Executive Director Shabib Siraj, who brings 15+ years of in-house banking and 8+ years advising high-net-worth UAE property investors. Most Dubai mortgages do not fail at the start. They fail in the middle: a low valuation, a missing document, a policy that changed last week. Betterway was built to fix the middle.`}
-        updated={false}
-        aside={
-          <figure className="bw-photo-frame aspect-[4/3] border border-white/20 shadow-[0_28px_64px_-24px_rgba(0,0,0,0.62)] max-lg:hidden">
-            <picture>
-              <source type="image/avif" srcSet={srcSetOf(PHOTOS.aboutResidence, 'avif')} sizes="(min-width: 1024px) 40vw, 100vw" />
-              <img
-                src={srcOf(PHOTOS.aboutResidence)}
-                srcSet={srcSetOf(PHOTOS.aboutResidence)}
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                alt={PHOTOS.aboutResidence.alt}
-                width={PHOTOS.aboutResidence.width}
-                height={PHOTOS.aboutResidence.height}
-              />
-            </picture>
-          </figure>
-        }
+        aside={<DirectorPortraits />}
       >
         <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/82">
           One senior adviser owns each case from first check to keys. We tell you on day one what could stop your loan
@@ -103,13 +88,13 @@ export default function Page() {
         intro="Led by Founder & Managing Director Warda Kapadia and Executive Director Shabib Siraj, our eight-person Dubai team guides every client 1-on-1 from initial discovery to DLD keys."
         action={{ label: 'Full team portfolio', href: '/our-underwriters' }}
       >
-        <TeamPortfolio showLeadership />
+        <TeamPortfolio showLeadership={false} />
       </Section>
 
       <Section eyebrow="Next Steps" title="Explore Betterway">
         <LinkGrid
           links={[
-            { title: 'Mortgage specialists & desks', body: 'Inspect individual profiles and specialist coverage.', href: '/our-underwriters' },
+            { title: 'Mortgage specialists & desks', body: 'Who we are and what each of us covers.', href: '/our-underwriters' },
             { title: 'Mortgage examples', body: 'See worked scenarios and the assumptions behind them.', href: '/reviews' },
             { title: 'Contact the team', body: 'Discuss your property and finance plans.', href: '/contact' },
           ]}

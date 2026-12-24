@@ -27,7 +27,6 @@ export default function Page() {
         title="Apply for your mortgage: about 5 minutes, no fee."
         capsule="Tell us about you, your income and the property. You get a reference and a secure portal to upload documents and follow your application."
         aside={false}
-        updated={false}
       />
       <div className="wrap grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-14">
         <div className="min-w-0">

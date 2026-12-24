@@ -1894,9 +1894,8 @@
 }
 
 /* ---------- Inner-page masthead: the home hero's language on every page ----------
-   Unlayered on purpose so it wins over Tailwind utilities. Same treatment as the home hero:
-   no navy band, no scrim. The DIFC photograph sits on the right and is masked to transparent
-   towards the copy and the section foot, so it melts into the page background. */
+   Unlayered on purpose so it wins over Tailwind utilities. The ground itself is set
+   further down, on .nxh-card--inner.bw-pagehero. */
 .bw-pagehero {
   position: relative;
   isolation: isolate;
@@ -1915,19 +1914,6 @@
 }
 .bw-pagehero:is(.holo-section--dark, .bw-fintech-stage)::before {
   content: none;
-}
-.nxh-card--inner.bw-pagehero:not(.nxh-card--dark)::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: image-set(
-      url('/images/page-masthead-night-3840.avif') type('image/avif'),
-      url('/images/page-masthead-night-3840.webp') type('image/webp')
-    )
-    64% 48% / cover no-repeat;
-  opacity: 0.96;
 }
 /* The lead paragraph under an inner h1: no bar down the side, just the text. */
 .bw-pagehero .bw-capsule {
@@ -2014,7 +2000,6 @@
 .bw-prose a { color: #0e6954; text-decoration: underline; text-decoration-color: rgba(14,105,84,.35); }
 .bw-prose a:hover { text-decoration-color: currentColor; }
 
-/* Inner-page masthead photo inherits full-resolution twilight clarity from .nxh-card--inner.bw-pagehero::before */
 
 /* ==========================================================================
    One system, every page (Dec 2026)
@@ -2146,34 +2131,6 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   .bw-tile:hover, .bw-tile:focus-visible { transform: none; }
   .homy-btn::after { display: none; }
-}
-
-/* ==========================================================================
-   Rolling Headline Rotator (preserved from last deployment's Hero Title)
-   ========================================================================== */
-.pm-rotator {
-  position: relative;
-  display: inline-grid;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-.pm-rotator__sizer {
-  grid-area: 1 / 1;
-  visibility: hidden;
-  pointer-events: none;
-  white-space: nowrap;
-}
-.pm-rotator__word {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-}
-@media (max-width: 639px) {
-  .pm-rotator__sizer,
-  .pm-rotator__word {
-    white-space: normal;
-  }
 }
 
 /* ==========================================================================
@@ -2351,12 +2308,6 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
 .nxh-frame {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: opacity;
-}
-.nxh-frame[data-active='true'] {
-  opacity: 1;
 }
 .nxh-frame img {
   width: 100%;
@@ -2365,20 +2316,11 @@ html[dir='rtl'] .bw-tile:hover .bw-tile__go { transform: rotate(45deg); }
   animation: nxh-kenburns-a 32s ease-in-out infinite alternate;
   will-change: transform;
 }
-/* Tailored focal framing per iconic Dubai landmark */
-.nxh-frame[data-i='0'] img { object-position: 64% 52%; transform-origin: 72% 48%; }
-.nxh-frame[data-i='1'] img { object-position: 64% 44%; animation-name: nxh-kenburns-b; animation-duration: 36s; transform-origin: 62% 38%; }
-.nxh-frame[data-i='2'] img { object-position: 46% 58%; animation-duration: 34s; transform-origin: 76% 46%; }
-.nxh-frame[data-i='3'] img { object-position: 50% 62%; animation-name: nxh-kenburns-b; animation-duration: 38s; transform-origin: 42% 55%; }
-.nxh-frame[data-i='4'] img { object-position: 52% 62%; animation-duration: 35s; transform-origin: 68% 50%; }
+.nxh-frame img { object-position: 64% 52%; transform-origin: 72% 48%; }
 
 @keyframes nxh-kenburns-a {
   from { transform: scale(1.02) translate3d(0, 0, 0); }
   to { transform: scale(1.095) translate3d(-1.4%, -0.8%, 0); }
-}
-@keyframes nxh-kenburns-b {
-  from { transform: scale(1.09) translate3d(-1.2%, 0.5%, 0); }
-  to { transform: scale(1.02) translate3d(0.7%, -0.4%, 0); }
 }
 
 .bw-header[data-home-hero='true'][data-dark-hero='true'] .bw-nav a,
@@ -2453,53 +2395,8 @@ html[dir='rtl'] .nxh-mist {
       rgba(5, 11, 21, 0.42) 100%
     );
 }
-.nxh-mist--inner {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(5, 11, 21, 0.78) 0%,
-      rgba(5, 11, 21, 0.38) 15%,
-      rgba(5, 11, 21, 0) 32%
-    ),
-    radial-gradient(
-      700px 420px at 14% 92%,
-      rgba(14, 105, 84, 0.24) 0%,
-      rgba(14, 105, 84, 0) 68%
-    ),
-    linear-gradient(
-      102deg,
-      rgba(5, 11, 21, 0.91) 0%,
-      rgba(6, 13, 24, 0.84) 40%,
-      rgba(6, 14, 26, 0.58) 62%,
-      rgba(6, 14, 26, 0.36) 82%,
-      rgba(5, 11, 21, 0.54) 100%
-    );
-}
-html[dir='rtl'] .nxh-mist--inner {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(5, 11, 21, 0.78) 0%,
-      rgba(5, 11, 21, 0.38) 15%,
-      rgba(5, 11, 21, 0) 32%
-    ),
-    radial-gradient(
-      700px 420px at 86% 92%,
-      rgba(14, 105, 84, 0.24) 0%,
-      rgba(14, 105, 84, 0) 68%
-    ),
-    linear-gradient(
-      258deg,
-      rgba(5, 11, 21, 0.91) 0%,
-      rgba(6, 13, 24, 0.84) 40%,
-      rgba(6, 14, 26, 0.58) 62%,
-      rgba(6, 14, 26, 0.36) 82%,
-      rgba(5, 11, 21, 0.54) 100%
-    );
-}
 @media (max-width: 1023px) {
-  .nxh-mist:not(.nxh-mist--cine),
-  .nxh-mist--inner {
+  .nxh-mist:not(.nxh-mist--cine) {
     background: linear-gradient(
       180deg,
       rgba(5, 11, 21, 0.9) 0%,
@@ -2511,8 +2408,7 @@ html[dir='rtl'] .nxh-mist--inner {
 }
 
 /* ── Home hero: Hollywood golden-hour grade ─────────────────────────────
-   Warm highlights + cool teal shadows (soft-light grade), an amber anamorphic
-   flare, moving film grain and a vignette. The scrim is warm, not navy, and
+   Warm highlights + cool teal shadows (soft-light grade), still film grain and a vignette. The scrim is warm, not navy, and
    only as dark as legibility needs on the left, top (nav) and bottom (facts). */
 .nxh-card:has(.nxh-mist--cine) {
   background: #120c07;
@@ -2529,35 +2425,6 @@ html[dir='rtl'] .nxh-mist--inner {
   background:
     radial-gradient(70% 60% at 72% 26%, rgba(255, 176, 92, 0.85) 0%, rgba(255, 150, 70, 0) 70%),
     linear-gradient(180deg, rgba(255, 196, 120, 0.55) 0%, rgba(255, 160, 90, 0.2) 45%, rgba(18, 72, 92, 0.42) 100%);
-}
-.nxh-flare {
-  position: absolute;
-  inset-inline: -20%;
-  top: 30%;
-  height: 3px;
-  z-index: 3;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background: linear-gradient(90deg, rgba(255, 170, 80, 0) 0%, rgba(255, 186, 104, 0.55) 38%, rgba(255, 236, 200, 0.9) 50%, rgba(255, 186, 104, 0.55) 62%, rgba(255, 170, 80, 0) 100%);
-  filter: blur(1.5px);
-  box-shadow: 0 0 28px 8px rgba(255, 168, 84, 0.22);
-  opacity: 0.7;
-  animation: nxh-flare-drift 18s ease-in-out infinite alternate;
-}
-.nxh-flare::after {
-  content: '';
-  position: absolute;
-  left: 58%;
-  top: 50%;
-  width: 340px;
-  height: 340px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 214, 150, 0.32) 0%, rgba(255, 170, 90, 0.1) 35%, rgba(255, 170, 90, 0) 70%);
-}
-@keyframes nxh-flare-drift {
-  from { transform: translate3d(-6%, 0, 0); opacity: 0.4; }
-  to { transform: translate3d(6%, 10px, 0); opacity: 0.65; }
 }
 .nxh-mist.nxh-mist--cine {
   z-index: 4;
@@ -2581,7 +2448,6 @@ html[dir='rtl'] .nxh-mist.nxh-mist--cine {
       linear-gradient(180deg, rgba(14, 9, 5, 0.7) 0%, rgba(14, 9, 5, 0.5) 40%, rgba(14, 9, 5, 0.36) 70%, rgba(12, 8, 5, 0.7) 100%),
       radial-gradient(120% 95% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(8, 5, 3, 0.5) 100%);
   }
-  .nxh-flare { top: 22%; }
 }
 .nxh-grain {
   position: absolute;
@@ -2591,19 +2457,6 @@ html[dir='rtl'] .nxh-mist.nxh-mist--cine {
   opacity: 0.11;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: nxh-grain 0.9s steps(6) infinite;
-}
-@keyframes nxh-grain {
-  0% { transform: translate3d(0, 0, 0); }
-  20% { transform: translate3d(-4%, 3%, 0); }
-  40% { transform: translate3d(3%, -5%, 0); }
-  60% { transform: translate3d(-6%, -2%, 0); }
-  80% { transform: translate3d(5%, 4%, 0); }
-  100% { transform: translate3d(-2%, 6%, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nxh-flare,
-  .nxh-grain { animation: none; }
 }
 
 /* Foreground 2-Column Editorial Hero + Betterway Signature Vault Testimonial Drawer */
@@ -2690,8 +2543,7 @@ html[dir='rtl'] .nxh-mist.nxh-mist--cine {
   color: #ffffff;
   text-shadow: 0 4px 28px rgba(4, 9, 18, 0.62);
 }
-.nxh-hero__flip {
-  display: inline-grid;
+.nxh-title__gold {
   color: #f3d27a;
   line-height: 1.08;
   text-shadow: 0 4px 28px rgba(4, 9, 18, 0.64);
@@ -3522,69 +3374,19 @@ html[lang='ar'] .nxh-title {
   transform: translateY(-1px);
 }
 
-/* Bottom-Left Floating 8K Dubai Sunset & Night Landmark Cinema Strip */
-.nxh-reel {
+/* Newest real approval, on the proof rail (src/data/recent-approvals.ts). */
+.nxh-approval {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  align-self: flex-start;
-  margin-top: 26px;
+  gap: 7px;
   padding: 9px 16px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(7, 14, 26, 0.68);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.62);
-}
-.nxh-reel__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
   color: #f8fafc;
-}
-.nxh-reel__dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.nxh-reel__seg {
-  position: relative;
-  width: 24px;
-  height: 4px;
-  overflow: hidden;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.22);
-  cursor: pointer;
-  transition: width 0.35s var(--ease-expo), background-color 0.2s ease;
-}
-.nxh-reel__seg:hover {
-  background: rgba(255, 255, 255, 0.42);
-}
-.nxh-reel__seg.is-on {
-  width: 44px;
-  background: rgba(243, 210, 122, 0.26);
-}
-.nxh-reel__fill {
-  position: absolute;
-  inset: 0;
-  transform-origin: left;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #18c998 0%, #f3d27a 100%);
-}
-html[dir='rtl'] .nxh-reel__fill {
-  transform-origin: right;
-}
-.nxh-reel__seg.is-on .nxh-reel__fill {
-  animation: nxh-progress linear forwards;
-}
-@keyframes nxh-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 /* ==========================================================================
@@ -3602,9 +3404,37 @@ html[dir='rtl'] .nxh-reel__fill {
   min-height: 0;
   margin-top: 0 !important;
   padding-top: 78px !important;
-  background: #060d18;
+  /* One calm ground for every inner page: midnight navy with the logo's emerald and gold as light. No photograph. */
+  background:
+    radial-gradient(900px 520px at 88% 0%, rgba(215, 177, 88, 0.17), transparent 64%),
+    radial-gradient(820px 520px at 4% 108%, rgba(14, 158, 119, 0.26), transparent 62%),
+    #070e1a;
   color: #ffffff;
 }
+html[dir='rtl'] .nxh-card--inner.bw-pagehero {
+  background:
+    radial-gradient(900px 520px at 12% 0%, rgba(215, 177, 88, 0.17), transparent 64%),
+    radial-gradient(820px 520px at 96% 108%, rgba(14, 158, 119, 0.26), transparent 62%),
+    #070e1a;
+}
+/* Real people in the page headers (src/components/hero/TeamPortraits.tsx) */
+.bw-people { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bw-people--pair { grid-template-columns: 1fr 1fr; gap: 14px; }
+.bw-people--wall { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.bw-people__card { position: relative; overflow: hidden; border-radius: 18px; background: #0d1828; aspect-ratio: 3 / 4; }
+.bw-people--wall .bw-people__card { border-radius: 14px; aspect-ratio: 4 / 5; }
+.bw-people__card img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.bw-people__name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 56px 16px 14px;
+  background: linear-gradient(0deg, rgba(7, 14, 26, 0.92), rgba(7, 14, 26, 0));
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: #ffffff;
+}
+.bw-people__name span { display: block; font-size: 12.5px; font-weight: 500; color: #f3d27a; }
 .nxh-stage--below-header .nxh-card--inner.bw-pagehero {
   padding-top: 12px !important;
 }
@@ -3613,21 +3443,12 @@ html[dir='rtl'] .nxh-reel__fill {
     padding-top: 12px !important;
   }
 }
-.nxh-card--inner.bw-pagehero:not(.nxh-card--dark)::before {
-  opacity: 0.96 !important;
-  filter: saturate(1.06) contrast(1.04) !important;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
 .nxh-card--dark.bw-pagehero {
   color: #ffffff;
   background:
     radial-gradient(820px 420px at 84% 12%, rgba(215, 177, 88, 0.16), transparent 62%),
     radial-gradient(640px 380px at 12% 100%, rgba(14, 158, 119, 0.18), transparent 60%),
     #070e1a;
-}
-.nxh-card--dark.bw-pagehero::before {
-  content: none;
 }
 
 /* Unified Midnight-Navy Twilight Inner Hero Typography & High-Contrast Controls */
@@ -4160,9 +3981,7 @@ html[dir='rtl'] .nxh-reel__fill {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nxh-frame { transition: none; }
   .nxh-frame img { animation: none; }
-  .nxh-reel__seg.is-on .nxh-reel__fill { animation: none; transform: scaleX(1); }
 }
 
 
@@ -4542,9 +4361,6 @@ html[dir='rtl'] .nxh-reel__fill {
   justify-content: flex-start;
   gap: 16px 36px;
   margin-top: 26px;
-}
-.nxh-rail .nxh-reel {
-  margin-top: 0;
 }
 .nxh-facts {
   display: flex;
@@ -4945,7 +4761,7 @@ html[lang='ar'] .nxh-eyebrow--claim {
 .nxh-cta-wa {
   gap: 9px;
 }
-.nxh-reel__live {
+.nxh-approval__live {
   width: 7px;
   height: 7px;
   border-radius: 9999px;
