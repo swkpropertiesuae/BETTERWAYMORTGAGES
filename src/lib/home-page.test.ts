@@ -76,3 +76,9 @@ test('underwriting is the bank’s decision: the site never claims underwriters 
     );
   }
 });
+
+test('no promise about the rate a client will get: the bank sets it', () => {
+  const promise =
+    /branch rate|(?:rate|price) or better(?! terms)|beat your bank|سعر الفرع|للتفوق على عرض بنكك|ставки как в отделении|обойти предложение банка|银行柜台相同或更低|超越银行报价|taux de l[’']agence|battre l[’']offre de votre banque|tasa de la sucursal|superar la oferta de tu banco/i;
+  for (const f of SOURCES) assert.doesNotMatch(readFileSync(f, 'utf8'), promise, `rate promise in ${path.relative(process.cwd(), f)}`);
+});

@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **No promise about the rate.** The home hero said we get you "the branch rate or better, in writing". It now says we
+  compare the banks' written offers on total cost, not just the headline rate, in all six languages. The closing call in
+  Arabic, Russian, Chinese, French and Spanish asked "ready to beat your bank's offer?"; it now asks about comparing the
+  banks, as the English page does. The bank sets the rate. `src/lib/home-page.test.ts` fails if either claim returns.
 - **The home page has seven sections.** In every language: the promise with the lender logos under it, why Betterway, who
   we help, how it works, client reviews, for agents, and questions with the closing call. Before, it had sixteen blocks.
   Gone from the page: the bank figures, developer logos, "what a broker does", broker against bank, the buying-costs table,

@@ -21,7 +21,7 @@ import { buildSrcSet, MORNING_SCENES, nextSceneIndex } from '@/lib/hero-showcase
 // Silky cinematic hold + long overlapping dissolve across 5 iconic 8K Dubai scenes.
 const SCENE_HOLD_MS = 8500;
 
-// Brand motto (docs/BRAND_AND_BUSINESS_PLAN.md). The written-rate claim lives in HERO_SUB_COMPACT.
+// Brand motto (docs/BRAND_AND_BUSINESS_PLAN.md). No rate promise in HERO_SUB_COMPACT: the bank sets the rate, we compare offers.
 const HERO_EYEBROW: Record<LocaleCode, string> = {
   en: 'Certainty, not promises.',
   ar: 'يقين، لا وعود.',
@@ -61,12 +61,12 @@ const PROOF: Record<LocaleCode, { review: string; facts: [string, string][]; lic
 const HERO_QUOTE = REVIEWS[0];
 
 const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
-  en: 'One senior adviser owns your mortgage from first check to keys. We find what could stop your loan before the bank does, and get you the branch rate or better, in writing. AED 0 broker fee.',
-  ar: 'مستشار أول واحد يتولى تمويلك من أول فحص حتى المفاتيح. نكتشف ما قد يوقف قرضك قبل البنك، ونحصل لك على سعر الفرع أو أفضل كتابياً. رسوم وساطة 0 درهم.',
-  ru: 'Один старший консультант ведёт вашу ипотеку от первой проверки до ключей. Мы находим то, что может остановить кредит, раньше банка, и добиваемся ставки как в отделении или лучше — письменно. Комиссия 0 AED.',
-  zh: '一位资深顾问全程负责您的房贷，从首次评估到交钥匙。我们比银行更早发现可能影响贷款的问题，并以书面形式为您争取与银行柜台相同或更低的利率。咨询费 0 迪拉姆。',
-  fr: 'Un conseiller senior pilote votre prêt du premier bilan jusqu’aux clés. Nous repérons ce qui pourrait bloquer votre prêt avant la banque, et obtenons le taux de l’agence ou mieux, par écrit. 0 AED de frais.',
-  es: 'Un asesor sénior lleva tu hipoteca del primer análisis hasta las llaves. Detectamos lo que podría frenar tu préstamo antes que el banco y conseguimos la tasa de la sucursal o mejor, por escrito. 0 AED de comisión.',
+  en: 'One senior adviser owns your mortgage from first check to keys. We find what could stop your loan before the bank does, then compare the banks’ written offers on total cost, not just the headline rate. AED 0 broker fee.',
+  ar: 'مستشار أول واحد يتولى تمويلك من أول فحص حتى المفاتيح. نكتشف ما قد يوقف قرضك قبل البنك، ثم نقارن عروض البنوك المكتوبة على أساس التكلفة الكاملة، لا السعر المعلن وحده. رسوم وساطة 0 درهم.',
+  ru: 'Один старший консультант ведёт вашу ипотеку от первой проверки до ключей. Мы находим то, что может остановить кредит, раньше банка, и сравниваем письменные предложения банков по полной стоимости, а не только по ставке. Комиссия 0\u00a0AED.',
+  zh: '一位资深顾问全程负责您的房贷，从首次评估到交钥匙。我们比银行更早发现可能影响贷款的问题，并按总成本比较各银行的书面报价，而不只看表面利率。咨询费 0 迪拉姆。',
+  fr: 'Un conseiller senior pilote votre prêt du premier bilan jusqu’aux clés. Nous repérons ce qui pourrait bloquer votre prêt avant la banque, puis comparons les offres écrites des banques sur leur coût total, pas seulement sur le taux affiché. 0\u00a0AED de frais.',
+  es: 'Un asesor sénior lleva tu hipoteca del primer análisis hasta las llaves. Detectamos lo que podría frenar tu préstamo antes que el banco y comparamos las ofertas por escrito de los bancos por su coste total, no solo por la tasa anunciada. 0\u00a0AED de comisión.',
 };
 
 /**
