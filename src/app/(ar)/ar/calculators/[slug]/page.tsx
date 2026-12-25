@@ -1,27 +1,56 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArHero, ArSection, ArLinks } from '@/components/ar';
+import { Points } from '@/components/BankTerms';
+import { FigureTable } from '@/components/MortgageFigures';
+import { FaqList } from '@/components/ui';
 import Calculator from '@/components/calc/Calculator';
-import { AR_CALC_CAPSULE, AR_UI } from '@/data/ar';
-import { TOOLS, AR_CALCS, toolBy } from '@/data/tools';
+import { AR_UI } from '@/data/ar';
+import { AR_CALC } from '@/data/ar-calcs';
+import { AR_CALCS, toolBy } from '@/data/tools';
 import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => AR_CALCS.map((slug) => ({ slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const t = toolBy((await params).slug);
-  return t ? { title: fitTitle(t.ar), description: fitDescription(AR_CALC_CAPSULE(t.ar)), alternates: { canonical: `/ar/calculators/${t.slug}`, languages: hreflang(`/ar/calculators/${t.slug}`, { 'en-AE': `/calculators/${t.slug}` }) }, openGraph: pageOg(fitTitle(t.ar), fitDescription(AR_CALC_CAPSULE(t.ar)), `/ar/calculators/${t.slug}`) } : {};
+  const { slug } = await params;
+  const a = AR_CALC[slug];
+  if (!a) return {};
+  const [title, description, path] = [fitTitle(a.title), fitDescription(a.capsule), `/ar/calculators/${slug}`];
+  return { title, description, alternates: { canonical: path, languages: hreflang(path, { 'en-AE': `/calculators/${slug}` }) }, openGraph: pageOg(title, description, path) };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const t = toolBy((await params).slug);
-  if (!t || !AR_CALCS.includes(t.slug)) notFound();
+  const { slug } = await params;
+  const t = toolBy(slug);
+  const a = AR_CALC[slug];
+  if (!t || !a) notFound();
   return (
     <>
-      <ArHero crumbs={[[AR_UI.calculators, '/ar#calculators'], [t.ar, `/ar/calculators/${t.slug}`]]} eyebrow={AR_UI.calculators} title={t.ar} capsule={AR_CALC_CAPSULE(t.ar)} en={`/calculators/${t.slug}`} />
-      <section id="calculator" className="py-12"><div className="wrap"><div className="bw-surface p-5 sm:p-8"><Calculator slug={t.slug} lang="ar" /></div></div></section>
-      <ArSection tone="mist" title="حاسبات أخرى"><ArLinks links={AR_CALCS.filter((s) => s !== t.slug).map((s) => ({ title: TOOLS.find((x) => x.slug === s)!.ar, href: `/ar/calculators/${s}` }))} /></ArSection>
+      <ArHero crumbs={[[AR_UI.calculators, '/ar#calculators'], [t.ar, `/ar/calculators/${slug}`]]} eyebrow={t.ar} title={a.heading} capsule={a.capsule} en={`/calculators/${slug}`} />
+      <section id="calculator" className="py-12">
+        <div className="wrap">
+          <div className="bw-surface p-5 sm:p-8">
+            <Calculator slug={slug} lang="ar" />
+          </div>
+        </div>
+      </section>
+      <ArSection title="كيف تستفيد من الحاسبة">
+        <Points points={a.steps} />
+      </ArSection>
+      <ArSection title={a.table.title}>
+        {a.table.intro && <p className="-mt-4 mb-6 max-w-3xl text-[16px] leading-loose text-slate">{a.table.intro}</p>}
+        <FigureTable table={a.table} />
+      </ArSection>
+      <ArSection title="أسئلة يطرحها المشترون">
+        <div className="max-w-3xl">
+          <FaqList faqs={a.faqs} />
+        </div>
+      </ArSection>
+      <ArSection title="اقرأ أيضاً">
+        <ArLinks links={a.next.map(([title, href]) => ({ title, href }))} />
+      </ArSection>
     </>
   );
 }

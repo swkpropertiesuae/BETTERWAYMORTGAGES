@@ -5,6 +5,19 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Arabic area, bank and calculator pages have their own text.** They used to repeat the same lines with a name swapped.
+  Each of the 22 area pages now has prices, the cash and income a home takes, three points about that place and its own
+  questions; the 24 bank pages answer in Arabic what the English ones answer, with the bank's fees on three loan sizes;
+  the 8 calculators explain what they work out, with an example table. Six area pages are new: Dubai Marina, Downtown,
+  Business Bay, Palm Jumeirah, JVC and Creek Harbour. A test fails if pages start to repeat each other again.
+- **Villa communities show villa prices, in both languages.** 14 Dubai communities now show what villas and townhouses sold
+  for, from the latest registered sales of the last 12 months (`src/data/villa-prices.json`, rebuilt with
+  `scripts/update-villa-prices.mjs`).
+- **Wrong price removed from The Valley.** The page showed a typical apartment at AED 1,042,046. Those sales were in
+  another developer's project that the Land Department files under the same area. The page now shows The Valley's own
+  townhouses and villas.
+- **The panel beside a calculator's heading shows the calculator's own result.** It used to keep its own numbers, so the two
+  disagreed as soon as a visitor moved a slider. Arabic calculators no longer show English words.
 - **The site loads on networks that rewrite addresses.** Script files used to carry brackets from their folder names, such
   as `app/(en)/mortgages/[slug]/page`. Some office networks turn brackets into `%28` or back; Cloudflare then redirected
   to the first form without end and the visitor saw "Application error". `next.config.mjs` now gives the files plain names

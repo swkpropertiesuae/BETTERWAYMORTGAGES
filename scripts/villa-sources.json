@@ -1,0 +1,65 @@
+{
+  "arabian-ranches-1-2-3": [
+    {"en": "Arabian Ranches 3", "ar": "المرابع العربية 3", "from": ["arabain-ranches-lll-bliss", "arabian-ranches-iii-joy", "arabian-ranches-iii-spring", "arabian-ranches-iii-sun", "arabian-ranches-lll-anya", "arabian-ranches-lll-anya-2", "arabian-ranches-lll-bliss-2", "arabian-ranches-lll-caya", "arabian-ranches-lll-elie-saab", "arabian-ranches-lll-elie-saab-ll", "arabian-ranches-lll-june", "arabian-ranches-lll-june-2", "arabian-ranches-lll-may", "arabian-ranches-lll-raya", "arabian-ranches-lll-ruba"]},
+    {"en": "Arabian Ranches 2", "ar": "المرابع العربية 2", "from": ["ar-ii-camelia", "ar-ii-camelia-2", "ar-ii-reem-community", "arabian-ranches-azalea-community", "arabian-ranches-casa-community", "arabian-ranches-lila-community", "arabian-ranches-palma-community", "arabian-ranches-rasha-community", "arabian-ranches-rosa-community", "arabian-ranches-samara-community", "arabian-ranches-yasmin-community"]},
+    {"en": "Arabian Ranches 1", "ar": "المرابع العربية 1", "from": ["alma-2", "arabian-ranches-alvorada-ii", "arabian-ranches-alvorada-iii", "arabian-ranches-la-avenida-i", "aseel", "la-avenida-2", "savannah"]}
+  ],
+  "mudon-and-serena": [
+    {"en": "Mudon Al Ranim", "ar": "مدن الرنيم", "from": ["mudon-al-ranim-1", "mudon-al-ranim-2", "mudon-al-ranim-3", "mudon-al-ranim-4", "mudon-al-ranim-5", "mudon-al-ranim-6", "mudon-al-ranim-7", "mudon-al-ranim-8"]},
+    {"en": "Mudon, earlier phases", "ar": "مدن، المراحل السابقة", "from": ["arabella-2-townhouses-at-mudon", "arabella-3", "mudon", "mudon-phase-2", "mudon-phase-3-neighbourhood-i-arabella"]},
+    {"en": "Serena", "ar": "سيرينا", "from": ["serena-bella-casa", "serena-casa-dora", "serena-casa-viva"]}
+  ],
+  "villanova-and-the-villa": [
+    {"en": "Villanova", "ar": "فيلانوفا", "from": ["amaranta-2", "la-quinta", "la-rosa", "la-rosa-3", "la-rosa-4", "la-rosa-5", "la-rosa-6", "la-rosa-phase-2", "la-tilia-at-villanova-phase-1", "la-tilia-at-villanova-phase-2", "la-violeta-1", "la-violeta-2", "villanova-amaranta", "villanova-amaranta-3", "villanova-amaranta-a", "villanova-amaranta-b"]},
+    {"en": "The Villa", "ar": "ذا فيلا", "from": ["the-villa", "the-villa-3"]}
+  ],
+  "the-springs-and-meadows": [
+    {"en": "The Springs", "ar": "الينابيع", "from": ["emirates-living-springs-1", "emirates-living-springs-10", "emirates-living-springs-11", "emirates-living-springs-12", "emirates-living-springs-14", "emirates-living-springs-15", "emirates-living-springs-2", "emirates-living-springs-3", "emirates-living-springs-4", "emirates-living-springs-5", "emirates-living-springs-6", "emirates-living-springs-7", "emirates-living-springs-8", "emirates-living-springs-9"]}
+  ],
+  "the-lakes-and-emirates-hills": [
+    {"en": "The Lakes", "ar": "البحيرات", "from": ["the-lakes-deema-1", "the-lakes-deema-2", "the-lakes-deema-3", "the-lakes-deema-4", "the-lakes-ghadeer", "the-lakes-zulal"]},
+    {"en": "Emirates Hills", "ar": "تلال الإمارات", "from": ["emirates-hills"]}
+  ],
+  "jumeirah-islands-and-park": [
+    {"en": "Jumeirah Park", "ar": "جميرا بارك", "from": ["jumeirah-park", "jumeirah-park-7a", "jumeirah-park-7b-c", "jumeirah-park-package-1a", "jumeirah-park-package-5a"]}
+  ],
+  "tilal-al-ghaf": [
+    {"en": "Aura and Elan", "ar": "أورا وإيلان", "from": ["aura", "elan"]},
+    {"en": "Alaya", "ar": "ألايا", "from": ["alaya"]},
+    {"en": "Amara", "ar": "أمارا", "from": ["amara"]},
+    {"en": "Harmony", "ar": "هارموني", "from": ["harmony"]},
+    {"en": "Mansions: Elysian, Serenity and Lanai", "ar": "القصور: إليسيان وسيرينيتي ولاناي", "from": ["elysian-mansions", "lanai-island", "serenity-mansions"]}
+  ],
+  "the-oasis-by-emaar": [
+    {"en": "Palmiera", "ar": "بالميرا", "from": ["the-oasis-palmiera", "the-oasis-palmiera-2", "the-oasis-palmiera-3", "the-oasis-palmiera-collective"]},
+    {"en": "Mareva", "ar": "ماريفا", "from": ["mareva-2-the-oasis", "mareva-the-oasis"]},
+    {"en": "Address and Palace villas", "ar": "فلل العنوان وبالاس", "from": ["the-oasis-address-villas-tierra", "the-oasis-palace-villas-ostra"]},
+    {"en": "Mirage", "ar": "ميراج", "from": ["the-oasis-mirage"]}
+  ],
+  "meydan-nad-al-sheba": [
+    {"en": "Nad Al Sheba Gardens", "ar": "ند الشبا جاردنز", "from": ["nad-al-sheba-gardens-phase-10", "nad-al-sheba-gardens-phase-11", "nad-al-sheba-gardens-phase-12", "nad-al-sheba-gardens-phase-2", "nad-al-sheba-gardens-phase-3", "nad-al-sheba-gardens-phase-4", "nad-al-sheba-gardens-phase-5", "nad-al-sheba-gardens-phase-6", "nad-al-sheba-gardens-phase-7", "nad-al-sheba-gardens-phase-8-9"]},
+    {"en": "Grand Views", "ar": "جراند فيوز", "from": ["grand-views"]}
+  ],
+  "the-valley-by-emaar": [
+    {"en": "Townhouse phases", "ar": "مراحل التاون هاوس", "from": ["the-valley-alana", "the-valley-alva", "the-valley-avelia", "the-valley-avena", "the-valley-avena-2", "the-valley-eden", "the-valley-elea", "the-valley-elora", "the-valley-elva", "the-valley-kaia", "the-valley-lillia", "the-valley-nara", "the-valley-nima", "the-valley-orania", "the-valley-ovelle", "the-valley-rivana", "the-valley-rivera", "the-valley-talia", "the-valley-velora", "the-valley-velora-2", "the-valley-venera", "the-valley-vindera"]},
+    {"en": "Farm Gardens and Farm Grove", "ar": "فارم جاردنز وفارم غروف", "from": ["the-valley-farm-gardens", "the-valley-farm-gardens-2", "the-valley-farm-grove", "the-valley-farm-grove-2"]}
+  ],
+  "palm-jebel-ali": [
+    {"en": "Frond villas", "ar": "فلل السعف", "from": ["palm-jebel-ali-frond-a", "palm-jebel-ali-frond-b", "palm-jebel-ali-frond-c", "palm-jebel-ali-frond-d", "palm-jebel-ali-frond-e", "palm-jebel-ali-frond-f", "palm-jebel-ali-frond-k", "palm-jebel-ali-frond-l", "palm-jebel-ali-frond-m", "palm-jebel-ali-frond-n", "palm-jebel-ali-frond-o", "palm-jebel-ali-frond-p", "palm-jebel-ali-the-beach-and-coral-collection", "palm-jebel-ali-the-beach-and-coral-collection-frond-b", "palm-jebel-ali-the-beach-and-coral-collection-frond-c", "palm-jebel-ali-the-beach-and-coral-collection-frond-d", "palm-jebel-ali-the-beach-and-coral-collection-frond-e", "palm-jebel-ali-the-beach-and-coral-collection-frond-f"]}
+  ],
+  "dubai-hills-estate": [
+    {"en": "Maple", "ar": "مابل", "from": ["maple", "maple-2", "maple-iii"]},
+    {"en": "Sidra", "ar": "سيدرا", "from": ["sidra", "sidra-2", "sidra-3"]},
+    {"en": "Fairway, Parkway, Golf Place and other large villas", "ar": "فيرواي وبارك واي وجولف بليس وفلل كبيرة أخرى", "from": ["club-villas", "club-villas-at-dubai-hills", "dubai-hills-hills-grove-community", "dubai-hills-hills-view-community", "emerald-hills-at-dubai-hills", "fairway-vistas", "golf-grove", "golf-place", "golf-place-ll", "majestic-vistas", "palm-hills", "parkway-vistas", "the-fairway-at-dubai-hills", "the-parkway-at-dubai-hills"]}
+  ],
+  "al-furjan": [
+    {"en": "Al Furjan, first phases", "ar": "الفرجان، المراحل الأولى", "from": ["al-furjan", "alfurjan-package-4", "alfurjan-package-6"]},
+    {"en": "Jebel Ali Village", "ar": "قرية جبل علي", "from": ["jebel-ali-village", "jebel-ali-village-townhouses-phase-1", "jebel-ali-village-townhouses-phase-2", "jebel-ali-village-townhouses-phase-3"]},
+    {"en": "Murooj Al Furjan", "ar": "مروج الفرجان", "from": ["murooj-al-furjan-1", "murooj-al-furjan-2", "murooj-alfurjan-west"]},
+    {"en": "Tilal Al Furjan", "ar": "تلال الفرجان", "from": ["tilal-al-furjan-phase-one", "tilal-al-furjan-phase-two"]}
+  ],
+  "damac-hills-1-and-2": [
+    {"en": "DAMAC Hills 2", "ar": "داماك هيلز 2", "from": ["damac-hills-2-acuna", "damac-hills-2-albizia", "damac-hills-2-amargo", "damac-hills-2-amargo-2", "damac-hills-2-amazonia", "damac-hills-2-amazonia-ex", "damac-hills-2-aquilegia", "damac-hills-2-aster", "damac-hills-2-avencia", "damac-hills-2-avencia-2", "damac-hills-2-basswood", "damac-hills-2-camelia", "damac-hills-2-centaury", "damac-hills-2-claret", "damac-hills-2-coursetia", "damac-hills-2-elo", "damac-hills-2-elo-2-elo-3", "damac-hills-2-evergreens", "damac-hills-2-farmhouses", "damac-hills-2-janusia", "damac-hills-2-juniper", "damac-hills-2-mimosa", "damac-hills-2-mulberry", "damac-hills-2-natura", "damac-hills-2-navitas", "damac-hills-2-navitas-a-b", "damac-hills-2-odora", "damac-hills-2-pacifica", "damac-hills-2-park-greens-1", "damac-hills-2-park-greens-2", "damac-hills-2-park-greens-3", "damac-hills-2-primrose", "damac-hills-2-sanctnary", "damac-hills-2-sycamore", "damac-hills-2-trixis", "damac-hills-2-vardon", "damac-hills-2-verona", "damac-hills-2-victoria", "damac-hills-2-victoria-2", "damac-hills-2-violet", "damac-hills-2-violet-2", "damac-hills-2-violet-3", "damac-hills-2-violet-4", "damac-hills-2-viridis", "damac-hills-2-zinnia"]},
+    {"en": "DAMAC Hills", "ar": "داماك هيلز", "from": ["damac-hills-artesia", "damac-hills-autograph-collection", "damac-hills-bel-air", "damac-hills-brookfield-1", "damac-hills-brookfield-2", "damac-hills-brookfield-3", "damac-hills-calero", "damac-hills-carson", "damac-hills-cavalli-estates", "damac-hills-gems-estates-1", "damac-hills-gems-estates-2", "damac-hills-golf-gate", "damac-hills-golf-gate-2", "damac-hills-golf-greens-1", "damac-hills-golf-greens-2", "damac-hills-golf-horizon", "damac-hills-golf-panorama", "damac-hills-golf-promenade", "damac-hills-golf-terrace", "damac-hills-golf-veduta", "damac-hills-golf-vista", "damac-hills-golf-vita", "damac-hills-ivory", "damac-hills-jasmine", "damac-hills-longview", "damac-hills-loreto", "damac-hills-orchid", "damac-hills-park-residences-1", "damac-hills-park-residences-4", "damac-hills-pelham", "damac-hills-phoenix", "damac-hills-piccadilly-green", "damac-hills-queens-meadow", "damac-hills-richmond", "damac-hills-rochester", "damac-hills-rockwood", "damac-hills-silver-springs", "damac-hills-silver-springs-3", "damac-hills-the-field", "damac-hills-the-flora", "damac-hills-the-trump-estates-2", "damac-hills-the-trump-estates-3", "damac-hills-the-turf", "damac-hills-topanga", "damac-hills-trinity", "damac-hills-veneto", "damac-hills-whitefield", "damac-hills-whitefield-2"]}
+  ]
+}

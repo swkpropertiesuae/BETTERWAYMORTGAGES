@@ -20,7 +20,7 @@ export const TOOLS: ToolMeta[] = [
     slug: 'dbr-borrowing-power',
     base: 'calculators',
     name: 'DBR & Credit Card Optimiser',
-    ar: 'حاسبة نسبة عبء الدين',
+    ar: 'حاسبة القدرة على الاقتراض',
     title: 'CBUAE 50% DBR & Credit Card Limit Calculator',
     capsule: 'Under UAE Central Bank regulations, total monthly debt obligations—including existing loans and a lender-assessed percentage of credit card limits—cannot exceed 50% of gross monthly income.',
     method: [
@@ -33,7 +33,7 @@ export const TOOLS: ToolMeta[] = [
     slug: 'fixed-to-revert-analyzer',
     base: 'calculators',
     name: 'Fixed vs EIBOR Revert Analyser',
-    ar: 'محلل الفائدة الثابتة مقابل المتغيرة',
+    ar: 'مقارنة عرضين: ثابت ثم متغير',
     title: 'Fixed Period vs EIBOR Revert Payment Analyser',
     capsule: 'Compare two written bank offers side by side: the monthly payment during each introductory fixed period, the variable payment once each switches to 3-month EIBOR plus its margin and floor, and the interest each costs over 5, 7 or 10 years.',
     method: [

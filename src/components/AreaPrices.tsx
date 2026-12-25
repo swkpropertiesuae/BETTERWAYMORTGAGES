@@ -8,6 +8,9 @@ const n0 = (n: number) => Math.round(n).toLocaleString('en-US');
 export const aedN = (n: number) => `AED ${n0(n)}`;
 /** Sums built on a median are estimates: shown to the nearest hundred. */
 export const near = (n: number) => aedN(Math.round(n / 100) * 100);
+/** The same two, as each language writes money: AED 9,100 or 9,100 درهم. */
+const sayMoney = (lang: Lang) => (n: number) => (lang === 'ar' ? `${n0(n)} درهم` : aedN(n));
+const sayNear = (lang: Lang) => (n: number) => sayMoney(lang)(Math.round(n / 100) * 100);
 
 const COPY = {
   en: {
@@ -70,7 +73,7 @@ const COPY = {
     other: 'مكتب أمين التسجيل وتقييم البنك',
     total: 'إجمالي النقد المطلوب',
     method:
-      'السعر المعتاد هو السعر الوسيط: نصف المساكن بيع بأكثر منه ونصفها بأقل. تشمل المبيعات عقارات قيد الإنشاء، وفيها يموّل البنك حتى 50% فقط. النقد والقسط والدخل من حساباتنا لمقيم وافد يشتري مسكنه الأول، وقد يضيف البنك رسوم ترتيب. ولا نعرض دخلاً أقل من 15,000 درهم شهرياً، وهو ما تبدأ منه معظم البنوك.',
+      'السعر المعتاد هو السعر الوسيط: بيع نصف المساكن بأكثر منه ونصفها بأقل، ومنها ما هو قيد الإنشاء. بقية الأرقام من حساباتنا لوافد مقيم يشتري مسكنه الأول، دون رسوم الترتيب لدى البنك. وأقل دخل نعرضه 15,000 درهم شهرياً، وهو ما تبدأ منه معظم البنوك.',
     source: 'مصدر الأسعار',
     licence: 'الرخصة',
   },
@@ -80,10 +83,11 @@ const COPY = {
 export function AreaPriceCard({ place, lang = 'en', label }: { place: AreaPlace; lang?: Lang; label?: string }) {
   const t = COPY[lang];
   const c = homeCost(place.price);
+  const about = sayNear(lang);
   const rows: [string, string, string][] = [
-    [t.cash, near(c.cash.total), t.cashNote],
-    [t.monthly, near(c.monthly), t.monthlyNote],
-    [t.income, near(c.income), c.income === START_INCOME ? t.incomeStart : t.incomeNote],
+    [t.cash, about(c.cash.total), t.cashNote],
+    [t.monthly, about(c.monthly), t.monthlyNote],
+    [t.income, about(c.income), c.income === START_INCOME ? t.incomeStart : t.incomeNote],
   ];
   return (
     <div className="bw-pricecard" data-area-price>
@@ -92,9 +96,7 @@ export function AreaPriceCard({ place, lang = 'en', label }: { place: AreaPlace;
         {t.comma}
         {label ?? place.label}
       </p>
-      <p className="bw-pricecard__price num" dir="ltr">
-        <small>AED</small> {n0(place.price)}
-      </p>
+      <p className="bw-pricecard__price num">{lang === 'ar' ? sayMoney('ar')(place.price) : <><small>AED</small> {n0(place.price)}</>}</p>
       <p className="bw-pricecard__meta">
         {t.sales(place.sales)}
         {t.comma}
@@ -107,9 +109,7 @@ export function AreaPriceCard({ place, lang = 'en', label }: { place: AreaPlace;
               {k}
               <span>{note}</span>
             </dt>
-            <dd className="num" dir="ltr">
-              {v}
-            </dd>
+            <dd className="num">{v}</dd>
           </div>
         ))}
       </dl>
@@ -120,6 +120,7 @@ export function AreaPriceCard({ place, lang = 'en', label }: { place: AreaPlace;
 /** One row per bedroom count, or per place where the Land Department publishes no split. */
 export function AreaPriceTable({ places, lang = 'en', label }: { places: AreaPlace[]; lang?: Lang; label?: string }) {
   const t = COPY[lang];
+  const [exact, about] = [sayMoney(lang), sayNear(lang)];
   const rows = places.flatMap((p) =>
     p.beds.length
       ? p.beds.map((b) => ({ key: `${p.label}-${b.beds}`, name: t.beds(b.beds), price: b.price, sales: b.sales }))
@@ -147,12 +148,12 @@ export function AreaPriceTable({ places, lang = 'en', label }: { places: AreaPla
               <tr key={r.key}>
                 <th scope="row">{r.name}</th>
                 <td data-label={t.price}>
-                  <span className="num" dir="ltr">{aedN(r.price)}</span>
+                  <span className="num">{exact(r.price)}</span>
                   {rows.length > 1 && <i className="bw-pricetable__bar" aria-hidden="true" style={{ width: `${(r.price / max) * 100}%` }} />}
                 </td>
-                <td data-label={t.cashCol}><span className="num" dir="ltr">{near(c.cash.total)}</span></td>
-                <td data-label={t.monthlyCol}><span className="num" dir="ltr">{near(c.monthly)}</span></td>
-                <td data-label={t.incomeCol}><span className="num" dir="ltr">{near(c.income)}</span></td>
+                <td data-label={t.cashCol}><span className="num">{about(c.cash.total)}</span></td>
+                <td data-label={t.monthlyCol}><span className="num">{about(c.monthly)}</span></td>
+                <td data-label={t.incomeCol}><span className="num">{about(c.income)}</span></td>
                 <td data-label={t.salesCol}><span className="num" dir="ltr">{n0(r.sales)}</span></td>
               </tr>
             );
@@ -167,6 +168,7 @@ export function AreaPriceTable({ places, lang = 'en', label }: { places: AreaPla
 export function CashBreakdown({ price, lang = 'en' }: { price: number; lang?: Lang }) {
   const t = COPY[lang];
   const { cash } = homeCost(price);
+  const exact = sayMoney(lang);
   const lines: [string, number][] = [
     [t.deposit(depositPct(price)), cash.down],
     [t.dld, cash.dld],
@@ -179,23 +181,23 @@ export function CashBreakdown({ price, lang = 'en' }: { price: number; lang?: La
       {lines.map(([k, v]) => (
         <div key={k}>
           <dt>{k}</dt>
-          <dd className="num" dir="ltr">{aedN(v)}</dd>
+          <dd className="num">{exact(v)}</dd>
         </div>
       ))}
       <div className="bw-cashlist__total">
         <dt>{t.total}</dt>
-        <dd className="num" dir="ltr">{aedN(cash.total)}</dd>
+        <dd className="num">{exact(cash.total)}</dd>
       </div>
     </dl>
   );
 }
 
 /** Method and credit. The data licence asks for the credit, so it stays beside every table. */
-export function PriceSource({ url = PRICE_SOURCE.url, lang = 'en' }: { url?: string; lang?: Lang }) {
+export function PriceSource({ url = PRICE_SOURCE.url, lang = 'en', method = true }: { url?: string; lang?: Lang; /** The villa table explains its own method. */ method?: boolean }) {
   const t = COPY[lang];
   return (
     <p className="mt-5 max-w-4xl text-[13px] leading-relaxed text-[#4a5568]">
-      {t.method} {t.source}:{' '}
+      {method && `${t.method} `}{t.source}:{' '}
       <a href={url} rel="noopener" className="font-medium text-[#0e6954] underline underline-offset-2" lang="en" dir="ltr">
         {PRICE_SOURCE.name}
       </a>
