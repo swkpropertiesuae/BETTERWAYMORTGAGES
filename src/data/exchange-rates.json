@@ -1,0 +1,25 @@
+{
+  "source": "European Central Bank reference rates",
+  "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "date": "2026-12-24",
+  "perDollar": {
+    "GBP": 0.78278,
+    "EUR": 0.93502,
+    "INR": 92.89434,
+    "CAD": 1.43637,
+    "SGD": 1.29911,
+    "HKD": 7.83777,
+    "AUD": 1.53455,
+    "CHF": 0.8648,
+    "CNY": 6.6791,
+    "TRY": 51.60402,
+    "ZAR": 17.75044,
+    "SEK": 10.50771,
+    "NOK": 9.97101,
+    "DKK": 6.98906,
+    "PLN": 4.13679,
+    "CZK": 22.90136,
+    "BRL": 5.64918,
+    "MXN": 19.93642
+  }
+}

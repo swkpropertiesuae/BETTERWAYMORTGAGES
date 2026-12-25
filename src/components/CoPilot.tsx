@@ -52,7 +52,7 @@ const EN_INTENTS: IntentItem[] = [
     chip: 'Golden Visa with a mortgaged home?',
     answer: () => ({
       from: 'bot',
-      text: 'Properties meeting the AED 2,000,000 statutory value threshold on a Dubai Title Deed, Oqood or DLD valuation may be submitted for residency consideration with a lender NOC. Confirm current fees and eligibility directly with DLD and ICP/GDRFA.',
+      text: 'Yes, a home with a mortgage can support a Golden Visa if you bought it for AED 2 million or more and the bank writes a letter. The Dubai Land Department’s page also mentions AED 2 million paid, so ask the department how much you must have paid before you rely on a large loan.',
       link: { href: '/mortgages/golden-visa-mortgage', label: 'Golden Visa mortgage guide' },
     }),
   },

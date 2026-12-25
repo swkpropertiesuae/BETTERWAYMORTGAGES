@@ -217,7 +217,7 @@ export const CALCS: Record<string, CalcDef> = {
           { label: l('Current monthly payment', 'القسط الحالي'), v: r.oldEmi, f: 'mo' },
           { label: l('Proposed monthly payment', 'القسط المقترح'), v: r.newEmi, f: 'mo' },
           { label: l('Monthly payment reduction', 'الوفر الشهري'), v: r.monthly, f: 'mo', strong: true },
-          { label: l('Statutory exit cap + registration allowance', 'سقف السداد المبكر ورسوم التسجيل'), v: r.switchCost, f: 'aed' },
+          { label: l('Cost of switching: exit fee, registration, trustee office and valuation', 'تكلفة النقل: رسوم السداد المبكر والتسجيل وأمين التسجيل والتقييم'), v: r.switchCost, f: 'aed' },
           { label: l('Estimated break-even', 'فترة التعادل التقديرية'), v: Number.isFinite(r.breakEvenMonths) ? `${r.breakEvenMonths} months` : '—', f: 'raw' },
         ],
         note: l('Check your existing loan agreement for any promotional fee clawbacks and confirm new lender processing fees in writing.', 'راجع عقد تمويلك الحالي للتحقق من أي شروط استرداد رسوم وتأكد من رسوم البنك الجديد كتابياً.'),
@@ -329,7 +329,7 @@ export const CALCS: Record<string, CalcDef> = {
       const c = M.cashToClose({ price: v.price, downPct: v.down });
       return {
         hero: eligible
-          ? { label: l('Statutory AED 2,000,000 property threshold', 'حد العقار النظامي (2,000,000 درهم)'), v: 'Meets AED 2M threshold', f: 'raw' }
+          ? { label: l('AED 2 million price rule', 'شرط سعر مليوني درهم'), v: 'Price meets AED 2M', f: 'raw' }
           : { label: l('Shortfall to AED 2,000,000 threshold', 'النقص عن حد 2,000,000 درهم'), v: gap, f: 'aed' },
         rows: [
           { label: l('Down payment', 'الدفعة الأولى'), v: c.down, f: 'aed' },
@@ -337,7 +337,7 @@ export const CALCS: Record<string, CalcDef> = {
           { label: l('DLD 4% + registration & closing fees', 'رسوم دائرة الأراضي والتسجيل'), v: c.fees, f: 'aed' },
           { label: l('Total purchase cash to close', 'إجمالي النقد المطلوب للشراء'), v: c.total, f: 'aed', strong: true },
         ],
-        note: l('Checks the AED 2,000,000 property value threshold and standard DLD purchase costs only. Confirm current Golden Visa government fees and bank NOC requirements directly with DLD and ICP/GDRFA.', 'يتحقق من حد قيمة العقار البالغ 2,000,000 درهم ورسوم الشراء فقط. يرجى تأكيد رسوم الإقامة ومتطلبات شهادة عدم الممانعة مباشرة مع دائرة الأراضي والهيئة الاتحادية للهوية.'),
+        note: l('Checks the price only. The Dubai Land Department’s page also mentions a bank letter showing AED 2 million paid on a mortgaged home. Ask the department on 800 4488 how much you must have paid.', 'تتحقق الحاسبة من السعر فقط. تذكر صفحة دائرة الأراضي والأملاك أيضاً خطاباً من البنك يثبت دفع مليوني درهم للمسكن المرهون. اسأل الدائرة على 8004488 كم يجب أن تكون قد دفعت.'),
       };
     },
   },

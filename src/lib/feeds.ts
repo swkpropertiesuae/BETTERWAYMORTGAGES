@@ -3,7 +3,8 @@ import { SITE, LTV_RULES, RULES, DISCLOSURE_FULL, LICENCE, LICENSED_SINCE, ADDRE
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
 import { bankOf, CHECKED, EXAMPLE_LOAN, orNone, RANKED, shortTerm } from '@/lib/bank-terms';
 import { BANKS } from '@/data/banks';
-import { PRODUCTS } from '@/data/products';
+import { PRODUCTS, productBy } from '@/data/products';
+import { countryOpening } from '@/lib/country-figures';
 import { COUNTRIES } from '@/data/countries';
 import { PROJECTS } from '@/data/handover';
 import { PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
@@ -155,10 +156,13 @@ ${LTV_RULES.map((l) => `- ${l.profile}: max LTV ${l.ltv} (min down payment ${l.d
 ${RULES.map((x) => `- ${x.k}: ${x.v}`).join('\n')}
 
 ## Golden Visa property threshold
-Real estate investors holding a Dubai Title Deed, registered Oqood, or DLD property valuation meeting the AED 2,000,000 statutory threshold may apply for long-term residency subject to current Dubai Land Department and ICP/GDRFA rules and a lender No-Objection Certificate where the property is mortgaged.
+${productBy('golden-visa-mortgage')!.capsule} The Dubai Land Department lists fees of AED 9,884.75 for the owner (site updated 22 December 2026). The terms on the same page ask for a bank letter with the paid amount and the balance, without naming a minimum. The owner must be in the UAE and attend in person.
 
-## Non-resident documentation guides (25 jurisdictions)
-${COUNTRIES.map((c) => `- ${c.name} (${c.currency}): salaried (${c.salaried}); self-employed (${c.selfEmp}); credit bureau (${c.bureau})`).join('\n')}
+## Buying in Dubai from abroad (${COUNTRIES.length} country guides)
+${COUNTRIES.map((c) => `### ${c.name} (${SITE.url}/mortgages/non-resident-${c.slug})
+${countryOpening(c)}
+${c.home.map(([title, text]) => `- ${title}: ${text}`).join('\n')}
+- Papers if employed: ${c.salaried}. If you own a business: ${c.selfEmp}. Credit report: ${c.bureau}.`).join('\n\n')}
 
 ## Products
 ${PRODUCTS.map((p) => `### ${p.name} (${SITE.url}/mortgages/${p.slug})\n${p.capsule}`).join('\n\n')}

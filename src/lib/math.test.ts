@@ -46,7 +46,10 @@ test('CBUAE exit cap', () => {
 
 test('buyout from 6.2% to 4% on AED 1.5M is net positive', () => {
   const r = buyoutSavings({ balance: 1_500_000, currentRate: 6.2, newRate: 4, yearsLeft: 20 });
-  assert.ok(r.net > 0 && r.breakEvenMonths < 12);
+  // AED 10,500 exit fee, 0.25% + 290 registration, 4,200 trustee office and 3,150 valuation.
+  assert.equal(r.switchCost, 21_890);
+  assert.equal(r.breakEvenMonths, 12);
+  assert.ok(r.net > 40_000);
 });
 
 test('Module 13 handover uplift example (AED 2.0M → 2.8M, 80/20)', () => {
