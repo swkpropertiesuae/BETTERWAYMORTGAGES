@@ -5,6 +5,15 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Bank pages show what each bank publishes.** 15 of the 24 bank pages now open with the bank's own terms: lowest
+  income, loan size, age limits, buyers abroad, off-plan, fees worked out on an AED 1.5 million loan, early payments and
+  insurance, each with a link to the document it came from. `/rates` puts 13 banks side by side; the ten two-bank pages
+  compare the pair; the salary transfer, life cover and fixed-years guides carry a table by bank; the 25 country pages
+  list the banks that lend abroad; the Arabic bank pages show the same figures. The terms sit in `src/data/bank-terms.ts`
+  and the sums in `src/lib/bank-terms.ts`. Interest and profit rates are still never published, and a test guards that.
+  Seven banks could not be read (their sites refuse automated visits or did not answer), so their pages show no figures
+  and list what to ask instead. Citibank UAE lists no home loan, Amlak Finance is a finance company, and RAKislamic is
+  RAKBANK's Islamic side; their pages say so. The panel count of 24 is unchanged.
 - **Off-plan project pages show real prices.** 71 of the 80 project pages now open with the typical registered price, what
   is left at handover, the monthly payment and the income a bank looks for, then prices by building and size, the latest
   sales and whether homes were sold off-plan or finished. `/handover` ranks the projects by price, the 14 developer pages

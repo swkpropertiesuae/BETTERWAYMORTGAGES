@@ -4909,3 +4909,63 @@ html[lang='ar'] .nxh-eyebrow--claim {
   .bw-pricetable.bw-sales tbody td:nth-child(5) { display: none; }
   .bw-pricetable.bw-sales tbody td::before { content: none; }
 }
+
+/* ---------- Bank terms: header card, term lists, side-by-side tables (src/components/BankTerms.tsx) ---------- */
+.bw-note { max-width: 78ch; font-size: 13.5px; line-height: 1.6; color: var(--bw-slate); }
+.bw-banklogo {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #fff;
+}
+.bw-banklogo img { width: auto; min-width: 60px; max-width: 150px; height: 28px; object-fit: contain; }
+.bw-bankcard dt { flex: 1 1 42%; }
+.bw-bankcard dd { flex: 1 1 58%; font-size: 15.5px; line-height: 1.4; text-align: end; white-space: normal; text-wrap: balance; }
+
+.bw-termlist { padding: clamp(20px, 2.4vw, 30px); }
+.bw-termlist h3 { font-family: var(--font-display); font-size: 19px; font-weight: 700; color: var(--bw-navy); }
+[dir='rtl'] .bw-termlist h3 { font-family: inherit; }
+.bw-termlist dl { margin-top: 10px; }
+.bw-termlist dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 14px 0; }
+.bw-termlist dl > div + div { border-top: 1px solid var(--bw-line); }
+.bw-termlist dl > div:last-child { padding-bottom: 0; }
+.bw-termlist dt { flex: 1 1 44%; font-size: 15px; color: var(--bw-slate); }
+.bw-termlist dd { flex: 1 1 56%; font-size: 15.5px; font-weight: 600; line-height: 1.45; text-align: end; text-wrap: balance; color: var(--bw-navy); }
+.bw-termlist dd.is-none, .bw-pairtable tbody td.is-none { font-weight: 400; color: var(--bw-slate); }
+
+.bw-banks thead th, .bw-banks thead th:nth-child(2) { padding: 13px 14px; text-align: start; }
+.bw-banks thead th:first-child { padding-inline-start: 18px; }
+.bw-banks tbody th { width: 25%; padding: 15px 18px; }
+.bw-banks td, .bw-banks td:nth-child(2), .bw-banks td:last-child { width: auto; padding: 15px 14px; font-size: 14.5px; line-height: 1.45; text-align: start; color: var(--bw-navy); }
+.bw-banks td:nth-child(2) { font-weight: 600; }
+.bw-banks tbody td.is-none:is(td, :nth-child(2), :last-child) { font-weight: 400; color: var(--bw-slate); }
+.bw-banks .is-current { background: color-mix(in srgb, var(--bw-emerald) 8%, #fff); box-shadow: inset 3px 0 0 var(--bw-emerald); }
+[dir='rtl'] .bw-banks .is-current { box-shadow: inset -3px 0 0 var(--bw-emerald); }
+.bw-banks__name { display: flex; align-items: center; gap: 12px; }
+.bw-banks__name small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--bw-slate); }
+.bw-banks__logo { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 68px; height: 36px; padding: 0 7px; border: 1px solid var(--bw-line); border-radius: 8px; background: #fff; }
+.bw-banks__logo img { width: auto; max-width: 52px; height: auto; max-height: 20px; object-fit: contain; }
+.bw-banks td.bw-banks__ask { font-weight: 400; color: var(--bw-slate); }
+.bw-rules tbody th { width: 26%; }
+
+.bw-pairtable { width: 100%; border-collapse: collapse; font-size: 15px; }
+.bw-pairtable thead th, .bw-pairtable thead td { padding: 18px; background: var(--bw-stone); font-size: 15px; font-weight: 700; text-align: start; color: var(--bw-navy); vertical-align: middle; }
+.bw-pairtable tbody tr { border-top: 1px solid var(--bw-line); }
+.bw-pairtable tbody th { width: 28%; padding: 15px 18px; font-size: 14.5px; font-weight: 400; text-align: start; color: var(--bw-slate); }
+.bw-pairtable tbody td { width: 36%; padding: 15px 18px; font-weight: 600; line-height: 1.45; color: var(--bw-navy); }
+
+@media (max-width: 767px) {
+  .bw-banks tbody th { width: auto; padding: 0 0 6px; }
+  .bw-banks td, .bw-banks td:nth-child(2), .bw-banks td:last-child { display: flex; justify-content: space-between; gap: 18px; padding: 6px 0; text-align: end; }
+  .bw-banks td::before { float: none; flex: none; max-width: 46%; text-align: start; }
+  .bw-banks td.bw-banks__ask { display: block; text-align: start; }
+  .bw-banks td.bw-banks__ask::before { content: none; }
+  /* The label takes a line of its own; the two answers sit side by side under it. */
+  .bw-pairtable thead tr, .bw-pairtable tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .bw-pairtable thead td { display: none; }
+  .bw-pairtable thead th { padding: 14px 16px; }
+  .bw-pairtable tbody th { grid-column: 1 / -1; width: auto; padding: 14px 16px 2px; font-size: 13.5px; }
+  .bw-pairtable tbody td { width: auto; padding: 0 16px 14px; }
+}

@@ -1,36 +1,73 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid } from '@/components/ui';
+import { PageHero, Section, FaqList, CtaBand, LinkGrid } from '@/components/ui';
+import { BankCard, MarketCard, Points, publishedRows, TermSheet, TermSources } from '@/components/BankTerms';
+import RateTable from '@/components/RateTable';
 import { RateRequestCard } from '@/components/portal/RequestForms';
-import { BANKS } from '@/data/banks';
+import { BANKS, type Bank } from '@/data/banks';
+import type { BankTerms } from '@/data/bank-terms';
+import { COMPARISONS } from '@/data/compare';
+import type { Faq } from '@/data/products';
+import { bankOf, CHECKED, costPlace, LABELS, noTerms, PUBLISHED, similar, termsOf } from '@/lib/bank-terms';
+import { longDate } from '@/lib/area-costs';
 import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => BANKS.map((b) => ({ bank: b.slug }));
 const find = (s: string) => BANKS.find((b) => b.slug === s);
 
-export async function generateMetadata({ params }: { params: Promise<{ bank: string }> }): Promise<Metadata> {
-  const b = find((await params).bank);
-  return b
-    ? {
-        title: fitTitle(`${b.name} Mortgage — Get Your Offer Through Betterway`),
-        description: fitDescription(`Apply for a ${b.name} home loan through Betterway and see how it stacks up against 23 other UAE banks first. One application, AED 0 advisory fee.`),
-        alternates: { canonical: `/rates/${b.slug}`, languages: hreflang(`/rates/${b.slug}`, { 'ar-AE': `/ar/rates/${b.slug}` }) }, openGraph: pageOg(fitTitle(`${b.name} Mortgage — Get Your Offer Through Betterway`), fitDescription(`Apply for a ${b.name} home loan through Betterway and see how it stacks up against 23 other UAE banks first. One application, AED 0 advisory fee.`), `/rates/${b.slug}`),
-      }
-    : {};
+const KIND: Record<Bank['type'], string> = { Dual: 'Conventional and Islamic', Islamic: 'Islamic', Conventional: 'Conventional' };
+
+/** Citi lists no home loan and Amlak may not take new ones, so their pages do not promise an offer from them. */
+const offers = (b: Bank) => !noTerms(b.key) || noTerms(b.key).why === 'closed';
+const headingOf = (b: Bank) => (termsOf(b.key) ? 'who can apply and what it costs' : noTerms(b.key).why === 'no-loan' ? 'which banks to ask instead' : 'what to ask before you apply');
+
+/** The opening lines for a lender with no terms to show. */
+function withoutTerms(b: Bank) {
+  switch (noTerms(b.key).why) {
+    case 'no-loan':
+      return `We found no home loan on ${b.name}’s website or in its schedule of fees when we checked on ${longDate(CHECKED)}. If you bank with ${b.short}, start with the lenders below, which publish their terms.`;
+    case 'no-figures':
+      return `${b.name} is a finance company licensed by the Central Bank, not a bank. Its website describes Islamic home finance but gives no income, fee or limit. Ask first whether it is taking new applications.`;
+    default:
+      return `We have not confirmed ${b.name}’s current income, fees and limits, so we show none here. These are the answers ${PUBLISHED.banks} other banks publish, so you can judge the one you get.`;
+  }
 }
 
-const WHY = [
-  ['One application, 24 banks', 'Your file is matched against the whole panel — so you only sign when you know it is your best deal.'],
-  ['We negotiate for you', 'Ex-bankers who know how credit teams think, pushing for the terms your profile deserves.'],
-  ['AED 0 to you', 'Our advice is free. The bank pays us when your mortgage completes.'],
-] as const;
+export async function generateMetadata({ params }: { params: Promise<{ bank: string }> }): Promise<Metadata> {
+  const b = find((await params).bank);
+  if (!b) return {};
+  const t = termsOf(b.key);
+  const title = fitTitle(t ? `${b.name} Mortgage: Salary, Fees and Who Can Apply` : noTerms(b.key).why !== 'no-loan' ? `${b.name} Mortgage: What to Ask Before You Apply` : `${b.name} Mortgage: Which Banks to Ask Instead`);
+  const description = fitDescription(t ? t.summary : withoutTerms(b));
+  return {
+    title,
+    description,
+    alternates: { canonical: `/rates/${b.slug}`, languages: hreflang(`/rates/${b.slug}`, { 'ar-AE': `/ar/rates/${b.slug}` }) },
+    openGraph: pageOg(title, description, `/rates/${b.slug}`),
+  };
+}
+
+function questions(b: Bank, t: BankTerms): Faq[] {
+  return [
+    { q: `What do I need to earn to get a mortgage from ${b.name}?`, a: t.who },
+    { q: `Does ${b.short} lend to buyers who live outside the UAE?`, a: t.abroadNote },
+    { q: `Can I buy an off-plan home with ${b.short}?`, a: t.offPlanNote },
+    { q: `What does ${b.short} charge to set up a mortgage?`, a: t.cost },
+    { q: `Can I pay back a ${b.short} mortgage early?`, a: t.early },
+    ...(t.cover ? [{ q: `What insurance does ${b.short} ask for?`, a: t.cover }] : []),
+  ];
+}
 
 export default async function Page({ params }: { params: Promise<{ bank: string }> }) {
   const b = find((await params).bank);
   if (!b) notFound();
-  const peers = BANKS.filter((x) => x.type === b.type && x.slug !== b.slug).slice(0, 4);
+  const t = termsOf(b.key);
+  const beside = similar(b.key);
+  const pairs = COMPARISONS.filter((c) => c.a === b.key || c.b === b.key);
+  const table = t && !t.apart ? [b, ...beside.map(bankOf)] : beside.map(bankOf);
+  const place = t && !t.apart ? costPlace(t) : null;
 
   return (
     <>
@@ -39,86 +76,81 @@ export default async function Page({ params }: { params: Promise<{ bank: string 
           { name: 'Banks', href: '/rates' },
           { name: b.name, href: `/rates/${b.slug}` },
         ]}
-        eyebrow={`${b.type} · On the Betterway panel`}
-        title={`${b.name} mortgage? Get it through us.`}
-        capsule={`${b.name} is one of 24 licensed UAE banks on our panel. Apply through Betterway and we check your profile against every other lender too — same bank if it wins, a better one if it doesn't. AED 0 advisory fee.`}
+        eyebrow={`${KIND[b.type]} · ${b.hq}`}
+        title={`${b.name} mortgage: ${headingOf(b)}`}
+        capsule={t ? t.summary : withoutTerms(b)}
+        aside={t ? <BankCard terms={t} /> : <MarketCard bank={b} />}
       >
-        <div className="mt-6 inline-flex h-14 items-center rounded-2xl border border-line bg-white px-5 shadow-sm">
-          <img loading="lazy" decoding="async" src={b.logo} alt={`${b.name} logo`} className="h-8 w-auto max-w-[180px] object-contain" />
-        </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#rate-request" className="btn btn-primary">
-            Get my {b.short} rate
+            {offers(b) ? `Get my ${b.short} offer` : 'Get my offers'}
           </a>
           <Link href="/contact" className="btn btn-ghost">
-            Talk to an expert
+            Talk to an adviser
           </Link>
         </div>
       </PageHero>
 
-      <section className="wrap py-10 lg:py-14">
-        <div className="max-w-3xl">
-          <RateRequestCard bank={b.name} />
-        </div>
-      </section>
-
-      <Section title={`Why apply to ${b.short} through Betterway`}>
-        <div className="grid gap-4 md:grid-cols-3">
-          {WHY.map(([h, p]) => (
-            <div key={h} className="card">
-              <h3 className="font-display text-base font-semibold text-navy">{h}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate">{p}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone="mist" title="The rules every UAE bank follows">
-        <Facts
-          facts={[
-            ['Financing structure', b.type],
-            ['Regulator', 'Central Bank of the UAE (CBUAE)'],
-            ['Expat 1st-home LTV cap', 'Up to 80% (or 70% above AED 5M)'],
-            ['UAE National 1st-home LTV', 'Up to 85% (or 75% above AED 5M)'],
-            ['Maximum DBR ceiling', '50% of verified monthly income'],
-            ['Maximum tenure', 'Up to 25 years'],
-          ]}
-        />
-      </Section>
-
-      <Section title={`${b.short} mortgage FAQ`}>
-        <div className="max-w-3xl">
-          <FaqList
-            faqs={[
-              {
-                q: `What rate will ${b.name} offer me?`,
-                a: `It depends on you — salary, residency, loan size and property all move the number. We do not publish rates because a public rate is rarely the one you get. Share your profile above and your advisor sends ${b.short}'s real rate in writing, plus how it compares with 23 other banks.`,
-              },
-              {
-                q: `Is it cheaper to go to ${b.short} directly?`,
-                a: `No. Our advice costs you nothing — the bank pays us. Going through Betterway also means you are not limited to one bank's offer.`,
-              },
-              {
-                q: `What rules apply to a ${b.short} home loan?`,
-                a: 'Every CBUAE-licensed lender follows the same core rules: a 50% maximum debt burden ratio, up to 25-year tenure, statutory LTV caps and an early-settlement fee cap of 1% or AED 10,000 (+VAT), whichever is lower.',
-              },
+      {t ? (
+        <>
+          <Section title={`${b.short}’s terms`}>
+            <TermSheet terms={t} />
+            <TermSources terms={[t]} />
+          </Section>
+          <Section tone="mist" title={`What stands out about ${b.short}`}>
+            <Points points={t.notes} />
+          </Section>
+        </>
+      ) : (
+        <Section title={noTerms(b.key).why === 'no-loan' ? 'What to ask any bank' : `What to ask ${b.short}`} intro="Ask for each answer in writing, with the date.">
+          <Points
+            points={[
+              ['The income it needs', `${published('income')} a month is where the other banks start. Ask whether it changes if your salary moves to the bank.`],
+              ['Every fee on your loan', `The set-up fee and valuation cost ${published('cost')} on an AED 1.5 million loan. Ask whether VAT is included.`],
+              ['Paying back early', `Closing the loan early costs 1%, up to AED 10,000 plus VAT, by Central Bank rule. Ask how much extra you can pay each year for free: some banks allow ${PUBLISHED.extra[0]}% to ${PUBLISHED.extra[1]}%.`],
+              ['The rate after the fixed years', 'Ask which EIBOR it follows, the margin the bank adds and the lowest rate the contract allows.'],
+              ['Your age at the last payment', 'Most banks stop at 70, and some at 65 for employees. A lower limit shortens the loan and raises the payment.'],
+              ['Your own life insurance', 'Some banks accept a policy you already have. Ask before you pay for theirs.'],
             ]}
           />
+          <p className="bw-note mt-6">
+            Check the lender’s own page too: <a href={noTerms(b.key).site} rel="noopener" className="underline underline-offset-2 hover:text-teal">{b.name}</a>. If you have a current document from {b.short}, send it to us and we will read it with you.
+          </p>
+        </Section>
+      )}
+
+      <Section title={t && !t.apart ? `${b.short} beside other banks` : 'Banks that publish their terms'} intro={place ?? undefined}>
+        <RateTable banks={table} current={b.key} />
+      </Section>
+
+      <Section tone="mist" title={offers(b) ? `Get ${b.short}’s offer, and the ones to beat` : 'Get your own offers'} intro={`A bank’s rate depends on your income, your deposit and the home, so the public one is rarely yours. ${offers(b) ? 'We ask for your offer in writing and set it beside the others.' : 'One application, and we bring back the offers that fit you.'} The bank pays us; you pay nothing.`}>
+        <div className="max-w-3xl">
+          <RateRequestCard bank={offers(b) ? b.name : undefined} />
         </div>
       </Section>
 
-      <Section tone="mist" title={`Also on our panel`}>
+      {t && (
+        <Section title={`${b.short} mortgage questions`}>
+          <div className="max-w-3xl">
+            <FaqList faqs={questions(b, t)} />
+          </div>
+        </Section>
+      )}
+
+      <Section tone="mist" title="Compare before you choose">
         <LinkGrid
-          cols={4}
-          links={peers.map((x) => ({
-            title: x.name,
-            logo: x.logo,
-            body: `${x.type} · ${x.hq}`,
-            href: `/rates/${x.slug}`,
-          }))}
+          links={[
+            ...pairs.map((c) => ({ title: c.title.replace(/ Guide$/, ''), href: `/rates/compare/${c.slug}` })),
+            { title: 'All banks side by side', href: '/rates' },
+            { title: 'What happens after the fixed years', href: '/rates/uae-mortgage-rates-eibor-revert-bible' },
+            { title: 'What you can borrow on your income', href: '/calculators/dbr-borrowing-power' },
+          ]}
         />
       </Section>
       <CtaBand />
     </>
   );
 }
+
+/** "AED 10,000 to 15,000", as the header card writes it. */
+const published = (term: keyof typeof LABELS.en) => publishedRows().find(([k]) => k === term)![1];

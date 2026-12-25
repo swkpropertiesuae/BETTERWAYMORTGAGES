@@ -1,11 +1,20 @@
 import { lastmod } from '@/lib/lastmod';
 import { SITE, LTV_RULES, RULES, BENCH } from '@/data/site';
 import { BANKS } from '@/data/banks';
+import { CHECKED, LABELS, shortTerm, termsOf, type Term } from '@/lib/bank-terms';
 import { COMMUNITIES } from '@/data/communities';
 import { PROJECTS } from '@/data/handover';
 import { PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
 
 export const dynamic = 'force-static';
+
+/** A bank's own published terms in short lines, or null where none are confirmed. */
+function published(key: string) {
+  const t = termsOf(key);
+  if (!t) return null;
+  const terms = Object.fromEntries((Object.keys(LABELS.en) as Term[]).flatMap((k) => { const v = shortTerm(t, k); return v ? [[LABELS.en[k], v]] : []; }));
+  return { checked: CHECKED, terms, sources: t.sources.map((s) => s.url) };
+}
 
 export const GET = () => {
   const payload = {
@@ -45,7 +54,7 @@ export const GET = () => {
     },
     directories: {
       banksCount: BANKS.length,
-      banks: BANKS.map((b) => ({ name: b.name, type: b.type, hq: b.hq, url: `${SITE.url}/rates/${b.slug}` })),
+      banks: BANKS.map((b) => ({ name: b.name, type: b.type, hq: b.hq, url: `${SITE.url}/rates/${b.slug}`, publishedTerms: published(b.key) })),
       communitiesCount: COMMUNITIES.length,
       handoverProjectsCount: PROJECTS.length,
       insightsCount: SEO_TOPICS.length,

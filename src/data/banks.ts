@@ -50,7 +50,7 @@ export const BANKS: Bank[] = [
     'International retail and wealth lender in the UAE offering conventional residential mortgages for resident and eligible international clients.'),
   b('dubai-islamic-bank-dib-mortgage', 'dib', 'Dubai Islamic Bank', 'DIB', 'بنك دبي الإسلامي', 'Islamic', 'Dubai',
     'Established Dubai Islamic lender offering Sharia-compliant residential home finance across ready, buyout and developer handover properties.'),
-  b('adcb-mortgage', 'adcb', 'ADCB', 'ADCB', 'بنك أبوظبي التجاري', 'Conventional', 'Abu Dhabi',
+  b('adcb-mortgage', 'adcb', 'ADCB', 'ADCB', 'بنك أبوظبي التجاري', 'Dual', 'Abu Dhabi',
     'Abu Dhabi Commercial Bank provides conventional and Islamic residential property finance across Abu Dhabi, Dubai and Northern Emirates.'),
   b('standard-chartered-uae-mortgage', 'standard-chartered', 'Standard Chartered UAE', 'SC', 'ستاندرد تشارترد الإمارات', 'Conventional', 'Dubai',
     'International banking group active in UAE residential mortgages and priority-banking home finance.'),
@@ -69,13 +69,13 @@ export const BANKS: Bank[] = [
   b('arab-bank-uae-mortgage', 'arab-bank', 'Arab Bank UAE', 'Arab Bank', 'البنك العربي', 'Conventional', 'Dubai',
     'Regional banking network operating across the UAE with residential mortgage products for residents and regional clients.'),
   b('rakislamic-mortgage', 'rakislamic', 'RAKislamic', 'RAKislamic', 'راك الإسلامي', 'Islamic', 'Ras Al Khaimah',
-    'Islamic banking division of RAKBANK offering Sharia-compliant residential home finance structures.'),
+    'The Islamic side of RAKBANK, not a separate bank, offering Sharia-compliant home finance on RAKBANK’s terms.'),
   b('al-hilal-bank-mortgage', 'al-hilal', 'Al Hilal Bank', 'Al Hilal', 'مصرف الهلال', 'Islamic', 'Abu Dhabi',
     'Abu Dhabi Islamic retail bank (ADCB Group) offering Sharia-compliant home finance for UAE Nationals and residents.'),
   b('nbq-umm-al-qaiwain-mortgage', 'nbq', 'National Bank of Umm Al Qaiwain', 'NBQ', 'بنك أم القيوين الوطني', 'Conventional', 'Umm Al Quwain',
     'Umm Al Quwain-headquartered commercial bank providing residential property loans in the UAE.'),
   b('citibank-uae-mortgage', 'citi', 'Citibank UAE', 'Citi', 'سيتي بنك الإمارات', 'Conventional', 'Dubai',
-    'Global retail and wealth bank offering UAE residential mortgages and refinancing options, particularly for relationship clients.'),
+    'International bank serving retail and wealth clients in the UAE. Its UAE website listed no home loan in December 2026.'),
   b('bank-of-baroda-uae-mortgage', 'bank-of-baroda', 'Bank of Baroda UAE', 'BoB', 'بنك بارودا', 'Conventional', 'Dubai',
     'International bank with UAE branches offering residential home loans for UAE residents and eligible NRI applicants.'),
   b('invest-bank-mortgage', 'invest-bank', 'Invest Bank', 'Invest Bank', 'بنك الاستثمار', 'Conventional', 'Sharjah',
@@ -83,7 +83,7 @@ export const BANKS: Bank[] = [
   b('cbi-commercial-bank-international-mortgage', 'cbi', 'Commercial Bank International', 'CBI', 'البنك التجاري الدولي', 'Conventional', 'Dubai',
     'Dubai-operated commercial bank offering conventional home loans and refinancing for UAE borrowers.'),
   b('amlak-finance-mortgage', 'amlak', 'Amlak Finance', 'Amlak', 'أملاك للتمويل', 'Islamic', 'Dubai',
-    'Specialised Dubai Islamic real-estate financier offering Sharia-compliant property finance solutions.'),
+    'Dubai finance company, licensed by the Central Bank as a finance company rather than a bank, for Sharia-compliant property finance.'),
 ];
 
 export const bankBy = (key: string) => BANKS.find((x) => x.key === key || x.slug === key);

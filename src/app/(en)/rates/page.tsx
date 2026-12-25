@@ -1,62 +1,86 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
+import RateTable from '@/components/RateTable';
+import { publishedRows } from '@/components/BankTerms';
 import { RateRequestCard } from '@/components/portal/RequestForms';
 import { BANKS } from '@/data/banks';
 import { COMPARISONS } from '@/data/compare';
+import { bankOf, CHECKED, LABELS, PUBLISHED, RANKED } from '@/lib/bank-terms';
+import { longDate } from '@/lib/area-costs';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
+const TITLE = fitTitle('Compare UAE Mortgage Banks: Salary, Fees and Rules');
+const ABOUT = fitDescription(`What ${PUBLISHED.banks} UAE banks publish about their home loans, side by side: lowest salary, set-up cost, buyers abroad, off-plan and early payments.`);
 export const metadata: Metadata = {
-  title: fitTitle('Our 24-Bank UAE Mortgage Panel | Betterway Mortgages'),
-  description: fitDescription('Betterway works with 24 licensed UAE banks, conventional and Islamic. One application, every lender, AED 0 advisory fee.'),
-  alternates: { canonical: '/rates' }, openGraph: pageOg(fitTitle('Our 24-Bank UAE Mortgage Panel | Betterway Mortgages'), fitDescription('Betterway works with 24 licensed UAE banks, conventional and Islamic. One application, every lender, AED 0 advisory fee.'), '/rates'),
+  title: TITLE,
+  description: ABOUT,
+  alternates: { canonical: '/rates' }, openGraph: pageOg(TITLE, ABOUT, '/rates'),
 };
+
+const compared = new Set(RANKED.map((t) => t.key));
+const guides = COMPARISONS.filter((c) => c.kind === 'topic');
+const pairs = COMPARISONS.filter((c) => c.kind === 'banks');
+
+function MarketPanel() {
+  return (
+    <div className="bw-pricecard bw-bankcard">
+      <p className="bw-pricecard__label">What {PUBLISHED.banks} banks publish</p>
+      <dl>
+        {publishedRows().map(([k, v]) => (
+          <div key={k}>
+            <dt>{LABELS.en[k]}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
 export default function Page() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: 'Rates', href: '/rates' }]}
+        crumbs={[{ name: 'Banks', href: '/rates' }]}
         eyebrow="Our 24-bank panel"
         title="24 banks. We make them compete for you."
-        capsule="Conventional and Islamic, every major UAE lender. Each bank prices your profile differently — so instead of guessing, send us one application and we will bring back the offers that fit you. AED 0 advisory fee."
-      />
-      <section className="wrap py-10 lg:py-14">
+        capsule={`Set-up fees are close to each other at most UAE banks. What differs is the salary they ask for, whether they lend if you live abroad, and how much you can pay back early. We read the documents of ${PUBLISHED.banks} banks so you can compare them here.`}
+        aside={<MarketPanel />}
+      >
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="#rate-request" className="btn btn-primary">
+            Get my offers
+          </a>
+          <a href="#banks" className="btn btn-ghost">
+            See the banks
+          </a>
+        </div>
+      </PageHero>
+      <Section id="banks" title="What each bank asks for" intro={`Lowest set-up cost first; the two we could not add up are at the end. Checked on ${longDate(CHECKED)}.`}>
+        <RateTable banks={RANKED.map(bankOf)} />
+      </Section>
+      <Section tone="mist" title="Get your own offers" intro="A bank’s rate depends on your income, your deposit and the home, so the public one is rarely yours. One application, and we bring back the offers that fit you. The bank pays us; you pay nothing.">
         <div className="max-w-3xl">
           <RateRequestCard />
         </div>
-      </section>
-      <Section title="Benchmarks & lender directory">
-        <LinkGrid
-          cols={2}
-          links={[
-            {
-              title: '24-Bank Lender Directory & Revert Guide',
-              body: 'Full directory of UAE conventional and Islamic mortgage lenders plus how EIBOR revert margins and floors work.',
-              href: '/rates/uae-mortgage-rates-eibor-revert-bible',
-              tag: '24 UAE banks',
-            },
-            {
-              title: 'Published CBUAE EIBOR Tracker',
-              body: 'Daily 1M, 3M and 6M EIBOR fixings from the Central Bank of the UAE with source dates.',
-              href: '/rates/eibor-live-tracker',
-              tag: 'Official CBUAE feed',
-            },
-          ]}
-        />
       </Section>
-      <Section tone="mist" title="24 UAE mortgage lenders">
+      <Section title="More lenders" intro="Their terms are part of another bank’s, or not confirmed yet. Each page says which, and what to ask.">
         <LinkGrid
           cols={4}
-          links={BANKS.map((b) => ({
-            title: b.name,
-            logo: b.logo,
-            body: `${b.type} · ${b.hq}`,
-            href: `/rates/${b.slug}`,
-          }))}
+          links={BANKS.filter((b) => !compared.has(b.key)).map((b) => ({ title: b.name, logo: b.logo, body: `${b.type} · ${b.hq}`, href: `/rates/${b.slug}` }))}
         />
       </Section>
-      <Section id="compare" title="15 side-by-side comparisons">
-        <LinkGrid links={COMPARISONS.map((c) => ({ title: c.title, href: `/rates/compare/${c.slug}` }))} />
+      <Section tone="mist" id="compare" title="Two banks, side by side">
+        <LinkGrid links={pairs.map((c) => ({ title: c.title.replace(/ Guide$/, ''), href: `/rates/compare/${c.slug}` }))} />
+      </Section>
+      <Section title="Guides to the choices you will face">
+        <LinkGrid
+          links={[
+            ...guides.map((c) => ({ title: c.title, href: `/rates/compare/${c.slug}` })),
+            { title: 'What happens after the fixed years', href: '/rates/uae-mortgage-rates-eibor-revert-bible' },
+            { title: 'Today’s EIBOR from the Central Bank', href: '/rates/eibor-live-tracker' },
+          ]}
+        />
       </Section>
       <CtaBand />
     </>

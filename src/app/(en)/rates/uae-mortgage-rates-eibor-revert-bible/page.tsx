@@ -1,14 +1,18 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, CtaBand, FaqList, Disclosure } from '@/components/ui';
-import RateTable from '@/components/RateTable';
+import { AfterFixedTable } from '@/components/BankTerms';
+import { CHECKED } from '@/lib/bank-terms';
+import { longDate } from '@/lib/area-costs';
 import Calculator from '@/components/calc/Calculator';
 import { CostBars } from '@/components/Charts';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
+const TITLE = fitTitle('After the Fixed Rate Ends: EIBOR, Margin and Lowest Rate');
+const ABOUT = fitDescription('What happens to a UAE mortgage when the fixed years end: which EIBOR each bank follows, how the margin works and what the lowest rate in the contract means.');
 export const metadata: Metadata = {
-  title: fitTitle('UAE 24-Bank Mortgage Lender Directory, EIBOR Revert & Floor Guide'),
-  description: fitDescription('Directory of all 24 UAE mortgage banks with original logos, plus how introductory fixed periods, 3M EIBOR revert margins and minimum floor clauses work.'),
-  alternates: { canonical: '/rates/uae-mortgage-rates-eibor-revert-bible' }, openGraph: pageOg(fitTitle('UAE 24-Bank Mortgage Lender Directory, EIBOR Revert & Floor Guide'), fitDescription('Directory of all 24 UAE mortgage banks with original logos, plus how introductory fixed periods, 3M EIBOR revert margins and minimum floor clauses work.'), '/rates/uae-mortgage-rates-eibor-revert-bible'),
+  title: TITLE,
+  description: ABOUT,
+  alternates: { canonical: '/rates/uae-mortgage-rates-eibor-revert-bible' }, openGraph: pageOg(TITLE, ABOUT, '/rates/uae-mortgage-rates-eibor-revert-bible'),
 };
 
 export default function Page() {
@@ -16,29 +20,30 @@ export default function Page() {
     <>
       <PageHero
         crumbs={[
-          { name: 'Rates', href: '/rates' },
-          { name: 'Lender & revert guide', href: '/rates/uae-mortgage-rates-eibor-revert-bible' },
+          { name: 'Banks', href: '/rates' },
+          { name: 'After the fixed years', href: '/rates/uae-mortgage-rates-eibor-revert-bible' },
         ]}
-        eyebrow="UAE mortgage framework"
-        title="UAE mortgage lenders: 24-bank directory, EIBOR revert margins & floor clauses"
-        capsule="Most UAE residential mortgages combine an initial fixed period (commonly 1, 2, 3 or 5 years) with a variable revert rate linked to published CBUAE EIBOR plus a contractual bank margin, subject to any minimum floor rate stated in your Final Offer Letter. Compare all 24 licensed lenders below and test written quotes in the calculator."
+        eyebrow="Rates explained"
+        title="After the fixed years: what your rate follows"
+        capsule="Most UAE mortgages fix the rate for one to five years. After that it is EIBOR, a rate the Central Bank publishes every working day, plus a margin that stays the same for the life of the loan. Many contracts also set a lowest rate, so your payment stops falling even if EIBOR drops."
       >
         <Disclosure dark />
       </PageHero>
 
-      <Section title="All 24 UAE mortgage lenders">
-        <RateTable />
+      <Section title="What each bank follows" intro="From the banks’ own documents. We show no rates, only the rules behind them.">
+        <AfterFixedTable />
+        <p className="bw-note mt-4">Read on {longDate(CHECKED)}. “Not published” means the bank’s document does not say, not that the answer is no. Each bank’s page lists the documents we used.</p>
       </Section>
 
       <Section
         id="margin-sensitivity"
         tone="mist"
-        title="Why the revert margin matters alongside the introductory rate"
-        intro="Two offers with similar introductory rates can diverge materially once the fixed period ends and the contractual EIBOR margin takes over."
+        title="Why the margin matters as much as the first rate"
+        intro="Two offers can start almost the same and end far apart. The margin decides what you pay once the fixed years are over."
       >
         <div className="card">
           <p className="mb-4 font-display text-lg font-semibold text-navy">
-            Illustrative 5-year cumulative interest across margin tiers (AED 1.5M loan)
+            Example: five years of interest at different margins, on an AED 1.5 million loan
           </p>
           <CostBars limit={5} />
         </div>
@@ -50,21 +55,21 @@ export default function Page() {
         </div>
       </Section>
 
-      <Section tone="mist" title="Reading a UAE Final Offer Letter">
+      <Section tone="mist" title="Three lines to find in your offer letter">
         <div className="max-w-3xl">
           <FaqList
             faqs={[
               {
-                q: 'What is a revert margin?',
-                a: 'The fixed percentage spread a lender adds to its chosen EIBOR benchmark (most commonly 3-Month EIBOR) once your initial fixed-rate period expires. It is defined in your Final Offer Letter for the remaining term of the loan.',
+                q: 'What is the margin after the fixed years?',
+                a: 'What the bank adds to EIBOR once your fixed years end. Most banks in the table above follow 3-month EIBOR; ADIB follows 1-month. The margin is written in your final offer letter and stays the same for the rest of the loan.',
               },
               {
-                q: 'What is a minimum floor rate?',
-                a: 'A contractual lower bound on your variable rate after reversion. Even if published EIBOR falls substantially, your total rate will not drop below the floor percentage written in your loan agreement.',
+                q: 'What is the lowest rate, or floor?',
+                a: 'A limit in the contract that your rate cannot fall below. If EIBOR drops a long way, your payment stops falling at that point. ADIB, Dubai Islamic Bank, FAB, Mashreq, National Bank of Fujairah, RAKBANK and Ajman Bank all mention one in their documents.',
               },
               {
-                q: 'Why do we not publish single fixed rates for each bank?',
-                a: 'UAE banks tier mortgage pricing by salary-transfer status, employer classification, residency, property value and campaign dates. Only a written Final Offer Letter issued after credit assessment confirms your binding rate and fees.',
+                q: 'Why do we not publish each bank’s rate?',
+                a: 'Because the public rate is rarely the one you are offered. Banks change it with your salary, employer, residency, the home and the month. Only a written final offer letter confirms your rate and fees, and we get yours in writing from more than one bank.',
               },
             ]}
           />

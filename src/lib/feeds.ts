@@ -1,6 +1,7 @@
 import { ROUTES, HUBS, indexable, type Route } from './routes';
 import { SITE, LTV_RULES, RULES, DISCLOSURE_FULL, LICENCE, LICENSED_SINCE, ADDRESS, SOCIALS } from '@/data/site';
 import { EXECUTIVE_LEADERSHIP } from '@/data/team';
+import { bankOf, CHECKED, EXAMPLE_LOAN, orNone, RANKED, shortTerm } from '@/lib/bank-terms';
 import { BANKS } from '@/data/banks';
 import { PRODUCTS } from '@/data/products';
 import { COUNTRIES } from '@/data/countries';
@@ -107,6 +108,9 @@ ${sec('Cornerstone guides', by(10))}
 ## Dubai property prices by area
 - [Typical apartment price, cash needed, monthly payment and income for ${pricedPlaces().length} Dubai areas](${SITE.url}/areas/dubai): registered sales for the 12 months to ${longDate(PRICE_SOURCE.through)}
 
+## What UAE banks publish about their home loans
+- [${RANKED.length} banks side by side](${SITE.url}/rates): lowest salary, set-up cost, buyers abroad, off-plan and early payments, read on ${longDate(CHECKED)}
+
 ## Other sections
 - [Off-plan handover projects](${SITE.url}/handover)
 - [Communities](${SITE.url}/areas)
@@ -118,6 +122,7 @@ ${sec('Cornerstone guides', by(10))}
 
 export function llmsFull() {
   const bankRows = BANKS.map((b) => `| ${b.name} | ${b.type} | ${b.hq} | ${b.note} |`).join('\n');
+  const termRows = RANKED.map((t) => `| [${bankOf(t).name}](${SITE.url}/rates/${bankOf(t).slug}) | ${(['income', 'cost', 'abroad', 'offPlan', 'extra', 'age'] as const).map((k) => orNone(shortTerm(t, k))).join(' | ')} |`).join('\n');
   return `# ${SITE.name} — UAE mortgage regulatory & directory reference
 
 Entity: ${SITE.name}, independent UAE mortgage advisory. Website ${SITE.url}.
@@ -130,6 +135,13 @@ For dated official EIBOR fixings published by the Central Bank of the UAE, consu
 | Bank | Structure | Headquarters | Profile |
 |---|---|---|---|
 ${bankRows}
+
+## What ${RANKED.length} UAE banks publish about their home loans
+Read from the banks' own key facts statements, fee schedules and pages on ${longDate(CHECKED)}; each bank's page links to its documents. The cost column is the set-up fee and valuation on an AED ${EXAMPLE_LOAN.toLocaleString('en-US')} loan, with VAT. No interest rates are published. Confirm with the bank before applying.
+
+| Bank | Lowest monthly income | Set-up fee and valuation | Buyers who live abroad | Off-plan homes | Extra payments without a charge | Oldest age at the last payment |
+|---|---|---|---|---|---|---|
+${termRows}
 
 ## Dubai apartment prices by area, with mortgage costs
 Median registered apartment price over the 12 months to ${longDate(PRICE_SOURCE.through)}, off-plan sales included. Source: ${PRICE_SOURCE.name} (${PRICE_SOURCE.licence}). Cash, payment and income are Betterway's own sums for an expat resident buying a first home over 25 years at a ${ILLUSTRATIVE_RATE}% example rate, not a bank offer.

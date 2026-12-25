@@ -19,8 +19,9 @@ const CHANGED: [prefix: string, day: string][] = [
   ['/llms', '2026-12-25'],
   ['/handover', latest('2026-12-25', records.dataThrough)],
   ['/advisory', '2026-12-10'],
-  ['/rates/compare/', '2026-12-24'],
-  ['/rates/', '2026-12-02'],
+  ['/rates', '2026-12-25'],
+  ['/mortgages/non-resident-', '2026-12-25'],
+  ['/mortgages/islamic-home-finance', '2026-12-25'],
   ['/docs/', '2026-12-02'],
   ['/hot-offers', '2026-12-18'],
 ];

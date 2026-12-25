@@ -109,6 +109,8 @@ the case so referrals and payouts are tracked in Betterway OS. Older `?agent=<BR
   `node scripts/update-area-prices.mjs <folder>`. The licence asks for the credit line under every table.
 - **Project prices, monthly:** ask Claude to run `node scripts/update-project-records.mjs`. It downloads the open files
   from `www.dubairealestatedata.com`, which the cloud environment must allow. Same credit rule.
+- **Bank terms, every three months:** ask Claude to open the links in `src/data/bank-terms.ts` again, correct what changed
+  and move `CHECKED`. Some banks refuse automated visits; open those in a browser and hand over the key facts statement.
 
 ### Off-site actions (business)
 1. **Google Business Profile:** claim or verify "Betterway Mortgage Broker L.L.C" at the licensed office address,
