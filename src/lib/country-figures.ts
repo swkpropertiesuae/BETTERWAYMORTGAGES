@@ -26,7 +26,7 @@ export function inCurrency(aed: number, code: string) {
   const sign = SIGN[code] ?? `${code} `;
   if (code === 'INR' && n >= 1e7) return `${sign}${+(n / 1e7).toFixed(2)} crore`;
   if (code === 'INR' && n >= 1e5) return `${sign}${+(n / 1e5).toFixed(2)} lakh`;
-  return sign + (n >= 1e6 ? `${+(n / 1e6).toFixed(2)} million` : n.toLocaleString('en-US'));
+  return sign + (n >= 1e6 ? `${+(n / 1e6).toFixed(2)} million` : n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }));
 }
 
 const SHARE = 60;
