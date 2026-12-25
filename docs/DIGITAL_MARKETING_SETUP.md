@@ -107,6 +107,8 @@ the case so referrals and payouts are tracked in Betterway OS. Older `?agent=<BR
 - **Sitemap dates:** `src/lib/lastmod.ts`. Change a section's date only when its text, links or figures change.
 - **Area prices, monthly:** ask Claude to fetch the area profiles from the Dubai Real Estate Data connector and run
   `node scripts/update-area-prices.mjs <folder>`. The licence asks for the credit line under every table.
+- **Project prices, monthly:** ask Claude to run `node scripts/update-project-records.mjs`. It downloads the open files
+  from `www.dubairealestatedata.com`, which the cloud environment must allow. Same credit rule.
 
 ### Off-site actions (business)
 1. **Google Business Profile:** claim or verify "Betterway Mortgage Broker L.L.C" at the licensed office address,

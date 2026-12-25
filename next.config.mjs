@@ -79,6 +79,17 @@ export const LEGACY_REDIRECTS = [
   ['/refinance', '/mortgages/mortgage-buyout-refinance'],
   ['/buyout', '/mortgages/mortgage-buyout-refinance'],
   ['/commercial-mortgage', '/advisory/commercial-property-finance'],
+  // Project pages that stood under the wrong developer until December 2026.
+  ['/handover/emaar/armani-beach-residences', '/handover/arada/armani-beach-residences'],
+  ['/handover/emaar/town-square-aria-fia-savannah', '/handover/nshama/town-square-aria-fia-savannah'],
+  ['/handover/meraas/jebel-ali-village-townhouses', '/handover/nakheel/jebel-ali-village-townhouses'],
+  ['/handover/nakheel/ghaf-woods-serra-cilia', '/handover/majid-al-futtaim/ghaf-woods-serra-cilia'],
+  ['/handover/aldar/acres-villas-dubailand', '/handover/meraas/acres-villas-dubailand'],
+  ['/handover/dubai-south/sun-city-dubailand', '/handover/damac/sun-city-dubailand'],
+  ['/handover/nikki-beach/nikki-beach-residences-al-marjan', '/handover/aldar/nikki-beach-residences-al-marjan'],
+  ['/handover/select-group/one-river-point-business-bay', '/handover/ellington/one-river-point-business-bay'],
+  ['/handover/omniyat/karl-lagerfeld-villas-meydan', '/handover/taraf/karl-lagerfeld-villas-meydan'],
+  ['/handover/lum1nar/lum1nar-vistara-jvc', '/handover/object-1/v1stara-house-lum1nar-towers'],
 ];
 
 // Clients and partners sign in and apply in the Betterway Hub. Query values such as ?ref= and ?invite= are passed on.

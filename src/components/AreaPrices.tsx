@@ -1,5 +1,5 @@
 // Registered prices and mortgage costs for one community: the header card, the price table and the cash breakdown.
-import { depositPct, homeCost, longDate, PRICE_SOURCE, TERM_YEARS, type AreaPlace } from '@/lib/area-costs';
+import { depositPct, homeCost, longDate, PRICE_SOURCE, TERM_YEARS, type AreaPlace, START_INCOME } from '@/lib/area-costs';
 import { ILLUSTRATIVE_RATE } from '@/lib/math';
 
 type Lang = 'en' | 'ar';
@@ -19,6 +19,7 @@ const COPY = {
     monthlyNote: `${ILLUSTRATIVE_RATE}% example, ${TERM_YEARS} years`,
     income: 'Income a bank looks for',
     incomeNote: 'a month, no other debts',
+    incomeStart: 'a month, where most banks start',
     sales: (n: number) => `${n0(n)} registered sales`,
     window: `12 months to ${longDate(PRICE_SOURCE.through)}`,
     home: 'Home',
@@ -37,7 +38,7 @@ const COPY = {
     other: 'Trustee office and bank valuation',
     total: 'Total cash needed',
     method:
-      'Typical means the median: half of the homes sold for more, half for less. Sales include homes still under construction, where a bank can lend up to 50%. Cash, payment and income are our own sums for an expat resident buying a first home; a bank may also charge an arrangement fee.',
+      'Typical means the median: half of the homes sold for more, half for less. Sales include homes still under construction, where a bank can lend up to 50%. Cash, payment and income are our own sums for an expat resident buying a first home; a bank may also charge an arrangement fee. Income is never shown below AED 15,000 a month, where most banks start.',
     source: 'Prices',
     licence: 'licence',
   },
@@ -50,6 +51,7 @@ const COPY = {
     monthlyNote: `مثال بنسبة ${ILLUSTRATIVE_RATE}% على ${TERM_YEARS} سنة`,
     income: 'الدخل الذي يطلبه البنك',
     incomeNote: 'شهرياً دون التزامات أخرى',
+    incomeStart: 'شهرياً، وهو ما تبدأ منه معظم البنوك',
     sales: (n: number) => `${n0(n)} عملية بيع مسجلة`,
     window: `خلال 12 شهراً حتى ${longDate(PRICE_SOURCE.through, 'ar')}`,
     home: 'المسكن',
@@ -68,7 +70,7 @@ const COPY = {
     other: 'مكتب أمين التسجيل وتقييم البنك',
     total: 'إجمالي النقد المطلوب',
     method:
-      'السعر المعتاد هو السعر الوسيط: نصف المساكن بيع بأكثر منه ونصفها بأقل. تشمل المبيعات عقارات قيد الإنشاء، وفيها يموّل البنك حتى 50% فقط. النقد والقسط والدخل من حساباتنا لمقيم وافد يشتري مسكنه الأول، وقد يضيف البنك رسوم ترتيب.',
+      'السعر المعتاد هو السعر الوسيط: نصف المساكن بيع بأكثر منه ونصفها بأقل. تشمل المبيعات عقارات قيد الإنشاء، وفيها يموّل البنك حتى 50% فقط. النقد والقسط والدخل من حساباتنا لمقيم وافد يشتري مسكنه الأول، وقد يضيف البنك رسوم ترتيب. ولا نعرض دخلاً أقل من 15,000 درهم شهرياً، وهو ما تبدأ منه معظم البنوك.',
     source: 'مصدر الأسعار',
     licence: 'الرخصة',
   },
@@ -81,7 +83,7 @@ export function AreaPriceCard({ place, lang = 'en', label }: { place: AreaPlace;
   const rows: [string, string, string][] = [
     [t.cash, near(c.cash.total), t.cashNote],
     [t.monthly, near(c.monthly), t.monthlyNote],
-    [t.income, near(c.income), t.incomeNote],
+    [t.income, near(c.income), c.income === START_INCOME ? t.incomeStart : t.incomeNote],
   ];
   return (
     <div className="bw-pricecard" data-area-price>

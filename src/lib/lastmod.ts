@@ -3,6 +3,7 @@
 // figures change. The first matching line wins. Pages that carry a dated figure take the figure's own date.
 import eibor from '@/data/eibor-snapshot.json';
 import prices from '@/data/area-prices.json';
+import records from '@/data/project-records.json';
 
 const latest = (...days: string[]) => days.sort()[days.length - 1];
 
@@ -16,7 +17,7 @@ const CHANGED: [prefix: string, day: string][] = [
   ['/insights', '2026-12-25'],
   ['/get-started', '2026-12-25'],
   ['/llms', '2026-12-25'],
-  ['/handover', '2026-12-10'],
+  ['/handover', latest('2026-12-25', records.dataThrough)],
   ['/advisory', '2026-12-10'],
   ['/rates/compare/', '2026-12-24'],
   ['/rates/', '2026-12-02'],

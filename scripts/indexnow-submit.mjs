@@ -29,6 +29,6 @@ if (!pages.length) {
     body: JSON.stringify({ host, key, keyLocation: `${origin}/indexnow-key.txt`, urlList: pages.map((p) => p.url) }),
     signal: AbortSignal.timeout(20_000),
   });
-  console.log(`Sent ${pages.length} pages changed since ${since || 'the start'}: HTTP ${res.status}`);
+  console.log(`Sent ${pages.length} pages changed since ${since || 'the start'}: HTTP ${res.status} ${(await res.text()).slice(0, 500)}`);
   if (!res.ok) process.exitCode = 1;
 }

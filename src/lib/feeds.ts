@@ -8,6 +8,7 @@ import { PROJECTS } from '@/data/handover';
 import { PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
 import { homeCost, longDate, PRICE_SOURCE, pricedPlaces } from './area-costs';
 import { ILLUSTRATIVE_RATE } from './math';
+import { handoverCost, projectRows, RECORD_SOURCE } from './project-records';
 import { lastmod } from './lastmod';
 
 export const text = (body: string, type = 'text/plain') => new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });
@@ -15,6 +16,12 @@ export const text = (body: string, type = 'text/plain') => new Response(body, { 
 export function urlset(paths: string[]) {
   const urls = paths.map((p) => `  <url><loc>${SITE.url}${p === '/' ? '' : p}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join('\n');
   return text(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'application/xml');
+}
+
+const hundreds = (n: number) => (Math.round(n / 100) * 100).toLocaleString('en-US');
+function projectLine({ project: p, developer, typical, sales }: ReturnType<typeof projectRows>[number]) {
+  const c = typical && handoverCost(typical.price, 50);
+  return `| [${p.name}](${SITE.url}/handover/${p.dev}/${p.slug}) | ${developer} | ${p.community} | ${typical ? typical.price.toLocaleString('en-US') : 'no figure'} | ${c ? hundreds(c.owed) : ''} | ${c ? hundreds(c.monthly) : ''} | ${sales || ''} |`;
 }
 
 export const mapPaths = (m: Route['map']) => [...ROUTES.filter((r) => r.map === m && indexable(r)).map((r) => r.path), ...(m === 'core' ? HUBS : [])];
@@ -144,8 +151,12 @@ ${COUNTRIES.map((c) => `- ${c.name} (${c.currency}): salaried (${c.salaried}); s
 ## Products
 ${PRODUCTS.map((p) => `### ${p.name} (${SITE.url}/mortgages/${p.slug})\n${p.capsule}`).join('\n\n')}
 
-## Off-plan handover communities & projects (${PROJECTS.length} tracked developments)
-${PROJECTS.map((p) => `- ${p.name} (${p.community})`).join('\n')}
+## Off-plan projects: prices and the last payment at handover (${PROJECTS.length} projects)
+Typical registered price over the 12 months to ${longDate(RECORD_SOURCE.through)}, in the project's building with the most sales; the middle of the latest sales where villas are registered by plot. Source: ${RECORD_SOURCE.name} (${RECORD_SOURCE.licence}). The last payment assumes half the price is left at handover; the monthly payment is Betterway's own sum over 25 years at a ${ILLUSTRATIVE_RATE}% example rate, not a bank offer.
+
+| Project | Developer | Community | Typical price (AED) | Half left at handover (AED) | Monthly payment (AED) | Registered sales |
+|---|---|---|---|---|---|---|
+${projectRows().map(projectLine).join('\n')}
 
 ## Downloadable PDF Dossiers (${PDF_RESOURCES.length} guides)
 ${PDF_RESOURCES.map((p) => `- ${p.title}: ${SITE.url}${p.file} (${p.subtitle})`).join('\n')}

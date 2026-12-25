@@ -23,5 +23,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Give Cloudflare time to publish
+        if: github.event_name == 'workflow_run'
         run: sleep 180
       - run: node scripts/indexnow-submit.mjs

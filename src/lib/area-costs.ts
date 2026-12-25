@@ -40,13 +40,17 @@ export const TERM_YEARS = 25;
 /** CBUAE caps for an expat resident's first home: 80% of the value up to AED 5M, 70% above. */
 export const depositPct = (price: number) => (price > 5_000_000 ? 30 : 20);
 
+/** Most banks start at AED 15,000 a month for expatriates (the FAQ on the home page says the same). */
+export const START_INCOME = 15_000;
+/** The monthly income a bank looks for: the stress-tested instalment within half of it, at most seven years' pay, and
+ *  never below the salary most banks start at. */
+export const incomeFor = (loan: number) => Math.max(START_INCOME, Math.ceil(Math.max(emi(loan, STRESS_RATE, TERM_YEARS) * 2, loan / 84) / 100) * 100);
+
 /** Buying at this price as an expat resident with a first home, over 25 years at the site's example rate. */
 export function homeCost(price: number) {
   const downPct = depositPct(price);
   const cash = cashToClose({ price, downPct });
-  // The income a bank looks for: the stress-tested instalment within half of it, and a loan of at most seven years' pay.
-  const income = Math.max(emi(cash.loan, STRESS_RATE, TERM_YEARS) * 2, cash.loan / 84);
-  return { downPct, cash, monthly: emi(cash.loan, ILLUSTRATIVE_RATE, TERM_YEARS), income: Math.ceil(income / 100) * 100 };
+  return { downPct, cash, monthly: emi(cash.loan, ILLUSTRATIVE_RATE, TERM_YEARS), income: incomeFor(cash.loan) };
 }
 
 /** Every place with registered prices, cheapest first. Two community pages cover two places each. */

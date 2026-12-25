@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation';
 import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid } from '@/components/ui';
 import Calculator from '@/components/calc/Calculator';
 import { AREA_GUIDES, COMMUNITIES, EMIRATES, AR_COMMUNITIES, communityBy, type Community } from '@/data/communities';
-import { PROJECTS } from '@/data/handover';
+import { PROJECTS, areasOf } from '@/data/handover';
 import { AreaPriceCard, AreaPriceTable, CashBreakdown, PriceSource, aedN, near } from '@/components/AreaPrices';
-import { areaPlaces, homeCost, longDate, PRICE_SOURCE, similarlyPriced } from '@/lib/area-costs';
+import { areaPlaces, homeCost, longDate, PRICE_SOURCE, similarlyPriced, START_INCOME } from '@/lib/area-costs';
 import { ILLUSTRATIVE_RATE } from '@/lib/math';
 import { communityFramework } from '@/lib/derive';
 import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
@@ -56,8 +56,7 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
   if (!c) notFound();
   const e = EMIRATES[c.emirate];
   const fw = communityFramework(c);
-  const key = c.name.split(/[ (&,]/)[0].toLowerCase();
-  const projects = PROJECTS.filter((p) => p.community.toLowerCase().includes(key)).slice(0, 6);
+  const projects = PROJECTS.filter((p) => areasOf(p).includes(c)).slice(0, 6);
   const places = areaPlaces(c.slug);
   const a = answer(c.slug);
   const similar = similarlyPriced(c.slug);
@@ -79,7 +78,7 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
           },
           {
             q: `What salary do I need for a mortgage in ${a.place.label}?`,
-            a: `Around ${near(homeCost(asked.price).income)} a month for a home at ${aedN(asked.price)}, if you have no other loans or cards. Banks test the payment at a higher rate and keep all your debts within 50% of your income, so existing debts raise the figure.`,
+            a: `${homeCost(asked.price).income === START_INCOME ? `About ${aedN(START_INCOME)} a month, where most banks start for expats. That is enough` : `Around ${near(homeCost(asked.price).income)} a month`} for a home at ${aedN(asked.price)}, if you have no other loans or cards. Banks test the payment at a higher rate and keep all your debts within 50% of your income, so existing debts raise the figure.`,
           },
         ]
       : []),
