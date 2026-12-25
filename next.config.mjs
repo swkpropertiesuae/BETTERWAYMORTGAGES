@@ -103,7 +103,20 @@ const HUB_REDIRECTS = [
   { source: '/partners/register', has: [{ type: 'query', key: 'invite' }], destination: `${HUB}?for=partner&do=apply` },
 ].map((r) => ({ ...r, permanent: false }));
 
+// Script files are named after their folder, e.g. app/(en)/mortgages/[slug]/page. Some office networks rewrite the
+// brackets in an address to %28 and %29; Cloudflare then redirects to the bracketed address, for ever, and the page
+// ends in "Application error". Plain names cannot be rewritten: app/_en_/mortgages/-slug-/page.
+const plainName = (name) => name.replace(/[()]/g, '_').replace(/[[\]]/g, '-').replace(/[^A-Za-z0-9._/-]/g, '_');
+
 export default {
+  webpack(config, { isServer, dev }) {
+    if (!isServer && !dev) {
+      const { filename } = config.output;
+      config.output.filename = (data, info) =>
+        (typeof filename === 'function' ? filename(data, info) : filename).replace('[name]', () => plainName(String(data.chunk.name ?? data.chunk.id)));
+    }
+    return config;
+  },
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   trailingSlash: false,
   poweredByHeader: false,

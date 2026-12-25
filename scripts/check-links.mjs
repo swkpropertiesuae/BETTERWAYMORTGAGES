@@ -1,4 +1,5 @@
-// Verifies every internal href in out/**/*.html resolves to an exported file. Usage: node scripts/check-links.mjs
+// Verifies every internal href in out/**/*.html resolves to an exported file, and that script files have plain names
+// (see plainName in next.config.mjs). Usage: node scripts/check-links.mjs
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 const out = path.resolve('.next/server/app');
@@ -21,4 +22,8 @@ for (const f of files) {
 }
 console.log(`${files.length} pages scanned, ${bad.size} broken internal links`);
 for (const [h, f] of bad) console.log(`  ${h}  (first seen in ${f})`);
-process.exit(bad.size ? 1 : 0);
+const odd = readdirSync('.next/static', { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
+  .map((e) => path.relative('.next/static', path.join(e.parentPath, e.name)).split(path.sep).join('/')).filter((f) => /[^A-Za-z0-9._/-]/.test(f));
+console.log(`${odd.length} script or style files with a name some networks would rewrite`);
+for (const f of odd.slice(0, 5)) console.log(`  ${f}`);
+process.exit(bad.size || odd.length ? 1 : 0);

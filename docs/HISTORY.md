@@ -5,6 +5,11 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **The site loads on networks that rewrite addresses.** Script files used to carry brackets from their folder names, such
+  as `app/(en)/mortgages/[slug]/page`. Some office networks turn brackets into `%28` or back; Cloudflare then redirected
+  to the first form without end and the visitor saw "Application error". `next.config.mjs` now gives the files plain names
+  (`app/_en_/mortgages/-slug-/page`), and `scripts/check-links.mjs` fails if a bracket comes back. Addresses of pages did
+  not change.
 - **Mortgage pages answer with figures.** The 14 mortgage types, the 25 pages for buyers abroad, the `/mortgages` index and
   the 11 Arabic pages are rewritten in plain words. Each opens with a worked sum and has tables by price or by bank. The
   text is in `src/data/products.ts` and `src/data/ar.ts`, the sums and tables in `src/lib/mortgage-figures.ts`. Country
