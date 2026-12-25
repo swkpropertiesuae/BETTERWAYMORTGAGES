@@ -7,10 +7,13 @@ import RateTable from '@/components/RateTable';
 import { PRODUCTS, productBy } from '@/data/products';
 import { COUNTRIES } from '@/data/countries';
 import { BANKS } from '@/data/banks';
+import { bankOf, RANKED } from '@/lib/bank-terms';
 import { toolBy } from '@/data/tools';
 import { SITE } from '@/data/site';
 import { AR_PRODUCTS } from '@/data/ar';
 import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
+
+const LEND_ABROAD = RANKED.filter((t) => t.abroad?.ok).map(bankOf);
 
 export const dynamicParams = false;
 const NR = 'non-resident-';
@@ -151,8 +154,8 @@ function CountryPage({ slug, c }: { slug: string; c: (typeof COUNTRIES)[number] 
         <p className="lead mt-8 max-w-3xl">{c.note}</p>
       </Section>
 
-      <Section tone="mist" title="UAE mortgage lender directory">
-        <RateTable limit={10} />
+      <Section tone="mist" title="Banks that lend to buyers who live abroad" intro={`These ${LEND_ABROAD.length} banks say so in their own documents. Which countries they accept is decided case by case, so ask about ${c.name} first.`}>
+        <RateTable banks={LEND_ABROAD} />
       </Section>
 
       <Section title="Model property cash flow & closing costs">
