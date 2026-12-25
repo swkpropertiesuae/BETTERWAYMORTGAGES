@@ -7,8 +7,8 @@ a variable or a deployment step.
 
 - **Bank pages show what each bank publishes.** 15 of the 24 bank pages now open with the bank's own terms: lowest
   income, loan size, age limits, buyers abroad, off-plan, fees worked out on an AED 1.5 million loan, early payments and
-  insurance, each with a link to the document it came from. `/rates` puts 13 banks side by side; the ten two-bank pages
-  compare the pair; the salary transfer, life cover and fixed-years guides carry a table by bank; the 25 country pages
+  insurance, each with a link to the document it came from. `/rates` puts 13 banks side by side; four two-bank
+  pages say which bank fits whom, and six show one bank's answers because the other could not be read; the salary transfer, life cover and fixed-years guides carry a table by bank; the 25 country pages
   list the banks that lend abroad; the Arabic bank pages show the same figures. The terms sit in `src/data/bank-terms.ts`
   and the sums in `src/lib/bank-terms.ts`. Interest and profit rates are still never published, and a test guards that.
   Seven banks could not be read (their sites refuse automated visits or did not answer), so their pages show no figures
