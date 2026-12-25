@@ -1,11 +1,37 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHero, Section, Facts, FaqList, CtaBand, LinkGrid } from '@/components/ui';
 import Calculator from '@/components/calc/Calculator';
-import { COMMUNITIES, EMIRATES, AR_COMMUNITIES, communityBy } from '@/data/communities';
+import { AREA_GUIDES, COMMUNITIES, EMIRATES, AR_COMMUNITIES, communityBy, type Community } from '@/data/communities';
 import { PROJECTS } from '@/data/handover';
+import { AreaPriceCard, AreaPriceTable, CashBreakdown, PriceSource, aedN, near } from '@/components/AreaPrices';
+import { areaPlaces, homeCost, longDate, PRICE_SOURCE, similarlyPriced } from '@/lib/area-costs';
+import { ILLUSTRATIVE_RATE } from '@/lib/math';
 import { communityFramework } from '@/lib/derive';
 import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
+
+/** The two sentences search engines and assistants quote: price, cash, monthly payment, source and date. */
+function answer(slug: string) {
+  const place = areaPlaces(slug)[0];
+  if (!place) return null;
+  const cost = homeCost(place.price);
+  return { place, cost, through: longDate(PRICE_SOURCE.through) };
+}
+
+function meta(c: Community) {
+  const e = EMIRATES[c.emirate];
+  const a = answer(c.slug);
+  return a
+    ? {
+        title: fitTitle(`${c.name} Mortgage: Home Prices & Monthly Cost`),
+        description: fitDescription(`A typical ${a.place.label} apartment sells for ${aedN(a.place.price)}. See the deposit, fees, monthly payment and income you need, from registered sales.`),
+      }
+    : {
+        title: fitTitle(`${c.name} Mortgage Guide — Deposit, Fees & Transfer Rules`),
+        description: fitDescription(`Buying in ${c.name} (${e.name}) with a UAE mortgage: how much a bank can lend, ${e.regulator} transfer rules, developers and a budget calculator.`),
+      };
+}
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COMMUNITIES.map((c) => ({ emirate: c.emirate, community: c.slug }));
@@ -13,16 +39,15 @@ export const generateStaticParams = () => COMMUNITIES.map((c) => ({ emirate: c.e
 export async function generateMetadata({ params }: { params: Promise<{ emirate: string; community: string }> }): Promise<Metadata> {
   const { emirate, community } = await params;
   const c = communityBy(emirate, community);
-  return c
-    ? {
-        title: fitTitle(`${c.name} Mortgage Guide — ${EMIRATES[c.emirate].name} Freehold Financing & Closing Costs`),
-        description: fitDescription(`Buying in ${c.name} (${EMIRATES[c.emirate].name}) with a UAE mortgage: CBUAE LTV limits, ${EMIRATES[c.emirate].regulator} transfer rules, developers and budget calculator.`),
-        alternates: {
-          canonical: `/areas/${emirate}/${community}`,
-          ...(AR_COMMUNITIES.includes(c.slug) ? { languages: hreflang(`/areas/${emirate}/${community}`, { 'ar-AE': `/ar/areas/${emirate}/${community}` }) } : {}),
-        }, openGraph: pageOg(fitTitle(`${c.name} Mortgage Guide — ${EMIRATES[c.emirate].name} Freehold Financing & Closing Costs`), fitDescription(`Buying in ${c.name} (${EMIRATES[c.emirate].name}) with a UAE mortgage: CBUAE LTV limits, ${EMIRATES[c.emirate].regulator} transfer rules, developers and budget calculator.`), `/areas/${emirate}/${community}`),
-      }
-    : {};
+  if (!c) return {};
+  const path = `/areas/${emirate}/${community}`;
+  const { title, description } = meta(c);
+  return {
+    title,
+    description,
+    alternates: { canonical: path, ...(AR_COMMUNITIES.includes(c.slug) ? { languages: hreflang(path, { 'ar-AE': `/ar${path}` }) } : {}) },
+    openGraph: pageOg(title, description, path),
+  };
 }
 
 export default async function Page({ params }: { params: Promise<{ emirate: string; community: string }> }) {
@@ -33,7 +58,40 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
   const fw = communityFramework(c);
   const key = c.name.split(/[ (&,]/)[0].toLowerCase();
   const projects = PROJECTS.filter((p) => p.community.toLowerCase().includes(key)).slice(0, 6);
+  const places = areaPlaces(c.slug);
+  const a = answer(c.slug);
+  const similar = similarlyPriced(c.slug);
   const nearby = COMMUNITIES.filter((x) => x.emirate === c.emirate && x.slug !== c.slug && x.stock === c.stock).slice(0, 4);
+  const rented = places.find((p) => p.rent);
+  const oneBed = places[0]?.beds.find((b) => b.beds === 1);
+  const asked = oneBed ?? places[0];
+
+  const faqs = [
+    ...(a && asked
+      ? [
+          {
+            q: `How much does a ${oneBed ? 'one-bedroom apartment' : 'typical apartment'} in ${a.place.label} cost per month with a mortgage?`,
+            a: `About ${near(homeCost(asked.price).monthly)} a month. That is for a home at the typical price of ${aedN(asked.price)}, a ${homeCost(asked.price).downPct}% deposit, 25 years and an example rate of ${ILLUSTRATIVE_RATE}%. Your own rate depends on your bank and profile.`,
+          },
+          {
+            q: `How much cash do I need to buy in ${a.place.label}?`,
+            a: `About ${near(homeCost(asked.price).cash.total)} for a home at ${aedN(asked.price)}: a deposit of ${aedN(homeCost(asked.price).cash.down)}, plus about ${near(homeCost(asked.price).cash.fees)} in Land Department, agency, registration and valuation costs. This is for an expat resident buying a first home. UAE nationals can put down 15% up to AED 5M.`,
+          },
+          {
+            q: `What salary do I need for a mortgage in ${a.place.label}?`,
+            a: `Around ${near(homeCost(asked.price).income)} a month for a home at ${aedN(asked.price)}, if you have no other loans or cards. Banks test the payment at a higher rate and keep all your debts within 50% of your income, so existing debts raise the figure.`,
+          },
+        ]
+      : []),
+    {
+      q: `Can expats and non-residents get a mortgage in ${c.name}?`,
+      a: `Yes. ${c.name} is a freehold area. Expat residents can borrow up to 80% on a first home up to AED 5M and 70% above that. Non-residents can apply too, usually with a larger deposit; the amount depends on the bank.`,
+    },
+    {
+      q: `How do banks value homes in ${c.name}?`,
+      a: `Once you and the seller have signed the contract${c.emirate === 'dubai' ? ' (Form F)' : ''}, the bank sends an approved valuer, who compares the home with recent registered sales. The bank lends against the lower of the price and the valuation, so ask for a valuation clause before you hand over a deposit cheque.`,
+    },
+  ];
 
   return (
     <>
@@ -44,11 +102,60 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
           { name: c.name, href: `/areas/${c.emirate}/${c.slug}` },
         ]}
         eyebrow={`${e.name} · ${c.stock}`}
-        title={`Buying in ${c.name} with a UAE mortgage: CBUAE rules & closing costs`}
-        capsule={`${c.name} is a designated freehold community in ${e.name} registered under ${e.regulator}, featuring ${c.stock.toLowerCase()} by developers including ${c.devs}. Completed properties qualify for statutory CBUAE first-home financing up to 80% LTV for expat residents and 85% LTV for UAE Nationals, subject to bank property valuation and 50% DBR.`}
+        title={a ? `Buying in ${c.name} with a mortgage: what it really costs` : `Buying in ${c.name} with a mortgage: deposit, fees and transfer rules`}
+        capsule={
+          a
+            ? `A typical apartment in ${a.place.label} sold for ${aedN(a.place.price)} in the 12 months to ${a.through}. An expat resident buying a first home at that price needs about ${near(a.cost.cash.total)} in cash, fees included, then pays about ${near(a.cost.monthly)} a month at a ${ILLUSTRATIVE_RATE}% example rate.`
+            : `${c.name} is a freehold community in ${e.name}, registered with the ${e.regulator}, with ${c.stock === 'Mixed' ? 'apartments and villas' : c.stock.toLowerCase()} by ${c.devs}. On a finished first home up to AED 5M, a bank can lend expat residents up to 80% of the value and UAE nationals up to 85%.`
+        }
+        aside={a ? <AreaPriceCard place={a.place} /> : undefined}
       />
 
-      <Section title={`${c.name} financing & registration framework`}>
+      {a && (
+        <Section
+          id="prices"
+          title={`What homes in ${places.map((p) => p.label).join(' and ')} sell for`}
+          intro="Registered sales from the Dubai Land Department, with the cash, monthly payment and income each home would take."
+        >
+          <AreaPriceTable places={places} />
+          <PriceSource url={a.place.url} />
+        </Section>
+      )}
+
+      {a && (
+        <Section tone="mist" title={`Where the cash goes on a ${aedN(a.place.price)} home`}>
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
+            <CashBreakdown price={a.place.price} />
+            <div className="space-y-5 text-[16px] leading-relaxed text-[#4a5568]">
+              <p>
+                The deposit is {a.cost.downPct}% because {a.cost.downPct === 20 ? 'banks can lend expat residents up to 80% on a first home up to AED 5M' : 'above AED 5M banks can lend expat residents up to 70% on a first home'}. The rest is
+                fees you pay once, in the weeks around the transfer. They come to about {near(a.cost.cash.fees)} here, and they can’t be added to the loan.
+              </p>
+              {a.place.low && a.place.high && (
+                <p>
+                  Prices vary widely by building and view: the middle half of {a.place.label} sales fell between {aedN(a.place.low)} and {aedN(a.place.high)}.
+                  {a.place.sqft ? ` The typical price per square foot was ${aedN(a.place.sqft)}.` : ''}
+                </p>
+              )}
+              {!a.place.low && a.place.sqft && <p>The typical price per square foot was {aedN(a.place.sqft)}.</p>}
+              {AREA_GUIDES[c.slug] && (
+                <p>
+                  New to the area? Read our{' '}
+                  <Link href={`/insights/${AREA_GUIDES[c.slug]}`} className="font-medium text-[#0e6954] underline underline-offset-2">{a.place.label} mortgage guide</Link>.
+                </p>
+              )}
+              {rented?.rent && (
+                <p>
+                  Renting instead? A typical new apartment lease in {rented.label} was {aedN(rented.rent)} a year, about {near(rented.rent / 12)} a month. Compare the two with the{' '}
+                  <Link href="/calculators/rent-vs-buy-dubai" className="font-medium text-[#0e6954] underline underline-offset-2">rent or buy calculator</Link>.
+                </p>
+              )}
+            </div>
+          </div>
+        </Section>
+      )}
+
+      <Section title={`The rules for buying in ${c.name}`}>
         <Facts
           facts={[
             ['Property stock', fw.stock],
@@ -60,13 +167,13 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
           ]}
         />
         <p className="mt-4 text-xs text-slate">
-          Lenders base mortgage LTV on the lower of the agreed purchase price or an independent RERA/bank-panel property valuation.
+          Banks lend against the lower of the agreed price and their own valuation.
         </p>
       </Section>
 
-      <Section tone="mist" title={`Calculate repayments & upfront costs for ${c.name}`}>
+      <Section tone="mist" title={`Put in your own numbers for ${c.name}`}>
         <div className="bw-surface p-5 sm:p-8">
-          <Calculator slug="mortgage-calculator" />
+          <Calculator slug="mortgage-calculator" {...(a ? { initial: { price: Math.round(a.place.price / 50_000) * 50_000, down: a.cost.downPct } } : {})} />
         </div>
       </Section>
 
@@ -78,30 +185,19 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
 
       <Section tone={projects.length ? 'mist' : 'white'} title={`${c.name} mortgage FAQ`}>
         <div className="max-w-3xl">
-          <FaqList
-            faqs={[
-              {
-                q: `Can expats and non-residents get a mortgage in ${c.name}?`,
-                a: `Yes. ${c.name} is a designated freehold area. UAE expat residents can apply up to the statutory 80% CBUAE first-home LTV cap (70% above AED 5M), while non-resident eligibility and LTV depend on individual bank credit policy.`,
-              },
-              {
-                q: `How do banks value properties in ${c.name}?`,
-                a: 'Once a Memorandum of Understanding (Form F in Dubai) is signed, the lending bank instructs an accredited valuation firm to inspect the unit and review recent comparable land-registry transfers. Include a valuation protection clause in your purchase contract before handing over a deposit cheque.',
-              },
-            ]}
-          />
+          <FaqList faqs={faqs} />
         </div>
       </Section>
 
-      {nearby.length > 0 && (
-        <Section tone={projects.length ? 'white' : 'mist'} title={`Other ${e.name} communities`}>
+      {(similar.length > 0 || nearby.length > 0) && (
+        <Section tone={projects.length ? 'white' : 'mist'} title={similar.length ? 'Areas with similar prices' : `Other ${e.name} communities`} action={similar.length ? { label: 'All Dubai prices', href: '/areas/dubai' } : undefined}>
           <LinkGrid
             cols={4}
-            links={nearby.map((x) => ({
-              title: x.name,
-              body: `${x.stock} · ${x.devs}`,
-              href: `/areas/${x.emirate}/${x.slug}`,
-            }))}
+            links={
+              similar.length
+                ? similar.map((x) => ({ title: x.community.name, body: `Typical apartment ${aedN(x.place.price)}`, href: `/areas/${x.community.emirate}/${x.community.slug}` }))
+                : nearby.map((x) => ({ title: x.name, body: `${x.stock} · ${x.devs}`, href: `/areas/${x.emirate}/${x.slug}` }))
+            }
           />
         </Section>
       )}

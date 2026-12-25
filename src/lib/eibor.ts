@@ -100,5 +100,7 @@ export function fixingFromInput(input: FixingInput, now = Date.now()): Fixing {
 /** Adds fixings, or corrects the ones already saved for those dates, keeping the newest HISTORY_DAYS in date order. */
 export function mergeFixings(history: Fixing[], added: Fixing[]): Fixing[] {
   const byDate = new Map([...history, ...added].map((r) => [r.date, r]));
-  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-HISTORY_DAYS);
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-HISTORY_DAYS)
+    // One field order whatever the source, so the same rates always save as the same file.
+    .map(({ date, valueDate, overnight, oneMonth, threeMonth, sixMonth, oneYear }) => ({ date, valueDate, overnight, oneMonth, threeMonth, sixMonth, oneYear }));
 }

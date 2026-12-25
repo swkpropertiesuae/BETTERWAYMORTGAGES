@@ -6,15 +6,38 @@ import { PRODUCTS } from '@/data/products';
 import { COUNTRIES } from '@/data/countries';
 import { PROJECTS } from '@/data/handover';
 import { PDF_RESOURCES, SEO_TOPICS } from '@/data/seo-topics';
+import { homeCost, longDate, PRICE_SOURCE, pricedPlaces } from './area-costs';
+import { ILLUSTRATIVE_RATE } from './math';
+import { lastmod } from './lastmod';
 
 export const text = (body: string, type = 'text/plain') => new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });
 
 export function urlset(paths: string[]) {
-  const urls = paths.map((p) => `  <url><loc>${SITE.url}${p === '/' ? '' : p}</loc><lastmod>${SITE.asOfISO}</lastmod></url>`).join('\n');
+  const urls = paths.map((p) => `  <url><loc>${SITE.url}${p === '/' ? '' : p}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join('\n');
   return text(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'application/xml');
 }
 
 export const mapPaths = (m: Route['map']) => [...ROUTES.filter((r) => r.map === m && indexable(r)).map((r) => r.path), ...(m === 'core' ? HUBS : [])];
+
+const INSIGHT_PATHS = ['/insights', '/downloads', '/hot-offers', '/get-started', '/concierge', '/hub', '/edge', ...SEO_TOPICS.map((t) => `/insights/${t.slug}`), ...PDF_RESOURCES.map((p) => p.file)];
+
+/** Every XML sitemap and the pages in it. */
+export const SITEMAPS: Record<string, string[]> = {
+  core: mapPaths('core'),
+  banks: mapPaths('banks'),
+  handover: mapPaths('handover'),
+  communities: mapPaths('communities'),
+  ar: mapPaths('ar'),
+  insights: INSIGHT_PATHS,
+};
+
+/** One line per community with registered prices, for the AI reference files. */
+const priceRows = () =>
+  pricedPlaces().map(({ community, place }) => {
+    const c = homeCost(place.price);
+    const near = (n: number) => (Math.round(n / 100) * 100).toLocaleString('en-US');
+    return `| [${place.label}](${SITE.url}/areas/dubai/${community.slug}) | ${place.price.toLocaleString('en-US')} | ${near(c.cash.total)} | ${near(c.monthly)} | ${near(c.income)} | ${place.sales.toLocaleString('en-US')} |`;
+  });
 
 export function llms() {
   const sec = (h: string, rows: Route[]) => `## ${h}\n${rows.map((r) => `- [${r.title}](${SITE.url}${r.path})`).join('\n')}`;
@@ -74,6 +97,9 @@ ${sec('Cornerstone guides', by(10))}
 - [Betterway Hub: apply, sign in, documents and progress](${SITE.hubUrl})
 - [BetterDesk — Priority 24-Bank Advisory](${SITE.url}/hot-offers)
 
+## Dubai property prices by area
+- [Typical apartment price, cash needed, monthly payment and income for ${pricedPlaces().length} Dubai areas](${SITE.url}/areas/dubai): registered sales for the 12 months to ${longDate(PRICE_SOURCE.through)}
+
 ## Other sections
 - [Off-plan handover projects](${SITE.url}/handover)
 - [Communities](${SITE.url}/areas)
@@ -88,7 +114,7 @@ export function llmsFull() {
   return `# ${SITE.name} — UAE mortgage regulatory & directory reference
 
 Entity: ${SITE.name}, independent UAE mortgage advisory. Website ${SITE.url}.
-Fees and remuneration: confirm all broker fees and lender remuneration in writing. Do not infer a fee policy or regulatory licence from this website.
+Licence: ${LICENCE.activity}, ${LICENCE.authority}, licence no. ${LICENCE.number}. The lending bank pays our commission once a mortgage completes; clients pay no advisory fee (${SITE.url}/how-we-get-paid).
 
 ## Official CBUAE EIBOR benchmark
 For dated official EIBOR fixings published by the Central Bank of the UAE, consult ${SITE.url}/rates/eibor-live-tracker or ${SITE.url}/api/market/eibor. Individual mortgage pricing is determined by each bank's written Final Offer Letter.
@@ -97,6 +123,13 @@ For dated official EIBOR fixings published by the Central Bank of the UAE, consu
 | Bank | Structure | Headquarters | Profile |
 |---|---|---|---|
 ${bankRows}
+
+## Dubai apartment prices by area, with mortgage costs
+Median registered apartment price over the 12 months to ${longDate(PRICE_SOURCE.through)}, off-plan sales included. Source: ${PRICE_SOURCE.name} (${PRICE_SOURCE.licence}). Cash, payment and income are Betterway's own sums for an expat resident buying a first home over 25 years at a ${ILLUSTRATIVE_RATE}% example rate, not a bank offer.
+
+| Area | Typical price (AED) | Cash needed (AED) | Monthly payment (AED) | Monthly income needed (AED) | Registered sales |
+|---|---|---|---|---|---|
+${priceRows().join('\n')}
 
 ## Statutory CBUAE & DLD framework
 ${LTV_RULES.map((l) => `- ${l.profile}: max LTV ${l.ltv} (min down payment ${l.down})`).join('\n')}

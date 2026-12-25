@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { PageHero, Section, LinkGrid, CtaBand } from '@/components/ui';
 import { COMMUNITIES, EMIRATES, type Emirate } from '@/data/communities';
+import { aedN } from '@/components/AreaPrices';
+import { areaPlaces } from '@/lib/area-costs';
 import { fitTitle, fitDescription, pageOg } from '@/lib/seo-meta';
 
 export const metadata: Metadata = {
@@ -24,7 +26,7 @@ export default function Page() {
             cols={4}
             links={COMMUNITIES.filter((c) => c.emirate === k).map((c) => ({
               title: c.name,
-              body: `${c.stock} · ${c.devs}`,
+              body: areaPlaces(c.slug).length ? `Typical apartment ${aedN(areaPlaces(c.slug)[0].price)}` : `${c.stock} · ${c.devs}`,
               href: `/areas/${k}/${c.slug}`,
             }))}
           />

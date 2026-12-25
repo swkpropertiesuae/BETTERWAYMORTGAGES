@@ -1,3 +1,4 @@
+import { lastmod } from '@/lib/lastmod';
 import { SITE, LTV_RULES, RULES, BENCH } from '@/data/site';
 import { BANKS } from '@/data/banks';
 import { COMMUNITIES } from '@/data/communities';
@@ -9,7 +10,7 @@ export const dynamic = 'force-static';
 export const GET = () => {
   const payload = {
     schema: `${SITE.url}/schemas/aeo-knowledge-v1`,
-    updatedAt: SITE.asOfISO,
+    updatedAt: lastmod('/llms-full.txt'),
     entity: {
       name: SITE.name,
       legalName: SITE.legalName,

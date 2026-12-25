@@ -12,7 +12,21 @@ export const metadata: Metadata = {
 
 export default function GetStartedPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
+    // The form reads the address bar, so it renders in the browser. The heading is sent with the page.
+    <Suspense
+      fallback={
+        <div className="min-h-screen">
+          <section className="bw-pagehero">
+            <div className="bw-ph-main wrap py-10 lg:py-12">
+              <h1 className="max-w-3xl">Free 60-second eligibility check</h1>
+              <p className="mt-4 max-w-2xl text-[16.5px] leading-relaxed text-[#4a5568]">
+                Six short steps. Your answers build a CBUAE and 24-bank mortgage dossier. No credit check, no commitment.
+              </p>
+            </div>
+          </section>
+        </div>
+      }
+    >
       <PreApprovalWizard />
     </Suspense>
   );

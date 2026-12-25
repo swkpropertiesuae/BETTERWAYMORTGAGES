@@ -14,6 +14,7 @@ export function ArHero({
   capsule,
   en,
   children,
+  aside,
 }: {
   crumbs: [string, string][];
   eyebrow?: string;
@@ -21,6 +22,8 @@ export function ArHero({
   capsule: string;
   en?: string;
   children?: ReactNode;
+  /** Replaces the standard panel beside the heading. */
+  aside?: ReactNode;
 }) {
   const all: [string, string][] = [[AR_UI.home, '/ar'], ...crumbs];
   return (
@@ -94,7 +97,7 @@ export function ArHero({
               </div>
             </div>
             <div className="min-w-0">
-              <InnerHeroShowcase isAr />
+              {aside ?? <InnerHeroShowcase isAr />}
             </div>
           </div>
         </div>

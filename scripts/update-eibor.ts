@@ -53,7 +53,7 @@ if (env.EIBOR_DATE?.trim()) {
   }
   const history = mergeFixings(current.history, found);
   let latest = current.latest;
-  if (JSON.stringify(history) === JSON.stringify(current.history)) console.log(`Nothing new. The saved fixing stays ${latest.date}.`);
+  if (JSON.stringify(history) === JSON.stringify(mergeFixings(current.history, []))) console.log(`Nothing new. The saved fixing stays ${latest.date}.`);
   else { latest = save(history); console.log(`Snapshot updated: ${current.latest.date} -> ${latest.date} (3M ${latest.threeMonth}%).`); }
 
   const age = Math.floor((Date.now() - Date.parse(latest.date + 'T00:00:00Z')) / 86400000);
