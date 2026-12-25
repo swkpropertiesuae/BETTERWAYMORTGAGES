@@ -2,6 +2,7 @@
 // trusting a sitemap whose dates move without a change, so edit a line here only when that section's text, links or
 // figures change. The first matching line wins. Pages that carry a dated figure take the figure's own date.
 import eibor from '@/data/eibor-snapshot.json';
+import exchange from '@/data/exchange-rates.json';
 import prices from '@/data/area-prices.json';
 import records from '@/data/project-records.json';
 
@@ -13,15 +14,18 @@ const CHANGED: [prefix: string, day: string][] = [
   ['/ar/areas', latest('2026-12-25', prices.dataThrough)],
   ['/ar/rates', '2026-12-25'],
   ['/ar/calculators', '2026-12-25'],
-  ['/ar/mortgages', '2026-12-10'],
+  ['/ar/mortgages', '2026-12-25'],
   ['/insights', '2026-12-25'],
   ['/get-started', '2026-12-25'],
   ['/llms', '2026-12-25'],
   ['/handover', latest('2026-12-25', records.dataThrough)],
   ['/advisory', '2026-12-10'],
   ['/rates', '2026-12-25'],
-  ['/mortgages/non-resident-', '2026-12-25'],
-  ['/mortgages/islamic-home-finance', '2026-12-25'],
+  ['/mortgages/non-resident-', latest('2026-12-25', prices.dataThrough, exchange.date)],
+  ['/mortgages', '2026-12-25'],
+  ['/affordability', '2026-12-25'],
+  ['/calculators/golden-visa-mortgage-calculator', '2026-12-25'],
+  ['/calculators/buyout-refinance-savings', '2026-12-25'],
   ['/docs/', '2026-12-02'],
   ['/hot-offers', '2026-12-18'],
 ];

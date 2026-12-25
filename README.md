@@ -61,6 +61,8 @@ How the site and Betterway OS connect, and how that connection is secured, is in
 | Products, banks, calculators, projects, communities, countries | `src/data/*.ts` |
 | Mortgage maths | `src/lib/math.ts` |
 | Registered prices by area, and the sums built on them | `src/data/area-prices.json`, `src/lib/area-costs.ts` |
+| Mortgage pages: text, then tables and sums | `src/data/products.ts`, `src/data/countries.ts`, `src/lib/mortgage-figures.ts`, `src/lib/country-figures.ts` |
+| Exchange rates for buyers abroad | `src/data/exchange-rates.json` |
 | What each bank publishes about its home loans (never rates), and the comparisons | `src/data/bank-terms.ts`, `src/lib/bank-terms.ts` |
 | Off-plan projects: the list, the official sales records, and the handover sums | `src/data/handover.ts`, `src/data/project-records.json`, `src/lib/project-records.ts` |
 | Route inventory (371 URLs; feeds the sitemaps and `/sitemap`) | `src/lib/routes.ts` |

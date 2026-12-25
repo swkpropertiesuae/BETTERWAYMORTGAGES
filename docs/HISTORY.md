@@ -5,6 +5,19 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Mortgage pages answer with figures.** The 14 mortgage types, the 25 pages for buyers abroad, the `/mortgages` index and
+  the 11 Arabic pages are rewritten in plain words. Each opens with a worked sum and has tables by price or by bank. The
+  text is in `src/data/products.ts` and `src/data/ar.ts`, the sums and tables in `src/lib/mortgage-figures.ts`. Country
+  pages show costs in the buyer's currency, the money and tax rules at home with a link to each official page
+  (`src/data/countries.ts`), and our office hours on their clock (`src/lib/country-figures.ts`). A rule that could not be
+  found on an official page is left out. Exchange rates come from the European Central Bank
+  (`src/data/exchange-rates.json`, refreshed with `node scripts/update-exchange-rates.mjs`); currencies fixed to the
+  dollar use their official rate, and the rest show US dollars.
+- **Switching costs are complete.** The buyout calculator left out the trustee office (AED 4,200) and the valuation
+  (AED 3,150). It now counts both, so break-even comes later: 12 months instead of 8 on the example in the tests.
+- **Golden Visa wording corrected.** The Dubai Land Department's page mentions a bank letter showing AED 2 million paid on
+  a mortgaged home, while its terms name no minimum. Pages, the calculator and the chat answer now say both and tell the
+  buyer to ask first. The fees follow the department's list.
 - **Bank pages show what each bank publishes.** 15 of the 24 bank pages now open with the bank's own terms: lowest
   income, loan size, age limits, buyers abroad, off-plan, fees worked out on an AED 1.5 million loan, early payments and
   insurance, each with a link to the document it came from. `/rates` puts 13 banks side by side; four two-bank

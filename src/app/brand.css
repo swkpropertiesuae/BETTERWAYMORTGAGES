@@ -4856,6 +4856,7 @@ html[lang='ar'] .nxh-eyebrow--claim {
 .bw-pricecard dt { font-size: 14.5px; font-weight: 600; }
 .bw-pricecard dt span { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: rgba(255, 255, 255, 0.68); }
 .bw-pricecard dd { font-size: 18px; font-weight: 700; white-space: nowrap; }
+[data-figure-panel] dd { white-space: normal; text-align: end; }
 
 .bw-pricetable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .bw-pricetable thead th {

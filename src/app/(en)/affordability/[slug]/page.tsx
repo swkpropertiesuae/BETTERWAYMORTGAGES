@@ -156,7 +156,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {a.golden && (
         <Section title="Golden Visa property threshold">
           <p className="lead max-w-3xl">
-            At AED 2,000,000 or above, the purchase price meets the statutory Dubai real estate investor threshold. Mortgaged properties generally require a lender No-Objection Certificate alongside Title Deed or registered Oqood documentation; confirm current application fees and eligibility rules directly with DLD and ICP/GDRFA.{' '}
+            A home bought for AED 2 million or more meets the price rule for a 10-year Golden Visa. If it has a mortgage, the Dubai Land Department asks for a bank letter, and its page mentions AED 2 million paid. Ask the department how much you must have paid before you count on the visa.{' '}
             <Link className="text-teal underline" href="/mortgages/golden-visa-mortgage">
               Read the Golden Visa mortgage guide
             </Link>

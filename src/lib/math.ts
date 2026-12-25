@@ -73,13 +73,20 @@ export function borrowingPower({ salary, existingEmis, cardLimits, ccFactor = 5,
 /** CBUAE early settlement cap: 1% or AED 10,000, whichever is lower, + 5% VAT. */
 export const earlySettlementFee = (balance: number) => Math.min(balance * 0.01, 10_000) * 1.05;
 
+/** Registering the new bank's mortgage: 0.25% of the loan with AED 290 of small fees, and the trustee office (AED 4,000 + VAT). */
+export const REGISTER_MORTGAGE = (loan: number) => loan * 0.0025 + 290 + 4200;
+export const VALUATION_ALLOWANCE = 3150;
+/** What moving a loan to another bank costs: the old bank's fee, the new registration, a valuation and any set-up fee. */
+export const switchingCost = (balance: number, newBankFeePct = 0) =>
+  earlySettlementFee(balance) + REGISTER_MORTGAGE(balance) + VALUATION_ALLOWANCE + balance * (newBankFeePct / 100);
+
 export type BuyoutInput = { balance: number; currentRate: number; newRate: number; yearsLeft: number; newBankFeePct?: number; horizonMonths?: number };
 
 export function buyoutSavings({ balance, currentRate, newRate, yearsLeft, newBankFeePct = 0, horizonMonths = 36 }: BuyoutInput) {
   const oldEmi = emi(balance, currentRate, yearsLeft);
   const newEmi = emi(balance, newRate, yearsLeft);
   const monthly = oldEmi - newEmi;
-  const switchCost = earlySettlementFee(balance) + balance * 0.0025 + 290 + balance * (newBankFeePct / 100);
+  const switchCost = switchingCost(balance, newBankFeePct);
   // interest difference over horizon (balances diverge slowly; use EMI diff plus balance gap)
   const oldBal = balanceAfter(balance, currentRate, yearsLeft, horizonMonths);
   const newBal = balanceAfter(balance, newRate, yearsLeft, horizonMonths);
@@ -160,12 +167,13 @@ export function handoverPlan(monthsToHandover: number, validityDays: number) {
   return { docsAt, applyAt, offerAt, expiresAt };
 }
 
-/** 2026 Golden Visa fee estimate (Module 11). */
+/** What the Dubai Land Department lists for the 10-year investor visa (its page, read 25 December 2026). */
+export const GOLDEN_VISA_FEES = { medical: 700, emiratesId: 1153, residence: 2856.75, landDepartment: 4020, administration: 1155, family: 5774.5, familyFile: 318.75, perSponsored: 100 } as const;
 export function goldenVisa(value: number, dependants: number) {
-  const eligible = value >= 2_000_000;
-  const main = { low: 9421, high: 10111 };
-  const family = { low: 7200 * dependants + (dependants ? 318.75 : 0), high: 7680 * dependants + (dependants ? 318.75 : 0) };
-  return { eligible, gap: Math.max(0, 2_000_000 - value), low: main.low + family.low, high: main.high + family.high };
+  const f = GOLDEN_VISA_FEES;
+  const own = f.medical + f.emiratesId + f.residence + f.landDepartment + f.administration;
+  const family = dependants ? dependants * (f.family + f.perSponsored) + f.familyFile : 0;
+  return { eligible: value >= 2_000_000, gap: Math.max(0, 2_000_000 - value), fees: own + family };
 }
 
 /** Manager's cheque split on transfer day. */

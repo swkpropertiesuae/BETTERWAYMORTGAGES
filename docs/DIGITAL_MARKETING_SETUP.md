@@ -109,6 +109,9 @@ the case so referrals and payouts are tracked in Betterway OS. Older `?agent=<BR
   `node scripts/update-area-prices.mjs <folder>`. The licence asks for the credit line under every table.
 - **Project prices, monthly:** ask Claude to run `node scripts/update-project-records.mjs`. It downloads the open files
   from `www.dubairealestatedata.com`, which the cloud environment must allow. Same credit rule.
+- **Exchange rates, monthly:** run `node scripts/update-exchange-rates.mjs`. It reads `www.ecb.europa.eu`, which the cloud
+  environment must allow; behind its proxy, start it with `NODE_USE_ENV_PROXY=1`.
+- **Country rules, every six months:** open the links in `src/data/countries.ts` again and correct what changed.
 - **Bank terms, every three months:** ask Claude to open the links in `src/data/bank-terms.ts` again, correct what changed
   and move `CHECKED`. Some banks refuse automated visits; open those in a browser and hand over the key facts statement.
 

@@ -334,7 +334,7 @@ const PDF_SEEDS: readonly Seed[] = [
     'Overseas Investors & Golden Visa Applicants',
     2,
     'International buyers often miss bank NOC requirements for Golden Visa applications on mortgaged properties.',
-    ['Properties ≥ AED 2,000,000 qualify for 10-year Golden Visa subject to DLD & ICP/GDRFA rules', 'Mortgaged properties require a lender No-Objection Certificate confirming paid amount and loan status', 'Non-resident bank LTVs typically range 50%–65% with country-specific income verification'],
+    ['A home bought for AED 2,000,000 or more meets the price rule for a 10-year Golden Visa; ask DLD how much must be paid', 'Mortgaged properties require a lender No-Objection Certificate confirming paid amount and loan status', 'Non-resident bank LTVs typically range 50%–65% with country-specific income verification'],
     ['non-resident mortgage Dubai PDF', 'AED 2M Golden Visa mortgage', 'Dubai overseas buyer loan'],
     true,
   ],

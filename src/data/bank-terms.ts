@@ -249,7 +249,7 @@ export const BANK_TERMS: BankTerms[] = [
     cover: 'The bank offers a choice of three life insurers and three property insurers.',
     notes: [
       ['Below the usual AED 15,000', 'AED 12,000 a month opens the door here, and the key facts statement does not tie it to moving your salary. ADIB’s AED 10,000 does.'],
-      ['A limit on one home', 'The AED 25 million is for everything you borrow. For a single property the limit is AED 15 million.'],
+      ['A limit on one home', 'UAE nationals can borrow AED 25 million in all, but no more than AED 15 million on a single property. For expats the AED 25 million limit applies to one home as well.'],
       ['Free to move your loan here', 'The bank charges no set-up fee when it takes over a mortgage from another bank.'],
     ],
     sources: [
