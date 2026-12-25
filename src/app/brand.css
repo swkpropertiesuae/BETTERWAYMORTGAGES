@@ -4894,3 +4894,18 @@ html[lang='ar'] .nxh-eyebrow--claim {
   .bw-pricetable td::before { content: attr(data-label); float: inline-start; font-weight: 400; color: var(--bw-slate); }
   .bw-pricetable__bar { clear: both; margin: 10px 0 4px; }
 }
+
+/* Off-plan projects side by side: the developer or community sits under the project's name */
+.bw-projects td:nth-child(2) { width: auto; white-space: nowrap; }
+.bw-projects tbody th { max-width: 340px; }
+.bw-projects tbody th small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--bw-slate); }
+/* Latest sales on a phone: two lines each, date and price, then the home */
+@media (max-width: 767px) {
+  .bw-pricetable.bw-sales tbody tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 14px 18px; }
+  .bw-pricetable.bw-sales tbody th { padding: 0; font-size: 16px; }
+  .bw-pricetable.bw-sales tbody td { padding: 0; font-size: 14px; color: var(--bw-slate); }
+  .bw-pricetable.bw-sales tbody td:nth-child(2) { font-size: 16px; color: var(--bw-navy); }
+  .bw-pricetable.bw-sales tbody td:nth-child(3) { text-align: start; }
+  .bw-pricetable.bw-sales tbody td:nth-child(5) { display: none; }
+  .bw-pricetable.bw-sales tbody td::before { content: none; }
+}

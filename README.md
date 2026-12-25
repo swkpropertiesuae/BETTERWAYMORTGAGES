@@ -61,6 +61,7 @@ How the site and Betterway OS connect, and how that connection is secured, is in
 | Products, banks, calculators, projects, communities, countries | `src/data/*.ts` |
 | Mortgage maths | `src/lib/math.ts` |
 | Registered prices by area, and the sums built on them | `src/data/area-prices.json`, `src/lib/area-costs.ts` |
+| Off-plan projects: the list, the official sales records, and the handover sums | `src/data/handover.ts`, `src/data/project-records.json`, `src/lib/project-records.ts` |
 | Route inventory (371 URLs; feeds the sitemaps and `/sitemap`) | `src/lib/routes.ts` |
 | Pages | `src/app/(en)` (English plus `ru`, `zh`, `fr`, `es`), `src/app/(ar)/ar` (Arabic) |
 | Portals, application and service forms | `src/components/portal/` |

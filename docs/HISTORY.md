@@ -5,6 +5,20 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Off-plan project pages show real prices.** 71 of the 80 project pages now open with the typical registered price, what
+  is left at handover, the monthly payment and the income a bank looks for, then prices by building and size, the latest
+  sales and whether homes were sold off-plan or finished. `/handover` ranks the projects by price, the 14 developer pages
+  compare their own, and the guide is in plain words. The figures are the open project files of dubairealestatedata.com
+  (CC BY 4.0, credit and a link to each record on every page), saved in `src/data/project-records.json` and rebuilt with
+  `node scripts/update-project-records.mjs`; `scripts/project-sources.json` says which records belong to which page, and
+  the sums are in `src/lib/project-records.ts`. A median is used only when it covers 20 sales or half of all sales. Nine
+  pages have no figure: outside Dubai, no matching record, or fewer than five sales. Building progress is shown for the
+  few projects in the open register; the Land Department's own download sits behind a robot check, which we respect.
+  Ten projects stood under the wrong developer and moved, with redirects: Armani Beach (Arada), Town Square (Nshama),
+  Jebel Ali Village (Nakheel), Ghaf Woods (Majid Al Futtaim), The Acres (Meraas), DAMAC Sun City (DAMAC), Nikki Beach
+  (Aldar), One River Point (Ellington), Karl Lagerfeld Villas (Taraf), V1stara and Lum1nar (Object 1). Area pages now
+  list the projects of their own community; "Dubai Marina" used to match every name with "Dubai" in it. The income shown
+  beside a price, here and on the area pages, is never below AED 15,000 a month, where most banks start.
 - **Area pages show real prices, and search engines hear about changes.** 31 Dubai places (29 pages) now open with the
   median registered apartment price, the cash needed, the monthly payment and the income a bank looks for, by bedroom
   where the records allow. `/areas/dubai` ranks them all. The figures are Dubai Land Department open data through

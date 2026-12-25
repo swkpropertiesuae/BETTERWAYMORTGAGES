@@ -37,6 +37,7 @@ test('the cost of a home follows the central bank limits', () => {
   assert.ok(c.cash.total > c.cash.down + 0.06 * 2_000_000);
   assert.ok(emi(1_600_000, 6.5, 25) <= c.income / 2, 'the stress-tested payment stays within half the income');
   assert.ok(1_600_000 <= c.income * 84, 'the loan stays within seven years of income');
+  assert.equal(homeCost(700_000).income, 15_000, 'a small loan still needs the salary most banks start at');
 });
 
 test('areas are ranked by price and linked to similar ones', () => {
