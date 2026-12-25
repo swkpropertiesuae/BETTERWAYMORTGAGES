@@ -5,13 +5,14 @@ import eibor from '@/data/eibor-snapshot.json';
 import exchange from '@/data/exchange-rates.json';
 import prices from '@/data/area-prices.json';
 import records from '@/data/project-records.json';
+import villas from '@/data/villa-prices.json';
 
 const latest = (...days: string[]) => days.sort()[days.length - 1];
 
 const CHANGED: [prefix: string, day: string][] = [
   ['/rates/eibor-live-tracker', latest('2026-12-24', eibor.latest.date)],
-  ['/areas', latest('2026-12-25', prices.dataThrough)],
-  ['/ar/areas', latest('2026-12-25', prices.dataThrough)],
+  ['/areas', latest('2026-12-25', prices.dataThrough, villas.dataThrough)],
+  ['/ar/areas', latest('2026-12-25', prices.dataThrough, villas.dataThrough)],
   ['/ar/rates', '2026-12-25'],
   ['/ar/calculators', '2026-12-25'],
   ['/ar/mortgages', '2026-12-25'],

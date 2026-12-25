@@ -7,6 +7,8 @@ import { AREA_GUIDES, COMMUNITIES, EMIRATES, AR_COMMUNITIES, communityBy, type C
 import { PROJECTS, areasOf } from '@/data/handover';
 import { AreaPriceCard, AreaPriceTable, CashBreakdown, PriceSource, aedN, near } from '@/components/AreaPrices';
 import { areaPlaces, homeCost, longDate, PRICE_SOURCE, similarlyPriced, START_INCOME } from '@/lib/area-costs';
+import { FigurePanel, FigureTable } from '@/components/MortgageFigures';
+import { latestTable, leadVilla, villaCard, villaGroups, villaPlace, villaTable, VILLA_SOURCE } from '@/lib/villa-prices';
 import { ILLUSTRATIVE_RATE } from '@/lib/math';
 import { communityFramework } from '@/lib/derive';
 import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
@@ -19,13 +21,25 @@ function answer(slug: string) {
   return { place, cost, through: longDate(PRICE_SOURCE.through) };
 }
 
+/** The same for a community of villas and townhouses, which has no published apartment price. */
+function villaAnswer(c: Community) {
+  const group = areaPlaces(c.slug).length ? undefined : leadVilla(c.slug);
+  return group ? { group, where: villaPlace(group, c.name), cost: homeCost(group.price), through: longDate(VILLA_SOURCE.through) } : null;
+}
+
 function meta(c: Community) {
   const e = EMIRATES[c.emirate];
   const a = answer(c.slug);
+  const v = villaAnswer(c);
   return a
     ? {
         title: fitTitle(`${c.name} Mortgage: Home Prices & Monthly Cost`),
         description: fitDescription(`A typical ${a.place.label} apartment sells for ${aedN(a.place.price)}. See the deposit, fees, monthly payment and income you need, from registered sales.`),
+      }
+    : v
+    ? {
+        title: fitTitle(`${c.name} Mortgage: Villa Prices & Monthly Cost`),
+        description: fitDescription(`A typical home in ${v.where} sold for ${near(v.group.price)}. See the deposit, fees, monthly payment and income you need, from registered sales.`),
       }
     : {
         title: fitTitle(`${c.name} Mortgage Guide — Deposit, Fees & Transfer Rules`),
@@ -59,11 +73,17 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
   const projects = PROJECTS.filter((p) => areasOf(p).includes(c)).slice(0, 6);
   const places = areaPlaces(c.slug);
   const a = answer(c.slug);
+  const v = villaAnswer(c);
+  const villas = villaGroups(c.slug);
+  const latest = latestTable(c.slug, `Latest registered sales in ${c.name}`);
   const similar = similarlyPriced(c.slug);
   const nearby = COMMUNITIES.filter((x) => x.emirate === c.emirate && x.slug !== c.slug && x.stock === c.stock).slice(0, 4);
   const rented = places.find((p) => p.rent);
   const oneBed = places[0]?.beds.find((b) => b.beds === 1);
   const asked = oneBed ?? places[0];
+  /** The villa group to answer about: the page's own lead, or the least expensive one beside the apartments. */
+  const villa = v ? v.group : [...villas].sort((x, y) => x.price - y.price)[0];
+  const villaCost = villa && homeCost(villa.price);
 
   const faqs = [
     ...(a && asked
@@ -80,6 +100,22 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
             q: `What salary do I need for a mortgage in ${a.place.label}?`,
             a: `${homeCost(asked.price).income === START_INCOME ? `About ${aedN(START_INCOME)} a month, where most banks start for expats. That is enough` : `Around ${near(homeCost(asked.price).income)} a month`} for a home at ${aedN(asked.price)}, if you have no other loans or cards. Banks test the payment at a higher rate and keep all your debts within 50% of your income, so existing debts raise the figure.`,
           },
+        ]
+      : []),
+    ...(villa && villaCost
+      ? [
+          {
+            q: `How much cash do I need for a home in ${villaPlace(villa, c.name)}?`,
+            a: `About ${near(villaCost.cash.total)} at the typical price of ${near(villa.price)}: a deposit of ${near(villaCost.cash.down)}, which is ${villaCost.downPct}% for an expat resident buying a first home, and about ${near(villaCost.cash.fees)} in fees. The payment is then about ${near(villaCost.monthly)} a month over 25 years at a ${ILLUSTRATIVE_RATE}% example rate.`,
+          },
+          ...(v
+            ? [
+                {
+                  q: `What income does a bank look for on a home in ${c.name}?`,
+                  a: `${villaCost.income === START_INCOME ? `About ${aedN(START_INCOME)} a month, where most banks start for expats, is enough` : `Around ${near(villaCost.income)} a month`} for a home at ${near(villa.price)}, if you have no other loans or cards. A larger deposit lowers it.`,
+                },
+              ]
+            : []),
         ]
       : []),
     {
@@ -101,13 +137,15 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
           { name: c.name, href: `/areas/${c.emirate}/${c.slug}` },
         ]}
         eyebrow={`${e.name} · ${c.stock}`}
-        title={a ? `Buying in ${c.name} with a mortgage: what it really costs` : `Buying in ${c.name} with a mortgage: deposit, fees and transfer rules`}
+        title={a || v ? `Buying in ${c.name} with a mortgage: what it really costs` : `Buying in ${c.name} with a mortgage: deposit, fees and transfer rules`}
         capsule={
           a
             ? `A typical apartment in ${a.place.label} sold for ${aedN(a.place.price)} in the 12 months to ${a.through}. An expat resident buying a first home at that price needs about ${near(a.cost.cash.total)} in cash, fees included, then pays about ${near(a.cost.monthly)} a month at a ${ILLUSTRATIVE_RATE}% example rate.`
+            : v
+            ? `A typical home in ${v.where} sold for ${near(v.group.price)}, going by the latest ${v.group.sales} registered sales to ${v.through}. An expat resident buying a first home at that price needs about ${near(v.cost.cash.total)} in cash, fees included, then pays about ${near(v.cost.monthly)} a month at a ${ILLUSTRATIVE_RATE}% example rate.`
             : `${c.name} is a freehold community in ${e.name}, registered with the ${e.regulator}, with ${c.stock === 'Mixed' ? 'apartments and villas' : c.stock.toLowerCase()} by ${c.devs}. On a finished first home up to AED 5M, a bank can lend expat residents up to 80% of the value and UAE nationals up to 85%.`
         }
-        aside={a ? <AreaPriceCard place={a.place} /> : undefined}
+        aside={a ? <AreaPriceCard place={a.place} /> : v ? <FigurePanel card={villaCard(v.group, c.name)} /> : undefined}
       />
 
       {a && (
@@ -118,6 +156,42 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
         >
           <AreaPriceTable places={places} />
           <PriceSource url={a.place.url} />
+        </Section>
+      )}
+
+      {villas.length > 0 && (
+        <Section id={a ? 'villas' : 'prices'} title={`What villas and townhouses in ${c.name} sell for`}>
+          <FigureTable table={villaTable(c.slug, `Villa and townhouse prices in ${c.name}`)} />
+          <PriceSource url={VILLA_SOURCE.url} method={false} />
+        </Section>
+      )}
+
+      {v && (
+        <Section tone="mist" title={`Where the cash goes on a ${near(v.group.price)} home`}>
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
+            <CashBreakdown price={v.group.price} />
+            <div className="space-y-5 text-[16px] leading-relaxed text-[#4a5568]">
+              <p>
+                The deposit is {v.cost.downPct}% because {v.cost.downPct === 20 ? 'banks can lend expat residents up to 80% on a first home up to AED 5M' : 'above AED 5M banks can lend expat residents up to 70% on a first home'}. The other
+                costs, about {near(v.cost.cash.fees)} here, are paid once and can’t be added to the loan.
+              </p>
+              <p>
+                Plot size and position move the price: half of the homes in {v.where} sold for between {near(v.group.low)} and {near(v.group.high)}.
+              </p>
+              {AREA_GUIDES[c.slug] && (
+                <p>
+                  New to the area? Read our{' '}
+                  <Link href={`/insights/${AREA_GUIDES[c.slug]}`} className="font-medium text-[#0e6954] underline underline-offset-2">{c.name} mortgage guide</Link>.
+                </p>
+              )}
+            </div>
+          </div>
+        </Section>
+      )}
+
+      {latest.rows.length > 0 && (
+        <Section title={latest.title}>
+          <FigureTable table={latest} />
         </Section>
       )}
 
@@ -170,9 +244,9 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
         </p>
       </Section>
 
-      <Section tone="mist" title={`Put in your own numbers for ${c.name}`}>
+      <Section tone="mist" title={`Put in your own numbers for ${c.name}`} intro={c.emirate === 'dubai' ? undefined : `The deposit and monthly payment work anywhere in the UAE. The transfer and registration fees shown are Dubai’s, so ask for the ones that apply in ${e.name}.`}>
         <div className="bw-surface p-5 sm:p-8">
-          <Calculator slug="mortgage-calculator" {...(a ? { initial: { price: Math.round(a.place.price / 50_000) * 50_000, down: a.cost.downPct } } : {})} />
+          <Calculator slug="mortgage-calculator" {...(a ? { initial: { price: Math.round(a.place.price / 50_000) * 50_000, down: a.cost.downPct } } : v ? { initial: { price: Math.round(v.group.price / 50_000) * 50_000, down: v.cost.downPct } } : {})} />
         </div>
       </Section>
 
@@ -195,7 +269,7 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
             links={
               similar.length
                 ? similar.map((x) => ({ title: x.community.name, body: `Typical apartment ${aedN(x.place.price)}`, href: `/areas/${x.community.emirate}/${x.community.slug}` }))
-                : nearby.map((x) => ({ title: x.name, body: `${x.stock} · ${x.devs}`, href: `/areas/${x.emirate}/${x.slug}` }))
+                : nearby.map((x) => ({ title: x.name, body: leadVilla(x.slug) ? `Typical home ${near(leadVilla(x.slug)!.price)}` : `${x.stock} · ${x.devs}`, href: `/areas/${x.emirate}/${x.slug}` }))
             }
           />
         </Section>

@@ -33,7 +33,7 @@ export const COMMUNITIES: Community[] = [
   d('palm-jumeirah', 'Palm Jumeirah', 'Mixed', 'Nakheel, Omniyat, Ellington, Emaar', 'نخلة جميرا'),
   d('dubai-hills-estate', 'Dubai Hills Estate', 'Mixed', 'Emaar', 'دبي هيلز استيت'),
   d('jumeirah-village-circle-jvc', 'Jumeirah Village Circle (JVC)', 'Apartments', 'Nakheel (master), Ellington, Binghatti', 'قرية جميرا الدائرية'),
-  d('dubai-creek-harbour', 'Dubai Creek Harbour', 'Apartments', 'Emaar', 'خور دبي'),
+  d('dubai-creek-harbour', 'Dubai Creek Harbour', 'Apartments', 'Emaar', 'دبي كريك هاربور'),
   d('emaar-beachfront', 'Emaar Beachfront', 'Apartments', 'Emaar'),
   d('jumeirah-lake-towers-jlt', 'Jumeirah Lake Towers (JLT)', 'Apartments', 'DMCC (master), Sobha, Ellington'),
   d('arabian-ranches-1-2-3', 'Arabian Ranches 1, 2 & 3', 'Villas & townhouses', 'Emaar', 'المرابع العربية'),
@@ -44,8 +44,8 @@ export const COMMUNITIES: Community[] = [
   d('al-furjan', 'Al Furjan', 'Mixed', 'Nakheel, Azizi', 'الفرجان'),
   d('jumeirah-village-triangle-jvt', 'Jumeirah Village Triangle (JVT)', 'Mixed', 'Nakheel (master), various sub-developers'),
   d('the-springs-and-meadows', 'The Springs & The Meadows', 'Villas & townhouses', 'Emaar', 'الينابيع والمروج'),
-  d('the-lakes-and-emirates-hills', 'The Lakes & Emirates Hills', 'Villas & townhouses', 'Emaar', 'تلال الإمارات'),
-  d('jumeirah-islands-and-park', 'Jumeirah Islands & Jumeirah Park', 'Villas & townhouses', 'Nakheel', 'جزر جميرا'),
+  d('the-lakes-and-emirates-hills', 'The Lakes & Emirates Hills', 'Villas & townhouses', 'Emaar', 'البحيرات وتلال الإمارات'),
+  d('jumeirah-islands-and-park', 'Jumeirah Islands & Jumeirah Park', 'Villas & townhouses', 'Nakheel', 'جميرا بارك وجزر جميرا'),
   d('damac-hills-1-and-2', 'DAMAC Hills 1 & 2', 'Villas & townhouses', 'DAMAC', 'داماك هيلز'),
   d('damac-lagoons', 'DAMAC Lagoons', 'Villas & townhouses', 'DAMAC'),
   d('the-valley-by-emaar', 'The Valley by Emaar', 'Villas & townhouses', 'Emaar', 'ذا فالي'),
@@ -65,7 +65,7 @@ export const COMMUNITIES: Community[] = [
   d('town-square-dubai', 'Town Square Dubai', 'Mixed', 'Nshama'),
   d('mira-and-mira-oasis-reem', 'Mira, Mira Oasis & Reem', 'Villas & townhouses', 'Emaar'),
   d('mudon-and-serena', 'Mudon & Serena', 'Villas & townhouses', 'Dubai Properties', 'مدن وسيرينا'),
-  d('villanova-and-the-villa', 'Villanova & The Villa', 'Villas & townhouses', 'Dubai Properties', 'فيلانوفا'),
+  d('villanova-and-the-villa', 'Villanova & The Villa', 'Villas & townhouses', 'Dubai Properties', 'فيلانوفا وذا فيلا'),
   d('arjan-and-dubai-science-park', 'Arjan & Dubai Science Park', 'Apartments', 'Dubai Holding (master), various sub-developers'),
   d('motor-city-and-studio-city', 'Motor City & Studio City', 'Mixed', 'Union Properties, Sobha'),
   d('dubai-sports-city', 'Dubai Sports City', 'Apartments', 'Various developers'),
@@ -92,6 +92,7 @@ export const COMMUNITIES: Community[] = [
 export const communityBy = (emirate: string, slug: string) => COMMUNITIES.find((c) => c.emirate === emirate && c.slug === slug);
 
 export const AR_COMMUNITIES = [
+  'dubai-marina', 'downtown-dubai', 'business-bay', 'palm-jumeirah', 'jumeirah-village-circle-jvc', 'dubai-creek-harbour',
   'dubai-hills-estate', 'meydan-nad-al-sheba', 'tilal-al-ghaf', 'palm-jebel-ali', 'the-oasis-by-emaar', 'yas-island', 'saadiyat-island',
   'arabian-ranches-1-2-3', 'the-valley-by-emaar', 'damac-hills-1-and-2', 'the-lakes-and-emirates-hills', 'jumeirah-islands-and-park',
   'al-furjan', 'the-springs-and-meadows', 'mudon-and-serena', 'villanova-and-the-villa',

@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ArHero, ArSection, ArFacts, ArLinks } from '@/components/ar';
+import { ArHero, ArSection, ArLinks } from '@/components/ar';
+import { AreaPriceCard, AreaPriceTable, CashBreakdown, PriceSource } from '@/components/AreaPrices';
+import { Points } from '@/components/BankTerms';
+import { FaqList } from '@/components/ui';
+import { FigurePanel, FigureTable } from '@/components/MortgageFigures';
 import Calculator from '@/components/calc/Calculator';
 import { AR_UI, AR_STOCK } from '@/data/ar';
 import { COMMUNITIES, AR_COMMUNITIES, EMIRATES, communityBy } from '@/data/communities';
-import { AreaPriceCard, AreaPriceTable, CashBreakdown, PriceSource, aedN, near } from '@/components/AreaPrices';
-import { areaPlaces, homeCost, longDate, PRICE_SOURCE } from '@/lib/area-costs';
-import { ILLUSTRATIVE_RATE } from '@/lib/math';
+import { arArea, arDevelopers, arProjects, arSimilar } from '@/lib/ar-areas';
+import { areaPlaces, homeCost } from '@/lib/area-costs';
+import { money } from '@/lib/bank-terms';
+import { latestTable, villaCard, villaTable, VILLA_SOURCE } from '@/lib/villa-prices';
 import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
@@ -16,16 +21,10 @@ export const generateStaticParams = () =>
 export async function generateMetadata({ params }: { params: Promise<{ emirate: string; community: string }> }): Promise<Metadata> {
   const { emirate, community } = await params;
   const c = communityBy(emirate, community);
-  if (!c) return {};
-  const name = c.ar ?? c.name;
-  const place = areaPlaces(c.slug)[0];
+  if (!c || !AR_COMMUNITIES.includes(c.slug)) return {};
+  const a = arArea(c);
   const path = `/ar/areas/${emirate}/${community}`;
-  const title = fitTitle(place ? `التمويل العقاري في ${name}: الأسعار والقسط الشهري` : `دليل التمويل العقاري في ${name} — ضوابط التملك الحر والتكاليف`);
-  const description = fitDescription(
-    place
-      ? `سعر الشقة المعتاد في ${name} هو ${aedN(place.price)}. اطلع على الدفعة الأولى والرسوم والقسط الشهري والدخل المطلوب، من واقع المبيعات المسجلة.`
-      : `الشراء بالتمويل العقاري في ${name} (${EMIRATES[c.emirate].ar}): نسبة التمويل المتاحة، والرسوم، وأبرز المطورين، مع حاسبة لميزانيتك.`,
-  );
+  const [title, description] = [fitTitle(a.title), fitDescription(a.capsule)];
   return { title, description, alternates: { canonical: path, languages: hreflang(path, { 'en-AE': `/areas/${emirate}/${community}` }) }, openGraph: pageOg(title, description, path) };
 }
 
@@ -33,11 +32,11 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
   const { emirate, community } = await params;
   const c = communityBy(emirate, community);
   if (!c || !AR_COMMUNITIES.includes(c.slug)) notFound();
-  const name = c.ar ?? c.name;
-  const e = EMIRATES[c.emirate];
-  const places = areaPlaces(c.slug);
-  const place = places[0];
-  const cost = place && homeCost(place.price);
+  const { name, lead, groups, heading, capsule, points, faqs, table } = arArea(c);
+  const flats = areaPlaces(c.slug);
+  const cost = lead && homeCost(lead.price);
+  const projects = arProjects(c);
+  const latest = latestTable(c.slug, `أحدث المبيعات المسجلة في ${name}`, 'ar');
   return (
     <>
       <ArHero
@@ -45,53 +44,63 @@ export default async function Page({ params }: { params: Promise<{ emirate: stri
           [AR_UI.areas, '/ar#areas'],
           [name, `/ar/areas/${emirate}/${community}`],
         ]}
-        eyebrow={`${e.ar} · ${AR_STOCK[c.stock]}`}
-        title={place ? `الشراء بالتمويل العقاري في ${name}: كم يكلف فعلاً؟` : `الشراء بالتمويل العقاري في ${name}: ضوابط التملك الحر وتكاليف التسجيل`}
-        capsule={
-          place
-            ? `بيعت الشقة المعتادة في ${name} بسعر ${aedN(place.price)} خلال 12 شهراً حتى ${longDate(PRICE_SOURCE.through, 'ar')}. يحتاج المقيم الوافد الذي يشتري مسكنه الأول بهذا السعر إلى نحو ${near(cost.cash.total)} نقداً شاملة الرسوم، ثم يدفع نحو ${near(cost.monthly)} شهرياً بنسبة مثال ${ILLUSTRATIVE_RATE}%.`
-            : `تُعد منطقة ${name} من مناطق التملك الحر المعتمدة في ${e.ar} (${AR_STOCK[c.stock]}) وتضم مشاريع لمطورين من بينهم ${c.devs}. تخضع العقارات الجاهزة لسقوف التمويل الصادرة عن مصرف الإمارات المركزي (حتى 80% للمقيمين الوافدين و85% للمواطنين للمسكن الأول حتى 5 ملايين درهم) بشرط التقييم العقاري المعتمد وعدم تجاوز نسبة عبء الدين 50%.`
-        }
-        aside={place ? <AreaPriceCard place={place} lang="ar" label={name} /> : undefined}
+        eyebrow={`${EMIRATES[c.emirate].ar} · ${AR_STOCK[c.stock]} · ${arDevelopers(c)}`}
+        title={heading}
+        capsule={capsule}
+        aside={lead?.flat ? <AreaPriceCard place={lead.flat} lang="ar" label={name} /> : lead?.villa ? <FigurePanel card={villaCard(lead.villa, name, 'ar')} /> : table && <FigurePanel card={{ label: `الدفعة الأولى لمسكن بسعر ${table.rows[0].name}`, value: table.rows[0].cells[0].split(' (')[0], meta: 'مثال للوافد المقيم في مسكنه الأول', rows: [['دفعة المواطن', table.rows[0].cells[1].split(' (')[0]], ['القسط الشهري', table.rows[0].cells[2]], ['الدخل المطلوب شهرياً', table.rows[0].cells[3]]] }} />}
         en={`/areas/${emirate}/${community}`}
       />
-      {place && (
-        <ArSection id="prices" title={`أسعار المساكن في ${name}`}>
-          <AreaPriceTable places={places} lang="ar" label={name} />
-          <PriceSource url={place.url} lang="ar" />
+      {flats.length > 0 && (
+        <ArSection id="prices" title={`أسعار الشقق في ${name}`}>
+          <AreaPriceTable places={flats} lang="ar" label={name} />
+          <PriceSource url={flats[0].url} lang="ar" />
         </ArSection>
       )}
-      {place && (
-        <ArSection tone="mist" title="أين يذهب المبلغ النقدي؟">
+      {groups.length > 0 && (
+        <ArSection id={flats.length ? 'villas' : 'prices'} title={`أسعار الفلل والتاون هاوس في ${name}`}>
+          <FigureTable table={villaTable(c.slug, `أسعار الفلل في ${name}`, 'ar')} />
+          <PriceSource url={VILLA_SOURCE.url} lang="ar" method={false} />
+        </ArSection>
+      )}
+      {table && (
+        <ArSection title={table.title}>
+          <p className="-mt-4 mb-6 max-w-3xl text-[16px] leading-loose text-slate">{table.intro}</p>
+          <FigureTable table={table} />
+        </ArSection>
+      )}
+      <ArSection title={`قبل أن تشتري في ${name}`}>
+        <Points points={points} />
+      </ArSection>
+      {lead && (
+        <ArSection title={`أين يذهب النقد عند شراء مسكن بسعر ${money(Math.round(lead.price / 100) * 100, 'ar')}`}>
           <div className="max-w-3xl">
-            <CashBreakdown price={place.price} lang="ar" />
+            <CashBreakdown price={lead.price} lang="ar" />
           </div>
         </ArSection>
       )}
-      <ArSection title="ملخص المجتمع والضوابط التنظيمية">
-        <ArFacts
-          facts={[
-            ['الإمارة', e.ar],
-            ['نوع العقارات', AR_STOCK[c.stock]],
-            ['أبرز المطورين', c.devs],
-            ['تمويل المسكن الأول (وافد)', 'حتى 80%'],
-            ['تمويل المسكن الأول (مواطن)', 'حتى 85%'],
-            ['سقف عبء الدين', '50%'],
-          ]}
-        />
-      </ArSection>
-      <ArSection tone="mist" title="احسب القسط والرسوم المقدمة">
+      {latest.rows.length > 0 && (
+        <ArSection title={latest.title}>
+          <FigureTable table={latest} />
+        </ArSection>
+      )}
+      <ArSection title="ضع أرقامك أنت">
+        {c.emirate !== 'dubai' && <p className="-mt-4 mb-6 max-w-3xl text-[16px] leading-loose text-slate">القسط والدفعة الأولى صحيحان لكل الإمارات. أما رسوم النقل والتسجيل في الحاسبة فهي رسوم دبي، فلا تعتمد عليها في {EMIRATES[c.emirate].ar}.</p>}
         <div className="bw-surface p-5 sm:p-8">
-          <Calculator slug="mortgage-calculator" lang="ar" {...(place ? { initial: { price: Math.round(place.price / 50_000) * 50_000, down: cost.downPct } } : {})} />
+          <Calculator slug="mortgage-calculator" lang="ar" {...(lead && cost ? { initial: { price: Math.round(lead.price / 50_000) * 50_000, down: cost.downPct } } : {})} />
         </div>
       </ArSection>
-      <ArSection title="مجتمعات سكنية أخرى">
-        <ArLinks
-          links={AR_COMMUNITIES.filter((s) => s !== c.slug)
-            .slice(0, 8)
-            .map((s) => COMMUNITIES.find((x) => x.slug === s)!)
-            .map((x) => ({ title: x.ar ?? x.name, body: `${AR_STOCK[x.stock]} · ${x.devs}`, href: `/ar/areas/${x.emirate}/${x.slug}` }))}
-        />
+      {projects.length > 0 && (
+        <ArSection title={`مشاريع في ${name} (صفحات بالإنجليزية)`}>
+          <ArLinks links={projects} />
+        </ArSection>
+      )}
+      <ArSection title={`أسئلة عن الشراء في ${name}`}>
+        <div className="max-w-3xl">
+          <FaqList faqs={faqs} />
+        </div>
+      </ArSection>
+      <ArSection title={lead ? 'مناطق بأسعار قريبة' : 'مناطق أخرى'}>
+        <ArLinks links={arSimilar(c)} />
       </ArSection>
     </>
   );

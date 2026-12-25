@@ -8,6 +8,7 @@ import path from 'node:path';
 
 // Our community page → where its figures come from: [profile slug, community name in the records or null for the whole
 // area, the name we show]. A community is left out when no record really matches it (villa communities, all of Abu Dhabi).
+// The Valley by Emaar is left out too: every apartment sold in that Land Department area is in The Woods, a Sobha project.
 const SOURCES = {
   'dubai-marina': [['dubai-marina', 'Dubai Marina', 'Dubai Marina']],
   'downtown-dubai': [['downtown-dubai', 'Downtown Dubai', 'Downtown Dubai']],
@@ -23,7 +24,6 @@ const SOURCES = {
   'al-furjan': [['al-furjan', 'Al Furjan', 'Al Furjan']],
   'jumeirah-village-triangle-jvt': [['jumeirah-village-triangle', null, 'JVT']],
   'damac-hills-1-and-2': [['damac-hills', null, 'DAMAC Hills']],
-  'the-valley-by-emaar': [['the-valley', null, 'The Valley']],
   'dubai-south-and-expo-city': [['dubai-south', 'Dubai South Residential District', 'Dubai South Residential District']],
   'emaar-south': [['dubai-south', 'Emaar South', 'Emaar South']],
   'city-walk-and-jumeirah': [['city-walk', 'City Walk', 'City Walk']],

@@ -1,22 +1,24 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import { CALC_SET, CALC_VALUES, type CalcSet } from './sync';
 import Link from 'next/link';
 import { ArrowRight, Copy, Check } from 'lucide-react';
 import { CALCS, type Row, type Chart, type Step } from './registry';
 
 type Lang = 'en' | 'ar';
 const arMonths = (n: number) => (n === 1 ? 'شهر' : n === 2 ? 'شهران' : n <= 10 ? 'أشهر' : 'شهراً');
-const aed = (n: number) => `AED ${Math.round(n).toLocaleString('en-US')}`;
+const aed = (n: number, lang: Lang) => (lang === 'ar' ? `${Math.round(n).toLocaleString('en-US')} درهم` : `AED ${Math.round(n).toLocaleString('en-US')}`);
 
 export function fmt(r: Row, lang: Lang = 'en') {
   const mo = lang === 'ar' ? ' شهرياً' : '/mo', yrs = lang === 'ar' ? ' سنة' : ' yrs';
   if (typeof r.v === 'string') return r.v;
+  if (typeof r.v === 'object') return r.v[lang];
   switch (r.f) {
     case 'pct': return `${r.v.toFixed(2)}%`;
-    case 'mo': return `${aed(r.v)}${mo}`;
+    case 'mo': return `${aed(r.v, lang)}${mo}`;
     case 'yrs': return `${r.v.toFixed(1)}${yrs}`;
     case 'raw': return String(r.v);
-    default: return aed(r.v);
+    default: return aed(r.v, lang);
   }
 }
 
@@ -27,7 +29,7 @@ const presetText = (n: number, unit: string | undefined, lang: Lang) =>
     : unit === '%' ? `${n}%` : unit === 'yrs' ? `${n} ${lang === 'ar' ? 'سنة' : 'yrs'}` : String(n);
 
 const unitText = (unit: string | undefined, n: number, lang: Lang) =>
-  unit === '%' ? '%' : unit === 'yrs' ? (lang === 'ar' ? 'سنة' : 'yrs') : unit === 'mo' ? (lang === 'ar' ? arMonths(n) : n === 1 ? 'month' : 'months') : unit === 'AED' ? 'AED' : '';
+  unit === '%' ? '%' : unit === 'yrs' ? (lang === 'ar' ? 'سنة' : 'yrs') : unit === 'mo' ? (lang === 'ar' ? arMonths(n) : n === 1 ? 'month' : 'months') : unit === 'AED' ? (lang === 'ar' ? 'درهم' : 'AED') : '';
 
 /** Exact-value entry beside each slider: shows grouped digits, accepts typing, clamps and snaps on commit. */
 function NumField({ id, value, min, max, step, unit, lang, label, onCommit }: { id: string; value: number; min: number; max: number; step: number; unit?: string; lang: Lang; label: string; onCommit: (n: number) => void }) {
@@ -86,13 +88,26 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
     }
   }, []);
 
+  // The panel beside the page heading shows this same result: it hears every change here and can set one value.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(CALC_VALUES, { detail: { slug, values: v } }));
+  }, [slug, v]);
+  useEffect(() => {
+    const set = (e: Event) => {
+      const d = (e as CustomEvent<CalcSet>).detail;
+      if (d.slug === slug) setV((s) => ({ ...s, [d.k]: d.value }));
+    };
+    window.addEventListener(CALC_SET, set);
+    return () => window.removeEventListener(CALC_SET, set);
+  }, [slug]);
+
   return (
     <div className="calc grid gap-6 lg:grid-cols-[1.1fr_1fr]" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="space-y-5">
         {/* Phones only: the headline result stays in view while the inputs below scroll (the card is announced). */}
         <div className="calc-peek" aria-hidden="true">
           <span>{out.hero.label[lang]}</span>
-          <strong className="num" dir="ltr">{fmt(out.hero, lang)}</strong>
+          <strong className="num">{fmt(out.hero, lang)}</strong>
         </div>
         {inputs.map((i) => (
           <div key={i.k}>
@@ -121,7 +136,7 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
               <div className="calc-presets" role="group" aria-label={`${i.label[lang]}: ${lang === 'ar' ? 'قيم سريعة' : 'quick values'}`}>
                 {i.presets.map((n) => (
                   <button key={n} type="button" aria-pressed={v[i.k] === n} onClick={() => setV((s) => ({ ...s, [i.k]: n }))}
-                    className={`chip num ${v[i.k] === n ? 'chip-on' : ''}`} dir="ltr">{presetText(n, i.unit, lang)}</button>
+                    className={`chip num ${v[i.k] === n ? 'chip-on' : ''}`} dir={lang === 'ar' && i.unit === 'yrs' ? 'rtl' : 'ltr'}>{presetText(n, i.unit, lang)}</button>
                 ))}
               </div>
             )}
@@ -143,8 +158,8 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
         {out.bars && (
           <div className="mt-4 space-y-1.5" aria-hidden="true">
             {out.bars.map((b) => (
-              <div key={b.label} className="flex items-center gap-2 text-xs">
-                <span className="w-16 shrink-0 text-white/70">{b.label}</span>
+              <div key={b.label.en} className="flex items-center gap-2 text-xs">
+                <span className="w-16 shrink-0 text-white/70">{b.label[lang]}</span>
                 <span className={`h-2 rounded-full ${b.hl ? 'bg-mint' : 'bg-white/30'}`} style={{ width: `${(Math.abs(b.v) / maxBar) * 100}%` }} />
               </div>
             ))}
@@ -154,7 +169,7 @@ export default function Calculator({ slug, lang = 'en', compact = false, initial
         {!compact && (
           <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
             <Link href="/get-started" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-navy transition hover:bg-brass-200">
-              {lang === 'ar' ? 'احصل على عروض مكتوبة من 24 بنكاً' : 'Get written offers from 24 banks'}
+              {lang === 'ar' ? 'اطلب عروضك المكتوبة' : 'Get written offers from 24 banks'}
               <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />
             </Link>
             <span className="text-xs text-white/60">{lang === 'ar' ? 'مجاناً · دون استعلام ائتماني' : 'Free · no credit check'}</span>

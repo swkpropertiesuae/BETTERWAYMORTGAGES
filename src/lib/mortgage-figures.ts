@@ -39,7 +39,7 @@ export function purchase(price: number, share: number) {
 const nationalIncome = (loan: number) => Math.max(12_000, Math.ceil(Math.max(emi(loan, STRESS_RATE, TERM_YEARS) * 2, loan / 96) / 100) * 100);
 
 /** Ajman Bank's set-up fee falls with the size of the loan: 1%, 0.8% and 0.7%, never more than AED 100,000, plus VAT. */
-const feeOn = (t: BankTerms, loan: number) => (t.key === 'ajman' ? Math.min(loan * (loan > 10_000_000 ? 0.007 : loan > 5_000_000 ? 0.008 : 0.01), 100_000) * 1.05 : setUpFee(t, loan));
+export const feeOn = (t: BankTerms, loan: number) => (t.key === 'ajman' ? Math.min(loan * (loan > 10_000_000 ? 0.007 : loan > 5_000_000 ? 0.008 : 0.01), 100_000) * 1.05 : setUpFee(t, loan));
 
 export function figures(slug: string, lang: Lang = 'en'): Figures {
   const ar = lang === 'ar';

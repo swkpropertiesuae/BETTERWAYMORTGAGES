@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowDown,
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { CALCS, type L } from '@/components/calc/registry';
 import { fmt } from '@/components/calc/Calculator';
+import { CALC_SET, CALC_VALUES, type CalcValues } from '@/components/calc/sync';
 import { toolBy } from '@/data/tools';
 
 const l = (en: string, ar: string): L => ({ en, ar });
@@ -44,8 +45,8 @@ const PREVIEWS: Record<string, Preview> = {
 };
 
 /**
- * Hero panel for a calculator page: a live preview of that calculator's own result,
- * computed with the same registry logic, with one scenario switch and a jump to the full tool.
+ * Hero panel for a calculator page: the result of the calculator below it. It follows every change made there,
+ * and its scenario buttons change the calculator too.
  */
 export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; isAr?: boolean }) {
   const def = CALCS[slug];
@@ -56,8 +57,21 @@ export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; 
   const base = useMemo(() => Object.fromEntries(def.inputs.map((i) => [i.k, i.def])), [def]);
   const input = def.inputs.find((i) => i.k === p.key);
   const presets = p.presets.filter((v) => !input || (v >= input.min && v <= input.max));
-  const [value, setValue] = useState(base[p.key]);
-  const out = useMemo(() => def.compute({ ...base, [p.key]: value }), [def, base, p.key, value]);
+  const [values, setValues] = useState<Record<string, number>>(base);
+  const value = values[p.key];
+  const out = useMemo(() => def.compute(values), [def, values]);
+  useEffect(() => {
+    const follow = (e: Event) => {
+      const d = (e as CustomEvent<CalcValues>).detail;
+      if (d.slug === slug) setValues(d.values);
+    };
+    window.addEventListener(CALC_VALUES, follow);
+    return () => window.removeEventListener(CALC_VALUES, follow);
+  }, [slug]);
+  const pick = (v: number) => {
+    setValues((s) => ({ ...s, [p.key]: v }));
+    window.dispatchEvent(new CustomEvent(CALC_SET, { detail: { slug, k: p.key, value: v } }));
+  };
   const rows = [...out.rows.filter((r) => r.strong), ...out.rows.filter((r) => !r.strong)].slice(0, 3);
   const Icon = p.icon;
 
@@ -69,18 +83,17 @@ export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; 
           <span>{tool ? (isAr ? tool.ar : tool.name) : ''}</span>
         </span>
         <span className="rounded-full bg-[#0e9e77]/25 px-2.5 py-0.5 text-[10px] font-bold text-[#1df0b6]">
-          {isAr ? 'معاينة مباشرة' : 'Live preview'}
+          {isAr ? 'نتيجتك' : 'Your result'}
         </span>
       </div>
 
       <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/65">{out.hero.label[lang]}</p>
       <motion.p
-        key={String(out.hero.v)}
+        key={fmt(out.hero, lang)}
         initial={reduce ? false : { opacity: 0.4, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
         className="num mt-1 font-display text-[28px] font-extrabold leading-none text-white"
-        aria-live="polite"
       >
         <bdi>{fmt(out.hero, lang)}</bdi>
       </motion.p>
@@ -99,7 +112,7 @@ export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; 
       <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={input ? input.label[lang] : ''}>
           {presets.map((v) => (
-            <button key={v} type="button" aria-pressed={v === value} onClick={() => setValue(v)} className={`bih-tab ${v === value ? 'is-active' : ''}`}>
+            <button key={v} type="button" aria-pressed={v === value} onClick={() => pick(v)} className={`bih-tab ${v === value ? 'is-active' : ''}`}>
               {p.chip(v)[lang]}
             </button>
           ))}

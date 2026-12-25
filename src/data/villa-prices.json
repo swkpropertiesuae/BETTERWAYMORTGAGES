@@ -1,0 +1,198 @@
+{
+ "source": "Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data",
+ "sourceUrl": "https://www.dubairealestatedata.com/projects",
+ "licence": "CC BY 4.0",
+ "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "dataThrough": "2026-12-21",
+ "areas": {
+  "arabian-ranches-1-2-3": {
+   "groups": [
+    { "en": "Arabian Ranches 3", "ar": "المرابع العربية 3", "price": 3475000, "low": 2900000, "high": 6000000, "sales": 140 },
+    { "en": "Arabian Ranches 2", "ar": "المرابع العربية 2", "price": 6000000, "low": 4500000, "high": 7400000, "sales": 77 },
+    { "en": "Arabian Ranches 1", "ar": "المرابع العربية 1", "price": 12284386, "low": 9562500, "high": 14950000, "sales": 22 }
+   ],
+   "latest": [
+    { "date": "2026-12-21", "name": "Arabian Ranches III, Ruba", "price": 3000000 },
+    { "date": "2026-12-18", "name": "Arabian Ranches III, Elie Saab", "price": 8200000 },
+    { "date": "2026-12-18", "name": "Arabian Ranches III, Caya", "price": 7050000 },
+    { "date": "2026-12-18", "name": "Arabian Ranches III, Bliss 2", "price": 3965000 },
+    { "date": "2026-12-17", "name": "Arabian Ranches, Alvorada II", "price": 13100000 }
+   ]
+  },
+  "mudon-and-serena": {
+   "groups": [
+    { "en": "Mudon Al Ranim", "ar": "مدن الرنيم", "price": 3787500, "low": 3487500, "high": 4406250, "sales": 80 },
+    { "en": "Mudon, earlier phases", "ar": "مدن، المراحل السابقة", "price": 4387500, "low": 3462500, "high": 4900000, "sales": 50 },
+    { "en": "Serena", "ar": "سيرينا", "price": 3012500, "low": 2462500, "high": 3522500, "sales": 30 }
+   ],
+   "latest": [
+    { "date": "2026-12-21", "name": "Mudon Al Ranim 1", "price": 4350000 },
+    { "date": "2026-12-21", "name": "Serena, Casa Viva", "price": 3300000 },
+    { "date": "2026-12-18", "name": "Mudon Al Ranim 7", "price": 4500000 },
+    { "date": "2026-12-18", "name": "Mudon, Phase 2", "price": 4200000 },
+    { "date": "2026-12-17", "name": "Mudon Al Ranim 8", "price": 3500000 }
+   ]
+  },
+  "villanova-and-the-villa": {
+   "groups": [
+    { "en": "Villanova", "ar": "فيلانوفا", "price": 3100000, "low": 2865000, "high": 3667500, "sales": 147 },
+    { "en": "The Villa", "ar": "ذا فيلا", "price": 8250000, "low": 7400000, "high": 9350000, "sales": 11 }
+   ],
+   "latest": [
+    { "date": "2026-12-17", "name": "La Rosa Phase 2", "price": 2950000 },
+    { "date": "2026-12-16", "name": "Villanova Amaranta 3", "price": 3250000 },
+    { "date": "2026-12-11", "name": "La Rosa 6", "price": 3150000 },
+    { "date": "2026-12-11", "name": "La Tilia at Villanova Phase 2", "price": 2800000 },
+    { "date": "2026-12-09", "name": "La Tilia at Villanova Phase 1", "price": 3350000 }
+   ]
+  },
+  "the-springs-and-meadows": {
+   "groups": [
+    { "en": "The Springs", "ar": "الينابيع", "price": 4212500, "low": 3550000, "high": 5225000, "sales": 140 }
+   ],
+   "latest": [
+    { "date": "2026-12-18", "name": "Emirates Living, Springs 4", "price": 4999999 },
+    { "date": "2026-12-18", "name": "Emirates Living, Springs 9", "price": 4700000 },
+    { "date": "2026-12-17", "name": "Emirates Living, Springs 3", "price": 7375000 },
+    { "date": "2026-12-16", "name": "Emirates Living, Springs 15", "price": 4999999 },
+    { "date": "2026-12-15", "name": "Emirates Living, Springs 8", "price": 5100000 }
+   ]
+  },
+  "the-lakes-and-emirates-hills": {
+   "groups": [
+    { "en": "The Lakes", "ar": "البحيرات", "price": 8000000, "low": 6750000, "high": 9000000, "sales": 25 },
+    { "en": "Emirates Hills", "ar": "تلال الإمارات", "price": 68000000, "low": 60250000, "high": 80000000, "sales": 10 }
+   ],
+   "latest": [
+    { "date": "2026-12-21", "name": "Emirates Hills", "price": 101329812 },
+    { "date": "2026-12-18", "name": "The Lakes Zulal", "price": 6000000 },
+    { "date": "2026-11-17", "name": "The Lakes Deema 3", "price": 8000000 },
+    { "date": "2026-10-30", "name": "The Lakes Deema 4", "price": 8150000 },
+    { "date": "2026-06-30", "name": "The Lakes Ghadeer", "price": 8350000 }
+   ]
+  },
+  "jumeirah-islands-and-park": {
+   "groups": [
+    { "en": "Jumeirah Park", "ar": "جميرا بارك", "price": 8525000, "low": 7700000, "high": 9242500, "sales": 44 }
+   ],
+   "latest": [
+    { "date": "2026-12-18", "name": "Jumeirah Park 7A", "price": 8400000 },
+    { "date": "2026-12-15", "name": "Jumeirah Park Package 1A", "price": 11750000 },
+    { "date": "2026-11-16", "name": "Jumeirah Park, Package 5A", "price": 8600000 },
+    { "date": "2026-08-04", "name": "Jumeirah Park 7B&C", "price": 9370000 },
+    { "date": "2026-02-10", "name": "Jumeirah Park", "price": 8750000 }
+   ]
+  },
+  "tilal-al-ghaf": {
+   "groups": [
+    { "en": "Aura and Elan", "ar": "أورا وإيلان", "price": 4162500, "low": 3750000, "high": 5806250, "sales": 20 },
+    { "en": "Alaya", "ar": "ألايا", "price": 15650000, "low": 12500000, "high": 18062500, "sales": 10 },
+    { "en": "Amara", "ar": "أمارا", "price": 8300000, "low": 7825000, "high": 8412500, "sales": 10 },
+    { "en": "Harmony", "ar": "هارموني", "price": 10350000, "low": 9500000, "high": 11375000, "sales": 10 },
+    { "en": "Mansions: Elysian, Serenity and Lanai", "ar": "القصور: إليسيان وسيرينيتي ولاناي", "price": 25200000, "low": 22762500, "high": 34720000, "sales": 16 }
+   ],
+   "latest": [
+    { "date": "2026-12-21", "name": "Serenity Mansions", "price": 25400000 },
+    { "date": "2026-12-18", "name": "Alaya", "price": 13900000 },
+    { "date": "2026-12-16", "name": "Elan", "price": 3600000 },
+    { "date": "2026-12-12", "name": "Harmony", "price": 11500000 },
+    { "date": "2026-12-11", "name": "Elysian Mansions", "price": 22850000 }
+   ]
+  },
+  "the-oasis-by-emaar": {
+   "groups": [
+    { "en": "Palmiera", "ar": "بالميرا", "price": 11250000, "low": 10225000, "high": 16543899, "sales": 31 },
+    { "en": "Mareva", "ar": "ماريفا", "price": 15440888, "low": 14665138, "high": 21756166, "sales": 20 },
+    { "en": "Address and Palace villas", "ar": "فلل العنوان وبالاس", "price": 16987888, "low": 13325000, "high": 21812500, "sales": 20 },
+    { "en": "Mirage", "ar": "ميراج", "price": 18516213, "low": 17472666, "high": 22127500, "sales": 10 }
+   ],
+   "latest": [
+    { "date": "2026-12-18", "name": "The Oasis, Mirage", "price": 22500000 },
+    { "date": "2026-12-16", "name": "The Oasis, Palmiera", "price": 11250000 },
+    { "date": "2026-12-11", "name": "The Oasis, Address Villas, Tierra", "price": 12750000 },
+    { "date": "2026-11-27", "name": "The Oasis, Palmiera Collective", "price": 17341888 },
+    { "date": "2026-11-24", "name": "Mareva The Oasis", "price": 26784270 }
+   ]
+  },
+  "meydan-nad-al-sheba": {
+   "groups": [
+    { "en": "Nad Al Sheba Gardens", "ar": "ند الشبا جاردنز", "price": 8125000, "low": 5500000, "high": 14083250, "sales": 90 },
+    { "en": "Grand Views", "ar": "جراند فيوز", "price": 8300000, "low": 5775000, "high": 10750000, "sales": 10 }
+   ],
+   "latest": [
+    { "date": "2026-12-21", "name": "Nad Al Sheba Gardens Phase 12", "price": 17911000 },
+    { "date": "2026-12-14", "name": "Nad Al Sheba Gardens Phase 3", "price": 5925000 },
+    { "date": "2026-12-11", "name": "Nad Al Sheba Gardens Phase 4", "price": 11300000 },
+    { "date": "2026-11-27", "name": "Nad Al Sheba Gardens Phase 2", "price": 5350000 },
+    { "date": "2026-11-25", "name": "Grand Views", "price": 10800000 }
+   ]
+  },
+  "the-valley-by-emaar": {
+   "groups": [
+    { "en": "Townhouse phases", "ar": "مراحل التاون هاوس", "price": 3376888, "low": 2807972, "high": 4441388, "sales": 194 },
+    { "en": "Farm Gardens and Farm Grove", "ar": "فارم جاردنز وفارم غروف", "price": 7400000, "low": 4936888, "high": 8200000, "sales": 37 }
+   ],
+   "latest": [
+    { "date": "2026-12-21", "name": "The Valley, Elora", "price": 2750000 },
+    { "date": "2026-12-18", "name": "The Valley, Farm Gardens", "price": 7500000 },
+    { "date": "2026-12-18", "name": "The Valley, Alva", "price": 5417888 },
+    { "date": "2026-12-18", "name": "The Valley, Lillia", "price": 3400000 },
+    { "date": "2026-12-18", "name": "The Valley, Nima", "price": 2450000 }
+   ]
+  },
+  "palm-jebel-ali": {
+   "groups": [
+    { "en": "Frond villas", "ar": "فلل السعف", "price": 26869500, "low": 21600250, "high": 31173750, "sales": 122 }
+   ],
+   "latest": [
+    { "date": "2026-12-16", "name": "Palm Jebel Ali, Frond C", "price": 19131000 },
+    { "date": "2026-12-15", "name": "Palm Jebel Ali, Frond L", "price": 22000000 },
+    { "date": "2026-12-10", "name": "Palm Jebel Ali, Frond E", "price": 16500000 },
+    { "date": "2026-12-08", "name": "Palm Jebel Ali, The Beach and Coral Collection, Frond B", "price": 26227000 },
+    { "date": "2026-12-01", "name": "Palm Jebel Ali, The Beach and Coral Collection, Frond F", "price": 29568000 }
+   ]
+  },
+  "dubai-hills-estate": {
+   "groups": [
+    { "en": "Maple", "ar": "مابل", "price": 5337500, "low": 4918750, "high": 5537500, "sales": 30 },
+    { "en": "Sidra", "ar": "سيدرا", "price": 9250000, "low": 8125000, "high": 11375000, "sales": 30 },
+    { "en": "Fairway, Parkway, Golf Place and other large villas", "ar": "فيرواي وبارك واي وجولف بليس وفلل كبيرة أخرى", "price": 23500000, "low": 11988750, "high": 36625000, "sales": 56 }
+   ],
+   "latest": [
+    { "date": "2026-12-17", "name": "Golf Place", "price": 19600000 },
+    { "date": "2026-12-15", "name": "Maple 2", "price": 4700000 },
+    { "date": "2026-12-14", "name": "Maple III", "price": 5325000 },
+    { "date": "2026-12-10", "name": "Club Villas at Dubai Hills", "price": 10455000 },
+    { "date": "2026-12-10", "name": "Golf Grove", "price": 8200000 }
+   ]
+  },
+  "al-furjan": {
+   "groups": [
+    { "en": "Al Furjan, first phases", "ar": "الفرجان، المراحل الأولى", "price": 4450000, "low": 3862500, "high": 7000000, "sales": 30 },
+    { "en": "Jebel Ali Village", "ar": "قرية جبل علي", "price": 5500000, "low": 4937500, "high": 6050000, "sales": 40 },
+    { "en": "Murooj Al Furjan", "ar": "مروج الفرجان", "price": 5702778, "low": 4650000, "high": 7587500, "sales": 28 },
+    { "en": "Tilal Al Furjan", "ar": "تلال الفرجان", "price": 7900000, "low": 6300000, "high": 8331250, "sales": 20 }
+   ],
+   "latest": [
+    { "date": "2026-12-15", "name": "Tilal Al Furjan, Phase One", "price": 7750000 },
+    { "date": "2026-12-11", "name": "Jebel Ali Village", "price": 10800000 },
+    { "date": "2026-12-11", "name": "Jebel Ali Village Townhouses, Phase 1", "price": 5700000 },
+    { "date": "2026-12-11", "name": "Murooj Alfurjan West", "price": 4990000 },
+    { "date": "2026-12-10", "name": "Jebel Ali Village Townhouses, Phase 3", "price": 5750000 }
+   ]
+  },
+  "damac-hills-1-and-2": {
+   "groups": [
+    { "en": "DAMAC Hills 2", "ar": "داماك هيلز 2", "price": 1800000, "low": 1550000, "high": 2136910, "sales": 340 },
+    { "en": "DAMAC Hills", "ar": "داماك هيلز", "price": 4735000, "low": 3500000, "high": 6862500, "sales": 184 }
+   ],
+   "latest": [
+    { "date": "2026-12-21", "name": "DAMAC Hills (2), Camelia", "price": 1630000 },
+    { "date": "2026-12-18", "name": "DAMAC Hills, Park Residences 4", "price": 3800000 },
+    { "date": "2026-12-18", "name": "DAMAC Hills (2), Primrose", "price": 2335000 },
+    { "date": "2026-12-18", "name": "DAMAC Hills (2), Pacifica", "price": 1700000 },
+    { "date": "2026-12-18", "name": "DAMAC Hills (2), Victoria", "price": 1170000 }
+   ]
+  }
+ }
+}

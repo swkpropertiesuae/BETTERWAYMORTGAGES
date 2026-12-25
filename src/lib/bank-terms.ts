@@ -149,6 +149,19 @@ export function costPlace(t: BankTerms): string | null {
   return `Of the ${all.length} banks whose fees we could add up, ${words(less)} ${less === 1 ? 'costs' : 'cost'} less${same > 0 ? ` and ${words(same)} ${same === 1 ? 'costs' : 'cost'} the same` : ''}.`;
 }
 
+/** The same place on cost, for the Arabic pages. */
+export function costPlaceAr(t: BankTerms): string | null {
+  const cost = setUpCost(t);
+  if (cost === null) return null;
+  const all = COMPARED.flatMap((x) => setUpCost(x) ?? []);
+  const less = all.filter((c) => c < cost - 1).length;
+  const compared = `${all.length} ${all.length <= 10 ? 'بنوك' : 'بنكاً'}`;
+  if (!less) return `أمكننا جمع رسوم الترتيب والتقييم لدى ${compared}، و${bankOf(t).ar} أقلها.`;
+  if (less === all.length - 1) return `يعلن ${bankOf(t).ar} حداً أقصى فقط، وهو أعلى رقم بين ${compared} جمعنا رسومها. قد تدفع أقل منه.`;
+  const banks = less === 1 ? 'بنك واحد أقل تكلفة' : less === 2 ? 'بنكان أقل تكلفة' : `${less} بنوك أقل تكلفة`;
+  return `عند جمع رسوم الترتيب والتقييم لتمويل 1.5 مليون درهم: ${bankOf(t).ar} يكلف ${money(cost, 'ar')}، و${banks} من بين ${compared}.`;
+}
+
 const words = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
 
 /** 2026-03 → March 2026 */

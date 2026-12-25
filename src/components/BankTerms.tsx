@@ -58,7 +58,7 @@ export function BankCard({ terms, lang = 'en' }: { terms: BankTerms; lang?: Lang
   );
 }
 
-const span = (from: number, to: number, lang: Lang) => (lang === 'ar' ? `${from.toLocaleString('en-US')} إلى ${money(to, 'ar')}` : `AED ${Math.round(from).toLocaleString('en-US')} to ${Math.round(to).toLocaleString('en-US')}`);
+const span = (from: number, to: number, lang: Lang) => (lang === 'ar' ? `${Math.round(from).toLocaleString('en-US')} إلى ${money(to, 'ar')}` : `AED ${Math.round(from).toLocaleString('en-US')} to ${Math.round(to).toLocaleString('en-US')}`);
 /** What the banks we could read publish, as ranges. */
 export function publishedRows(lang: Lang = 'en'): [term: Term, value: string][] {
   const p = PUBLISHED;

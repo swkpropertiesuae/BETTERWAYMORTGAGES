@@ -7,14 +7,14 @@ export type Input = {
   /** One-tap values under the slider, so phone users rarely type long numbers. */
   presets?: number[];
 };
-export type Row = { label: L; v: number | string; f?: 'aed' | 'pct' | 'mo' | 'raw' | 'yrs'; strong?: boolean };
+export type Row = { label: L; v: number | string | L; f?: 'aed' | 'pct' | 'mo' | 'raw' | 'yrs'; strong?: boolean };
 export type ChartSeries = { label: L; tone: 'mint' | 'gold'; points: number[]; switchAt?: number };
 export type Chart = { title: L; yLabel: L; xLabel: L; series: ChartSeries[] };
 export type Step = { label: L; when: L; detail: L; tone?: 'now' | 'due' | 'done' };
 export type Out = {
   hero: Row;
   rows: Row[];
-  bars?: { label: string; v: number; hl?: boolean }[];
+  bars?: { label: L; v: number; hl?: boolean }[];
   /** Year-by-year monthly payment lines (fixed → revert), rendered as a step chart. */
   chart?: Chart;
   /** Ordered milestones, rendered as a vertical timeline. */
@@ -22,6 +22,8 @@ export type Out = {
   text?: string;
   note?: L;
 };
+/** Arabic counts: 1 شهر, 2 شهران, 3 to 10 أشهر, then شهراً. */
+export const arMonths = (n: number) => (n === 1 ? 'شهر واحد' : n === 2 ? 'شهران' : `${n} ${n <= 10 ? 'أشهر' : 'شهراً'}`);
 export type CalcDef = { inputs: Input[]; compute: (v: Record<string, number>) => Out };
 
 const l = (en: string, ar: string): L => ({ en, ar });
@@ -128,13 +130,13 @@ export const CALCS: Record<string, CalcDef> = {
       return {
         hero: { label: l('Indicative maximum loan', 'الحد الأقصى التقديري للتمويل'), v: r.maxLoan, f: 'aed' },
         rows: [
-          { label: l('50% CBUAE DBR ceiling / month', 'سقف عبء الدين 50% شهرياً'), v: r.capacity, f: 'aed' },
-          { label: l('Assessed card-limit obligation / month', 'الالتزام المحتسب للبطاقات شهرياً'), v: r.cardHit, f: 'aed' },
+          { label: l('50% CBUAE DBR ceiling / month', 'نصف دخلك الشهري، وهو أعلى حد للأقساط'), v: r.capacity, f: 'aed' },
+          { label: l('Assessed card-limit obligation / month', 'ما يُحتسب شهرياً على بطاقاتك'), v: r.cardHit, f: 'aed' },
           { label: l('Available monthly mortgage capacity', 'المتاح لقسط التمويل الشهري'), v: r.available, f: 'aed' },
-          { label: l('Indicative property budget at 80% LTV', 'سعر العقار التقديري عند 80%'), v: r.maxLoan / 0.8, f: 'aed', strong: true },
-          { label: l('Additional capacity if card limits closed', 'قدرة إضافية عند إغلاق البطاقات'), v: Math.max(0, noCards.maxLoan - r.maxLoan), f: 'aed' },
+          { label: l('Indicative property budget at 80% LTV', 'سعر العقار الذي يناسبك بدفعة 20%'), v: r.maxLoan / 0.8, f: 'aed', strong: true },
+          { label: l('Additional capacity if card limits closed', 'تمويل إضافي إذا أغلقت البطاقات'), v: Math.max(0, noCards.maxLoan - r.maxLoan), f: 'aed' },
         ],
-        note: l('Modelled under the 50% CBUAE DBR ceiling using an illustrative stress rate. Individual banks apply their own stress rates and income multiples.', 'محسوب وفق سقف عبء الدين 50% من المصرف المركزي. يطبق كل بنك معدل اختبار وسياسة ائتمان خاصة به.'),
+        note: l('Modelled under the 50% CBUAE DBR ceiling using an illustrative stress rate. Individual banks apply their own stress rates and income multiples.', 'محسوب على قاعدة المصرف المركزي: لا تتجاوز أقساطك كلها نصف دخلك. لكل بنك معدل اختبار وشروط خاصة به.'),
       };
     },
   },
@@ -218,7 +220,7 @@ export const CALCS: Record<string, CalcDef> = {
           { label: l('Proposed monthly payment', 'القسط المقترح'), v: r.newEmi, f: 'mo' },
           { label: l('Monthly payment reduction', 'الوفر الشهري'), v: r.monthly, f: 'mo', strong: true },
           { label: l('Cost of switching: exit fee, registration, trustee office and valuation', 'تكلفة النقل: رسوم السداد المبكر والتسجيل وأمين التسجيل والتقييم'), v: r.switchCost, f: 'aed' },
-          { label: l('Estimated break-even', 'فترة التعادل التقديرية'), v: Number.isFinite(r.breakEvenMonths) ? `${r.breakEvenMonths} months` : '—', f: 'raw' },
+          { label: l('Estimated break-even', 'فترة التعادل التقديرية'), v: Number.isFinite(r.breakEvenMonths) ? l(`${r.breakEvenMonths} ${r.breakEvenMonths === 1 ? 'month' : 'months'}`, arMonths(r.breakEvenMonths)) : '—', f: 'raw' },
         ],
         note: l('Check your existing loan agreement for any promotional fee clawbacks and confirm new lender processing fees in writing.', 'راجع عقد تمويلك الحالي للتحقق من أي شروط استرداد رسوم وتأكد من رسوم البنك الجديد كتابياً.'),
       };
@@ -243,7 +245,7 @@ export const CALCS: Record<string, CalcDef> = {
         ],
       },
       { k: 'val', label: l('Assumed bank valuation at handover', 'تقييم البنك المفترض عند التسليم'), def: 2_200_000, min: 400_000, max: 40_000_000, step: 50_000, unit: 'AED' },
-      { k: 'ltv', label: l('Eligible LTV cap', 'سقف نسبة التمويل'), def: 80, min: 50, max: 85, step: 5, unit: '%' },
+      { k: 'ltv', label: l('Eligible LTV cap', 'أعلى نسبة تمويل'), def: 80, min: 50, max: 85, step: 5, unit: '%' },
       { k: 'months', label: l('Time until handover', 'المدة المتبقية حتى التسليم'), def: 9, min: 1, max: 36, step: 1, unit: 'mo' },
       {
         k: 'validity',
@@ -313,7 +315,7 @@ export const CALCS: Record<string, CalcDef> = {
           { label: l('Valuation difference vs SPA', 'فرق التقييم عن عقد البيع'), v: r.uplift, f: 'aed' },
           { label: l('Mortgage registration & valuation allowance', 'مخصص تسجيل الرهن والتقييم'), v: r.fees, f: 'aed' },
         ],
-        note: l('Whether a lender bases LTV on SPA price or current valuation—and whether surplus funds are released—depends on individual bank policy and 50% DBR.', 'يعتمد احتساب التمويل على سعر العقد أو التقييم الحالي وصرف أي فائض على سياسة البنك وسقف عبء الدين 50%.'),
+        note: l('Whether a lender bases LTV on SPA price or current valuation—and whether surplus funds are released—depends on individual bank policy and 50% DBR.', 'يقرر البنك هل يحسب التمويل على سعر العقد أم على تقييم اليوم، وهل يصرف أي فائض. ويجب أن تبقى أقساطك كلها ضمن نصف دخلك.'),
         timeline,
       };
     },
@@ -329,7 +331,7 @@ export const CALCS: Record<string, CalcDef> = {
       const c = M.cashToClose({ price: v.price, downPct: v.down });
       return {
         hero: eligible
-          ? { label: l('AED 2 million price rule', 'شرط سعر مليوني درهم'), v: 'Price meets AED 2M', f: 'raw' }
+          ? { label: l('AED 2 million price rule', 'شرط سعر مليوني درهم'), v: l('Price meets AED 2M', 'السعر يستوفي الشرط'), f: 'raw' }
           : { label: l('Shortfall to AED 2,000,000 threshold', 'النقص عن حد 2,000,000 درهم'), v: gap, f: 'aed' },
         rows: [
           { label: l('Down payment', 'الدفعة الأولى'), v: c.down, f: 'aed' },
@@ -380,14 +382,14 @@ export const CALCS: Record<string, CalcDef> = {
     compute: (v) => {
       const r = M.rentVsBuy(v.price, 20, v.rate, 25, v.rent, v.esc, v.app, 15);
       return {
-        hero: { label: l('Illustrative break-even horizon', 'نقطة التعادل التوضيحية'), v: r.breakEven ? `Year ${r.breakEven}` : 'Beyond 15 yrs', f: 'raw' },
+        hero: { label: l('Illustrative break-even horizon', 'نقطة التعادل التوضيحية'), v: r.breakEven ? l(`Year ${r.breakEven}`, `السنة ${r.breakEven}`) : l('Beyond 15 yrs', 'بعد 15 سنة'), f: 'raw' },
         rows: [
           { label: l('Monthly mortgage payment', 'القسط الشهري'), v: r.emi, f: 'mo' },
           { label: l('Current monthly rent', 'الإيجار الشهري الحالي'), v: v.rent / 12, f: 'mo' },
           { label: l('Upfront cash to buy (20% down + fees)', 'النقد المقدم للشراء'), v: r.upfront, f: 'aed' },
           { label: l('10-year cumulative rent (at your input)', 'الإيجار التراكمي خلال 10 سنوات'), v: r.rows[9].rentCum, f: 'aed', strong: true },
         ],
-        bars: r.rows.filter((_, i) => i % 3 === 2).map((x) => ({ label: `Y${x.year}`, v: x.rentCum - x.ownNet, hl: x.ownNet <= x.rentCum })),
+        bars: r.rows.filter((_, i) => i % 3 === 2).map((x) => ({ label: l(`Y${x.year}`, `السنة ${x.year}`), v: x.rentCum - x.ownNet, hl: x.ownNet <= x.rentCum })),
       };
     },
   },
@@ -408,7 +410,7 @@ export const CALCS: Record<string, CalcDef> = {
           { label: l('Revised payoff horizon', 'مدة السداد المعدلة'), v: r.months / 12, f: 'yrs' },
           { label: l('Annual lump sum as % of loan', 'نسبة الدفعة من القرض'), v: (v.lump / v.loan) * 100, f: 'pct' },
         ],
-        note: l('Check your Final Offer Letter for any annual penalty-free overpayment allowance; above that allowance the statutory CBUAE early-settlement cap applies.', 'راجع خطاب العرض النهائي لمعرفة نسبة السداد الجزئي المجاني سنوياً؛ وما يزيد عنها يخضع لسقف المصرف المركزي.'),
+        note: l('Check your Final Offer Letter for any annual penalty-free overpayment allowance; above that allowance the statutory CBUAE early-settlement cap applies.', 'راجع خطاب العرض النهائي لمعرفة النسبة التي يمكنك سدادها سنوياً دون رسوم. ما يزيد عليها يخضع للحد الذي وضعه المصرف المركزي.'),
       };
     },
   },

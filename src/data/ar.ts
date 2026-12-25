@@ -149,9 +149,6 @@ export const AR_PRODUCTS: Record<string, ArProduct> = {
   },
 };
 
-export const AR_CALC_CAPSULE = (name: string) =>
-  `تساعدك ${name} على تقدير الأرقام التخطيطية استناداً إلى المدخلات التي تختارها وضوابط المصرف المركزي ورسوم دائرة الأراضي والأملاك، دون الحاجة إلى تسجيل. النتائج إرشادية فقط ويحدد البنك الشروط النهائية كتابياً.`;
-
 export const AR_UI = {
   home: 'الرئيسية',
   mortgages: 'التمويل العقاري',
