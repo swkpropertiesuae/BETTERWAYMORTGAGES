@@ -9,6 +9,9 @@ const OS_BASE_URL = process.env.NEXT_PUBLIC_OS_URL || 'https://os.betterwaymortg
 export const OFFICE_HOURS = { opens: '09:25', closes: '18:30' } as const;
 const HOURS = `${OFFICE_HOURS.opens}–${OFFICE_HOURS.closes}`;
 
+/** Proves to IndexNow (Bing, Yandex, Seznam, Naver) that a notice comes from this site. Public by design: it is served at /indexnow-key.txt. */
+export const INDEXNOW_KEY = 'a5fad9cbb1112bb662db96d76fec0403';
+
 export const SITE = {
   name: 'Betterway Mortgages',
   legalName: 'Betterway Mortgage Broker L.L.C',

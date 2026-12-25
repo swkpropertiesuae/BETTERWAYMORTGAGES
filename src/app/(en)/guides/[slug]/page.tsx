@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { lastmod } from '@/lib/lastmod';
 import { notFound } from 'next/navigation';
 import { PageHero, Section, FaqList, CtaBand, LinkGrid, JsonLd } from '@/components/ui';
 import Calculator from '@/components/calc/Calculator';
@@ -38,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <Section title="FAQ"><div className="max-w-3xl"><FaqList faqs={g.faqs} /></div></Section>
       <Section tone="mist" title="More guides"><LinkGrid links={GUIDES.filter((x) => x.slug !== g.slug).slice(0, 6).map((x) => ({ title: x.title, href: `/guides/${x.slug}` }))} /></Section>
       <CtaBand />
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.capsule, dateModified: SITE.asOfISO, author: { '@id': `${SITE.url}/#org` }, publisher: { '@id': `${SITE.url}/#org` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.capsule, dateModified: lastmod(`/guides/${g.slug}`), author: { '@id': `${SITE.url}/#org` }, publisher: { '@id': `${SITE.url}/#org` }, mainEntityOfPage: `${SITE.url}/guides/${g.slug}` }} />
     </>
   );
 }

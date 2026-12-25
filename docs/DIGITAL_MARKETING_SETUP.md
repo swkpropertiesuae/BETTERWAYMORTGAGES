@@ -101,9 +101,12 @@ the case so referrals and payouts are tracked in Betterway OS. Older `?agent=<BR
   MistralAI-User, YouBot, cohere-ai, CCBot, Meta agents.
 - **GEO (local):** `geo.region=AE-DU` and `geo.placename=Dubai` meta tags, a LocalBusiness with full address, `hasMap`
   and opening hours.
-- **IndexNow:** set `INDEXNOW_KEY` (32 hex characters, e.g. `openssl rand -hex 16`), deploy, then run after every
-  release:
-  `INDEXNOW_KEY=… node scripts/indexnow-submit.mjs`
+- **IndexNow (Bing, Yandex, Seznam, Naver):** automatic. The `Tell search engines` workflow sends the pages that
+  changed after each release and each new EIBOR rate. The key is public by design and lives in `src/data/site.ts`. To
+  send everything once: `node scripts/indexnow-submit.mjs --all`. Google takes no such notices; it reads the sitemaps.
+- **Sitemap dates:** `src/lib/lastmod.ts`. Change a section's date only when its text, links or figures change.
+- **Area prices, monthly:** ask Claude to fetch the area profiles from the Dubai Real Estate Data connector and run
+  `node scripts/update-area-prices.mjs <folder>`. The licence asks for the credit line under every table.
 
 ### Off-site actions (business)
 1. **Google Business Profile:** claim or verify "Betterway Mortgage Broker L.L.C" at the licensed office address,

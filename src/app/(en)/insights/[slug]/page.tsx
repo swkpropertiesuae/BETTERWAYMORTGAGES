@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { lastmod } from '@/lib/lastmod';
+import { aedN } from '@/components/AreaPrices';
+import { areaPlaces } from '@/lib/area-costs';
+import { COMMUNITIES, AREA_GUIDES } from '@/data/communities';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CheckCircle2, FileDown, ShieldCheck } from 'lucide-react';
 import { Cta, Crumbs, JsonLd, SculptedHeroEars, SectionTag } from '@/components/ui';
@@ -53,7 +57,12 @@ export default async function InsightTopicPage({
   const topic = SEO_TOPICS.find((t) => t.slug === slug);
   if (!topic) notFound();
 
-  const related = SEO_TOPICS.filter((t) => t.slug !== topic.slug && t.category === topic.category).slice(0, 3);
+  // The next three in the same category, going round, so every guide is linked from three others.
+  const group = SEO_TOPICS.filter((t) => t.category === topic.category);
+  const at = group.indexOf(topic);
+  const related = [1, 2, 3].map((n) => group[(at + n) % group.length]).filter((t, i, all) => t !== topic && all.indexOf(t) === i);
+  const area = COMMUNITIES.find((c) => AREA_GUIDES[c.slug] === topic.slug);
+  const areaPrice = area && areaPlaces(area.slug)[0];
   const featuredPdf = PDF_RESOURCES[0];
 
   const articleLd = {
@@ -63,7 +72,7 @@ export default async function InsightTopicPage({
     description: topic.description,
     keywords: topic.keywords.join(', '),
     datePublished: SITE.asOfISO,
-    dateModified: SITE.asOfISO,
+    dateModified: lastmod(`/insights/${topic.slug}`),
     author: { '@type': 'Organization', name: SITE.legalName, url: SITE.url },
     publisher: { '@id': `${SITE.url}/#org` },
     mainEntityOfPage: `${SITE.url}/insights/${topic.slug}`,
@@ -144,6 +153,18 @@ export default async function InsightTopicPage({
               ))}
             </ul>
           </div>
+
+          {area && areaPrice && (
+            <Link href={`/areas/${area.emirate}/${area.slug}`} className="bw-tile group">
+              <span>
+                <span className="block font-display text-[18px] font-bold leading-snug text-[#070e1a]">What homes in {areaPrice.label} sell for</span>
+                <span className="mt-2 block text-[15px] leading-relaxed text-[#4a5568]">
+                  The typical apartment sold for {aedN(areaPrice.price)}. See the cash, monthly payment and income it takes.
+                </span>
+              </span>
+              <span className="bw-tile__go shrink-0 self-end" aria-hidden="true"><ArrowRight size={16} /></span>
+            </Link>
+          )}
 
           {/* Structured Step-by-Step HowTo */}
           <div className="space-y-4 pt-2">

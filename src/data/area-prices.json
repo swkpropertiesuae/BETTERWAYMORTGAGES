@@ -1,0 +1,475 @@
+{
+  "source": "Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data",
+  "sourceUrl": "https://www.dubairealestatedata.com/areas",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "dataThrough": "2026-12-21",
+  "areas": {
+    "dubai-marina": [
+      {
+        "label": "Dubai Marina",
+        "dldArea": "Marsa Dubai",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-marina",
+        "price": 2110000,
+        "sqft": 1950,
+        "sales": 1858,
+        "low": 1425000,
+        "high": 3150000,
+        "beds": [
+          { "beds": 0, "price": 1020000, "sales": 163 },
+          { "beds": 1, "price": 1575000, "sales": 773 },
+          { "beds": 2, "price": 2525000, "sales": 573 },
+          { "beds": 3, "price": 4075000, "sales": 246 },
+          { "beds": 4, "price": 5750000, "sales": 62 }
+        ]
+      }
+    ],
+    "downtown-dubai": [
+      {
+        "label": "Downtown Dubai",
+        "dldArea": "Burj Khalifa",
+        "url": "https://www.dubairealestatedata.com/areas/downtown-dubai",
+        "price": 2970850,
+        "sqft": 2741,
+        "sales": 2000,
+        "low": 2000000,
+        "high": 4350000,
+        "beds": [
+          { "beds": 0, "price": 1500000, "sales": 176 },
+          { "beds": 1, "price": 2150000, "sales": 729 },
+          { "beds": 2, "price": 3700000, "sales": 801 },
+          { "beds": 3, "price": 6650000, "sales": 236 },
+          { "beds": 4, "price": 19060610, "sales": 40 }
+        ],
+        "rent": 160000,
+        "leases": 13037
+      }
+    ],
+    "business-bay": [
+      {
+        "label": "Business Bay",
+        "dldArea": "Business Bay",
+        "url": "https://www.dubairealestatedata.com/areas/business-bay",
+        "price": 2067780,
+        "sqft": 2415,
+        "sales": 5668,
+        "beds": [],
+        "rent": 85000,
+        "leases": 14321
+      }
+    ],
+    "palm-jumeirah": [
+      {
+        "label": "Palm Jumeirah",
+        "dldArea": "Palm Jumeirah",
+        "url": "https://www.dubairealestatedata.com/areas/palm-jumeirah",
+        "price": 4424400,
+        "sqft": 2867,
+        "sales": 766,
+        "beds": [],
+        "rent": 180000,
+        "leases": 1808
+      }
+    ],
+    "dubai-hills-estate": [
+      {
+        "label": "Dubai Hills Estate",
+        "dldArea": "Hadaeq Sheikh Mohammed Bin Rashid",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-hills-estate",
+        "price": 2235888,
+        "sqft": 2367,
+        "sales": 1931,
+        "low": 1700000,
+        "high": 3002944,
+        "beds": [
+          { "beds": 0, "price": 980000, "sales": 24 },
+          { "beds": 1, "price": 1720000, "sales": 832 },
+          { "beds": 2, "price": 2632888, "sales": 770 },
+          { "beds": 3, "price": 4420282, "sales": 294 }
+        ],
+        "rent": 110000,
+        "leases": 3999
+      }
+    ],
+    "jumeirah-village-circle-jvc": [
+      {
+        "label": "JVC",
+        "dldArea": "Al Barsha South Fourth",
+        "url": "https://www.dubairealestatedata.com/areas/jumeirah-village-circle",
+        "price": 1012000,
+        "sqft": 1479,
+        "sales": 9925,
+        "beds": [],
+        "rent": 65000,
+        "leases": 20944
+      }
+    ],
+    "dubai-creek-harbour": [
+      {
+        "label": "Dubai Creek Harbour",
+        "dldArea": "Al Khairan First",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-creek-harbour",
+        "price": 2652444,
+        "sqft": 2554,
+        "sales": 3414,
+        "beds": [],
+        "rent": 115000,
+        "leases": 16635
+      }
+    ],
+    "jumeirah-lake-towers-jlt": [
+      {
+        "label": "JLT",
+        "dldArea": "Al Thanyah Fifth",
+        "url": "https://www.dubairealestatedata.com/areas/jumeirah-lake-towers",
+        "price": 1564295,
+        "sqft": 1633,
+        "sales": 1765,
+        "low": 1100000,
+        "high": 2470002,
+        "beds": [
+          { "beds": 0, "price": 825000, "sales": 294 },
+          { "beds": 1, "price": 1320000, "sales": 559 },
+          { "beds": 2, "price": 2400000, "sales": 360 },
+          { "beds": 3, "price": 3250000, "sales": 95 }
+        ]
+      }
+    ],
+    "sobha-hartland-mbr-city": [
+      {
+        "label": "Sobha Hartland",
+        "dldArea": "Al Merkadh",
+        "url": "https://www.dubairealestatedata.com/areas/sobha-hartland",
+        "price": 1750000,
+        "sqft": 2000,
+        "sales": 1080,
+        "low": 1305448,
+        "high": 2620000,
+        "beds": [
+          { "beds": 0, "price": 950000, "sales": 40 },
+          { "beds": 1, "price": 1380000, "sales": 524 },
+          { "beds": 2, "price": 2450311, "sales": 370 },
+          { "beds": 3, "price": 3300000, "sales": 103 },
+          { "beds": 4, "price": 4620000, "sales": 33 }
+        ]
+      }
+    ],
+    "palm-jebel-ali": [
+      {
+        "label": "Palm Jebel Ali",
+        "dldArea": "Palm Jabal Ali",
+        "url": "https://www.dubairealestatedata.com/areas/palm-jebel-ali",
+        "price": 4383000,
+        "sqft": 3504,
+        "sales": 383,
+        "beds": []
+      }
+    ],
+    "dubai-islands": [
+      {
+        "label": "Dubai Islands",
+        "dldArea": "Palm Deira",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-islands",
+        "price": 2850000,
+        "sqft": 2813,
+        "sales": 3970,
+        "beds": []
+      }
+    ],
+    "al-furjan": [
+      {
+        "label": "Al Furjan",
+        "dldArea": "Jabal Ali First",
+        "url": "https://www.dubairealestatedata.com/areas/al-furjan",
+        "price": 1230930,
+        "sqft": 1395,
+        "sales": 1825,
+        "low": 601720,
+        "high": 1763387,
+        "beds": [
+          { "beds": 0, "price": 557000, "sales": 522 },
+          { "beds": 1, "price": 1081846, "sales": 480 },
+          { "beds": 2, "price": 1687950, "sales": 581 },
+          { "beds": 3, "price": 2302265, "sales": 200 }
+        ]
+      }
+    ],
+    "jumeirah-village-triangle-jvt": [
+      {
+        "label": "JVT",
+        "dldArea": "Al Barsha South Fifth",
+        "url": "https://www.dubairealestatedata.com/areas/jumeirah-village-triangle",
+        "price": 1127089,
+        "sqft": 1666,
+        "sales": 2844,
+        "beds": [],
+        "rent": 65000,
+        "leases": 2111
+      }
+    ],
+    "damac-hills-1-and-2": [
+      {
+        "label": "DAMAC Hills",
+        "dldArea": "Al Hebiah Third",
+        "url": "https://www.dubairealestatedata.com/areas/damac-hills",
+        "price": 1191240,
+        "sqft": 1670,
+        "sales": 1194,
+        "beds": [],
+        "rent": 55000,
+        "leases": 2280
+      }
+    ],
+    "the-valley-by-emaar": [
+      {
+        "label": "The Valley",
+        "dldArea": "Al Yufrah 1",
+        "url": "https://www.dubairealestatedata.com/areas/the-valley",
+        "price": 1042046,
+        "sales": 399,
+        "beds": []
+      }
+    ],
+    "dubai-south-and-expo-city": [
+      {
+        "label": "Dubai South Residential District",
+        "dldArea": "Madinat Al Mataar",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-south",
+        "price": 1105828,
+        "sqft": 1357,
+        "sales": 2420,
+        "low": 760360,
+        "high": 1450000,
+        "beds": [
+          { "beds": 0, "price": 540500, "sales": 435 },
+          { "beds": 1, "price": 1021000, "sales": 959 },
+          { "beds": 2, "price": 1484555, "sales": 901 },
+          { "beds": 3, "price": 2065684, "sales": 114 }
+        ]
+      }
+    ],
+    "emaar-south": [
+      {
+        "label": "Emaar South",
+        "dldArea": "Madinat Al Mataar",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-south",
+        "price": 1410000,
+        "sqft": 1275,
+        "sales": 90,
+        "low": 1124416,
+        "high": 1648416,
+        "beds": [
+          { "beds": 1, "price": 997500, "sales": 22 },
+          { "beds": 2, "price": 1450000, "sales": 53 }
+        ]
+      }
+    ],
+    "city-walk-and-jumeirah": [
+      {
+        "label": "City Walk",
+        "dldArea": "Al Wasl",
+        "url": "https://www.dubairealestatedata.com/areas/city-walk",
+        "price": 3595000,
+        "sqft": 3182,
+        "sales": 705,
+        "low": 2769000,
+        "high": 4899966,
+        "beds": [
+          { "beds": 1, "price": 2747000, "sales": 301 },
+          { "beds": 2, "price": 4033500, "sales": 258 },
+          { "beds": 3, "price": 7223000, "sales": 113 },
+          { "beds": 4, "price": 14500000, "sales": 23 }
+        ]
+      }
+    ],
+    "bluewaters-island": [
+      {
+        "label": "Bluewaters Island",
+        "dldArea": "Marsa Dubai",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-marina",
+        "price": 7050000,
+        "sqft": 4663,
+        "sales": 46,
+        "low": 5762500,
+        "high": 8975000,
+        "beds": []
+      }
+    ],
+    "dubai-harbour": [
+      {
+        "label": "Dubai Harbour",
+        "dldArea": "Marsa Dubai",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-marina",
+        "price": 4601542,
+        "sqft": 3804,
+        "sales": 569,
+        "low": 3150000,
+        "high": 7306560,
+        "beds": [
+          { "beds": 1, "price": 3000000, "sales": 231 },
+          { "beds": 2, "price": 5400000, "sales": 217 },
+          { "beds": 3, "price": 7583555, "sales": 94 },
+          { "beds": 4, "price": 20064450, "sales": 23 }
+        ]
+      }
+    ],
+    "rashid-yachts-and-marina": [
+      {
+        "label": "Mina Rashid",
+        "dldArea": "Madinat Dubai Almelaheyah",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-maritime-city",
+        "price": 2500000,
+        "sqft": 2411,
+        "sales": 239,
+        "low": 2109450,
+        "high": 3437888,
+        "beds": [
+          { "beds": 1, "price": 1819444, "sales": 92 },
+          { "beds": 2, "price": 3000000, "sales": 103 },
+          { "beds": 3, "price": 5000000, "sales": 43 }
+        ]
+      }
+    ],
+    "dubai-maritime-city": [
+      {
+        "label": "Dubai Maritime City",
+        "dldArea": "Madinat Dubai Almelaheyah",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-maritime-city",
+        "price": 2520480,
+        "sqft": 3251,
+        "sales": 2002,
+        "low": 1898910,
+        "high": 3149290,
+        "beds": [
+          { "beds": 0, "price": 1391000, "sales": 491 },
+          { "beds": 1, "price": 2529000, "sales": 1000 },
+          { "beds": 2, "price": 4231000, "sales": 377 },
+          { "beds": 3, "price": 6791901, "sales": 66 }
+        ]
+      }
+    ],
+    "al-jaddaf-waterfront": [
+      {
+        "label": "Al Jaddaf Waterfront",
+        "dldArea": "Al Jadaf",
+        "url": "https://www.dubairealestatedata.com/areas/al-jaddaf",
+        "price": 1313199,
+        "sqft": 1746,
+        "sales": 728,
+        "low": 1221229,
+        "high": 1912625,
+        "beds": [
+          { "beds": 0, "price": 824500, "sales": 81 },
+          { "beds": 1, "price": 1254889, "sales": 378 },
+          { "beds": 2, "price": 1964114, "sales": 216 },
+          { "beds": 3, "price": 3450000, "sales": 27 }
+        ]
+      }
+    ],
+    "town-square-dubai": [
+      {
+        "label": "Town Square",
+        "dldArea": "Al Yelayiss 2",
+        "url": "https://www.dubairealestatedata.com/areas/town-square",
+        "price": 1326888,
+        "sqft": 1503,
+        "sales": 1595,
+        "beds": [],
+        "rent": 70000,
+        "leases": 2243
+      }
+    ],
+    "arjan-and-dubai-science-park": [
+      {
+        "label": "Arjan",
+        "dldArea": "Al Barshaa South Third",
+        "url": "https://www.dubairealestatedata.com/areas/arjan",
+        "price": 940000,
+        "sqft": 1582,
+        "sales": 3236,
+        "beds": [],
+        "rent": 60000,
+        "leases": 7166
+      },
+      {
+        "label": "Dubai Science Park",
+        "dldArea": "Al Barshaa South Second",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-science-park",
+        "price": 1060091,
+        "sqft": 1752,
+        "sales": 1512,
+        "beds": [],
+        "rent": 68000,
+        "leases": 1139
+      }
+    ],
+    "motor-city-and-studio-city": [
+      {
+        "label": "Motor City",
+        "dldArea": "Al Hebiah First",
+        "url": "https://www.dubairealestatedata.com/areas/motor-city",
+        "price": 1100000,
+        "sqft": 1702,
+        "sales": 3222,
+        "beds": [],
+        "rent": 79000,
+        "leases": 913
+      },
+      {
+        "label": "Dubai Studio City",
+        "dldArea": "Al Hebiah Second",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-studio-city",
+        "price": 679258,
+        "sqft": 1539,
+        "sales": 1333,
+        "beds": [],
+        "rent": 58000,
+        "leases": 1626
+      }
+    ],
+    "dubai-sports-city": [
+      {
+        "label": "Dubai Sports City",
+        "dldArea": "Al Hebiah Fourth",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-sports-city",
+        "price": 900000,
+        "sqft": 1320,
+        "sales": 2537,
+        "beds": [],
+        "rent": 53000,
+        "leases": 4586
+      }
+    ],
+    "dubai-silicon-oasis-dso": [
+      {
+        "label": "Dubai Silicon Oasis",
+        "dldArea": "Nadd Hessa",
+        "url": "https://www.dubairealestatedata.com/areas/dubai-silicon-oasis",
+        "price": 970000,
+        "sqft": 1146,
+        "sales": 1537,
+        "beds": [],
+        "rent": 57000,
+        "leases": 5234
+      }
+    ],
+    "the-greens-and-views": [
+      {
+        "label": "The Greens",
+        "dldArea": "Al Thanyah Third",
+        "url": "https://www.dubairealestatedata.com/areas/the-greens",
+        "price": 1800000,
+        "sqft": 1820,
+        "sales": 403,
+        "low": 1350000,
+        "high": 2500000,
+        "beds": [
+          { "beds": 0, "price": 900000, "sales": 29 },
+          { "beds": 1, "price": 1450000, "sales": 181 },
+          { "beds": 2, "price": 2440000, "sales": 155 },
+          { "beds": 3, "price": 3350000, "sales": 25 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,9 +1,6 @@
-// IndexNow ownership key (Bing, Yandex, Seznam, Naver). Submit with keyLocation=<site>/indexnow-key.txt.
-// Set INDEXNOW_KEY (8–128 hex chars) in the deployment environment; see scripts/indexnow-submit.mjs.
-export const dynamic = 'force-static';
+// IndexNow reads this file to check that a notice about our pages came from us. See scripts/indexnow-submit.mjs.
+import { INDEXNOW_KEY } from '@/data/site';
+import { text } from '@/lib/feeds';
 
-export const GET = () => {
-  const key = process.env.INDEXNOW_KEY || '';
-  if (!/^[a-zA-Z0-9-]{8,128}$/.test(key)) return new Response('Not configured', { status: 404 });
-  return new Response(key, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-};
+export const dynamic = 'force-static';
+export const GET = () => text(INDEXNOW_KEY);

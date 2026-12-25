@@ -1,3 +1,4 @@
-import { urlset, mapPaths } from '@/lib/feeds';
+import { SITEMAPS, urlset } from '@/lib/feeds';
+
 export const dynamic = 'force-static';
-export const GET = () => urlset(mapPaths('ar'));
+export const GET = () => urlset(SITEMAPS.ar);

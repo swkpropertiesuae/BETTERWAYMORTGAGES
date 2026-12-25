@@ -5,6 +5,19 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Area pages show real prices, and search engines hear about changes.** 31 Dubai places (29 pages) now open with the
+  median registered apartment price, the cash needed, the monthly payment and the income a bank looks for, by bedroom
+  where the records allow. `/areas/dubai` ranks them all. The figures are Dubai Land Department open data through
+  dubairealestatedata.com (CC BY 4.0, credit shown on every page), saved in `src/data/area-prices.json` and rebuilt with
+  `scripts/update-area-prices.mjs`; the sums are in `src/lib/area-costs.ts`. Communities without a fair match (villas,
+  Abu Dhabi, the north) carry no price. Before, 63 area pages said nearly the same thing. No year-on-year change is
+  shown: the mix of homes sold distorts it.
+  The sitemaps gave every page the same date; each section now carries the day it last changed (`src/lib/lastmod.ts`,
+  edit a line there when a section changes). The new `Tell search engines` workflow sends changed pages to Bing, Yandex,
+  Seznam and Naver after each release and each new EIBOR rate; the IndexNow key is now in `src/data/site.ts` and the
+  `INDEXNOW_KEY` variable is gone. Also: 48 Arabic pages have their own description, "Related guides" links every guide
+  instead of the same three, the Get started heading is sent with the page, and saving the same EIBOR rates twice no
+  longer rewrites the file.
 - **The EIBOR job works, and the saved rate is current again.** `Refresh EIBOR snapshot` had failed on every run. A test
   run showed that CBUAE answers the live site with the same bot check, so visitors were seeing the 6 November fixing,
   with its date. We do not work around the check. The job now reads the official yearly workbook that CBUAE offers for

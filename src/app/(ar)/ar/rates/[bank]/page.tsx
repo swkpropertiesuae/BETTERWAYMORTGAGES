@@ -5,10 +5,11 @@ import Calculator from '@/components/calc/Calculator';
 import { RateRequestCard } from '@/components/portal/RequestForms';
 import { AR_UI, AR_TYPE } from '@/data/ar';
 import { BANKS } from '@/data/banks';
-import { fitTitle, pageOg, hreflang } from '@/lib/seo-meta';
+import { fitTitle, fitDescription, pageOg, hreflang } from '@/lib/seo-meta';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => BANKS.map((b) => ({ bank: b.slug }));
+const describe = (name: string) => fitDescription(`قدّم على تمويل عقاري من ${name} عبر بيترواي وقارن عرضه مع بقية البنوك الإماراتية، مع حاسبة للقسط الشهري ودون رسوم استشارة.`);
 const find = (s: string) => BANKS.find((b) => b.slug === s);
 
 export async function generateMetadata({ params }: { params: Promise<{ bank: string }> }): Promise<Metadata> {
@@ -16,7 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ bank: str
   return b
     ? {
         title: fitTitle(`تمويل عقاري من ${b.ar} — احصل على عرضك عبر بيترواي`),
-        alternates: { canonical: `/ar/rates/${b.slug}`, languages: hreflang(`/ar/rates/${b.slug}`, { 'en-AE': `/rates/${b.slug}` }) }, openGraph: pageOg(fitTitle(`تمويل عقاري من ${b.ar} — احصل على عرضك عبر بيترواي`), undefined, `/ar/rates/${b.slug}`),
+        description: describe(b.ar),
+        alternates: { canonical: `/ar/rates/${b.slug}`, languages: hreflang(`/ar/rates/${b.slug}`, { 'en-AE': `/rates/${b.slug}` }) }, openGraph: pageOg(fitTitle(`تمويل عقاري من ${b.ar} — احصل على عرضك عبر بيترواي`), describe(b.ar), `/ar/rates/${b.slug}`),
       }
     : {};
 }

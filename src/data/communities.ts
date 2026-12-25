@@ -96,3 +96,14 @@ export const AR_COMMUNITIES = [
   'arabian-ranches-1-2-3', 'the-valley-by-emaar', 'damac-hills-1-and-2', 'the-lakes-and-emirates-hills', 'jumeirah-islands-and-park',
   'al-furjan', 'the-springs-and-meadows', 'mudon-and-serena', 'villanova-and-the-villa',
 ];
+
+/** The insight guide written about a community, linked both ways. */
+export const AREA_GUIDES: Record<string, string> = {
+  'dubai-hills-estate': 'dubai-hills-estate-villa-mortgage-guide',
+  'palm-jumeirah': 'palm-jumeirah-luxury-mortgage-financing',
+  'dubai-creek-harbour': 'dubai-creek-harbour-handover-mortgage',
+  'downtown-dubai': 'downtown-dubai-burj-khalifa-mortgage-guide',
+  'dubai-marina': 'dubai-marina-apartment-mortgage-guide',
+  'jumeirah-village-circle-jvc': 'jvc-jumeirah-village-circle-first-buyer-mortgage',
+  'business-bay': 'business-bay-investment-mortgage-dubai',
+};

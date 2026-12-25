@@ -4822,3 +4822,75 @@ html[lang='ar'] .nxh-eyebrow--claim {
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   .bw-mbar { transition: none; }
 }
+
+/* ---------- Area prices: header card, price table, cash list (src/components/AreaPrices.tsx) ---------- */
+.bw-pricecard {
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--bw-radius-card);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+.bw-pricecard__label { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.82); }
+.bw-pricecard__price {
+  margin-top: 8px;
+  font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #f3d27a;
+}
+[dir='rtl'] .bw-pricecard__price { text-align: right; }
+.bw-pricecard__price small { font-size: 0.42em; font-weight: 600; letter-spacing: 0; color: rgba(255, 255, 255, 0.75); }
+.bw-pricecard__meta { margin-top: 10px; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+.bw-pricecard dl { margin-top: 20px; }
+.bw-pricecard dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.bw-pricecard dl > div:last-child { padding-bottom: 0; }
+.bw-pricecard dt { font-size: 14.5px; font-weight: 600; }
+.bw-pricecard dt span { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: rgba(255, 255, 255, 0.68); }
+.bw-pricecard dd { font-size: 18px; font-weight: 700; white-space: nowrap; }
+
+.bw-pricetable { width: 100%; border-collapse: collapse; font-size: 15px; }
+.bw-pricetable thead th {
+  padding: 13px 18px;
+  background: var(--bw-stone);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: end;
+  color: var(--bw-slate);
+}
+.bw-pricetable thead th:first-child, .bw-pricetable thead th:nth-child(2) { text-align: start; }
+.bw-pricetable tbody th { padding: 17px 18px; font-family: var(--font-display); font-size: 16px; font-weight: 700; text-align: start; color: var(--bw-navy); }
+[dir='rtl'] .bw-pricetable tbody th { font-family: inherit; }
+.bw-pricetable tbody th a:hover { color: var(--bw-teal); text-decoration: underline; text-underline-offset: 3px; }
+.bw-pricetable td { padding: 17px 18px; text-align: end; color: var(--bw-navy); }
+.bw-pricetable td:nth-child(2) { width: 30%; font-weight: 700; text-align: start; }
+.bw-pricetable td:last-child { color: var(--bw-slate); }
+.bw-pricetable tbody tr { border-top: 1px solid var(--bw-line); }
+.bw-pricetable__bar { display: block; height: 6px; margin-top: 8px; border-radius: 0 4px 4px 0; background: var(--bw-emerald); }
+[dir='rtl'] .bw-pricetable__bar { border-radius: 4px 0 0 4px; }
+
+.bw-cashlist { padding: 8px clamp(18px, 2.4vw, 28px); }
+.bw-cashlist > div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 15px 0; }
+.bw-cashlist > div + div { border-top: 1px solid var(--bw-line); }
+.bw-cashlist dt { font-size: 15px; color: var(--bw-slate); }
+.bw-cashlist dd { font-size: 15.5px; font-weight: 600; white-space: nowrap; color: var(--bw-navy); }
+.bw-cashlist__total dt, .bw-cashlist__total dd { font-size: 17px; font-weight: 700; color: var(--bw-navy); }
+
+/* Phones: each row becomes its own block, every figure with its name beside it */
+@media (max-width: 767px) {
+  .bw-pricetable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bw-pricetable, .bw-pricetable tbody, .bw-pricetable tr, .bw-pricetable th, .bw-pricetable td { display: block; }
+  .bw-pricetable tbody tr { padding: 18px; }
+  .bw-pricetable tbody th { padding: 0 0 4px; font-size: 18px; }
+  .bw-pricetable td, .bw-pricetable td:nth-child(2) { position: relative; width: auto; padding: 6px 0; text-align: end; }
+  .bw-pricetable td::before { content: attr(data-label); float: inline-start; font-weight: 400; color: var(--bw-slate); }
+  .bw-pricetable__bar { clear: both; margin: 10px 0 4px; }
+}

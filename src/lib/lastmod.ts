@@ -1,0 +1,28 @@
+// The date each page last really changed, for the sitemaps, the article data and IndexNow. Search engines stop
+// trusting a sitemap whose dates move without a change, so edit a line here only when that section's text, links or
+// figures change. The first matching line wins. Pages that carry a dated figure take the figure's own date.
+import eibor from '@/data/eibor-snapshot.json';
+import prices from '@/data/area-prices.json';
+
+const latest = (...days: string[]) => days.sort()[days.length - 1];
+
+const CHANGED: [prefix: string, day: string][] = [
+  ['/rates/eibor-live-tracker', latest('2026-12-24', eibor.latest.date)],
+  ['/areas', latest('2026-12-25', prices.dataThrough)],
+  ['/ar/areas', latest('2026-12-25', prices.dataThrough)],
+  ['/ar/rates', '2026-12-25'],
+  ['/ar/calculators', '2026-12-25'],
+  ['/ar/mortgages', '2026-12-10'],
+  ['/insights', '2026-12-25'],
+  ['/get-started', '2026-12-25'],
+  ['/llms', '2026-12-25'],
+  ['/handover', '2026-12-10'],
+  ['/advisory', '2026-12-10'],
+  ['/rates/compare/', '2026-12-24'],
+  ['/rates/', '2026-12-02'],
+  ['/docs/', '2026-12-02'],
+  ['/hot-offers', '2026-12-18'],
+];
+const REST = '2026-12-24';
+
+export const lastmod = (path: string) => CHANGED.find(([prefix]) => path.startsWith(prefix))?.[1] ?? REST;

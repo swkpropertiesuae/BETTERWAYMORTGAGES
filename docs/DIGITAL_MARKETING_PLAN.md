@@ -36,7 +36,7 @@ Still open:
 4. **Connect SEO Rank Fixer to Search Console** (site already added, id `cac148d5-…`):
    https://seorankfixer.com/welcome/connect/google?from=ai&domain=betterwaymortgages.ae.
    That enables real clicks, index status per page and fixes ranked by the traffic they can win.
-5. **Bing Webmaster Tools** → "Import from Google Search Console". IndexNow is already wired (`src/app/indexnow-key.txt`).
+5. **Bing Webmaster Tools** → "Import from Google Search Console". IndexNow notices go out by themselves after each release.
    Bing also feeds ChatGPT search and Copilot.
 6. **Google Business Profile** for the office (category "Mortgage broker"). Use the same name, address and phone as the LocalBusiness schema. Ask every disbursed client for a review.
 
