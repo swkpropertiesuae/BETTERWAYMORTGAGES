@@ -211,6 +211,8 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+  /* Pieces the server sends hidden, ready to fade in: with less motion they are simply there. */
+  .bw-enter { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 
 /* Phones and tablets: small text fields go to 16px so iOS Safari does not zoom the page on focus.

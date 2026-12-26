@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { animate, useReducedMotion } from 'motion/react';
+import { animate } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ArrowUpRight } from 'lucide-react';
 import snapshot from '@/data/eibor-snapshot.json';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';

@@ -5,6 +5,10 @@ a variable or a deployment step.
 
 ## December 2026
 
+- **Pages load cleanly for visitors who ask for less motion.** With "reduce motion" on, 56 of 70 page types gave React
+  error 418 and were built a second time in the browser, in every language. The check now lives in
+  `src/lib/use-reduced-motion.ts` and lint refuses the one from `motion/react`. Headlines show at once for these
+  visitors (class `bw-enter`) instead of waiting for the script.
 - **Arabic area, bank and calculator pages have their own text.** They used to repeat the same lines with a name swapped.
   Each of the 22 area pages now has prices, the cash and income a home takes, three points about that place and its own
   questions; the 24 bank pages answer in Arabic what the English ones answer, with the bank's fees on three loan sizes;

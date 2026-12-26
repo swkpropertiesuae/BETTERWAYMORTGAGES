@@ -1,7 +1,8 @@
 "use client"
 import * as React from "react"
 // `motion` is the current package name of framer-motion (same API); this project already ships it.
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react"
+import { animate, motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, type MotionValue } from "motion/react"
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 import { ArrowLeft, ArrowRight, Check, Moon, Pause, Play, RotateCcw, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
 

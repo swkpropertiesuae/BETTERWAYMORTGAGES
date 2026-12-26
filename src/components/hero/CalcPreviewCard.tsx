@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   ArrowDown,
   BadgeCheck,
@@ -52,7 +52,6 @@ export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; 
   const def = CALCS[slug];
   const p = PREVIEWS[slug];
   const tool = toolBy(slug);
-  const reduce = useReducedMotion();
   const lang = isAr ? 'ar' : 'en';
   const base = useMemo(() => Object.fromEntries(def.inputs.map((i) => [i.k, i.def])), [def]);
   const input = def.inputs.find((i) => i.k === p.key);
@@ -90,10 +89,10 @@ export default function CalcPreviewCard({ slug, isAr = false }: { slug: string; 
       <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/65">{out.hero.label[lang]}</p>
       <motion.p
         key={fmt(out.hero, lang)}
-        initial={reduce ? false : { opacity: 0.4, y: 4 }}
+        initial={{ opacity: 0.4, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="num mt-1 font-display text-[28px] font-extrabold leading-none text-white"
+        className="bw-enter num mt-1 font-display text-[28px] font-extrabold leading-none text-white"
       >
         <bdi>{fmt(out.hero, lang)}</bdi>
       </motion.p>

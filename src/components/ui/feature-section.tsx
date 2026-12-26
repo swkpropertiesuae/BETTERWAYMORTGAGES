@@ -4,7 +4,8 @@
 // Re-skinned to Betterway tokens: paper surfaces, navy active state, emerald rail.
 
 import { Pause, Play } from 'lucide-react';
-import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useInView, useMotionValue } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { type KeyboardEvent, type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
