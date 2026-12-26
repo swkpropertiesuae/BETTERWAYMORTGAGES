@@ -11,6 +11,15 @@ export default [
     rules: {
       // Loosely typed code is reported but does not fail the build; tighten file by file.
       '@typescript-eslint/no-explicit-any': 'warn',
+      // motion's own hook answers before the page is matched to the server's HTML and breaks it (React error 418).
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'motion/react', importNames: ['useReducedMotion'], message: "Use '@/lib/use-reduced-motion'." },
+          ],
+        },
+      ],
     },
   },
 ];

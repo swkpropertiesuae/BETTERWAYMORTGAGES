@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { BookOpen, Headphones, Sparkles, X } from 'lucide-react';
 import OsLiveChat from '@/components/OsLiveChat';
 import CoPilot from '@/components/CoPilot';

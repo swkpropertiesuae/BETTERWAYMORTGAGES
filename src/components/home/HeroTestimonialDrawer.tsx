@@ -1,7 +1,8 @@
 'use client';
 
 import { Fragment, useCallback, useEffect, useState, type KeyboardEvent } from 'react';
-import { motion, useReducedMotion, type PanInfo } from 'motion/react';
+import { motion, type PanInfo } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import type { LocaleCode } from '@/data/i18n';

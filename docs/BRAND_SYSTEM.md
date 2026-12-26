@@ -69,7 +69,7 @@ on the paper canvas. Body text `#4A5568`, headings `#070E1A`.
 
 - Content fades in once on scroll. That is the only default animation.
 - No looping background effects, no parallax, no shaking or glowing buttons.
-- Everything respects `prefers-reduced-motion`.
+- Everything respects `prefers-reduced-motion`. In a component, ask `useReducedMotion` from `src/lib/use-reduced-motion.ts`, and give a piece that starts hidden the class `bw-enter`.
 
 ## Voice
 

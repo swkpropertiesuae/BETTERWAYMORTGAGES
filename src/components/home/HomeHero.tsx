@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { useLocaleCurrency } from '@/components/LocaleCurrencyContext';
 import { EASE_SWISS, VideoBriefingModal } from '@/components/ui/MotionPrimitives';
@@ -73,7 +73,6 @@ const HERO_SUB_COMPACT: Record<LocaleCode, string> = {
 export default function HomeHero({ children }: { children?: React.ReactNode }) {
   const { locale, t } = useLocaleCurrency();
   const c = HOME_COPY[locale].hero;
-  const reduce = useReducedMotion();
   const [videoOpen, setVideoOpen] = useState(false);
   const proof = PROOF[locale];
   // The newest real approval; nothing is shown while the list is empty.
@@ -127,10 +126,10 @@ export default function HomeHero({ children }: { children?: React.ReactNode }) {
           <div className="holo-hero__inner nxh-inner">
             <div className="nxh-grid">
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16, filter: 'blur(10px)' }}
+                initial={{ opacity: 0, y: 16, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 1.1, ease: EASE_SWISS }}
-                className="nxh-copy"
+                className="bw-enter nxh-copy"
               >
                 <p className="nxh-eyebrow nxh-eyebrow--claim">
                   <span>{HERO_EYEBROW[locale]}</span>
@@ -184,10 +183,10 @@ export default function HomeHero({ children }: { children?: React.ReactNode }) {
               </motion.div>
 
               <motion.div
-                initial={reduce ? false : { opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.72, delay: 0.1, ease: EASE_SWISS }}
-                className="nxh-visual flex justify-center lg:justify-end"
+                className="bw-enter nxh-visual flex justify-center lg:justify-end"
               >
                 <HeroOfferDesk key={locale} locale={locale} />
               </motion.div>

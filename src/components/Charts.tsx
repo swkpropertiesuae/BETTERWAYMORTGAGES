@@ -1,5 +1,6 @@
 'use client';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { fixedThenRevert } from '@/lib/math';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -34,11 +35,10 @@ export function CostBars({ limit = 5, compact = false }: { limit?: number; compa
             <span className={`relative overflow-hidden rounded-full bg-mist ${compact ? 'h-2' : 'h-3'}`}>
               <motion.span
                 className={`absolute inset-y-0 start-0 rounded-full ${i === 0 ? 'bg-teal' : 'bg-navy/70'}`}
-                initial={reduce ? false : { width: 0 }}
+                initial={{ width: 0 }}
                 whileInView={{ width: `${((cost - min) / (max - min)) * 100}%` }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.9, delay: i * 0.06, ease }}
-                style={reduce ? { width: `${((cost - min) / (max - min)) * 100}%` } : undefined}
+                transition={reduce ? { duration: 0 } : { duration: 0.9, delay: i * 0.06, ease }}
               />
             </span>
             <span className={`num text-end text-slate ${compact ? 'text-[10px]' : 'text-sm'}`}>{aedK(cost)}</span>

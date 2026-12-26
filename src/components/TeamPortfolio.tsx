@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ArrowUpRight, Award, Briefcase, CheckCircle2, Expand, Mail, ShieldCheck, X } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { SITE, waLink } from '@/data/site';
@@ -226,16 +227,20 @@ export function TeamPortfolio({
               <motion.article
                 layout
                 key={member.slug}
-                initial={reduce ? false : { opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-                transition={{
-                  layout: { type: 'spring', stiffness: 320, damping: 30 },
-                  duration: 0.34,
-                  delay: Math.min(idx * 0.03, 0.2),
-                  ease: EASE_SWISS,
-                }}
-                className="bw-spot group flex flex-col overflow-hidden"
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : {
+                        layout: { type: 'spring', stiffness: 320, damping: 30 },
+                        duration: 0.34,
+                        delay: Math.min(idx * 0.03, 0.2),
+                        ease: EASE_SWISS,
+                      }
+                }
+                className="bw-enter bw-spot group flex flex-col overflow-hidden"
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[18px] bg-[#070e1a]">
                   <img
